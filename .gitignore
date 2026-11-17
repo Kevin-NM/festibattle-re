@@ -1,0 +1,15 @@
+# Code and docs only. Game binaries, extracted assets, dumps, captures and device backups stay local (back them up elsewhere).
+/*
+!/.gitignore
+!/scripts/
+!/docs/
+!/tools/
+!/state.json
+__pycache__/
+*.pyc
+*.exe
+*.dll
+*.so
+*.apk
+*.log
+/tools/frida-server-*
