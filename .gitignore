@@ -1,10 +1,17 @@
-# Code and docs only. Game binaries, extracted assets, dumps, captures and device backups stay local (back them up elsewhere).
+# Code, docs, and capture directory placeholders. Game data and capture files stay local.
 /*
 !/.gitignore
 !/scripts/
 !/docs/
 !/tools/
 !/state.json
+!/capture/
+/capture/*
+!/capture/README.md
+!/capture/raw/
+/capture/raw/*
+!/capture/raw/.gitkeep
+/scripts/chara_lib.json
 __pycache__/
 *.pyc
 *.exe
