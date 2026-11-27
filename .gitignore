@@ -1,10 +1,21 @@
-# Code, docs, and capture directory placeholders. Game data and capture files stay local.
+# Code, docs, and data directory placeholders. Game data and capture files stay local.
 /*
 !/.gitignore
 !/scripts/
 !/docs/
 !/tools/
 !/state.json
+!/assets/
+/assets/**
+!/assets/README.md
+!/assets/a/
+!/assets/a/.gitkeep
+!/assets/api/
+!/assets/api/fixed-data/
+!/assets/api/fixed-data/load/
+!/assets/api/fixed-data/load/.gitkeep
+!/assets/contents/
+!/assets/contents/.gitkeep
 !/capture/
 /capture/*
 !/capture/README.md
