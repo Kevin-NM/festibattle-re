@@ -2,7 +2,8 @@
 
 Use --profile enhanced for all five custom battle modes, or --profile standard
 to restore the bundles saved before the first profile update. The profile
-updates both the local CDN and the cache seed. Use --dry to preview changes.
+updates the local CDN, the cache seed, and the matching ABBM CRCs and sizes.
+Use --dry to preview changes.
 
 These bundles are Behavior Designer serialized assets served by the local
 asset CDN (assets/a) and cached on device at
@@ -21,18 +22,23 @@ serves the patched bytes and the device cache is replaced separately.
 """
 import argparse
 import shutil
+import struct
 import sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from zlib import crc32
 
 import UnityPy
 
 UnityPy.config.FALLBACK_UNITY_VERSION = '2022.3.57f1'
 
 ROOT = Path(__file__).resolve().parent.parent
-AIS = ROOT / 'assets' / 'a' / 'character' / 'ais'
-CACHE_SEED = ROOT / 'cache_seed' / 'character' / 'ais'
+CDN_ROOT = ROOT / 'assets' / 'a'
+SEED_ROOT = ROOT / 'cache_seed'
+AIS = CDN_ROOT / 'character' / 'ais'
+CACHE_SEED = SEED_ROOT / 'character' / 'ais'
 STANDARD_BACKUP = ROOT / 'work' / 'custom_battle' / 'cpu_ai_standard'
+ANTENNA_BACKUP = ROOT / 'work' / 'custom_battle' / 'ai_backup'
 FIND_TARGETS = 1061766613032738812   # Conditional: count X enemies in sphere
 FIND_TARGET = -1751599730632508111   # Search nearest character
 CHASE_TARGET = -8398086122322671883  # Cannon Escort character combat subtree
@@ -99,9 +105,30 @@ def replace_bytes(path, data):
             temp_path.unlink(missing_ok=True)
 
 
+def manifest_record(version, bundle):
+    # These UnityFS bundles each contain a single serialized file. Unity
+    # checks its uncompressed CRC, while the manifest size is for the bundle.
+    (serialized,) = UnityPy.load(bundle).file.files.values()
+    return bytes.fromhex(version) + struct.pack('<IQ', crc32(serialized.reader.bytes), len(bundle))
+
+
+def update_manifest(data, records):
+    if not data.startswith(b'ABBM'):
+        raise ValueError('Invalid Unity asset manifest')
+    for backup_records, desired in records:
+        version = desired[:16]
+        offset = data.find(version)
+        if (offset < 0 or data.find(version, offset + len(version)) >= 0
+                or data[offset:offset + len(desired)] not in backup_records):
+            raise ValueError(f'Unexpected manifest record for {version.hex()}')
+        data = data[:offset] + desired + data[offset + len(desired):]
+    return data
+
+
 def apply_profile(profile, dry):
     backups = {}
     updates = []
+    records = []
     for stem in PROFILE_TREES:
         paths = list(AIS.glob(f'chr_bbt_{stem}_' + '[0-9a-f]' * 32 + '.ab'))
         if len(paths) != 1:
@@ -123,10 +150,30 @@ def apply_profile(profile, dry):
         if current not in (standard, enhanced) or seed_data not in (standard, enhanced):
             raise ValueError(f'{stem}: local files were edited outside this profile')
         desired = enhanced if profile == 'enhanced' else standard
+        standard_record = manifest_record(version, standard)
+        enhanced_record = manifest_record(version, enhanced)
+        known_records = {standard_record, enhanced_record}
+        # The first antenna tuning predates the profile and retained the
+        # shipped record. Its original bundles have their own backups.
+        original = ANTENNA_BACKUP / cdn.name
+        if stem in ANTENNA_TREES and original.is_file():
+            known_records.add(manifest_record(version, original.read_bytes()))
+        records.append((known_records, enhanced_record if profile == 'enhanced' else standard_record))
         for path, data in ((cdn, current), (seed, seed_data)):
             if data != desired:
                 updates.append((path, desired))
         print(f'{stem}: {", ".join(changes) if profile == "enhanced" else "standard AI"}')
+    manifests = list((CDN_ROOT / '__manifests').glob('manifest_*.abbm'))
+    if len(manifests) != 1:
+        raise ValueError(f'Expected one local CDN manifest, found {len(manifests)}')
+    cdn_manifest = manifests[0]
+    version = cdn_manifest.stem.removeprefix('manifest_')
+    seed_manifest = SEED_ROOT / '__manifests' / f'manifest.abbm.{version}'
+    for path in (cdn_manifest, seed_manifest):
+        current = path.read_bytes()
+        patched = update_manifest(current, records)
+        if current != patched:
+            updates.append((path, patched))
     if not dry:
         if backups:
             STANDARD_BACKUP.mkdir(parents=True, exist_ok=True)
@@ -186,7 +233,7 @@ def main():
     if not (args.engage_count or args.search_radius or args.restore):
         ap.error('give --profile, --engage-count, --search-radius or --restore')
 
-    backup = ROOT / 'work' / 'custom_battle' / 'ai_backup'
+    backup = ANTENNA_BACKUP
     bundles = sorted(AIS.glob('chr_bbt_2*.ab'))
     if not bundles:
         sys.exit('no antenna AI bundles found')
