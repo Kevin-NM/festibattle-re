@@ -144,7 +144,10 @@ class NativeBaselineTests(unittest.TestCase):
         manifest = json.loads(candidate.with_suffix('.json').read_text())
         offsets = {int(p['offset'], 16) for p in manifest['patches']}
         baseline_offsets = {int(p['offset'], 16) for p in self.base_manifest['patches']}
-        self.assertEqual(offsets - baseline_offsets, {0xf696aa0, 0xeb1c5d4, 0x84fe410})
+        self.assertEqual(offsets - baseline_offsets, {
+            0xf696aa0, 0xeb1c5d4, 0x84fe410,
+            0x87927a8, 0x87928c4, 0xea27860, 0xea271e0,
+        })
         self.assertNotIn(0xeb22aec, offsets)
         block = next(b for b in manifest['blocks'] if b['name'] == 'custom_ready_burst_update')
         start = manifest['code_offset'] + block['va'] - manifest['code_va']

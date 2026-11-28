@@ -812,6 +812,36 @@ def build(source, destination, diagnostics=False, exc_log=False, exc_entry=False
         complete_va = append('custom_matching_complete', matching_complete)
         entry_hooks.append((0x84fe410, first_complete, complete_va))
 
+        # The local connection sets IsSoloMode on InGameProcess. Keep that
+        # lifecycle, but register the stock warmup listeners on both worlds.
+        # They open the matching cockpit and create or clear OperableTag at
+        # the native phase boundaries. Use the same gate for unsubscription.
+        operation_listeners = (
+            ('client_add', 0x87927a8, 0x87927b8, 0x87927ac, '88000034'),
+            ('client_remove', 0x87928c4, 0x87928d4, 0x87928c8, '88000034'),
+            ('server_add', 0xea27860, 0xea27864, 0xea2790c, '60050036'),
+            ('server_remove', 0xea271e0, 0xea271e4, 0xea2728c, '60050036'),
+        )
+        for name, offset, listen, skip, expected in operation_listeners:
+            first = bytes.fromhex(expected)
+            assert original[offset:offset + 4] == first, f'build mismatch at {offset:x}'
+
+            def operation_gate(a, listen=listen, skip=skip, client=name.startswith('client')):
+                a.addr(16, custom_marker_va)
+                a.ldrb(17, 16)
+                a.cb(17, 'listen', nonzero=True)
+                if client:
+                    a.cb(8, 'listen')  # client InGameProcess IsSoloMode
+                else:
+                    a.emit(0x12000011)  # and w17, w0, #1 (stock server predicate)
+                    a.cb(17, 'listen', nonzero=True)
+                a.branch(va(skip))
+                a.label('listen')
+                a.branch(va(listen))
+
+            target = append('custom_warmup_operation_' + name, operation_gate)
+            entry_hooks.append((offset, first, target))
+
     def exception_dump(a):
         # Entry of the exception logger 0x9a46dbc, tail-called from
         # AppGameScene.<RunAsync>b__96_0 - the only path that opens the
