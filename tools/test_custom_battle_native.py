@@ -147,6 +147,7 @@ class NativeBaselineTests(unittest.TestCase):
         self.assertEqual(offsets - baseline_offsets, {
             0xf696aa0, 0xeb1c5d4, 0x84fe410,
             0x87927a8, 0x87928c4, 0xea27860, 0xea271e0,
+            0xe10bc44,
         })
         self.assertNotIn(0xeb22aec, offsets)
         block = next(b for b in manifest['blocks'] if b['name'] == 'custom_ready_burst_update')
@@ -174,11 +175,9 @@ class NativeBaselineTests(unittest.TestCase):
             return list(Cs(CS_ARCH_ARM64, CS_MODE_ARM).disasm(
                 image[start:start + block['size']], block['va']))
 
-        # The completion latch is diagnostic only. Both formal-flow overrides
-        # must enable SoloMode as soon as the custom marker is set; waiting for
-        # the latch deadlocks because the latch is produced by the very local
-        # server lifecycle that SoloMode unlocks. The Burst readiness registry
-        # remains the gate that holds spawn preparation.
+        # Enable SoloMode as soon as the custom marker is set. The local
+        # server lifecycle produces the completion latch, so waiting for it
+        # here would deadlock. The Burst readiness registry guards spawn prep.
         for name in ('custom_local_combat_matching', 'custom_local_spawn_matching'):
             ops = [(i.mnemonic, i.op_str) for i in instructions(name)]
             self.assertNotIn(('ldrb', 'w9, [x8, #1]'), ops)
@@ -192,6 +191,16 @@ class NativeBaselineTests(unittest.TestCase):
         self.assertFalse(any(i.mnemonic in ('bl', 'blr') for i in latch))
         self.assertEqual(latch[-1].mnemonic, 'b')
         self.assertEqual(latch[-1].op_str, '#0x8502414')
+
+        practice = instructions('custom_warmup_practice_team')
+        self.assertEqual([(i.mnemonic, i.op_str) for i in practice[2:]],
+                         [('ldrb', 'w17, [x16]'),
+                          ('cbz', f'w17, #{practice[-2].address:#x}'),
+                          ('ldrb', 'w17, [x16, #1]'),
+                          ('cbnz', f'w17, #{practice[-2].address:#x}'),
+                          ('mov', 'w0, #0xff'),
+                          ('strb', 'w0, [x20, #0x10]'),
+                          ('b', '#0xe10fc48')])
 
     def test_ready_flow_keeps_native_matching_presentation(self):
         candidate = Path(self.temp.name) / 'presentation.so'

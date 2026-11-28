@@ -842,6 +842,29 @@ def build(source, destination, diagnostics=False, exc_log=False, exc_entry=False
             target = append('custom_warmup_operation_' + name, operation_gate)
             entry_hooks.append((offset, first, target))
 
+        # SandbagCharaDummyInfo.BuildSetupInfo is the dedicated practice robot
+        # setup path. Its master data assigns Team A, so a Team A player is
+        # filtered out by the normal friendly-fire rules. Use the existing
+        # Team.None value in custom warmup so every assigned team can hit it.
+        practice_team_offset = 0xe10bc44
+        practice_team_store = bytes.fromhex('80420039')  # strb w0, [x20, #0x10]
+        assert original[practice_team_offset:practice_team_offset + 4] == practice_team_store, (
+            f'build mismatch at {practice_team_offset:x}')
+
+        def practice_team(a):
+            a.addr(16, custom_marker_va)
+            a.ldrb(17, 16)
+            a.cb(17, 'store')
+            a.ldrb(17, 16, 1)
+            a.cb(17, 'store', nonzero=True)
+            a.imm(0, 0xff)  # Team.None (signed byte -1)
+            a.label('store')
+            a.bytes(practice_team_store)
+            a.branch(va(practice_team_offset + 4))
+
+        practice_team_va = append('custom_warmup_practice_team', practice_team)
+        entry_hooks.append((practice_team_offset, practice_team_store, practice_team_va))
+
     def exception_dump(a):
         # Entry of the exception logger 0x9a46dbc, tail-called from
         # AppGameScene.<RunAsync>b__96_0 - the only path that opens the
