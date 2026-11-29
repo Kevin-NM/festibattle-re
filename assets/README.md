@@ -18,4 +18,4 @@ python -B tools/build_re_data_pack.py work/re-dist/Festibattle-Guest-Data-RE.zip
 
 工具依現行 manifest 核對遊戲資產包的版本檔名和大小，並保留 ZIP 內的 `assets/` 相對路徑。ZIP 另含固定資料與內容資源，也會保留備份中已套用的專案資產調整。建置完會檢查 ZIP 內每一個檔案的 CRC。資料包供本機使用，留在 Git 忽略的 `work/`。
 
-這是獨立的 ZIP64 資料包。Guest RE 需要有匯入功能，才能將它放進客戶端的資產快取。手機的伺服器設定與本機帳號配對由客戶端另行處理。
+這份 ZIP64 資料包供電腦整理備份。Guest RE 的建置流程另外把遊戲資產封裝成同一組 Android 安裝分割檔，由 App 首次啟動時準備本機快取。[Guest RE 建置說明](../docs/guest-re-prototype.md)

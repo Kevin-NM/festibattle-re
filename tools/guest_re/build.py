@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import os
 from pathlib import Path
 import struct
 import subprocess
@@ -9,6 +10,8 @@ import tempfile
 from zipfile import ZipFile
 
 from elftools.elf.elffile import ELFFile
+
+from asset_splits import SPLIT_INDEX, build_asset_splits
 
 
 SOURCE = Path(__file__).resolve().parent
@@ -25,6 +28,11 @@ GUEST = "re.fest.guest"
 SETUP_ACTIVITY = "re.fest.guest.setup.GuestSettingsActivity"
 ANDROID_NS = "http://schemas.android.com/apk/res/android"
 NONE = 0xFFFFFFFF
+NETWORK_CONFIG_ATTRIBUTE = 0x01010527
+WEB_TRUST_XML = "res/xml/guest_web_trust.xml"
+WEB_TRUST_CA = "res/raw/guest_ca.crt"
+WEB_TRUST_XML_ID = 0x7F15000A
+WEB_TRUST_CA_ID = 0x7F110004
 TELEMETRY_SETTINGS = {
     "firebase_analytics_collection_deactivated": True,
     "firebase_crashlytics_collection_enabled": False,
@@ -151,30 +159,94 @@ def existing_string(pool, index):
 
 def add_string_pool(pool, additions):
     kind, header, _, count, styles, flags, start, style_start = struct.unpack_from("<HH6I", pool)
-    if header != 28 or styles or style_start or flags & 0x100:
-        raise ValueError("unsupported manifest string pool")
+    if header != 28 or styles or style_start:
+        raise ValueError("unsupported Android string pool")
     data = bytearray(pool[start:])
     offsets = bytearray(pool[header:start])
     for value in additions:
         offsets += struct.pack("<I", len(data))
-        data += struct.pack("<H", len(value)) + value.encode("utf-16le") + b"\0\0"
+        if flags & 0x100:
+            encoded = value.encode("ascii")
+            if len(encoded) >= 128:
+                raise ValueError("expected a short Android resource name")
+            data += bytes((len(encoded), len(encoded))) + encoded + b"\0"
+        else:
+            data += struct.pack("<H", len(value)) + value.encode("utf-16le") + b"\0\0"
     data += bytes((-len(data)) % 4)
     start = header + len(offsets)
     return struct.pack("<HH6I", kind, header, start + len(data), count + len(additions),
                        styles, flags & ~1, start, 0) + offsets + data
 
 
-def rename_resources(blob):
+def add_resource_entry(part, kind, entry_index, name_index, path_index):
+    header, = struct.unpack_from("<H", part, 2)
+    count, = struct.unpack_from("<I", part, 12)
+    if count != entry_index or part[9] != 0:
+        raise ValueError("unexpected Android resource type layout")
+    updated = bytearray(part)
+    struct.pack_into("<I", updated, 12, count + 1)
+    if kind == 0x0202:
+        updated += bytes(4)
+    else:
+        start, = struct.unpack_from("<I", part, 16)
+        if start != header + count * 4:
+            raise ValueError("expected contiguous Android resource offsets")
+        struct.pack_into("<I", updated, 16, start + 4)
+        updated[start:start] = struct.pack("<I", len(part) - start)
+        updated += struct.pack("<HHIHBBI", 8, 0, name_index, 8, 0, 3, path_index)
+    struct.pack_into("<I", updated, 4, len(updated))
+    return updated
+
+
+def web_resource_package(part, path_index):
+    header, = struct.unpack_from("<H", part, 2)
+    key_offset, = struct.unpack_from("<I", part, 276)
+    resource_parts = list(chunks(part, header))
+    if len(resource_parts) < 2 or header + len(resource_parts[0][1]) != key_offset:
+        raise ValueError("Android resource names could not be located")
+    kind, keys = resource_parts[1]
+    if kind != 1 or struct.unpack_from("<I", part, 8)[0] != 0x7F:
+        raise ValueError("unexpected Android resource package")
+    name_index, = struct.unpack_from("<I", keys, 8)
+    resource_parts[1] = kind, add_string_pool(keys, ["guest_web_trust", "guest_ca"])
+    layout = {0x15: (WEB_TRUST_XML_ID & 0xFFFF, name_index, path_index),
+              0x11: (WEB_TRUST_CA_ID & 0xFFFF, name_index + 1, path_index + 1)}
+    added = set()
+    result = bytearray(part[:header])
+    for kind, chunk in resource_parts:
+        if kind in (0x0201, 0x0202) and chunk[8] in layout:
+            key = kind, chunk[8]
+            if key in added:
+                raise ValueError("multiple configurations for the Guest trust resources")
+            added.add(key)
+            chunk = add_resource_entry(chunk, kind, *layout[chunk[8]])
+        result += chunk
+    if len(added) != 4:
+        raise ValueError("Android resource types for Guest WebView trust are missing")
+    struct.pack_into("<I", result, 4, len(result))
+    return result
+
+
+def rename_resources(blob, web_trust=False):
     kind, header, length = struct.unpack_from("<HHI", blob)
     if kind != 2 or length != len(blob):
         raise ValueError("invalid Android resource table")
     payload = bytearray(blob[:header])
     old = MAIN.encode("utf-16le") + b"\0\0"
     new = GUEST.encode("utf-16le") + b"\0\0"
+    path_index = None
     for kind, part in chunks(blob, header):
+        if web_trust and kind == 1:
+            path_index, = struct.unpack_from("<I", part, 8)
+            part = add_string_pool(part, [WEB_TRUST_XML, WEB_TRUST_CA])
         if kind == 0x0200 and part[12:12 + len(old)] == old:
             part = part[:12] + new + part[12 + len(old):]
+            if web_trust:
+                if path_index is None:
+                    raise ValueError("Android resource paths could not be located")
+                part = web_resource_package(part, path_index)
         payload += part
+    struct.pack_into("<I", payload, 4, len(payload))
     return payload
 
 
@@ -195,6 +267,36 @@ def end_element(tag):
     return node(0x0103, struct.pack("<II", NONE, tag))
 
 
+def web_trust_config():
+    names = ["network-security-config", "domain-config", "domain", "includeSubdomains",
+             "gvg.colopl.jp", "trust-anchors", "certificates", "src"]
+    pool = struct.pack("<HH6I", 1, 28, 28, 0, 0, 0, 28, 0)
+    config = add_string_pool(pool, names)
+    config += element(0) + element(1)
+    config += element(2, attribute(NONE, 3, 18, NONE))
+    config += node(0x0104, struct.pack("<IHBBI", 4, 8, 0, 3, 4)) + end_element(2)
+    config += element(5) + element(6, attribute(NONE, 7, 1, WEB_TRUST_CA_ID))
+    config += end_element(6) + end_element(5) + end_element(1) + end_element(0)
+    return struct.pack("<HHI", 3, 8, 8 + len(config)) + config
+
+
+def add_attribute(part, resource_map, attr, resource_id):
+    first, size, count = struct.unpack_from("<3H", part, 24)
+    if size != 20 or len(part) != 16 + first + count * size:
+        raise ValueError("unsupported Android application element")
+    offset = len(part)
+    for index in range(count):
+        current = 16 + first + index * size
+        name, = struct.unpack_from("<I", part, current + 4)
+        if name < len(resource_map) and resource_map[name] > resource_id:
+            offset = current
+            break
+    updated = bytearray(part[:offset] + attr + part[offset:])
+    struct.pack_into("<I", updated, 4, len(updated))
+    struct.pack_into("<H", updated, 28, count + 1)
+    return updated
+
+
 def manifest(blob, add_launcher):
     # The package names intentionally have the same UTF-16 length.
     blob = blob.replace(MAIN.encode("utf-16le"), GUEST.encode("utf-16le"))
@@ -209,11 +311,15 @@ def manifest(blob, add_launcher):
     hidden_category = "re.fest.guest.HIDDEN_LAUNCHER"
     if any(name in strings for name in TELEMETRY_SETTINGS):
         raise ValueError("review existing Firebase settings before building this APK")
-    additions = [SETUP_ACTIVITY, "Guest RE", hidden_category, *TELEMETRY_SETTINGS]
+    trust_attribute = "networkSecurityConfig"
+    if trust_attribute in strings:
+        raise ValueError("review existing Android network security configuration")
+    additions = [trust_attribute, SETUP_ACTIVITY, "Guest RE", hidden_category, *TELEMETRY_SETTINGS]
     parts[0] = 1, add_string_pool(pool, additions)
     strings.update((value, count + index) for index, value in enumerate(additions))
 
     ns = strings[ANDROID_NS]
+    trust_index = strings[trust_attribute]
     name = strings["name"]
     activity = strings["activity"]
     category = strings["category"]
@@ -242,9 +348,20 @@ def manifest(blob, add_launcher):
     body = bytearray()
     original_launcher = 0
     parents = []
+    resource_map = None
     for kind, part in parts:
+        if kind == 0x0180:
+            resource_map = [v for (v,) in struct.iter_unpack("<I", part[8:])]
+            resource_map += [0] * (trust_index - len(resource_map)) + [NETWORK_CONFIG_ATTRIBUTE]
+            part = struct.pack("<HHI", kind, 8, 8 + 4 * len(resource_map))
+            part += struct.pack(f"<{len(resource_map)}I", *resource_map)
         if kind == 0x0102:
             tag, = struct.unpack_from("<I", part, 20)
+            if tag == strings["application"]:
+                if resource_map is None:
+                    raise ValueError("Android manifest resource map is missing")
+                trust = attribute(ns, trust_index, 1, WEB_TRUST_XML_ID)
+                part = add_attribute(part, resource_map, trust, NETWORK_CONFIG_ATTRIBUTE)
             if (tag == category and parents[-2:] == [activity, intent]
                     and struct.unpack_from("<I", part, 44)[0] == launcher):
                 part = bytearray(part)
@@ -261,17 +378,21 @@ def manifest(blob, add_launcher):
     return blob[:4] + struct.pack("<I", 8 + len(body)) + body
 
 
-def compile_launcher(scratch, build_tools, android_jar):
+def compile_launcher(scratch, build_tools, android_jar, webkit_aar):
     classes = scratch / "classes"
     classes.mkdir()
-    run("javac", "--release", "8", "-encoding", "UTF-8", "-classpath", android_jar,
-        "-d", classes, SOURCE / "GuestSettingsActivity.java", SOURCE / "BuildConfig.java")
+    webkit_classes = scratch / "webkit.jar"
+    with ZipFile(webkit_aar) as archive:
+        webkit_classes.write_bytes(archive.read("classes.jar"))
+    classpath = os.pathsep.join(map(str, (android_jar, webkit_classes)))
+    run("javac", "--release", "8", "-encoding", "UTF-8", "-classpath", classpath,
+        "-d", classes, *sorted(SOURCE.glob("*.java")))
     run("java", "-cp", build_tools / "lib" / "d8.jar", "com.android.tools.r8.D8", "--lib", android_jar,
-        "--min-api", "31", "--output", scratch, *classes.rglob("*.class"))
+        "--min-api", "31", "--output", scratch, webkit_classes, *classes.rglob("*.class"))
     return (scratch / "classes.dex").read_bytes()
 
 
-def repack(apk, unsigned, dex, scratch):
+def repack(apk, unsigned, dex, scratch, web_ca, asset_index):
     is_base = apk.name == "base.apk"
     with ZipFile(apk) as source, ZipFile(unsigned, "w") as target:
         for entry in source.infolist():
@@ -282,7 +403,7 @@ def repack(apk, unsigned, dex, scratch):
             if entry.filename == "AndroidManifest.xml":
                 target.writestr(entry, manifest(source.read(entry), is_base))
             elif entry.filename == "resources.arsc":
-                target.writestr(entry, rename_resources(source.read(entry)))
+                target.writestr(entry, rename_resources(source.read(entry), web_trust=is_base))
             elif entry.filename in NATIVE_PATCHES:
                 original = scratch / Path(entry.filename).name
                 original.write_bytes(source.read(entry))
@@ -296,6 +417,9 @@ def repack(apk, unsigned, dex, scratch):
             while f"classes{index}.dex" in names:
                 index += 1
             target.writestr(f"classes{index}.dex", dex)
+            target.writestr(WEB_TRUST_XML, web_trust_config())
+            target.writestr(WEB_TRUST_CA, web_ca)
+            target.writestr(SPLIT_INDEX, asset_index)
 
 
 def main():
@@ -304,7 +428,10 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--build-tools", type=Path, required=True)
     parser.add_argument("--android-jar", type=Path, required=True)
+    parser.add_argument("--webkit-aar", type=Path, required=True)
+    parser.add_argument("--web-ca", type=Path, required=True, help="public PEM certificate for Guest WebView")
     parser.add_argument("--keystore", type=Path, required=True)
+    parser.add_argument("--assets", type=Path, default=SOURCE.parents[1] / "assets")
     args = parser.parse_args()
     apks = sorted(args.input_apks.glob("*.apk"))
     required = {"base.apk", "split_config.arm64_v8a.apk", "split_UnityDataAssetPack.apk"}
@@ -312,22 +439,31 @@ def main():
         parser.error("input must include base, arm64, and Unity data APKs")
     if args.output.exists():
         parser.error("output already exists")
+    web_ca = args.web_ca.read_bytes()
+    if b"-----BEGIN CERTIFICATE-----" not in web_ca or b"PRIVATE KEY-----" in web_ca:
+        parser.error("--web-ca must contain a public PEM certificate")
     with tempfile.TemporaryDirectory(dir=args.output.parent) as temp:
         scratch = Path(temp)
         staged = scratch / "apks"
         staged.mkdir()
-        dex = compile_launcher(scratch, args.build_tools, args.android_jar)
-        for apk in apks:
-            print(f"Building {apk.name}", flush=True)
-            unsigned = scratch / "unsigned.apk"
-            aligned = scratch / "aligned.apk"
-            repack(apk, unsigned, dex, scratch)
+        dex = compile_launcher(scratch, args.build_tools, args.android_jar, args.webkit_aar)
+        aligned = scratch / "aligned.apk"
+        signer = args.build_tools / "lib" / "apksigner.jar"
+
+        def sign_apk(unsigned, signed):
             run(args.build_tools / "zipalign.exe", "-P", "16", "-f", "4", unsigned, aligned)
-            signer = args.build_tools / "lib" / "apksigner.jar"
-            signed = staged / apk.name
             run("java", "-jar", signer, "sign", "--ks", args.keystore, "--ks-pass", "env:GUEST_RE_KS_PASS",
                 "--ks-key-alias", "guest-re", "--v4-signing-enabled", "false", "--out", signed, aligned)
             run("java", "-jar", signer, "verify", signed)
+
+        with ZipFile(args.input_apks / "split_UnityDataAssetPack.apk") as source:
+            split_manifest = manifest(source.read("AndroidManifest.xml"), False)
+        asset_index = build_asset_splits(args.assets, split_manifest, scratch, staged, sign_apk)
+        for apk in apks:
+            print(f"Building {apk.name}", flush=True)
+            unsigned = scratch / "unsigned.apk"
+            repack(apk, unsigned, dex, scratch, web_ca, asset_index)
+            sign_apk(unsigned, staged / apk.name)
         staged.rename(args.output)
     print(f"Built Guest RE split APKs in {args.output}")
 

@@ -7,12 +7,18 @@ import android.os.Bundle;
 import android.system.ErrnoException;
 import android.system.Os;
 import android.text.InputType;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import java.io.IOException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 public final class GuestSettingsActivity extends Activity {
+    private static final ExecutorService ASSET_IMPORT = Executors.newSingleThreadExecutor();
     private EditText address;
     private EditText port;
     private TextView status;
@@ -44,14 +50,14 @@ public final class GuestSettingsActivity extends Activity {
         form.addView(port);
         Button start = new Button(this);
         start.setText("連線");
-        start.setOnClickListener(view -> connect());
+        start.setOnClickListener(view -> connect(start));
         form.addView(start);
         status = new TextView(this);
         form.addView(status);
         setContentView(form);
     }
 
-    private void connect() {
+    private void connect(Button start) {
         try {
             String ipv4 = privateAddress(address.getText().toString().trim());
             int serverPort = Integer.parseInt(port.getText().toString().trim());
@@ -59,16 +65,47 @@ public final class GuestSettingsActivity extends Activity {
                 throw new IllegalArgumentException();
             }
             String portText = Integer.toString(serverPort);
-            Os.setenv("FESTI_GUEST_ADDRESS", ipv4, true);
-            Os.setenv("FESTI_GUEST_PORT", portText, true);
-            preferences.edit().putString("address", ipv4).putString("port", portText).apply();
-            Intent game = new Intent().setClassName(this, "jp.colopl.app.activity.StartActivity");
-            startActivity(game);
-            finish();
+            start.setEnabled(false);
+            status.setText("正在準備安裝包內的資產…");
+            ASSET_IMPORT.execute(() -> {
+                try {
+                    GuestAssets.prepare(this, percent -> runOnUiThread(() ->
+                        status.setText("正在準備安裝包內的資產… " + percent + "%")));
+                    runOnUiThread(() -> launchGame(start, ipv4, serverPort, portText));
+                } catch (IOException error) {
+                    Log.e("GuestRE", "Could not prepare installed assets", error);
+                    runOnUiThread(() -> {
+                        status.setText("無法準備本機資產。請確認已安裝完整 APK 組，並保留足夠空間。");
+                        start.setEnabled(true);
+                    });
+                }
+            });
         } catch (IllegalArgumentException invalid) {
             status.setText("請輸入區網 IPv4 位址和有效的 HTTPS 通訊埠。");
+        }
+    }
+
+    private void launchGame(Button start, String ipv4, int serverPort, String portText) {
+        if (isFinishing() || isDestroyed()) {
+            return;
+        }
+        try {
+            Os.setenv("FESTI_GUEST_ADDRESS", ipv4, true);
+            Os.setenv("FESTI_GUEST_PORT", portText, true);
+            GuestWebRoute.configure(ipv4, serverPort, getMainExecutor(), () -> {
+                if (!isFinishing() && !isDestroyed()) {
+                    preferences.edit().putString("address", ipv4).putString("port", portText).apply();
+                    Intent game = new Intent().setClassName(this, "jp.colopl.app.activity.StartActivity");
+                    startActivity(game);
+                    finish();
+                }
+            });
         } catch (ErrnoException error) {
-            status.setText("無法儲存本機伺服器設定。");
+            start.setEnabled(true);
+            status.setText("無法設定本機伺服器位址。");
+        } catch (IOException error) {
+            start.setEnabled(true);
+            status.setText("無法設定遊戲內網頁的本機連線。");
         }
     }
 
