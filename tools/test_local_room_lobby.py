@@ -120,7 +120,7 @@ class Player:
         self.sock = sock
         self.reader = FrameReader(sock)
         token = ticket.encode("ascii")
-        self.sock.sendall(build_frame(1, 2, struct.pack("<BBHH", 1, 0, 0, len(token)) + token))
+        self.sock.sendall(build_frame(1, 2, struct.pack("<BBHH", 1, 0, 0, len(token)) + token + bytes(8)))
 
     def hello(self):
         t, op, _, _, payload = self.reader.read_frame()
@@ -170,8 +170,9 @@ def exercise(host_socket, guest_socket):
     with ExitStack() as stack:
         prizm = stack.enter_context(serving(SocketServer(("127.0.0.1", 0), SocketHandler)))
         address = f"10.0.2.2:{prizm}"
-        lobby = Lobby(accounts, 14101101, address, "")
-        http = stack.enter_context(serving(ThreadingHTTPServer(("127.0.0.1", 0), http_handler(lobby))))
+        lobby = Lobby(14101101)
+        handler = http_handler(lobby, accounts, address, "")
+        http = stack.enter_context(serving(ThreadingHTTPServer(("127.0.0.1", 0), handler)))
 
         def open_player(open_socket, ticket):
             sock = open_socket(prizm)
@@ -205,14 +206,14 @@ def exercise(host_socket, guest_socket):
         assert guest.command(JOIN_BY_CODE, {1: "Guest", 2: code}) == joined
         open_player(guest_socket, guest_ticket).expect_closed()
 
-        _, host_info = api(host_socket, http, INFO, host_key)
-        _, guest_info = api(guest_socket, http, INFO, guest_key)
+        _, host_info = api(host_socket, http, INFO, host_key, method="GET")
+        _, guest_info = api(guest_socket, http, INFO, guest_key, method="GET")
         assert host_info == guest_info
         assert [row["isLeader"] for row in host_info["customMatch"]["players"]] == [True, False]
         assert host.command(4051, {1: 14101101}) == {1: 1}
         assert guest.command(LEAVE, {}) == {1: 0}
         assert host.notification(PLAYER_LEFT)[1][1][1] == 1000002
-        assert api(guest_socket, http, INFO, guest_key) == (200, {})
+        assert api(guest_socket, http, INFO, guest_key, method="GET") == (200, {})
 
         _, lookup = api(guest_socket, http, LOOKUP, peer_key, {"code": code})
         peer = open_player(guest_socket, lookup["prizmRoom"]["tcpToken"])

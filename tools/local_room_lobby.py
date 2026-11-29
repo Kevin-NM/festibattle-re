@@ -1,4 +1,4 @@
-"""Isolated LAN lobby for the local Festibattle RE services."""
+"""Shared LAN lobby for the local Festibattle RE services."""
 
 import json
 import secrets
@@ -15,7 +15,7 @@ from uuid import uuid4
 import msgpack
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dgs"))
-from prizm_server import FrameReader, PrizmSession, RPC_STATUS_OK
+from prizm_server import FrameReader, PrizmSession, RPC_STATUS_OK, log
 
 
 CREATE = "/api/custom-match/create"
@@ -28,6 +28,8 @@ JOIN_BY_CODE = 4002
 PLAYER_JOINED = 4007
 LEAVE = 4011
 PLAYER_LEFT = 4012
+CHANGE_READY = 4041
+READY_CHANGED = 4042
 
 
 @dataclass(frozen=True)
@@ -51,26 +53,27 @@ class Room:
 
 
 class Lobby:
-    def __init__(self, accounts, rule, tcp_address, udp_address):
-        # Credentials and profiles are provisioned by the local host. One
-        # account has one identity across HTTPS and the room socket.
-        self.accounts = dict(accounts)
-        if (len({account.player_id for account in accounts.values()}) != len(accounts)
-                or len({account.user["userId"] for account in accounts.values()}) != len(accounts)):
-            raise ValueError("Every lobby account needs its own player and user ID")
+    def __init__(self, rule):
         self.rule = rule
-        self.tcp_address = tcp_address
-        self.udp_address = udp_address
         self.rooms = {}
+        self.guest_ids = {}
         self.lock = RLock()
 
-    def _ticket(self, room, account):
-        token = secrets.token_urlsafe(32)
-        room.tickets[account.player_id] = (token, time.monotonic() + TICKET_TTL)
-        return {"roomId": room.id, "tcpToken": token, "udpToken": "",
-                "tcpAddress": self.tcp_address, "udpAddress": self.udp_address}
+    def account(self, profile, guest, main_player_id):
+        if not guest:
+            return Account(main_player_id, profile)
+        with self.lock:
+            user_id = profile["user"]["userId"]
+            player_id = self.guest_ids.setdefault(user_id, main_player_id + 1 + len(self.guest_ids))
+            return Account(player_id, profile)
 
-    def request(self, path, account, body):
+    def _ticket(self, room, account, tcp_address, udp_address):
+        token = secrets.token_urlsafe(32)
+        room.tickets[account.player_id] = (token, time.monotonic() + TICKET_TTL, account)
+        return {"roomId": room.id, "tcpToken": token, "udpToken": token,
+                "tcpAddress": tcp_address, "udpAddress": udp_address}
+
+    def request(self, path, account, body, tcp_address, udp_address):
         with self.lock:
             for code, room in list(self.rooms.items()):
                 if not room.members and room.expires <= time.monotonic():
@@ -87,7 +90,7 @@ class Lobby:
                     while code in self.rooms:
                         code = f"{secrets.randbelow(1_000_000):06d}"
                     room = self.rooms[code] = Room(account.player_id, self.rule)
-                return 200, {"prizmRoom": self._ticket(room, account),
+                return 200, {"prizmRoom": self._ticket(room, account, tcp_address, udp_address),
                              "retryInterval": 1, "maxRetryCount": 3}
             if path == INFO:
                 if not mine:
@@ -95,9 +98,10 @@ class Lobby:
                 code, room = mine
                 players = [dict(peer.account.profile, isLeader=pid == room.host)
                            for pid, peer in room.members.items()]
+                host = room.members.get(room.host)
+                host_name = host.account.user["name"] if host else account.user["name"]
                 return 200, {"customMatch": {"customMatchId": room.id, "customMatchCode": code,
-                                             "customMatchName": room.members[room.host].account.user["name"]
-                                             if room.members else account.user["name"],
+                                             "customMatchName": f"{host_name}のルーム",
                                              "minPlayerCount": 2, "players": players}}
             code = body.get("code")
             if not isinstance(code, str) or len(code) != 6 or not code.isascii() or not code.isdecimal():
@@ -107,7 +111,7 @@ class Lobby:
                 return 200, {}
             if mine or len(room.members) >= ROOM_CAPACITY:
                 return 409, {}
-            return 200, {"prizmRoom": self._ticket(room, account)}
+            return 200, {"prizmRoom": self._ticket(room, account, tcp_address, udp_address)}
 
     def consume(self, token):
         with self.lock:
@@ -115,15 +119,14 @@ class Lobby:
             for code, room in self.rooms.items():
                 if not room.members and room.expires <= now:
                     continue
-                for account in self.accounts.values():
-                    issued, deadline = room.tickets.get(account.player_id, ("", 0))
+                for player_id, (issued, deadline, account) in room.tickets.items():
                     if deadline > now and secrets.compare_digest(issued, token):
-                        del room.tickets[account.player_id]
+                        del room.tickets[player_id]
                         return code, room, account
         return None
 
 
-def http_handler(lobby):
+def http_handler(lobby, accounts, tcp_address, udp_address):
     class RoomHttpHandler(BaseHTTPRequestHandler):
         def do_GET(self):
             if self.path != INFO:
@@ -136,7 +139,7 @@ def http_handler(lobby):
                 self.send_error(404)
                 return
             scheme, _, token = self.headers.get("Authorization", "").partition(" ")
-            account = lobby.accounts.get(token) if scheme.lower() == "bearer" else None
+            account = accounts.get(token) if scheme.lower() == "bearer" else None
             if account is None:
                 self._reply(401, {})
                 return
@@ -150,7 +153,7 @@ def http_handler(lobby):
             except (ValueError, msgpack.UnpackException):
                 self._reply(400, {})
                 return
-            self._reply(*lobby.request(self.path, account, body))
+            self._reply(*lobby.request(self.path, account, body, tcp_address, udp_address))
 
         def _reply(self, status, data):
             wire = msgpack.packb(data, use_bin_type=True)
@@ -177,11 +180,16 @@ class RoomSession(PrizmSession):
             super().send(t, op, payload, ack)
 
     def _hello(self, payload):
-        if len(payload) < 6 or len(payload) != 6 + struct.unpack_from("<H", payload, 4)[0]:
+        if len(payload) < 6:
             return False
-        if not payload[6:].isascii():
+        length = struct.unpack_from("<H", payload, 4)[0]
+        # The native client may append its timestamp after the ticket.
+        if len(payload) - 6 - length not in (0, 8):
             return False
-        admitted = self.lobby.consume(payload[6:].decode("ascii"))
+        ticket = payload[6:6 + length]
+        if not ticket.isascii():
+            return False
+        admitted = self.lobby.consume(ticket.decode("ascii"))
         if admitted is None:
             return False
         self.code, self.room, self.account = admitted
@@ -191,12 +199,19 @@ class RoomSession(PrizmSession):
         self.send(1, 3, b"\0" + struct.pack("<H", len(token)) + token + b"\0\0")
         return True
 
+    def on_fallback_request(self, t, payload):
+        token = json.dumps({"session_id": self.session_id, "player_id": self.account.player_id}).encode()
+        self.send(t, 9, b"\0" + struct.pack("<H", len(token)) + token + b"\0\0")
+
     def _entry(self):
         return {1: {1: self.account.player_id, 2: self.account.user["userId"]},
                 2: self.team, 3: self.is_battle_ready, 4: False}
 
     def _notify(self, peers, command):
-        body = msgpack.packb({1: self._entry(), 2: self.account.user["name"]})
+        data = {1: self._entry()}
+        if command in (PLAYER_JOINED, PLAYER_LEFT):
+            data[2] = self.account.user["name"]
+        body = msgpack.packb(data)
         for peer in peers:
             try:
                 peer.send_notification(401, command, body)
@@ -249,17 +264,33 @@ class RoomSession(PrizmSession):
             return
         with self.lobby.lock:
             peers = ()
+            notification = None
             if cmd in (JOIN_CREATED, JOIN_BY_CODE):
                 response, peers = self._join(cmd, request)
+                notification = PLAYER_JOINED
+                log(f"Lobby RPC {cmd} error={response[3]} members={len(self.room.members)}")
             elif cmd == LEAVE:
                 self._leave()
                 response = {1: 0}
+            elif cmd == CHANGE_READY:
+                ready = request.get(1, False)
+                if self.room.members.get(self.account.player_id) is not self:
+                    response = {1: 7}
+                elif not isinstance(ready, bool):
+                    response = {1: 1}
+                else:
+                    response = {1: 0}
+                    if ready != self.is_battle_ready:
+                        self.is_battle_ready = ready
+                        peers = tuple(self.room.members.values())
+                        notification = READY_CHANGED
+                        log(f"Lobby RPC {cmd} error=0 ready={ready} members={len(peers)}")
             else:
                 # The lobby has no battle allocation or gameplay simulation.
                 response = {1: 1}
             self.send_rpc(t, op, 401, cmd, request_id, RPC_STATUS_OK, msgpack.packb(response))
             if peers:
-                self._notify(peers, PLAYER_JOINED)
+                self._notify(peers, notification)
 
     def run(self):
         reader = FrameReader(self.sock)
@@ -273,6 +304,8 @@ class RoomSession(PrizmSession):
                     self.last_client_seq = seq
                 if op == 1:
                     self.on_ping(t, payload, seq, ack)
+                elif op == 8:
+                    self.on_fallback_request(t, payload)
                 elif op in (7, 10):
                     self.on_user_message(t, op, payload)
                 elif op == 11:

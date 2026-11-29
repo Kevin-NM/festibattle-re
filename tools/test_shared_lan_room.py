@@ -1,0 +1,125 @@
+"""Exercise both HTTPS and native Prizm TLS listeners with isolated saves."""
+
+from contextlib import ExitStack, redirect_stdout
+from http.client import HTTPSConnection
+from io import StringIO
+import json
+from pathlib import Path
+import socket
+import ssl
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+import msgpack
+
+from local_room_lobby import CREATE, INFO, JOIN_BY_CODE, JOIN_CREATED, LEAVE, LOOKUP, PLAYER_JOINED, PLAYER_LEFT
+from local_room_lobby import CHANGE_READY, READY_CHANGED
+from test_local_room_lobby import Player, serving
+import device_registry
+import friend_lib
+import gacha_lib
+import lan_room_server
+import network_config as net
+import prizm_server
+import savedata_lib as sd
+
+
+class SharedLanRoomTest(unittest.TestCase):
+    def test_both_directions(self):
+        with ExitStack() as stack:
+            state = Path(stack.enter_context(TemporaryDirectory()))
+            stack.enter_context(patch.object(sd, "STATE_PATH", str(state / "slots.json")))
+            stack.enter_context(patch.object(gacha_lib, "STATE_PATH", str(state / "gacha_state.json")))
+            registry = state / "devices.json"
+            stack.enter_context(patch.object(device_registry, "REGISTRY_PATH", registry))
+            stack.enter_context(patch.object(net, "LAN_HOST", None))
+            stack.enter_context(patch.object(net, "LAN_PEERS", {}))
+            stack.enter_context(redirect_stdout(StringIO()))
+            guest = sd.create_slot("Guest test")
+            registry.write_text(json.dumps({
+                "guest-adb": {"slotId": guest["id"], "playerId": friend_lib.public_id(guest)}
+            }), encoding="utf-8")
+            args = SimpleNamespace(
+                guest_host="127.0.0.1", guest_peer=None, guest_serial="guest-adb",
+                guest_prizm_cert=prizm_server.CERT, guest_prizm_key=prizm_server.KEY,
+                main_https=0, main_prizm=0, guest_https=0, guest_prizm=0,
+            )
+            ports = [stack.enter_context(serving(listener))
+                     for listener in lan_room_server.listeners(stack, args)]
+            self.exercise(*ports)
+
+    def exercise(self, main_https, guest_https, main_prizm, guest_prizm):
+        context = ssl.create_default_context()
+        context.load_verify_locations(Path(prizm_server.CERT).parent / "apica.crt")
+        context.load_verify_locations(prizm_server.CERT)
+        context.check_hostname = False  # loopback addresses are ephemeral fixtures
+
+        def api(port, method, path, body=None, auth=None):
+            connection = HTTPSConnection("127.0.0.1", port, timeout=5, context=context)
+            try:
+                connection.request(method, path, None if body is None else msgpack.packb(body),
+                                   {"Authorization": auth} if auth else {})
+                response = connection.getresponse()
+                return (response.status, msgpack.unpackb(response.read(), raw=False),
+                        response.getheader("Authorization"))
+            finally:
+                connection.close()
+
+        def connect(port, room, sockets):
+            sock = sockets.enter_context(socket.create_connection(("127.0.0.1", port), timeout=5))
+            tls = sockets.enter_context(context.wrap_socket(sock))
+            return Player(tls, room["tcpToken"])
+
+        main_auth = api(main_https, "POST", "/api/user/login", {})[2]
+        guest_auth = api(guest_https, "POST", "/api/user/login", {})[2]
+        self.assertTrue(main_auth and guest_auth)
+        self.assertNotEqual(main_auth, guest_auth)
+        self.assertEqual(api(main_https, "POST", CREATE, {}, guest_auth)[0], 401)
+        self.assertEqual(api(guest_https, "POST", CREATE, {}, main_auth)[0], 401)
+        endpoints = (("Main", main_https, main_prizm, main_auth),
+                     ("Guest", guest_https, guest_prizm, guest_auth))
+        for (host_label, host_http, host_tcp, host_auth), (_, join_http, join_tcp, join_auth) in (
+                endpoints, endpoints[::-1]):
+            with self.subTest(host=host_label), ExitStack() as sockets:
+                status, created, _ = api(host_http, "POST", CREATE, {}, host_auth)
+                self.assertEqual(status, 200)
+                room = created["prizmRoom"]
+                self.assertEqual(int(room["tcpAddress"].rsplit(":", 1)[1]), host_tcp)
+                host = connect(host_tcp, room, sockets)
+                host_id = host.hello()
+                self.assertEqual(host.command(JOIN_CREATED, {})[3], 0)
+                _, info, _ = api(host_http, "GET", INFO, auth=host_auth)
+                code = info["customMatch"]["customMatchCode"]
+                self.assertRegex(code, r"^[0-9]{6}$")
+                self.assertTrue(info["customMatchRuleSummaries"])
+                status, looked_up, _ = api(join_http, "POST", LOOKUP, {"code": code}, join_auth)
+                self.assertEqual(status, 200)
+                joining_room = looked_up["prizmRoom"]
+                self.assertEqual(joining_room["roomId"], room["roomId"])
+                self.assertEqual(int(joining_room["tcpAddress"].rsplit(":", 1)[1]), join_tcp)
+                joiner = connect(join_tcp, joining_room, sockets)
+                joiner_id = joiner.hello()
+                self.assertNotEqual(host_id, joiner_id)
+                joined = joiner.command(JOIN_BY_CODE, {2: code})
+                self.assertEqual(joined[3], 0)
+                identities = [entry[1][2] for entry in joined[1]]
+                self.assertEqual(len(set(identities)), 2)
+                self.assertEqual(host.notification(PLAYER_JOINED)[1][1][1], joiner_id)
+                _, owner_info, _ = api(host_http, "GET", INFO, auth=host_auth)
+                _, member_info, _ = api(join_http, "GET", INFO, auth=join_auth)
+                self.assertEqual(owner_info, member_info)
+                match = owner_info["customMatch"]
+                self.assertEqual((match["customMatchId"], match["customMatchCode"]), (room["roomId"], code))
+                self.assertEqual([row["user"]["userId"] for row in match["players"]], identities)
+                self.assertEqual([row["isLeader"] for row in match["players"]], [True, False])
+                for ready in (True, False):
+                    self.assertEqual(joiner.command(CHANGE_READY, {1: ready}), {1: 0})
+                    for player in (host, joiner):
+                        entry = player.notification(READY_CHANGED)[1]
+                        self.assertEqual((entry[1][1], entry[3]), (joiner_id, ready))
+                self.assertEqual(joiner.command(LEAVE, {}), {1: 0})
+                self.assertEqual(host.notification(PLAYER_LEFT)[1][1][1], joiner_id)
+                self.assertEqual(host.command(LEAVE, {}), {1: 0})
+                self.assertEqual(api(join_http, "POST", LOOKUP, {"code": code}, join_auth)[:2], (200, {}))
