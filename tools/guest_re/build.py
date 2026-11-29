@@ -265,7 +265,7 @@ def compile_launcher(scratch, build_tools, android_jar):
     classes = scratch / "classes"
     classes.mkdir()
     run("javac", "--release", "8", "-encoding", "UTF-8", "-classpath", android_jar,
-        "-d", classes, SOURCE / "GuestSettingsActivity.java")
+        "-d", classes, SOURCE / "GuestSettingsActivity.java", SOURCE / "BuildConfig.java")
     run("java", "-cp", build_tools / "lib" / "d8.jar", "com.android.tools.r8.D8", "--lib", android_jar,
         "--min-api", "31", "--output", scratch, *classes.rglob("*.class"))
     return (scratch / "classes.dex").read_bytes()
