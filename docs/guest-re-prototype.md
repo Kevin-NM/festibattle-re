@@ -18,6 +18,8 @@ Guest RE 的 `BuildConfig` 提供 Android 版本代碼 `99` 與版本名稱 `2.1
 
 `--web-ca` 指定 WebView 對遊戲網域驗證 HTTPS 所用的本機 CA 公開憑證。遊戲 API 仍使用 RE 客戶端原有的信任設定。使用同一台本機伺服器時，兩者需信任該服務的憑證。WebView 只允許 `api`、`app`、`asset`、`image` 四個遊戲子網域的 HTTPS 連線。這條路徑由 Guest RE 自己設定，Wi‑Fi Proxy 和其他 App 無需修改。[WebView ProxyController](https://developer.android.com/reference/androidx/webkit/ProxyController)
 
+自訂房測試可加上 `--prizm-cert <Prizm 伺服器公開憑證.pem>`。Guest RE 的原生 Prizm 會比對該憑證的 SHA‑256 指紋。Prizm 服務要提供與打包時相同的葉憑證，並在憑證的主體替代名稱中包含服務回傳的 TCP 位址。更換測試憑證時，需重建 Guest RE 的 ARM64 分割 APK。
+
 ## 在區網測試
 
 1. 啟動使用 RE 客戶端已信任憑證的測試 HTTPS 服務，確認監聽電腦的區網 IPv4。要測登入時，該服務需將裝置綁到 Dashboard 的獨立存檔。

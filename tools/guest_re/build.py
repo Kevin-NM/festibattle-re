@@ -4,6 +4,8 @@ import argparse
 import hashlib
 import os
 from pathlib import Path
+import re
+import ssl
 import struct
 import subprocess
 import tempfile
@@ -33,6 +35,8 @@ WEB_TRUST_XML = "res/xml/guest_web_trust.xml"
 WEB_TRUST_CA = "res/raw/guest_ca.crt"
 WEB_TRUST_XML_ID = 0x7F15000A
 WEB_TRUST_CA_ID = 0x7F110004
+PRIZM_PIN_INIT_CALLS = (0x80FC814, 0x80FC848)
+INITIALIZE_ARRAY = 0xE71C204
 TELEMETRY_SETTINGS = {
     "firebase_analytics_collection_deactivated": True,
     "firebase_crashlytics_collection_enabled": False,
@@ -60,8 +64,19 @@ def plt_locations(elf):
     return functions
 
 
-def patch_native(original, scratch, recipe):
+def branch_instruction(address, target, link=False):
+    distance = target - address
+    if distance % 4 or not -(1 << 27) <= distance < (1 << 27):
+        raise ValueError("native branch exceeds the supported range")
+    opcode = 0x94000000 if link else 0x14000000
+    return struct.pack("<I", opcode | ((distance // 4) & 0x3FFFFFF))
+
+
+def patch_native(original, scratch, recipe, prizm_pin=None):
     expected_hash, patch_start, patch_size = recipe
+    pin_calls = {}
+    if prizm_pin is not None and len(prizm_pin) != 32:
+        raise ValueError("Prizm requires a SHA-256 certificate fingerprint")
     with original.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != expected_hash:
             raise ValueError(f"unsupported Guest RE native library {original.name}")
@@ -72,6 +87,13 @@ def patch_native(original, scratch, recipe):
         if len(locations) != 1:
             raise ValueError("native code space was not found")
         file_offset, = locations
+        if prizm_pin is not None:
+            for address in PRIZM_PIN_INIT_CALLS:
+                offset, = elf.address_offsets(address, 4)
+                stream.seek(offset)
+                if stream.read(4) != branch_instruction(address, INITIALIZE_ARRAY, link=True):
+                    raise ValueError("unsupported Prizm certificate pin initializer")
+                pin_calls[address] = offset
 
     asm = scratch / "original.S"
     lines = [".text"]
@@ -98,6 +120,28 @@ def patch_native(original, scratch, recipe):
             f"add x16, x16, :lo12:{wrapper}_got",
             "ldr x17, [x16]",
             "br x17",
+        ])
+    if prizm_pin is not None:
+        # Initialize the two pin arrays before the original Prizm verifier reads them.
+        addresses.append(f"--defsym=initialize_array=0x{INITIALIZE_ARRAY:x}")
+        lines.extend([
+            ".global guest_prizm_pin",
+            "guest_prizm_pin:",
+            "cbz x0, original_prizm_initializer",
+            "ldr w8, [x0, #24]",
+            "cmp w8, #32",
+            "b.ne original_prizm_initializer",
+            "adr x8, local_prizm_pin",
+            "ldp x9, x10, [x8]",
+            "ldp x11, x12, [x8, #16]",
+            "stp x9, x10, [x0, #32]",
+            "stp x11, x12, [x0, #48]",
+            "ret",
+            "original_prizm_initializer:",
+            "b initialize_array",
+            ".p2align 3",
+            "local_prizm_pin:",
+            ".byte " + ", ".join(f"0x{byte:02x}" for byte in prizm_pin),
         ])
     asm.write_text("\n".join(lines) + "\n", encoding="ascii")
     layout = scratch / "layout.ld"
@@ -129,11 +173,11 @@ def patch_native(original, scratch, recipe):
         stream.write(new_code)
         for symbol, replacement in replacements:
             address, offset, _ = functions[symbol]
-            distance = entries[replacement] - address
-            if distance % 4 or not -(1 << 27) <= distance < (1 << 27):
-                raise ValueError("native branch exceeds the supported range")
             stream.seek(offset)
-            stream.write(struct.pack("<I", 0x14000000 | ((distance // 4) & 0x3FFFFFF)))
+            stream.write(branch_instruction(address, entries[replacement]))
+        for address, offset in pin_calls.items():
+            stream.seek(offset)
+            stream.write(branch_instruction(address, entries["guest_prizm_pin"], link=True))
 
 
 def chunks(data, start=8):
@@ -392,7 +436,14 @@ def compile_launcher(scratch, build_tools, android_jar, webkit_aar):
     return (scratch / "classes.dex").read_bytes()
 
 
-def repack(apk, unsigned, dex, scratch, web_ca, asset_index):
+def prizm_certificate_pin(pem):
+    match = re.search(rb"-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----", pem, re.DOTALL)
+    if match is None or b"PRIVATE KEY-----" in pem:
+        raise ValueError("Prizm requires a public PEM leaf certificate")
+    return hashlib.sha256(ssl.PEM_cert_to_DER_cert(match[0].decode("ascii"))).digest()
+
+
+def repack(apk, unsigned, dex, scratch, web_ca, asset_index, prizm_pin=None):
     is_base = apk.name == "base.apk"
     with ZipFile(apk) as source, ZipFile(unsigned, "w") as target:
         for entry in source.infolist():
@@ -407,7 +458,8 @@ def repack(apk, unsigned, dex, scratch, web_ca, asset_index):
             elif entry.filename in NATIVE_PATCHES:
                 original = scratch / Path(entry.filename).name
                 original.write_bytes(source.read(entry))
-                patch_native(original, scratch, NATIVE_PATCHES[entry.filename])
+                pin = prizm_pin if original.name == "libil2cpp.so" else None
+                patch_native(original, scratch, NATIVE_PATCHES[entry.filename], pin)
                 target.writestr(entry, original.read_bytes())
             else:
                 target.writestr(entry, source.read(entry))
@@ -430,6 +482,7 @@ def main():
     parser.add_argument("--android-jar", type=Path, required=True)
     parser.add_argument("--webkit-aar", type=Path, required=True)
     parser.add_argument("--web-ca", type=Path, required=True, help="public PEM certificate for Guest WebView")
+    parser.add_argument("--prizm-cert", type=Path, help="public PEM leaf certificate for the local Prizm service")
     parser.add_argument("--keystore", type=Path, required=True)
     parser.add_argument("--assets", type=Path, default=SOURCE.parents[1] / "assets")
     args = parser.parse_args()
@@ -442,6 +495,7 @@ def main():
     web_ca = args.web_ca.read_bytes()
     if b"-----BEGIN CERTIFICATE-----" not in web_ca or b"PRIVATE KEY-----" in web_ca:
         parser.error("--web-ca must contain a public PEM certificate")
+    prizm_pin = prizm_certificate_pin(args.prizm_cert.read_bytes()) if args.prizm_cert else None
     with tempfile.TemporaryDirectory(dir=args.output.parent) as temp:
         scratch = Path(temp)
         staged = scratch / "apks"
@@ -462,7 +516,7 @@ def main():
         for apk in apks:
             print(f"Building {apk.name}", flush=True)
             unsigned = scratch / "unsigned.apk"
-            repack(apk, unsigned, dex, scratch, web_ca, asset_index)
+            repack(apk, unsigned, dex, scratch, web_ca, asset_index, prizm_pin)
             sign_apk(unsigned, staged / apk.name)
         staged.rename(args.output)
     print(f"Built Guest RE split APKs in {args.output}")
