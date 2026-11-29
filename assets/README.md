@@ -9,3 +9,13 @@
 | `assets/contents/` | 內容資源，保留原有子目錄 |
 
 Git 只追蹤本說明和各目錄的佔位檔。HTTP 抓包匯出檔的放置方式見[抓包資料說明](../capture/README.md)。
+
+## Guest RE 離線資料包
+
+```powershell
+python -B tools/build_re_data_pack.py work/re-dist/Festibattle-Guest-Data-RE.zip
+```
+
+工具依現行 manifest 核對遊戲資產包的版本檔名和大小，並保留 ZIP 內的 `assets/` 相對路徑。ZIP 另含固定資料與內容資源，也會保留備份中已套用的專案資產調整。建置完會檢查 ZIP 內每一個檔案的 CRC。資料包供本機使用，留在 Git 忽略的 `work/`。
+
+這是獨立的 ZIP64 資料包。Guest RE 需要有匯入功能，才能將它放進客戶端的資產快取。手機的伺服器設定與本機帳號配對由客戶端另行處理。
