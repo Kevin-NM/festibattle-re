@@ -1,6 +1,7 @@
 # Code, docs, and data directory placeholders. Game data and capture files stay local.
 /*
 !/.gitignore
+!/start.bat
 !/scripts/
 !/docs/
 !/tools/

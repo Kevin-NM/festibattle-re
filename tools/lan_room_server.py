@@ -3,6 +3,7 @@
 import argparse
 from contextlib import ExitStack
 from hmac import compare_digest
+from http.client import HTTPException, HTTPSConnection
 from http.server import ThreadingHTTPServer
 from ipaddress import IPv4Address
 from pathlib import Path
@@ -24,6 +25,10 @@ import prizm_server as prizm
 import savedata_lib as sd
 
 
+HEALTH_PATH = "/__local_room_health"
+HEALTH_MARKER = "festibattlere-shared-lobby"
+
+
 def tls_context(cert, key):
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     context.load_cert_chain(cert, key)
@@ -35,7 +40,11 @@ class TLSListener:
         if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
             self.allow_reuse_address = False
             self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
-        super().server_bind()
+        try:
+            super().server_bind()
+        except OSError as exc:
+            host, port = self.server_address
+            raise OSError(f"{self.room_label} {host}:{port}: {exc}") from exc
 
     def process_request_thread(self, request, address):
         try:
@@ -131,7 +140,29 @@ class RoomAPI(bootstrap.H):
 
 class MainAPI(RoomAPI):
     def _handle(self, method):
+        if method == "GET" and self.path == HEALTH_PATH:
+            self.send_response(204)
+            self.send_header("X-Local-Room-Service", HEALTH_MARKER)
+            self.end_headers()
+            return
         self._handle_request(method, self.server.advertised_host)
+
+
+def shared_room_running(port):
+    # The loopback probe identifies this process, without making a game API request.
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    context.check_hostname = False
+    context.verify_mode = ssl.CERT_NONE
+    connection = HTTPSConnection("127.0.0.1", port, timeout=1, context=context)
+    try:
+        connection.request("GET", HEALTH_PATH)
+        response = connection.getresponse()
+        return (response.status == 204
+                and response.getheader("X-Local-Room-Service") == HEALTH_MARKER)
+    except (OSError, HTTPException):
+        return False
+    finally:
+        connection.close()
 
 
 def listeners(stack, args):
@@ -171,10 +202,11 @@ def use_state_snapshot(directory):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--guest-host", type=lambda value: str(IPv4Address(value)), required=True)
+    parser.add_argument("--check-running", action="store_true", help="Check the shared lobby on Main HTTPS")
+    parser.add_argument("--guest-host", type=lambda value: str(IPv4Address(value)))
     parser.add_argument("--guest-peer", type=lambda value: str(IPv4Address(value)))
     parser.add_argument("--guest-serial", default="127.0.0.1:16384")
-    parser.add_argument("--guest-prizm-cert", type=Path, required=True)
+    parser.add_argument("--guest-prizm-cert", type=Path)
     parser.add_argument("--guest-prizm-key", type=Path, default=prizm.KEY)
     parser.add_argument("--main-https", type=int, default=443)
     parser.add_argument("--main-prizm", type=int, default=net.PRIZM_TCP_PORT)
@@ -182,6 +214,10 @@ def main():
     parser.add_argument("--guest-prizm", type=int, default=17888)
     parser.add_argument("--state", type=Path, help="Use a local copy of Dashboard saves and device bindings")
     args = parser.parse_args()
+    if args.check_running:
+        return 0 if shared_room_running(args.main_https) else 1
+    if args.guest_host is None or args.guest_prizm_cert is None:
+        parser.error("--guest-host and --guest-prizm-cert are required to start the lobby")
     if args.state:
         use_state_snapshot(args.state.resolve())
     saves = sd.load_state()
@@ -189,7 +225,10 @@ def main():
     if guest is None or guest["id"] == sd.get_active_slot(saves)["id"]:
         parser.error("Guest must be bound to a separate Dashboard save")
     with ExitStack() as stack:
-        main_api, *others = listeners(stack, args)
+        try:
+            main_api, *others = listeners(stack, args)
+        except OSError as exc:
+            parser.exit(1, f"Cannot start the shared lobby: {exc}\n")
         for listener in (main_api, *others):
             host, port = listener.server_address
             print(f"{listener.room_label} listening on {host}:{port}", flush=True)
@@ -200,4 +239,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -1,0 +1,61 @@
+@echo off
+setlocal EnableExtensions
+chcp 65001 >nul
+cd /d "%~dp0"
+
+set "PY_ARGS="
+set "PY=%LOCALAPPDATA%\Programs\Python\Python312\python.exe"
+if not exist "%PY%" (
+  set "PY="
+  for /f "delims=" %%P in ('where python.exe 2^>nul') do if not defined PY set "PY=%%P"
+)
+if not defined PY (
+  for /f "delims=" %%P in ('where py.exe 2^>nul') do if not defined PY set "PY=%%P"
+  set "PY_ARGS=-3"
+)
+if not defined PY (
+  echo [X] 找不到 Python 3。
+  goto failed
+)
+"%PY%" %PY_ARGS% -c "import msgpack" >nul 2>nul
+if errorlevel 1 (
+  echo [X] Python 無法載入 msgpack。請使用已安裝 msgpack 的 Python 3。
+  goto failed
+)
+
+if /i "%~1"=="_server" goto server
+if not defined DGS_ADB set "DGS_ADB=C:\Program Files\Netease\MuMuPlayer\nx_main\adb.exe"
+if not defined DGS_SERIAL set "DGS_SERIAL=127.0.0.1:16416"
+
+"%PY%" %PY_ARGS% tools\lan_room_server.py --check-running
+if not errorlevel 1 goto ready
+start "FestibattleRE LAN Rooms" "%ComSpec%" /d /c call "%~f0" _server
+for /l %%N in (1,1,8) do (
+  "%PY%" %PY_ARGS% tools\lan_room_server.py --check-running
+  if not errorlevel 1 goto ready
+  ping -n 2 127.0.0.1 >nul
+)
+echo [X] 共用本機伺服器未就緒。請查看 FestibattleRE LAN Rooms 視窗。
+goto failed
+
+:ready
+echo [OK] Main 與 Guest 共用房間服務已就緒。
+"%PY%" %PY_ARGS% -c "import socket; socket.create_connection(('127.0.0.1', 8090), timeout=1).close()" >nul 2>nul
+if errorlevel 1 (
+  start "FestibattleRE Dashboard" "%PY%" %PY_ARGS% -u dgs\savedata_server.py
+)
+start "" "http://127.0.0.1:8090/"
+if /i "%~1"=="game" (
+  "%DGS_ADB%" -s "%DGS_SERIAL%" shell am force-stop jp.colopl.gvg
+  "%DGS_ADB%" -s "%DGS_SERIAL%" shell am start -n jp.colopl.gvg/jp.colopl.app.activity.StartActivity
+)
+exit /b 0
+
+:server
+if not defined FESTIBATTLE_LAN_HOST set "FESTIBATTLE_LAN_HOST=192.168.1.114"
+"%PY%" %PY_ARGS% -u tools\lan_room_server.py --guest-host "%FESTIBATTLE_LAN_HOST%" --guest-prizm-cert "dgs\certs\prizm_lan.crt"
+if not errorlevel 1 exit /b 0
+
+:failed
+pause
+exit /b 1

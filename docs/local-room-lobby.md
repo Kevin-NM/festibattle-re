@@ -4,10 +4,14 @@
 
 ## 啟動本機伺服器
 
-先在 Dashboard 將 Guest 綁到獨立存檔，例如 `slot4`。預設使用 Main 的 `443`、`7888` 和 Guest 的 `4445`、`17888`。Guest 憑證必須符合已安裝 RE 客戶端的 Prizm 指紋。保留 Dashboard 服務，確認上述四個埠可用後執行以下命令。
+Windows 重開後，雙擊專案根目錄的 `start.bat`。啟動器會確認共用本機伺服器就緒，再開啟 Dashboard。Dashboard 的 Guest 應綁到獨立存檔，例如 `slot4`。Windows 關機會清除臨時房間，重開後請建立新房。
+
+共用服務使用 Main 的 `443`、`7888` 和 Guest 的 `4445`、`17888`。若有舊版 Bootstrap、Prizm 或 Guest 隔離測試程序佔用埠，關閉相應的舊服務視窗，再執行 `start.bat`。現有 Dashboard `8090` 可以繼續運作。
+
+根目錄啟動器使用 `dgs/certs/prizm_lan.crt` 的 Guest 公開憑證鏈，指紋須符合已安裝的 RE 客戶端。現有環境已放置此檔。若需補回，可從先前本機驗收的 `work/guest-re/prizm-lan-cn-test.crt` 複製。預設區網位址為 `192.168.1.114`，啟用其他位址前須確認兩端 RE 客戶端的連線設定。直接執行服務的命令如下。
 
 ```powershell
-python tools/lan_room_server.py --guest-host 192.168.1.114 --guest-prizm-cert work/guest-re/prizm-lan-cn-test.crt
+python tools/lan_room_server.py --guest-host 192.168.1.114 --guest-prizm-cert dgs/certs/prizm_lan.crt
 ```
 
 用 `--main-https`、`--main-prizm`、`--guest-https`、`--guest-prizm` 選擇隔離埠。用 `--state work/guest-re/isolated-lan-lobby` 在獨立目錄保留存檔與 Dashboard 綁定副本。Guest 的來源 IP 和伺服器位址不同時，用 `--guest-peer` 指定來源 IP。

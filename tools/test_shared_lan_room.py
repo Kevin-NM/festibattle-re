@@ -48,6 +48,8 @@ class SharedLanRoomTest(unittest.TestCase):
             )
             ports = [stack.enter_context(serving(listener))
                      for listener in lan_room_server.listeners(stack, args)]
+            self.assertTrue(lan_room_server.shared_room_running(ports[0]))
+            self.assertFalse(lan_room_server.shared_room_running(ports[1]))
             self.exercise(*ports)
 
     def exercise(self, main_https, guest_https, main_prizm, guest_prizm):
