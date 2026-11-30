@@ -53,7 +53,7 @@ exit /b 0
 
 :server
 if not defined FESTIBATTLE_LAN_HOST set "FESTIBATTLE_LAN_HOST=192.168.1.114"
-"%PY%" %PY_ARGS% -u tools\lan_room_server.py --guest-host "%FESTIBATTLE_LAN_HOST%" --guest-prizm-cert "dgs\certs\prizm_lan.crt"
+"%PY%" %PY_ARGS% -u tools\lan_room_server.py --guest-host "%FESTIBATTLE_LAN_HOST%" --guest-prizm-cert "dgs\certs\prizm_lan.crt" --guest-artwork-port 4480
 if not errorlevel 1 exit /b 0
 
 :failed

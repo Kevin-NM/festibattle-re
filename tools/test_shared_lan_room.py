@@ -1,7 +1,7 @@
 """Exercise both HTTPS and native Prizm TLS listeners with isolated saves."""
 
 from contextlib import ExitStack, redirect_stdout
-from http.client import HTTPSConnection
+from http.client import HTTPConnection, HTTPSConnection
 from io import StringIO
 import json
 from pathlib import Path
@@ -37,6 +37,9 @@ class SharedLanRoomTest(unittest.TestCase):
             stack.enter_context(patch.object(net, "LAN_HOST", None))
             stack.enter_context(patch.object(net, "LAN_PEERS", {}))
             stack.enter_context(redirect_stdout(StringIO()))
+            stack.enter_context(patch.object(lan_room_server.profile_lib, "IMAGE_DIR", state))
+            artwork_file = state / ("a" * 64 + ".png")
+            artwork_file.write_bytes(b"\x89PNG\r\n\x1a\n test artwork")
             guest = sd.create_slot("Guest test")
             registry.write_text(json.dumps({
                 "guest-adb": {"slotId": guest["id"], "playerId": friend_lib.public_id(guest)}
@@ -45,14 +48,15 @@ class SharedLanRoomTest(unittest.TestCase):
                 guest_host="127.0.0.1", guest_peer=None, guest_serial="guest-adb",
                 guest_prizm_cert=prizm_server.CERT, guest_prizm_key=prizm_server.KEY,
                 main_https=0, main_prizm=0, guest_https=0, guest_prizm=0,
+                guest_artwork_port=0,
             )
             ports = [stack.enter_context(serving(listener))
                      for listener in lan_room_server.listeners(stack, args)]
             self.assertTrue(lan_room_server.shared_room_running(ports[0]))
             self.assertFalse(lan_room_server.shared_room_running(ports[1]))
-            self.exercise(*ports)
+            self.exercise(*ports, artwork_file)
 
-    def exercise(self, main_https, guest_https, main_prizm, guest_prizm):
+    def exercise(self, main_https, guest_https, main_prizm, guest_prizm, artwork, artwork_file):
         context = ssl.create_default_context()
         context.load_verify_locations(Path(prizm_server.CERT).parent / "apica.crt")
         context.load_verify_locations(prizm_server.CERT)
@@ -73,6 +77,24 @@ class SharedLanRoomTest(unittest.TestCase):
             sock = sockets.enter_context(socket.create_connection(("127.0.0.1", port), timeout=5))
             tls = sockets.enter_context(context.wrap_socket(sock))
             return Player(tls, room["tcpToken"])
+
+        origin = f"http://127.0.0.1:{artwork}/prd"
+        main_provision = api(main_https, "GET", "/api/game/provision")[1]
+        guest_provision = api(guest_https, "GET", "/api/game/provision")[1]
+        self.assertNotEqual(main_provision["constValue"]["imageCdnBaseUrl"], origin)
+        self.assertEqual(guest_provision["constValue"]["imageCdnBaseUrl"], origin)
+        self.assertEqual(guest_provision["constValue"]["assetCdnBaseUrl"],
+                         main_provision["constValue"]["assetCdnBaseUrl"])
+        image = HTTPConnection("127.0.0.1", artwork, timeout=5)
+        try:
+            image.request("GET", f"/prd/ugc/local-profile/{artwork_file.name}?v=1")
+            response = image.getresponse()
+            self.assertEqual((response.status, response.getheader("Content-Type")), (200, "image/png"))
+            self.assertEqual(response.read(), artwork_file.read_bytes())
+            image.request("GET", "/api/game/provision")
+            self.assertEqual(image.getresponse().status, 404)
+        finally:
+            image.close()
 
         main_auth = api(main_https, "POST", "/api/user/login", {})[2]
         guest_auth = api(guest_https, "POST", "/api/user/login", {})[2]

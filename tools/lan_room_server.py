@@ -4,7 +4,7 @@ import argparse
 from contextlib import ExitStack
 from hmac import compare_digest
 from http.client import HTTPException, HTTPSConnection
-from http.server import ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from ipaddress import IPv4Address
 from pathlib import Path
 import shutil
@@ -21,6 +21,7 @@ import custom_battle
 import device_registry
 import gacha_lib
 import network_config as net
+import profile_lib
 import prizm_server as prizm
 import savedata_lib as sd
 
@@ -35,7 +36,7 @@ def tls_context(cert, key):
     return context
 
 
-class TLSListener:
+class BoundListener:
     def server_bind(self):
         if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
             self.allow_reuse_address = False
@@ -46,6 +47,8 @@ class TLSListener:
             host, port = self.server_address
             raise OSError(f"{self.room_label} {host}:{port}: {exc}") from exc
 
+
+class TLSListener(BoundListener):
     def process_request_thread(self, request, address):
         try:
             request.settimeout(10)
@@ -92,15 +95,20 @@ class RoomAPI(bootstrap.H):
             return super()._handle_request(method, advertised_host)
 
         status, data = self._room_response(method, path, advertised_host)
+        self._write_msgpack(method, status, data)
+        print(f"  route=lan-room:{path.rsplit('/', 1)[-1]} -> {status}", flush=True)
+
+    def _write_msgpack(self, method, status, data, headers=()):
         payload = msgpack.packb(data, use_bin_type=True)
         self.send_response(status)
         self.send_header("Content-Type", "application/msgpack")
         self.send_header("Content-Length", str(len(payload)))
         self.send_header("Cache-Control", "no-store")
+        for key, value in headers:
+            self.send_header(key, value)
         self.end_headers()
         if method != "HEAD":
             self.wfile.write(payload)
-        print(f"  route=lan-room:{path.rsplit('/', 1)[-1]} -> {status}", flush=True)
 
     def _room_response(self, method, path, advertised_host):
         if method != ("GET" if path == INFO else "POST"):
@@ -148,6 +156,65 @@ class MainAPI(RoomAPI):
         self._handle_request(method, self.server.advertised_host)
 
 
+class GuestAPI(RoomAPI):
+    def _handle_request(self, method, advertised_host):
+        origin = self.server.artwork_origin
+        path = self.path.split("?", 1)[0].rstrip("/")
+        if origin and method in ("GET", "HEAD") and path == "/api/game/provision":
+            wire, headers = bootstrap.response_for(self.path, advertised_host)
+            data = msgpack.unpackb(wire, raw=False, strict_map_key=False)
+            for key, field in (("constValue", "imageCdnBaseUrl"), ("ConstValue", "ImageCdnBaseUrl")):
+                const = data.get(key) if isinstance(data, dict) else None
+                if isinstance(const, dict):
+                    const[field] = origin
+                    self._write_msgpack(method, 200, data, headers.items())
+                    return
+        super()._handle_request(method, advertised_host)
+
+
+class ArtworkRequest(BaseHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+    def do_GET(self):
+        self._write_artwork()
+
+    def do_HEAD(self):
+        self._write_artwork()
+
+    def _write_artwork(self):
+        path = self.path.split("?", 1)[0]
+        if not path.startswith("/prd/ugc/"):
+            self.send_error(404)
+            return
+        try:
+            content = profile_lib.artwork_bytes(path.removeprefix("/prd/"))
+        except (OSError, KeyError, ValueError):
+            content = None
+        if not content:
+            self.send_error(404)
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", "image/png")
+        self.send_header("Content-Length", str(len(content)))
+        self.send_header("Cache-Control", "private, max-age=3600")
+        self.end_headers()
+        if self.command == "GET":
+            self.wfile.write(content)
+            print(f"Guest artwork served ({len(content)} bytes)", flush=True)
+
+
+class ArtworkHTTP(BoundListener, ThreadingHTTPServer):
+    room_label = "Guest artwork HTTP"
+
+    def __init__(self, address, peer):
+        self.peer = peer
+        super().__init__(address, ArtworkRequest)
+
+    def verify_request(self, request, client_address):
+        return client_address[0] == self.peer
+
+
 def shared_room_running(port):
     # The loopback probe identifies this process, without making a game API request.
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
@@ -167,7 +234,8 @@ def shared_room_running(port):
 
 def listeners(stack, args):
     net.LAN_HOST = args.guest_host
-    net.LAN_PEERS = {args.guest_peer or args.guest_host: args.guest_serial}
+    guest_peer = args.guest_peer or args.guest_host
+    net.LAN_PEERS = {guest_peer: args.guest_serial}
     rule, *_ = custom_battle.available_room_rules()
     lobby = Lobby(rule)
     https = tls_context(bootstrap.CERT, bootstrap.KEY)
@@ -182,9 +250,16 @@ def listeners(stack, args):
         (main_tcp, f"{net.MUMU_HOST}:{net.PRIZM_UDP_PORT}"), "Main HTTPS"))
     main.advertised_host = net.MUMU_HOST
     guest = stack.enter_context(RoomHTTPS(
-        (args.guest_host, args.guest_https), RoomAPI, https, lobby,
+        (args.guest_host, args.guest_https), GuestAPI, https, lobby,
         (guest_tcp, f"{args.guest_host}:{net.PRIZM_UDP_PORT}"), "Guest HTTPS"))
-    return (main, guest, main_prizm, guest_prizm)
+    guest.artwork_origin = None
+    services = (main, guest, main_prizm, guest_prizm)
+    if args.guest_artwork_port is not None:
+        artwork = stack.enter_context(ArtworkHTTP((args.guest_host, args.guest_artwork_port), guest_peer))
+        host, port = artwork.server_address
+        guest.artwork_origin = f"http://{host}:{port}/prd"
+        services += (artwork,)
+    return services
 
 
 def use_state_snapshot(directory):
@@ -212,6 +287,7 @@ def main():
     parser.add_argument("--main-prizm", type=int, default=net.PRIZM_TCP_PORT)
     parser.add_argument("--guest-https", type=int, default=4445)
     parser.add_argument("--guest-prizm", type=int, default=17888)
+    parser.add_argument("--guest-artwork-port", type=int, help="Serve native Guest artwork on this local HTTP port")
     parser.add_argument("--state", type=Path, help="Use a local copy of Dashboard saves and device bindings")
     args = parser.parse_args()
     if args.check_running:
