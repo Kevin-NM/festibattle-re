@@ -5,6 +5,13 @@
 !/scripts/
 !/docs/
 !/tools/
+!/multiplayer/
+/multiplayer/unity/*
+!/multiplayer/unity/Assets/
+!/multiplayer/unity/Packages/
+!/multiplayer/unity/ProjectSettings/
+/multiplayer/unity/ProjectSettings/*
+!/multiplayer/unity/ProjectSettings/ProjectVersion.txt
 !/state.json
 !/assets/
 /assets/**
