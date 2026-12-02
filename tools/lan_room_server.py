@@ -6,6 +6,7 @@ from hmac import compare_digest
 from http.client import HTTPException, HTTPSConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from ipaddress import IPv4Address
+import json
 from pathlib import Path
 import shutil
 import socket
@@ -15,7 +16,7 @@ from threading import Thread
 
 import msgpack
 
-from local_room_lobby import CREATE, INFO, LOOKUP, Lobby, RoomSession
+from local_room_lobby import CREATE, INFO, LOOKUP, NPCS, RECONNECT, Lobby, RoomSession
 import bootstrap_server as bootstrap
 import custom_battle
 import device_registry
@@ -91,11 +92,20 @@ class RoomRequest(socketserver.BaseRequestHandler):
 class RoomAPI(bootstrap.H):
     def _handle_request(self, method, advertised_host):
         path = self.path.split("?", 1)[0].rstrip("/")
-        if path not in (CREATE, LOOKUP, INFO):
+        if path not in (CREATE, LOOKUP, INFO, NPCS, RECONNECT):
             return super()._handle_request(method, advertised_host)
 
         status, data = self._room_response(method, path, advertised_host)
-        self._write_msgpack(method, status, data)
+        if path == NPCS:
+            payload = json.dumps(data).encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(payload)
+        else:
+            self._write_msgpack(method, status, data)
         print(f"  route=lan-room:{path.rsplit('/', 1)[-1]} -> {status}", flush=True)
 
     def _write_msgpack(self, method, status, data, headers=()):
@@ -111,7 +121,8 @@ class RoomAPI(bootstrap.H):
             self.wfile.write(payload)
 
     def _room_response(self, method, path, advertised_host):
-        if method != ("GET" if path == INFO else "POST"):
+        allowed = ("GET", "POST") if path == NPCS else ("GET",) if path in (INFO, RECONNECT) else ("POST",)
+        if method not in allowed:
             self.close_connection = True
             return 405, {}
         _, headers = bootstrap.response_for("/api/user/login", advertised_host)
@@ -127,17 +138,29 @@ class RoomAPI(bootstrap.H):
             if not 0 <= length <= 1024:
                 self.close_connection = True
                 return 400, {}
-            request = msgpack.unpackb(self.rfile.read(length), raw=False) if length else {}
+            raw = self.rfile.read(length)
+            if path == NPCS:
+                request = json.loads(raw) if method == "POST" else {}
+                if method == "POST" and not request:
+                    return 400, {}
+            else:
+                request = msgpack.unpackb(raw, raw=False) if length else {}
             if not isinstance(request, dict):
                 return 400, {}
         except (ValueError, msgpack.UnpackException):
             return 400, {}
 
+        lobby = self.server.room_lobby
+        slot = sd.REQUEST_SLOT.get()
+        guest = slot is not None
+        if path == NPCS:
+            profile = {"user": {"userId": bootstrap.friend_lib.public_id(slot)}} if guest else {}
+            account = lobby.account(profile, guest, prizm.PLAYER_ID)
+            return lobby.request(path, account, request, *self.server.room_endpoints)
+
         template, _ = bootstrap.response_for(INFO, advertised_host)
         info = msgpack.unpackb(template, raw=False)
         profile, = info["customMatch"]["players"]
-        lobby = self.server.room_lobby
-        guest = sd.REQUEST_SLOT.get() is not None
         account = lobby.account(profile, guest, prizm.PLAYER_ID)
         status, data = lobby.request(path, account, request, *self.server.room_endpoints)
         if path == INFO and status == 200:

@@ -35,8 +35,20 @@ WEB_TRUST_XML = "res/xml/guest_web_trust.xml"
 WEB_TRUST_CA = "res/raw/guest_ca.crt"
 WEB_TRUST_XML_ID = 0x7F15000A
 WEB_TRUST_CA_ID = 0x7F110004
+DTLS_METADATA = "assets/bin/Data/Managed/Metadata/global-metadata.dat"
+DTLS_TRUST_OFFSET = 0x443E6
+DTLS_TRUST_SLOT_SIZE = 1284
 PRIZM_PIN_INIT_CALLS = (0x80FC814, 0x80FC848)
 INITIALIZE_ARRAY = 0xE71C204
+# Verified ARM64 entry instructions for the installed RE room scene.
+ROOM_SCENE_EVENTS = {
+    0x86AA750: (0xD101C3FF, True),   # OnCreateSceneImpl
+    0x86AA990: (0xF81E0FFE, True),   # OnStartResumeSceneImpl
+    0x86AAA48: (0xF81E0FFE, False),  # OnStartPauseSceneImpl
+    0x86AA7E0: (0xF81E0FFE, False),  # OnCompleteDestroySceneImpl
+}
+ROOM_PLAYER_COUNT = 0xE113620
+ROOM_PLAYER_COUNT_ADD = 0x0B090100
 TELEMETRY_SETTINGS = {
     "firebase_analytics_collection_deactivated": True,
     "firebase_crashlytics_collection_enabled": False,
@@ -56,7 +68,7 @@ def plt_locations(elf):
     functions = {}
     for index, rel in enumerate(relocations.iter_relocations()):
         name = symbols.get_symbol(rel["r_info_sym"]).name
-        if name in {"getenv", "getaddrinfo", "gethostbyname", "connect"}:
+        if name in {"getenv", "setenv", "getaddrinfo", "gethostbyname", "connect"}:
             slot = 32 + index * 16
             functions[name] = (plt["sh_addr"] + slot, plt["sh_offset"] + slot, rel["r_offset"])
     if not {"getenv", "getaddrinfo", "connect"}.issubset(functions):
@@ -72,9 +84,11 @@ def branch_instruction(address, target, link=False):
     return struct.pack("<I", opcode | ((distance // 4) & 0x3FFFFFF))
 
 
-def patch_native(original, scratch, recipe, prizm_pin=None):
+def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
     expected_hash, patch_start, patch_size = recipe
     pin_calls = {}
+    room_entries = {}
+    room_count_offset = None
     if prizm_pin is not None and len(prizm_pin) != 32:
         raise ValueError("Prizm requires a SHA-256 certificate fingerprint")
     with original.open("rb") as stream:
@@ -94,6 +108,17 @@ def patch_native(original, scratch, recipe, prizm_pin=None):
                 if stream.read(4) != branch_instruction(address, INITIALIZE_ARRAY, link=True):
                     raise ValueError("unsupported Prizm certificate pin initializer")
                 pin_calls[address] = offset
+        if npc_button:
+            for address, (instruction, _) in ROOM_SCENE_EVENTS.items():
+                offset, = elf.address_offsets(address, 4)
+                stream.seek(offset)
+                if stream.read(4) != struct.pack("<I", instruction):
+                    raise ValueError("unsupported private-room scene entry")
+                room_entries[address] = offset
+            room_count_offset, = elf.address_offsets(ROOM_PLAYER_COUNT, 4)
+            stream.seek(room_count_offset)
+            if stream.read(4) != struct.pack("<I", ROOM_PLAYER_COUNT_ADD):
+                raise ValueError("unsupported private-room player count")
 
     asm = scratch / "original.S"
     lines = [".text"]
@@ -105,6 +130,8 @@ def patch_native(original, scratch, recipe, prizm_pin=None):
     ]
     replacements = [("getaddrinfo", "guest_resolve"), ("connect", "guest_connect")]
     defines = []
+    if npc_button:
+        trampolines.append(("write_setting", "setenv"))
     if "gethostbyname" in functions:
         trampolines.append(("system_resolve_v4", "gethostbyname"))
         replacements.append(("gethostbyname", "guest_resolve_v4"))
@@ -143,6 +170,66 @@ def patch_native(original, scratch, recipe, prizm_pin=None):
             "local_prizm_pin:",
             ".byte " + ", ".join(f"0x{byte:02x}" for byte in prizm_pin),
         ])
+    if npc_button:
+        for address, (instruction, active) in ROOM_SCENE_EVENTS.items():
+            name = f"npc_room_{address:x}"
+            addresses.append(f"--defsym={name}_continue=0x{address + 4:x}")
+            lines.extend([
+                f".global {name}", f"{name}:",
+                "stp x0, x1, [sp, #-32]!",
+                "stp x8, x30, [sp, #16]",
+                "adr x0, npc_room_key",
+                f"adr x1, npc_room_{int(active)}",
+                "mov w2, #1",
+                "bl write_setting",
+                "ldp x8, x30, [sp, #16]",
+                "ldp x0, x1, [sp], #32",
+                f".inst 0x{instruction:x}",
+                f"b {name}_continue",
+            ])
+        lines.extend([
+            'npc_room_key: .asciz "FESTI_NPC_ROOM"',
+            'npc_room_0: .asciz "0"',
+            'npc_room_1: .asciz "1"',
+            ".p2align 2",
+            ".global npc_room_player_count",
+            "npc_room_player_count:",
+            "mov x11, x0",
+            f".inst {ROOM_PLAYER_COUNT_ADD:#x}",
+            "ldr x11, [x11, #0x10]",  # InGameDatabase data
+            "cbz x11, npc_room_count_done",
+            "ldr x11, [x11, #0x10]",  # GameServer
+            "cbz x11, npc_room_count_done",
+            "ldr x11, [x11, #0x10]",  # GameServer.Name
+            "cbz x11, npc_room_count_done",
+            "ldr w9, [x11, #0x10]",
+            "cmp w9, #10",
+            "b.ne npc_room_count_done",
+            "add x11, x11, #0x14",
+            "adr x12, npc_room_name",
+            "mov w13, #9",
+            "npc_room_count_name_loop:",
+            "ldrh w9, [x11], #2",
+            "ldrb w10, [x12], #1",
+            "cmp w9, w10",
+            "b.ne npc_room_count_done",
+            "subs w13, w13, #1",
+            "b.ne npc_room_count_name_loop",
+            "ldrh w9, [x11]",
+            "sub w9, w9, #64",
+            "cmp w9, #3",
+            "b.lo npc_room_count_done",
+            "cmp w9, #11",
+            "b.hi npc_room_count_done",
+            "tbz w9, #0, npc_room_count_done",
+            "add w10, w9, #1",
+            "cmp w0, w10",
+            "csel w0, w9, w0, eq",
+            "npc_room_count_done:",
+            "b npc_room_count_continue",
+            'npc_room_name: .ascii "festi-re-"',
+        ])
+        addresses.append(f"--defsym=npc_room_count_continue={ROOM_PLAYER_COUNT + 4:#x}")
     asm.write_text("\n".join(lines) + "\n", encoding="ascii")
     layout = scratch / "layout.ld"
     layout.write_text(
@@ -178,6 +265,12 @@ def patch_native(original, scratch, recipe, prizm_pin=None):
         for address, offset in pin_calls.items():
             stream.seek(offset)
             stream.write(branch_instruction(address, entries["guest_prizm_pin"], link=True))
+        for address, offset in room_entries.items():
+            stream.seek(offset)
+            stream.write(branch_instruction(address, entries[f"npc_room_{address:x}"]))
+        if room_count_offset is not None:
+            stream.seek(room_count_offset)
+            stream.write(branch_instruction(ROOM_PLAYER_COUNT, entries["npc_room_player_count"]))
 
 
 def chunks(data, start=8):
@@ -443,7 +536,29 @@ def prizm_certificate_pin(pem):
     return hashlib.sha256(ssl.PEM_cert_to_DER_cert(match[0].decode("ascii"))).digest()
 
 
-def repack(apk, unsigned, dex, scratch, web_ca, asset_index, prizm_pin=None):
+def replace_dtls_anchor(metadata, public_ca):
+    """Replace both known Unity DTLS CA slots without shifting metadata offsets."""
+    from cryptography import x509
+
+    if b"PRIVATE KEY-----" in public_ca:
+        raise ValueError("DTLS trust requires a public CA certificate")
+    ca = x509.load_pem_x509_certificate(public_ca)
+    if not ca.extensions.get_extension_for_class(x509.BasicConstraints).value.ca:
+        raise ValueError("DTLS trust requires a CA certificate, not a server leaf")
+    public_ca = public_ca.replace(b"\r\n", b"\n").strip().replace(b"\n", b"\r\n")
+    if len(public_ca) != DTLS_TRUST_SLOT_SIZE:
+        raise ValueError("DTLS CA must fit the 1284-byte Unity metadata slot exactly")
+    middle = DTLS_TRUST_OFFSET + DTLS_TRUST_SLOT_SIZE
+    end = middle + DTLS_TRUST_SLOT_SIZE
+    first, second = metadata[DTLS_TRUST_OFFSET:middle], metadata[middle:end]
+    if len(first) != DTLS_TRUST_SLOT_SIZE or first != second:
+        raise ValueError("Unsupported Unity DTLS trust-anchor layout")
+    x509.load_pem_x509_certificate(first)
+    return metadata[:DTLS_TRUST_OFFSET] + public_ca * 2 + metadata[end:]
+
+
+def repack(apk, unsigned, dex, scratch, web_ca, asset_index, prizm_pin=None, dtls_ca=None,
+           npc_button=False):
     is_base = apk.name == "base.apk"
     with ZipFile(apk) as source, ZipFile(unsigned, "w") as target:
         for entry in source.infolist():
@@ -458,9 +573,12 @@ def repack(apk, unsigned, dex, scratch, web_ca, asset_index, prizm_pin=None):
             elif entry.filename in NATIVE_PATCHES:
                 original = scratch / Path(entry.filename).name
                 original.write_bytes(source.read(entry))
-                pin = prizm_pin if original.name == "libil2cpp.so" else None
-                patch_native(original, scratch, NATIVE_PATCHES[entry.filename], pin)
+                il2cpp = original.name == "libil2cpp.so"
+                pin = prizm_pin if il2cpp else None
+                patch_native(original, scratch, NATIVE_PATCHES[entry.filename], pin, npc_button and il2cpp)
                 target.writestr(entry, original.read_bytes())
+            elif entry.filename == DTLS_METADATA and dtls_ca is not None:
+                target.writestr(entry, replace_dtls_anchor(source.read(entry), dtls_ca))
             else:
                 target.writestr(entry, source.read(entry))
         if is_base:
@@ -482,6 +600,9 @@ def main():
     parser.add_argument("--android-jar", type=Path, required=True)
     parser.add_argument("--webkit-aar", type=Path, required=True)
     parser.add_argument("--web-ca", type=Path, required=True, help="public PEM certificate for Guest WebView")
+    parser.add_argument("--dtls-ca", type=Path, help="public CA fitting the existing Unity DTLS metadata slots")
+    parser.add_argument("--npc-room-button", action="store_true",
+                        help="show the NPC control on the native private-room screen")
     parser.add_argument("--prizm-cert", type=Path, help="public PEM leaf certificate for the local Prizm service")
     parser.add_argument("--keystore", type=Path, required=True)
     parser.add_argument("--assets", type=Path, default=SOURCE.parents[1] / "assets")
@@ -496,6 +617,7 @@ def main():
     if b"-----BEGIN CERTIFICATE-----" not in web_ca or b"PRIVATE KEY-----" in web_ca:
         parser.error("--web-ca must contain a public PEM certificate")
     prizm_pin = prizm_certificate_pin(args.prizm_cert.read_bytes()) if args.prizm_cert else None
+    dtls_ca = args.dtls_ca.read_bytes() if args.dtls_ca else None
     with tempfile.TemporaryDirectory(dir=args.output.parent) as temp:
         scratch = Path(temp)
         staged = scratch / "apks"
@@ -516,7 +638,8 @@ def main():
         for apk in apks:
             print(f"Building {apk.name}", flush=True)
             unsigned = scratch / "unsigned.apk"
-            repack(apk, unsigned, dex, scratch, web_ca, asset_index, prizm_pin)
+            repack(apk, unsigned, dex, scratch, web_ca, asset_index, prizm_pin, dtls_ca,
+                   args.npc_room_button)
             sign_apk(unsigned, staged / apk.name)
         staged.rename(args.output)
     print(f"Built Guest RE split APKs in {args.output}")

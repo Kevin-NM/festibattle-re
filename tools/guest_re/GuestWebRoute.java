@@ -10,8 +10,10 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
+import java.net.Proxy;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
@@ -19,6 +21,7 @@ import java.util.concurrent.SynchronousQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
+import javax.net.ssl.HttpsURLConnection;
 
 /** Routes the embedded WebView to the same local HTTPS server as the game API. */
 final class GuestWebRoute {
@@ -62,6 +65,20 @@ final class GuestWebRoute {
             route.close();
             throw new IOException("WebView routing failed", failure);
         }
+    }
+
+    static HttpsURLConnection openGameApi(String path) throws IOException {
+        GuestWebRoute route = active;
+        if (route == null) {
+            throw new IOException("The local game route is unavailable");
+        }
+        URL url = new URL("https://api.gvg.colopl.jp" + path);
+        Proxy proxy = new Proxy(Proxy.Type.HTTP, route.listener.getLocalSocketAddress());
+        HttpsURLConnection connection = (HttpsURLConnection) url.openConnection(proxy);
+        connection.setConnectTimeout(TIMEOUT_MS);
+        connection.setReadTimeout(TIMEOUT_MS);
+        connection.setInstanceFollowRedirects(false);
+        return connection;
     }
 
     private void accept() {

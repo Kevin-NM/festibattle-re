@@ -21,10 +21,14 @@ from prizm_server import FrameReader, PrizmSession, RPC_STATUS_OK, log
 CREATE = "/api/custom-match/create"
 LOOKUP = "/api/custom-match/input-code"
 INFO = "/api/custom-match/info"
+RECONNECT = "/api/custom-match/reconnect-prizm-room"
+NPCS = "/api/custom-match/npcs"
 TICKET_TTL = 90
 ROOM_CAPACITY = 12
+ROOM_NPC_CAPACITY = ROOM_CAPACITY - 2
 JOIN_CREATED = 4001
 JOIN_BY_CODE = 4002
+JOIN_AFTER_BATTLE = 4006
 PLAYER_JOINED = 4007
 LEAVE = 4011
 PLAYER_LEFT = 4012
@@ -50,6 +54,9 @@ class Room:
     expires: float = field(default_factory=lambda: time.monotonic() + TICKET_TTL)
     members: dict = field(default_factory=dict)
     tickets: dict = field(default_factory=dict)
+    battle_accounts: dict = field(default_factory=dict)
+    battle_teams: dict = field(default_factory=dict)
+    npc_count: int = 0
 
 
 class Lobby:
@@ -58,6 +65,8 @@ class Lobby:
         self.rooms = {}
         self.guest_ids = {}
         self.lock = RLock()
+        self.npc_rule = None
+        self.npcs_locked = lambda room: False
 
     def account(self, profile, guest, main_player_id):
         if not guest:
@@ -73,13 +82,50 @@ class Lobby:
         return {"roomId": room.id, "tcpToken": token, "udpToken": token,
                 "tcpAddress": tcp_address, "udpAddress": udp_address}
 
+    def begin_battle(self, room):
+        """Reserve the real participants while their Prizm sockets leave for DGS."""
+        with self.lock:
+            room.battle_accounts = {pid: peer.account for pid, peer in room.members.items()}
+            room.battle_teams = {pid: peer.team for pid, peer in room.members.items()}
+            room.expires = time.monotonic() + 900
+
     def request(self, path, account, body, tcp_address, udp_address):
         with self.lock:
             for code, room in list(self.rooms.items()):
                 if not room.members and room.expires <= time.monotonic():
                     del self.rooms[code]
             mine = next(((code, room) for code, room in self.rooms.items()
-                         if account.player_id == room.host or account.player_id in room.members), None)
+                         if account.player_id == room.host or account.player_id in room.members
+                         or account.player_id in room.battle_accounts), None)
+            if path == NPCS:
+                if self.npc_rule is None or not mine:
+                    return 404, {}
+                room = mine[1]
+                active = account.player_id in room.members and room.rule == self.npc_rule
+                if not active:
+                    return 404, {}
+                host = account.player_id == room.host
+                editable = host and not self.npcs_locked(room)
+                if body:
+                    if not host:
+                        return 403, {}
+                    if body.get("roomId") != room.id or not editable:
+                        return 409, {}
+                    count = body.get("count")
+                    if type(count) is not int or not 0 <= count <= ROOM_NPC_CAPACITY:
+                        return 400, {}
+                    room.npc_count = count
+                return 200, {"roomId": room.id, "count": room.npc_count,
+                             "maxCount": ROOM_NPC_CAPACITY, "editable": editable}
+            if path == RECONNECT:
+                if not mine or account.player_id not in mine[1].battle_accounts:
+                    return 404, {}
+                room = mine[1]
+                failed = body.get("connectionFailedRoomId")
+                if failed and failed != room.id:
+                    return 404, {}
+                return 200, {"prizmRoom": self._ticket(room, account, tcp_address, udp_address),
+                             "retryInterval": 1, "maxRetryCount": 3}
             if path == CREATE:
                 if mine and mine[1].host != account.player_id:
                     return 409, {}
@@ -109,7 +155,7 @@ class Lobby:
             room = self.rooms.get(code)
             if not room or room.host not in room.members:
                 return 200, {}
-            if mine or len(room.members) >= ROOM_CAPACITY:
+            if mine or room.battle_accounts or len(room.members) >= ROOM_CAPACITY:
                 return 409, {}
             return 200, {"prizmRoom": self._ticket(room, account, tcp_address, udp_address)}
 
@@ -129,13 +175,14 @@ class Lobby:
 def http_handler(lobby, accounts, tcp_address, udp_address):
     class RoomHttpHandler(BaseHTTPRequestHandler):
         def do_GET(self):
-            if self.path != INFO:
+            if self.path.split("?", 1)[0] not in (INFO, RECONNECT):
                 self.send_error(404)
                 return
             self.do_POST()
 
         def do_POST(self):
-            if self.path not in (CREATE, LOOKUP, INFO):
+            path = self.path.split("?", 1)[0]
+            if path not in (CREATE, LOOKUP, INFO, RECONNECT):
                 self.send_error(404)
                 return
             scheme, _, token = self.headers.get("Authorization", "").partition(" ")
@@ -153,7 +200,7 @@ def http_handler(lobby, accounts, tcp_address, udp_address):
             except (ValueError, msgpack.UnpackException):
                 self._reply(400, {})
                 return
-            self._reply(*lobby.request(self.path, account, body, tcp_address, udp_address))
+            self._reply(*lobby.request(path, account, body, tcp_address, udp_address))
 
         def _reply(self, status, data):
             wire = msgpack.packb(data, use_bin_type=True)
@@ -225,6 +272,8 @@ class RoomSession(PrizmSession):
             return {3: 5}, ()
         if cmd == JOIN_CREATED and room.host != player:
             return {3: 6}, ()
+        if cmd == JOIN_AFTER_BATTLE and player not in room.battle_accounts:
+            return {3: 7}, ()
         if cmd == JOIN_BY_CODE and (request.get(2) != self.code or room.host not in room.members):
             return {3: 1}, ()
         if room.members.get(player) is self:
@@ -234,12 +283,13 @@ class RoomSession(PrizmSession):
         elif len(peers) >= ROOM_CAPACITY:
             return {3: 14}, ()
         else:
-            self.team = int(sum(peer.team == 0 for peer in peers) > len(peers) // 2)
+            self.team = (room.battle_teams[player] if cmd == JOIN_AFTER_BATTLE
+                         else int(sum(peer.team == 0 for peer in peers) > len(peers) // 2))
             room.members[player] = self
         return {1: [peer._entry() for peer in room.members.values()],
                 2: {1: True, 2: room.rule}, 3: 0, 4: True}, peers
 
-    def _leave(self):
+    def _leave(self, explicit=False):
         if self.account is None:
             return
         with self.lobby.lock:
@@ -247,6 +297,10 @@ class RoomSession(PrizmSession):
             if room.members.get(player) is not self:
                 return
             del room.members[player]
+            if room.battle_accounts and not explicit:
+                return
+            room.battle_accounts.pop(player, None)
+            room.battle_teams.pop(player, None)
             if room.host == player:
                 del self.lobby.rooms[self.code]
                 for peer in room.members.values():
@@ -265,12 +319,12 @@ class RoomSession(PrizmSession):
         with self.lobby.lock:
             peers = ()
             notification = None
-            if cmd in (JOIN_CREATED, JOIN_BY_CODE):
+            if cmd in (JOIN_CREATED, JOIN_BY_CODE, JOIN_AFTER_BATTLE):
                 response, peers = self._join(cmd, request)
                 notification = PLAYER_JOINED
                 log(f"Lobby RPC {cmd} error={response[3]} members={len(self.room.members)}")
             elif cmd == LEAVE:
-                self._leave()
+                self._leave(explicit=True)
                 response = {1: 0}
             elif cmd == CHANGE_READY:
                 ready = request.get(1, False)

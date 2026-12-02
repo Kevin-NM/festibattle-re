@@ -15,7 +15,7 @@ from unittest.mock import patch
 import msgpack
 
 from local_room_lobby import CREATE, INFO, JOIN_BY_CODE, JOIN_CREATED, LEAVE, LOOKUP, PLAYER_JOINED, PLAYER_LEFT
-from local_room_lobby import CHANGE_READY, READY_CHANGED
+from local_room_lobby import CHANGE_READY, READY_CHANGED, RECONNECT
 from test_local_room_lobby import Player, serving
 import device_registry
 import friend_lib
@@ -102,6 +102,12 @@ class SharedLanRoomTest(unittest.TestCase):
         self.assertNotEqual(main_auth, guest_auth)
         self.assertEqual(api(main_https, "POST", CREATE, {}, guest_auth)[0], 401)
         self.assertEqual(api(guest_https, "POST", CREATE, {}, main_auth)[0], 401)
+        self.assertEqual(api(main_https, "GET", RECONNECT, auth=guest_auth)[0], 401)
+        self.assertEqual(api(guest_https, "GET", RECONNECT, auth=main_auth)[0], 401)
+        self.assertEqual(api(main_https, "POST", RECONNECT, {}, main_auth)[0], 405)
+        self.assertEqual(api(main_https, "GET", RECONNECT, auth=main_auth)[0], 404)
+        catalogue = msgpack.unpackb(lan_room_server.bootstrap.response_for(INFO, "127.0.0.1")[0], raw=False)
+        self.assertGreaterEqual(len(catalogue["customMatchRuleSummaries"]), 49)
         endpoints = (("Main", main_https, main_prizm, main_auth),
                      ("Guest", guest_https, guest_prizm, guest_auth))
         for (host_label, host_http, host_tcp, host_auth), (_, join_http, join_tcp, join_auth) in (
@@ -117,7 +123,8 @@ class SharedLanRoomTest(unittest.TestCase):
                 _, info, _ = api(host_http, "GET", INFO, auth=host_auth)
                 code = info["customMatch"]["customMatchCode"]
                 self.assertRegex(code, r"^[0-9]{6}$")
-                self.assertTrue(info["customMatchRuleSummaries"])
+                for field in ("matchRuleTypeInfo", "customMatchRuleSummaries"):
+                    self.assertEqual(info[field], catalogue[field])
                 status, looked_up, _ = api(join_http, "POST", LOOKUP, {"code": code}, join_auth)
                 self.assertEqual(status, 200)
                 joining_room = looked_up["prizmRoom"]

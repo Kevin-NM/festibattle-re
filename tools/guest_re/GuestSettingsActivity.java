@@ -95,6 +95,7 @@ public final class GuestSettingsActivity extends Activity {
             GuestWebRoute.configure(ipv4, serverPort, getMainExecutor(), () -> {
                 if (!isFinishing() && !isDestroyed()) {
                     preferences.edit().putString("address", ipv4).putString("port", portText).apply();
+                    GuestNpcRoomButton.install(getApplication());
                     Intent game = new Intent().setClassName(this, "jp.colopl.app.activity.StartActivity");
                     startActivity(game);
                     finish();
