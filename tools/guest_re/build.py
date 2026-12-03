@@ -51,19 +51,34 @@ ROOM_PLAYER_COUNT = 0xE113620
 ROOM_PLAYER_COUNT_ADD = 0x0B090100
 ROOM_MASK_CLIP = 0xFEE9BFC  # UnityEngine.UI.RectMask2D.PerformClipping
 ROOM_MASK_CLIP_ENTRY = 0xD10303FF
+ROOM_POINTER_EVENTS = {0x8099C38: 1, 0x8099CA0: 0}  # SingleTouchButton down, click
+ROOM_POINTER_ENTRY = 0xF81F0FFE
 # Unity 2022.3 methods in the original library verified by NATIVE_PATCHES.
 ROOM_LAYOUT_METHODS = {
     "unity_string_impl": 0x7E67004,
+    "unity_strings_equal": 0xE666C0C,
+    "unity_type": 0xE80EE4C,
+    "unity_component": 0xFCD512C,
     "unity_transform": 0xFCD503C,
     "unity_find": 0xFCE31C4,
-    "unity_rect": 0xFCE09CC,
-    "unity_transform_point": 0xFCE2E4C,
-    "unity_screen_point": 0xFED35E8,
-    "unity_width": 0xFCAC428,
-    "unity_height": 0xFCAC450,
-    "unity_mask_canvas": 0xFEE95A0,
-    "unity_canvas_mode": 0xFED3F10,
-    "unity_canvas_camera": 0xFED47F8,
+    "unity_game_object": 0xFCD5078,
+    "unity_object_transform": 0xFCD77F4,
+    "unity_clone": 0xFCDBBF0,
+    "unity_object_name": 0xFCDB404,
+    "unity_set_name": 0xFCDB4B4,
+    "unity_is_active": 0xFCD78F4,
+    "unity_set_active": 0xFCD78B0,
+    "unity_set_enabled": 0xFCD45BC,
+    "unity_set_interactable": 0xFEF0764,
+    "unity_anchored_position": 0xFCE0CA0,
+    "unity_set_anchored_position": 0xFCE0D30,
+    "unity_size": 0xFCE0DBC,
+    "unity_set_size": 0xFCE0E4C,
+    "unity_label": 0xFC192C0,
+    "unity_set_label": 0xFC193A8,
+    "unity_pointer_position": 0xFEFE784,
+    "unity_press_camera": 0xFEFEB48,
+    "unity_screen_to_local": 0xFED34EC,
 }
 TELEMETRY_SETTINGS = {
     "firebase_analytics_collection_deactivated": True,
@@ -100,12 +115,65 @@ def branch_instruction(address, target, link=False):
     return struct.pack("<I", opcode | ((distance // 4) & 0x3FFFFFF))
 
 
+def executable_tail(elf):
+    index, load = next((i, seg) for i, seg in enumerate(elf.iter_segments())
+                      if seg["p_type"] == "PT_LOAD" and seg["p_flags"] & 1)
+    address = load["p_vaddr"] + load["p_filesz"]
+    alignment = load["p_align"]
+    next_page = min(seg["p_vaddr"] & -alignment for seg in elf.iter_segments()
+                    if seg["p_type"] == "PT_LOAD" and seg["p_vaddr"] >= address)
+    if load["p_filesz"] != load["p_memsz"] or next_page <= address:
+        raise ValueError("no executable tail before the next Android load page")
+    return index, load, next_page - address
+
+
+def append_executable_tail(binary, code):
+    # Insert one file page while retaining every original virtual address and load alignment.
+    with binary.open("r+b") as stream:
+        elf = ELFFile(stream)
+        index, load, capacity = executable_tail(elf)
+        alignment = load["p_align"]
+        if len(code) > min(capacity, alignment):
+            raise ValueError("room UI exceeds the executable tail")
+        tail = load["p_offset"] + load["p_filesz"]
+        header = elf.header
+        table = header["e_shoff"] + alignment
+        later_segments = [(i, seg["p_offset"]) for i, seg in enumerate(elf.iter_segments())
+                          if seg["p_offset"] >= tail]
+        later_sections = [(i, sec["sh_offset"]) for i, sec in enumerate(elf.iter_sections())
+                          if sec["sh_offset"] >= tail]
+        end = stream.seek(0, 2)
+        stream.truncate(end + alignment)
+        while end > tail:
+            start = max(tail, end - 8 * 1024 * 1024)
+            stream.seek(start)
+            data = stream.read(end - start)
+            stream.seek(start + alignment)
+            stream.write(data)
+            end = start
+        stream.seek(tail)
+        stream.write(code.ljust(alignment, b"\0"))
+        stream.seek(0x28)  # Elf64_Ehdr.e_shoff
+        stream.write(struct.pack("<Q", table))
+        stream.seek(header["e_phoff"] + index * header["e_phentsize"] + 0x20)
+        size = load["p_filesz"] + len(code)
+        stream.write(struct.pack("<QQ", size, size))  # Elf64_Phdr.p_filesz and p_memsz
+        for i, offset in later_segments:
+            stream.seek(header["e_phoff"] + i * header["e_phentsize"] + 8)
+            stream.write(struct.pack("<Q", offset + alignment))
+        for i, offset in later_sections:
+            stream.seek(table + i * header["e_shentsize"] + 0x18)
+            stream.write(struct.pack("<Q", offset + alignment))
+
+
 def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
     expected_hash, patch_start, patch_size = recipe
     pin_calls = {}
     room_entries = {}
     room_count_offset = None
     room_clip_offset = None
+    room_pointer_offsets = {}
+    room_code_address = None
     if prizm_pin is not None and len(prizm_pin) != 32:
         raise ValueError("Prizm requires a SHA-256 certificate fingerprint")
     with original.open("rb") as stream:
@@ -126,6 +194,8 @@ def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
                     raise ValueError("unsupported Prizm certificate pin initializer")
                 pin_calls[address] = offset
         if npc_button:
+            _, segment, _ = executable_tail(elf)
+            room_code_address = segment["p_vaddr"] + segment["p_filesz"]
             for address, (instruction, _) in ROOM_SCENE_EVENTS.items():
                 offset, = elf.address_offsets(address, 4)
                 stream.seek(offset)
@@ -140,6 +210,12 @@ def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
             stream.seek(room_clip_offset)
             if stream.read(4) != struct.pack("<I", ROOM_MASK_CLIP_ENTRY):
                 raise ValueError("unsupported room viewport clipping entry")
+            for address in ROOM_POINTER_EVENTS:
+                offset, = elf.address_offsets(address, 4)
+                stream.seek(offset)
+                if stream.read(4) != struct.pack("<I", ROOM_POINTER_ENTRY):
+                    raise ValueError("unsupported room button pointer entry")
+                room_pointer_offsets[address] = offset
 
     asm = scratch / "original.S"
     lines = [".text"]
@@ -203,7 +279,6 @@ def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
                 f"adr x1, npc_room_{int(active)}",
                 "mov w2, #1",
                 "bl write_setting",
-                *(["bl guest_room_clear_layout"] if not active else []),
                 "ldp x8, x30, [sp, #16]",
                 "ldp x0, x1, [sp], #32",
                 f".inst 0x{instruction:x}",
@@ -250,13 +325,31 @@ def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
             "npc_room_count_done:",
             "b npc_room_count_continue",
             'npc_room_name: .ascii "festi-re-"',
+            ".p2align 2",
         ])
         addresses.append(f"--defsym=npc_room_count_continue={ROOM_PLAYER_COUNT + 4:#x}")
         addresses.append(f"--defsym=npc_room_clip_continue={ROOM_MASK_CLIP + 4:#x}")
         addresses.extend(f"--defsym={name}={address:#x}" for name, address in ROOM_LAYOUT_METHODS.items())
         for name, symbol in (("room_pipe_number", "atoi"), ("room_pipe_write", "write")):
             addresses.append(f"--defsym={name}={functions[symbol][0]:#x}")
+        for address, down in ROOM_POINTER_EVENTS.items():
+            name = f"npc_pointer_{address:x}"
+            addresses.append(f"--defsym={name}_continue={address + 4:#x}")
+            lines.extend([
+                f".global {name}", f"{name}:",
+                "stp x0, x1, [sp, #-32]!",
+                "stp x2, x30, [sp, #16]",
+                f"mov w2, #{down}",
+                "bl guest_room_pointer",
+                "mov w8, w0",
+                "ldp x2, x30, [sp, #16]",
+                "ldp x0, x1, [sp], #32",
+                "cbnz w8, npc_pointer_handled",
+                f".inst {ROOM_POINTER_ENTRY:#x}",
+                f"b {name}_continue",
+            ])
         lines.extend([
+            "npc_pointer_handled: ret",
             ".p2align 2",
             ".global npc_room_clip",
             "npc_room_clip:",
@@ -277,10 +370,12 @@ def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
         ])
     asm.write_text("\n".join(lines) + "\n", encoding="ascii")
     layout = scratch / "layout.ld"
-    layout.write_text(
-        f"SECTIONS {{ .guest 0x{patch_start:x} : {{ *(.text*) *(.rodata*) }} }}\n",
-        encoding="ascii",
-    )
+    sections = f".guest {patch_start:#x} : {{ *(.text*) *(.rodata*) }}"
+    if room_code_address is not None:
+        sections = (f".guest {patch_start:#x} : {{ *network.o(.text*) *original.o(.text*) "
+                    "*network.o(.rodata*) *original.o(.rodata*) } "
+                    f".guest_room {room_code_address:#x} : {{ *room-layout.o(.text* .rodata*) }}")
+    layout.write_text(f"SECTIONS {{ {sections} }}\n", encoding="ascii")
     c_obj = scratch / "network.o"
     asm_obj = scratch / "original.o"
     code = scratch / "network.elf"
@@ -290,7 +385,7 @@ def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
     objects = [c_obj, asm_obj]
     if npc_button:
         room_obj = scratch / "room-layout.o"
-        run("clang", *c_flags, "-c", SOURCE / "guest_room_layout.c", "-o", room_obj)
+        run("clang", *c_flags, "-c", SOURCE / "guest_room_ui.c", "-o", room_obj)
         objects.append(room_obj)
     run("clang", "--target=aarch64-linux-android", "-c", asm, "-o", asm_obj)
     run("ld.lld.exe", "--no-relax", "-m", "aarch64elf", "-T", layout, *addresses,
@@ -298,6 +393,7 @@ def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
     with code.open("rb") as stream:
         elf = ELFFile(stream)
         new_code = elf.get_section_by_name(".guest").data()
+        room_code = elf.get_section_by_name(".guest_room").data() if npc_button else None
         symbols = elf.get_section_by_name(".symtab")
         entries = {s.name: s["st_value"] for s in symbols.iter_symbols()}
     if len(new_code) > patch_size:
@@ -324,6 +420,11 @@ def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
         if room_clip_offset is not None:
             stream.seek(room_clip_offset)
             stream.write(branch_instruction(ROOM_MASK_CLIP, entries["npc_room_clip"]))
+        for address, offset in room_pointer_offsets.items():
+            stream.seek(offset)
+            stream.write(branch_instruction(address, entries[f"npc_pointer_{address:x}"]))
+    if room_code is not None:
+        append_executable_tail(original, room_code)
 
 
 def chunks(data, start=8):
