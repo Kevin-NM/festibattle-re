@@ -17,8 +17,9 @@ from unittest.mock import patch
 
 import msgpack
 
-from local_room_lobby import Account, CREATE, INFO, JOIN_BY_CODE, JOIN_CREATED, LEAVE
+from local_room_lobby import Account, CHANGE_TEAMS, CREATE, INFO, JOIN_BY_CODE, JOIN_CREATED, LEAVE
 from local_room_lobby import Lobby, LOOKUP, PLAYER_JOINED, PLAYER_LEFT, RoomSession, http_handler
+from local_room_lobby import SPECTATOR_TEAM, TEAMS_CHANGED
 from prizm_server import FrameReader, build_frame
 
 
@@ -210,6 +211,32 @@ def exercise(host_socket, guest_socket):
         _, guest_info = api(guest_socket, http, INFO, guest_key, method="GET")
         assert host_info == guest_info
         assert [row["isLeader"] for row in host_info["customMatch"]["players"]] == [True, False]
+
+        live_room = lobby.rooms[code]
+        lobby.npc_characters = ({"charaId": 3},)
+        with lobby.lock:
+            lobby.set_npc_count(live_room, 1)
+        npc = live_room.npcs[0]
+        assert host.notification(PLAYER_JOINED) == guest.notification(PLAYER_JOINED)
+        swap = {1: [1000002], 2: [npc.player_id], 3: []}
+        assert guest.command(CHANGE_TEAMS, swap) == {1: 6}
+        assert host.command(CHANGE_TEAMS, {1: [npc.player_id], 2: [npc.player_id]}) == {1: 8}
+        assert host.command(CHANGE_TEAMS, {3: [999999]}) == {1: 8}
+        assert host.command(CHANGE_TEAMS, swap) == {1: 0}
+        changed = host.notification(TEAMS_CHANGED)
+        assert guest.notification(TEAMS_CHANGED) == changed
+        assert [(p[1][1], p[2]) for p in changed[1]] == [(1000001, 0), (1000002, 0), (npc.player_id, 1)]
+        assert live_room.npcs[0].user_id == npc.user_id and live_room.npcs[0].chara == npc.chara
+        assert host.command(CHANGE_TEAMS, {3: [npc.player_id]}) == {1: 0}
+        changed = host.notification(TEAMS_CHANGED)
+        assert guest.notification(TEAMS_CHANGED) == changed
+        assert changed[1][-1][2] == SPECTATOR_TEAM and live_room.team_sizes() == [2, 0]
+        assert host.command(CHANGE_TEAMS, {2: [1000002]}) == {1: 0}
+        assert host.notification(TEAMS_CHANGED) == guest.notification(TEAMS_CHANGED)
+        with lobby.lock:
+            lobby.set_npc_count(live_room, 0)
+        assert host.notification(PLAYER_LEFT) == guest.notification(PLAYER_LEFT)
+
         assert host.command(4051, {1: 14101101}) == {1: 1}
         assert guest.command(LEAVE, {}) == {1: 0}
         assert host.notification(PLAYER_LEFT)[1][1][1] == 1000002

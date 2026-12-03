@@ -53,7 +53,7 @@ def main():
         for chara_id in chara_ids
     )
     lobby.NPCS_LOCKED = lambda room: room.id in probe.sequences
-    from local_room_lobby import RPC_STATUS_OK
+    from local_room_lobby import RPC_STATUS_OK, SPECTATOR_TEAM
     from native_match_protocol import match_info_for_state, validate_native_result
     probe.battle_host = lobby.HOST
     probe.PROBE_WINDOW = 900
@@ -81,6 +81,8 @@ def main():
             return roster
         config = battle.load_config()
         for npc in room.npcs:
+            if npc.team == SPECTATOR_TEAM:
+                continue
             chara_id = npc.chara["charaId"]
             player = deepcopy(presets[str(chara_id)])
             player.pop("userIconPath", None)

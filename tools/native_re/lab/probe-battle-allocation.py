@@ -100,7 +100,10 @@ def on_rpc(self, t, op, cmd, request_id, body):
         if cmd == START_SEQUENCE:
             if role != "leader":
                 return reply(6)
-            if len(peers) != 2 or {peer.team for peer in peers} != {0, 1}:
+            sizes = room.team_sizes()
+            # The current client warmup supports at most one open battle seat.
+            if (len(peers) != 2 or any(peer.team not in (0, 1) for peer in peers)
+                    or not all(sizes) or max(sizes) - min(sizes) > 1):
                 return reply(8)
             if any(peer is not self and not peer.is_battle_ready for peer in peers):
                 return reply(9)

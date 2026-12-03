@@ -7,7 +7,7 @@ import socket
 import struct
 import sys
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from threading import Lock, RLock
@@ -27,6 +27,8 @@ NPCS = "/api/custom-match/npcs"
 TICKET_TTL = 90
 ROOM_CAPACITY = 12
 TEAM_CAPACITY = ROOM_CAPACITY // 2
+SPECTATOR_TEAM = 100
+TEAM_LIMITS = {0: TEAM_CAPACITY, 1: TEAM_CAPACITY, SPECTATOR_TEAM: 4}
 ROOM_NPC_CAPACITY = ROOM_CAPACITY - 2
 NPC_PLAYER_ID_BASE = 2_000_000_000
 JOIN_CREATED = 4001
@@ -35,6 +37,8 @@ JOIN_AFTER_BATTLE = 4006
 PLAYER_JOINED = 4007
 LEAVE = 4011
 PLAYER_LEFT = 4012
+CHANGE_TEAMS = 4037
+TEAMS_CHANGED = 4038
 CHANGE_READY = 4041
 READY_CHANGED = 4042
 
@@ -106,11 +110,47 @@ class Room:
         sizes = [0, 0]
         teams = self.battle_teams | {pid: peer.team for pid, peer in self.members.items()}
         for player_id, team in teams.items():
-            if player_id != rejoining:
+            if player_id != rejoining and team != SPECTATOR_TEAM:
                 sizes[team] += 1
         for npc in self.npcs:
-            sizes[npc.team] += 1
+            if npc.team != SPECTATOR_TEAM:
+                sizes[npc.team] += 1
         return sizes
+
+    def entries(self):
+        return [peer._entry() for peer in self.members.values()] + [npc.entry() for npc in self.npcs]
+
+    def change_teams(self, request):
+        """Apply the native editor's lists of moved players as one update."""
+        teams = {pid: peer.team for pid, peer in self.members.items()}
+        teams.update((npc.player_id, npc.team) for npc in self.npcs)
+        moves = {}
+        for team, key in ((0, 1), (1, 2), (SPECTATOR_TEAM, 3)):
+            players = request.get(key, [])
+            if not isinstance(players, list) or len(players) > TEAM_LIMITS[team]:
+                return 8, False
+            for player in players:
+                if type(player) is not int or player not in teams or player in moves:
+                    return 8, False
+                moves[player] = team
+        teams.update(moves)
+        assigned = list(teams.values())
+        if any(assigned.count(team) > limit for team, limit in TEAM_LIMITS.items()):
+            return 8, False
+        changed = False
+        for pid, peer in self.members.items():
+            team = teams[pid]
+            if peer.team != team:
+                peer.team = team
+                peer.is_battle_ready = False
+                if pid in self.battle_teams:
+                    self.battle_teams[pid] = team
+                changed = True
+        for index, npc in enumerate(self.npcs):
+            if teams[npc.player_id] != npc.team:
+                self.npcs[index] = replace(npc, team=teams[npc.player_id])
+                changed = True
+        return 0, changed
 
 
 class Lobby:
@@ -198,9 +238,8 @@ class Lobby:
                     return 404, {}
                 host = account.player_id == room.host
                 editable = host and not self.npcs_locked(room)
-                reserved_players = len(room.members.keys() | room.battle_teams.keys())
                 max_count = min(ROOM_NPC_CAPACITY, len(self.npc_characters),
-                                ROOM_CAPACITY - reserved_players)
+                                len(room.npcs) + ROOM_CAPACITY - sum(room.team_sizes()))
                 if body:
                     if not host:
                         return 403, {}
@@ -251,7 +290,7 @@ class Lobby:
             room = self.rooms.get(code)
             if not room or room.host not in room.members:
                 return 200, {}
-            if mine or room.battle_accounts or len(room.members) + len(room.npcs) >= ROOM_CAPACITY:
+            if mine or room.battle_accounts or sum(room.team_sizes()) >= ROOM_CAPACITY:
                 return 409, {}
             return 200, {"prizmRoom": self._ticket(room, account, tcp_address, udp_address)}
 
@@ -372,12 +411,10 @@ class RoomSession(PrizmSession):
             sizes = room.team_sizes(rejoining=player if cmd == JOIN_AFTER_BATTLE else None)
             self.team = (room.battle_teams[player] if cmd == JOIN_AFTER_BATTLE
                          else int(sizes[1] < sizes[0]))
-            if sizes[self.team] >= TEAM_CAPACITY:
+            if self.team != SPECTATOR_TEAM and sizes[self.team] >= TEAM_CAPACITY:
                 return {3: 14}, ()
             room.members[player] = self
-        entries = [peer._entry() for peer in room.members.values()]
-        entries.extend(npc.entry() for npc in room.npcs)
-        return {1: entries,
+        return {1: room.entries(),
                 2: {1: True, 2: room.rule}, 3: 0, 4: True}, peers
 
     def _leave(self, explicit=False):
@@ -410,6 +447,7 @@ class RoomSession(PrizmSession):
         with self.lobby.lock:
             peers = ()
             notification = None
+            teams_changed = False
             if cmd in (JOIN_CREATED, JOIN_BY_CODE, JOIN_AFTER_BATTLE):
                 response, peers = self._join(cmd, request)
                 notification = PLAYER_JOINED
@@ -417,6 +455,18 @@ class RoomSession(PrizmSession):
             elif cmd == LEAVE:
                 self._leave(explicit=True)
                 response = {1: 0}
+            elif cmd == CHANGE_TEAMS:
+                room = self.room
+                if room.members.get(self.account.player_id) is not self:
+                    error = 7
+                elif self.account.player_id != room.host:
+                    error = 6
+                elif self.lobby.npcs_locked(room) or room.battle_teams.keys() - room.members.keys():
+                    error = 12
+                else:
+                    error, teams_changed = room.change_teams(request)
+                response = {1: error}
+                log(f"Lobby RPC {cmd} error={error} changed={teams_changed}")
             elif cmd == CHANGE_READY:
                 ready = request.get(1, False)
                 if self.room.members.get(self.account.player_id) is not self:
@@ -434,7 +484,14 @@ class RoomSession(PrizmSession):
                 # The lobby has no battle allocation or gameplay simulation.
                 response = {1: 1}
             self.send_rpc(t, op, 401, cmd, request_id, RPC_STATUS_OK, msgpack.packb(response))
-            if peers:
+            if teams_changed:
+                wire = msgpack.packb({1: self.room.entries()})
+                for peer in self.room.members.values():
+                    try:
+                        peer.send_notification(401, TEAMS_CHANGED, wire)
+                    except OSError:
+                        continue
+            elif peers:
                 self._notify(peers, notification)
 
     def run(self):
