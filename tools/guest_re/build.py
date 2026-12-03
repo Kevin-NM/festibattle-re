@@ -49,6 +49,22 @@ ROOM_SCENE_EVENTS = {
 }
 ROOM_PLAYER_COUNT = 0xE113620
 ROOM_PLAYER_COUNT_ADD = 0x0B090100
+ROOM_MASK_CLIP = 0xFEE9BFC  # UnityEngine.UI.RectMask2D.PerformClipping
+ROOM_MASK_CLIP_ENTRY = 0xD10303FF
+# Unity 2022.3 methods in the original library verified by NATIVE_PATCHES.
+ROOM_LAYOUT_METHODS = {
+    "unity_string_impl": 0x7E67004,
+    "unity_transform": 0xFCD503C,
+    "unity_find": 0xFCE31C4,
+    "unity_rect": 0xFCE09CC,
+    "unity_transform_point": 0xFCE2E4C,
+    "unity_screen_point": 0xFED35E8,
+    "unity_width": 0xFCAC428,
+    "unity_height": 0xFCAC450,
+    "unity_mask_canvas": 0xFEE95A0,
+    "unity_canvas_mode": 0xFED3F10,
+    "unity_canvas_camera": 0xFED47F8,
+}
 TELEMETRY_SETTINGS = {
     "firebase_analytics_collection_deactivated": True,
     "firebase_crashlytics_collection_enabled": False,
@@ -68,7 +84,7 @@ def plt_locations(elf):
     functions = {}
     for index, rel in enumerate(relocations.iter_relocations()):
         name = symbols.get_symbol(rel["r_info_sym"]).name
-        if name in {"getenv", "setenv", "getaddrinfo", "gethostbyname", "connect"}:
+        if name in {"getenv", "setenv", "getaddrinfo", "gethostbyname", "connect", "atoi", "write"}:
             slot = 32 + index * 16
             functions[name] = (plt["sh_addr"] + slot, plt["sh_offset"] + slot, rel["r_offset"])
     if not {"getenv", "getaddrinfo", "connect"}.issubset(functions):
@@ -89,6 +105,7 @@ def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
     pin_calls = {}
     room_entries = {}
     room_count_offset = None
+    room_clip_offset = None
     if prizm_pin is not None and len(prizm_pin) != 32:
         raise ValueError("Prizm requires a SHA-256 certificate fingerprint")
     with original.open("rb") as stream:
@@ -119,6 +136,10 @@ def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
             stream.seek(room_count_offset)
             if stream.read(4) != struct.pack("<I", ROOM_PLAYER_COUNT_ADD):
                 raise ValueError("unsupported private-room player count")
+            room_clip_offset, = elf.address_offsets(ROOM_MASK_CLIP, 4)
+            stream.seek(room_clip_offset)
+            if stream.read(4) != struct.pack("<I", ROOM_MASK_CLIP_ENTRY):
+                raise ValueError("unsupported room viewport clipping entry")
 
     asm = scratch / "original.S"
     lines = [".text"]
@@ -182,6 +203,7 @@ def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
                 f"adr x1, npc_room_{int(active)}",
                 "mov w2, #1",
                 "bl write_setting",
+                *(["bl guest_room_clear_layout"] if not active else []),
                 "ldp x8, x30, [sp, #16]",
                 "ldp x0, x1, [sp], #32",
                 f".inst 0x{instruction:x}",
@@ -230,6 +252,29 @@ def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
             'npc_room_name: .ascii "festi-re-"',
         ])
         addresses.append(f"--defsym=npc_room_count_continue={ROOM_PLAYER_COUNT + 4:#x}")
+        addresses.append(f"--defsym=npc_room_clip_continue={ROOM_MASK_CLIP + 4:#x}")
+        addresses.extend(f"--defsym={name}={address:#x}" for name, address in ROOM_LAYOUT_METHODS.items())
+        for name, symbol in (("room_pipe_number", "atoi"), ("room_pipe_write", "write")):
+            addresses.append(f"--defsym={name}={functions[symbol][0]:#x}")
+        lines.extend([
+            ".p2align 2",
+            ".global npc_room_clip",
+            "npc_room_clip:",
+            "stp x0, x1, [sp, #-32]!",
+            "stp x8, x30, [sp, #16]",
+            "bl guest_room_layout",
+            "ldp x8, x30, [sp, #16]",
+            "ldp x0, x1, [sp], #32",
+            f".inst {ROOM_MASK_CLIP_ENTRY:#x}",
+            "b npc_room_clip_continue",
+            ".global unity_string",
+            ".hidden unity_string",
+            "unity_string:",
+            # The string factory is beyond the range of an ARM64 direct branch.
+            "adrp x16, unity_string_impl",
+            "add x16, x16, :lo12:unity_string_impl",
+            "br x16",
+        ])
     asm.write_text("\n".join(lines) + "\n", encoding="ascii")
     layout = scratch / "layout.ld"
     layout.write_text(
@@ -239,12 +284,17 @@ def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
     c_obj = scratch / "network.o"
     asm_obj = scratch / "original.o"
     code = scratch / "network.elf"
-    run("clang", "--target=aarch64-linux-android", "-Oz", "-fPIC", "-ffreestanding",
-        "-fno-stack-protector", "-fno-unwind-tables", "-fno-asynchronous-unwind-tables",
-        *defines, "-c", SOURCE / "guest_network.c", "-o", c_obj)
+    c_flags = ("--target=aarch64-linux-android", "-Oz", "-fPIC", "-ffreestanding",
+               "-fno-stack-protector", "-fno-unwind-tables", "-fno-asynchronous-unwind-tables")
+    run("clang", *c_flags, *defines, "-c", SOURCE / "guest_network.c", "-o", c_obj)
+    objects = [c_obj, asm_obj]
+    if npc_button:
+        room_obj = scratch / "room-layout.o"
+        run("clang", *c_flags, "-c", SOURCE / "guest_room_layout.c", "-o", room_obj)
+        objects.append(room_obj)
     run("clang", "--target=aarch64-linux-android", "-c", asm, "-o", asm_obj)
     run("ld.lld.exe", "--no-relax", "-m", "aarch64elf", "-T", layout, *addresses,
-        "-e", "guest_resolve", c_obj, asm_obj, "-o", code)
+        "-e", "guest_resolve", *objects, "-o", code)
     with code.open("rb") as stream:
         elf = ELFFile(stream)
         new_code = elf.get_section_by_name(".guest").data()
@@ -271,6 +321,9 @@ def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
         if room_count_offset is not None:
             stream.seek(room_count_offset)
             stream.write(branch_instruction(ROOM_PLAYER_COUNT, entries["npc_room_player_count"]))
+        if room_clip_offset is not None:
+            stream.seek(room_clip_offset)
+            stream.write(branch_instruction(ROOM_MASK_CLIP, entries["npc_room_clip"]))
 
 
 def chunks(data, start=8):
