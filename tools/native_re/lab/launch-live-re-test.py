@@ -4,6 +4,7 @@ from contextlib import ExitStack
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from importlib.util import module_from_spec, spec_from_file_location
+from itertools import cycle, islice
 import json
 import os
 from pathlib import Path
@@ -41,6 +42,7 @@ def main():
     lobby.DEFAULT_ROOM_RULE = base_rule
     probe = load("live_probe", "probe-battle-allocation.py")
     allocator = load("live_allocator", "allocate-live-re-dgs.py")
+    from local_room_lobby import RPC_STATUS_OK, SPECTATOR_TEAM, TEAM_LIMITS
     lobby.NPC_RULE = base_rule
     presets = battle.fighter_presets()
     config = battle.load_config()
@@ -48,12 +50,14 @@ def main():
     if config["randomCpuCharacters"]:
         chara_ids = sorted(map(int, presets))
         lobby.NPC_OBJECTIVE_CHARACTERS = frozenset(battle.CANNON_ESCORT_AI_BY_CHARA)
+    else:
+        # The fixed list comes from the solo room. Reuse it in order if more seats open up.
+        chara_ids = islice(cycle(chara_ids), sum(TEAM_LIMITS.values()))
     lobby.NPC_CHARACTERS = tuple(
         lobby.app.profile_lib._chara_summary({"charaId": chara_id, "userChara": presets[str(chara_id)]["playerChara"]})
         for chara_id in chara_ids
     )
     lobby.NPCS_LOCKED = lambda room: room.id in probe.sequences
-    from local_room_lobby import RPC_STATUS_OK, SPECTATOR_TEAM
     from native_match_protocol import match_info_for_state, validate_native_result
     probe.battle_host = lobby.HOST
     probe.PROBE_WINDOW = 900

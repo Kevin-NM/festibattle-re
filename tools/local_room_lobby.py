@@ -29,7 +29,6 @@ ROOM_CAPACITY = 12
 TEAM_CAPACITY = ROOM_CAPACITY // 2
 SPECTATOR_TEAM = 100
 TEAM_LIMITS = {0: TEAM_CAPACITY, 1: TEAM_CAPACITY, SPECTATOR_TEAM: 4}
-ROOM_NPC_CAPACITY = ROOM_CAPACITY - 2
 NPC_PLAYER_ID_BASE = 2_000_000_000
 JOIN_CREATED = 4001
 JOIN_BY_CODE = 4002
@@ -201,6 +200,10 @@ class Lobby:
         random.shuffle(support)
         return (objective + support)[:count - current]
 
+    def npc_capacity(self, room):
+        vacant_team_slots = ROOM_CAPACITY - sum(room.team_sizes())
+        return min(len(self.npc_characters), len(room.npcs) + vacant_team_slots)
+
     def set_npc_count(self, room, count):
         """Change the roster with the lobby lock held, then notify all real clients."""
         sizes = room.team_sizes()
@@ -238,8 +241,7 @@ class Lobby:
                     return 404, {}
                 host = account.player_id == room.host
                 editable = host and not self.npcs_locked(room)
-                max_count = min(ROOM_NPC_CAPACITY, len(self.npc_characters),
-                                len(room.npcs) + ROOM_CAPACITY - sum(room.team_sizes()))
+                max_count = self.npc_capacity(room)
                 if body:
                     if not host:
                         return 403, {}
@@ -249,6 +251,7 @@ class Lobby:
                     if type(count) is not int or not 0 <= count <= max_count:
                         return 400, {}
                     self.set_npc_count(room, count)
+                    max_count = self.npc_capacity(room)
                 return 200, {"roomId": room.id, "count": len(room.npcs),
                              "maxCount": max_count, "editable": editable}
             if path == RECONNECT:
