@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.Application;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.Handler;
@@ -22,6 +23,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.PopupWindow;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -54,7 +56,8 @@ final class GuestNpcRoomButton implements Application.ActivityLifecycleCallbacks
     private final Runnable tick = this::refresh;
     private final Runnable placeOnFrame = this::placeControl;
     private Activity game;
-    private ScrollViewport viewport;
+    private FrameLayout roomFrame;
+    private PopupWindow popup;
     private LinearLayout control;
     private Button button;
     private Button modeButton;
@@ -130,13 +133,9 @@ final class GuestNpcRoomButton implements Application.ActivityLifecycleCallbacks
             ui.removeCallbacks(tick);
             game = null;
             state = null;
-            if (viewport != null) {
-                viewport.removeCallbacks(placeOnFrame);
-                if (viewport.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) viewport.getParent()).removeView(viewport);
-                }
-                viewport = null;
-            }
+            hideControl();
+            popup = null;
+            roomFrame = null;
             control = null;
         }
     }
@@ -257,17 +256,14 @@ final class GuestNpcRoomButton implements Application.ActivityLifecycleCallbacks
 
     private void render() {
         if (!roomVisible() || state == null) {
-            if (viewport != null) {
-                viewport.removeCallbacks(placeOnFrame);
-                viewport.setVisibility(View.INVISIBLE);
-            }
+            hideControl();
             return;
         }
         FrameLayout frame = game.findViewById(android.R.id.content);
         if (frame == null || frame.getChildCount() == 0) {
             return;
         }
-        if (viewport == null) {
+        if (popup == null) {
             installControl(frame);
         }
         GradientDrawable capsule = new GradientDrawable();
@@ -290,39 +286,42 @@ final class GuestNpcRoomButton implements Application.ActivityLifecycleCallbacks
         modeButton.setContentDescription(fillMode ? "1体ずつ追加に切り替える" : "一括追加に切り替える");
         modeButton.setEnabled(state.editable && !full);
         button.setEnabled(state.editable && !busy);
-        viewport.removeCallbacks(placeOnFrame);
-        viewport.postOnAnimation(placeOnFrame);
+        roomFrame.removeCallbacks(placeOnFrame);
+        roomFrame.postOnAnimation(placeOnFrame);
+    }
+
+    private void hideControl() {
+        if (popup != null) {
+            roomFrame.removeCallbacks(placeOnFrame);
+            popup.dismiss();
+            lastBounds = null;
+        }
     }
 
     private void placeControl() {
         if (state == null || !roomVisible()) {
-            viewport.setVisibility(View.INVISIBLE);
+            hideControl();
             return;
         }
-        FrameLayout frame = (FrameLayout) viewport.getParent();
-        int width = frame.getWidth();
-        int height = frame.getHeight();
+        int width = roomFrame.getWidth();
+        int height = roomFrame.getHeight();
         int[] bounds = roomBounds;
-        if (bounds == null || width >= height) {
-            viewport.setVisibility(View.INVISIBLE);
-        } else {
-            if (!Arrays.equals(bounds, lastBounds) || width != lastFrameWidth || height != lastFrameHeight) {
-                lastBounds = bounds;
-                lastFrameWidth = width;
-                lastFrameHeight = height;
-                updateBounds(bounds, width, height);
+        if (!Arrays.equals(bounds, lastBounds) || width != lastFrameWidth || height != lastFrameHeight) {
+            lastBounds = bounds;
+            lastFrameWidth = width;
+            lastFrameHeight = height;
+            if (bounds == null || width == 0 || width >= height || !updateBounds(bounds, width, height)) {
+                popup.dismiss();
             }
-            viewport.setVisibility(viewport.getLayoutParams().height > 0 ? View.VISIBLE : View.INVISIBLE);
         }
-        viewport.postOnAnimation(placeOnFrame);
+        roomFrame.postOnAnimation(placeOnFrame);
     }
 
-    private void updateBounds(int[] geometry, int width, int height) {
+    private boolean updateBounds(int[] geometry, int width, int height) {
         int unityWidth = geometry[0];
         int unityHeight = geometry[1];
-        if (unityWidth <= 0 || unityHeight <= unityWidth || width == 0) {
-            setHeight(viewport, 0);
-            return;
+        if (unityWidth <= 0 || unityHeight <= unityWidth) {
+            return false;
         }
         float scaleX = (float) width / unityWidth;
         float scaleY = (float) height / unityHeight;
@@ -332,16 +331,16 @@ final class GuestNpcRoomButton implements Application.ActivityLifecycleCallbacks
         int anchorHeight = Math.round((geometry[5] - geometry[3]) * scaleY);
         int clipTop = Math.max(0, Math.round(geometry[6] * scaleY));
         int clipBottom = Math.min(height, Math.round(geometry[7] * scaleY));
-        if (anchorWidth <= 0 || anchorHeight <= 0 || clipTop >= clipBottom) {
-            setHeight(viewport, 0);
-            return;
+        // Keep the capsule's label and touch targets together at the Unity scroll boundary.
+        if (anchorWidth <= 0 || anchorHeight <= 0 || anchorTop < clipTop || anchorTop + anchorHeight > clipBottom) {
+            return false;
         }
         // Match the team button's height and place the capsule just to its left.
         int controlWidth = Math.round(anchorWidth * 0.89f);
-        viewport.setTranslationY(clipTop);
-        setHeight(viewport, clipBottom - clipTop);
-        control.setTranslationX(anchorLeft - controlWidth - Math.round(anchorWidth * 0.05f));
-        control.setTranslationY(anchorTop - clipTop);
+        int controlLeft = anchorLeft - controlWidth - Math.round(anchorWidth * 0.05f);
+        if (controlWidth <= 0 || controlLeft < 0 || controlLeft + controlWidth > width) {
+            return false;
+        }
         ViewGroup.LayoutParams size = control.getLayoutParams();
         if (size.width != controlWidth || size.height != anchorHeight) {
             size.width = controlWidth;
@@ -355,6 +354,19 @@ final class GuestNpcRoomButton implements Application.ActivityLifecycleCallbacks
             modeButton.setLayoutParams(modeSize);
             setHeight(divider, Math.round(anchorHeight * 0.47f));
         }
+        View content = popup.getContentView();
+        int left = controlLeft - content.getPaddingLeft();
+        int top = anchorTop - content.getPaddingTop();
+        int windowWidth = controlWidth + content.getPaddingLeft() + content.getPaddingRight();
+        int windowHeight = anchorHeight + content.getPaddingTop() + content.getPaddingBottom();
+        if (popup.isShowing()) {
+            popup.update(left, top, windowWidth, windowHeight);
+        } else {
+            popup.setWidth(windowWidth);
+            popup.setHeight(windowHeight);
+            popup.showAtLocation(roomFrame, Gravity.TOP | Gravity.LEFT, left, top);
+        }
+        return true;
     }
 
     private static void setHeight(View view, int height) {
@@ -366,9 +378,12 @@ final class GuestNpcRoomButton implements Application.ActivityLifecycleCallbacks
     }
 
     private void installControl(FrameLayout frame) {
-        viewport = new ScrollViewport(frame.getChildAt(0));
-        viewport.setVisibility(View.INVISIBLE);
+        roomFrame = frame;
         lastBounds = null;
+        ScrollViewport viewport = new ScrollViewport(frame.getChildAt(0));
+        int shadow = Math.round(6 * frame.getResources().getDisplayMetrics().density);
+        viewport.setPadding(shadow, shadow, shadow, shadow);
+        viewport.setClipToPadding(false);
         control = new LinearLayout(game);
         control.setOrientation(LinearLayout.HORIZONTAL);
         control.setGravity(Gravity.CENTER_VERTICAL);
@@ -398,8 +413,11 @@ final class GuestNpcRoomButton implements Application.ActivityLifecycleCallbacks
             render();
         });
         viewport.addView(control, new FrameLayout.LayoutParams(0, 0, Gravity.TOP | Gravity.LEFT));
-        frame.addView(viewport, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0,
-                      Gravity.TOP | Gravity.LEFT));
+        // Keep the capsule in a separate window so Unity's SurfaceView and its scroll damage cannot clip it.
+        popup = new PopupWindow(viewport, 0, 0, false);
+        popup.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        popup.setAnimationStyle(0);
+        popup.setClippingEnabled(false);
     }
 
     private boolean canChangeCount() {
@@ -428,7 +446,6 @@ final class GuestNpcRoomButton implements Application.ActivityLifecycleCallbacks
     private static final class ScrollViewport extends FrameLayout {
         private final View gameView;
         private final int slop;
-        private final int[] origin = new int[2];
         private final int[] gameOrigin = new int[2];
         private MotionEvent press;
         private boolean dragging;
@@ -451,7 +468,7 @@ final class GuestNpcRoomButton implements Application.ActivityLifecycleCallbacks
                 return true;
             }
             if (press != null && !dragging && action == MotionEvent.ACTION_MOVE
-                    && Math.abs(event.getY() - press.getY()) > slop) {
+                    && Math.abs(event.getRawY() - press.getRawY()) > slop) {
                 MotionEvent cancel = MotionEvent.obtain(event);
                 cancel.setAction(MotionEvent.ACTION_CANCEL);
                 super.dispatchTouchEvent(cancel);
@@ -470,10 +487,10 @@ final class GuestNpcRoomButton implements Application.ActivityLifecycleCallbacks
         }
 
         private void dispatchToGame(MotionEvent event) {
-            getLocationInWindow(origin);
-            gameView.getLocationInWindow(gameOrigin);
+            gameView.getLocationOnScreen(gameOrigin);
             MotionEvent forwarded = MotionEvent.obtain(event);
-            forwarded.offsetLocation(origin[0] - gameOrigin[0], origin[1] - gameOrigin[1]);
+            forwarded.offsetLocation(event.getRawX() - event.getX() - gameOrigin[0],
+                                     event.getRawY() - event.getY() - gameOrigin[1]);
             gameView.dispatchTouchEvent(forwarded);
             forwarded.recycle();
         }
