@@ -42,6 +42,16 @@ def main():
     probe = load("live_probe", "probe-battle-allocation.py")
     allocator = load("live_allocator", "allocate-live-re-dgs.py")
     lobby.NPC_RULE = base_rule
+    presets = battle.fighter_presets()
+    config = battle.load_config()
+    chara_ids = config["cpuCharaIds"]
+    if config["randomCpuCharacters"]:
+        chara_ids = sorted(map(int, presets))
+        lobby.NPC_OBJECTIVE_CHARACTERS = frozenset(battle.CANNON_ESCORT_AI_BY_CHARA)
+    lobby.NPC_CHARACTERS = tuple(
+        lobby.app.profile_lib._chara_summary({"charaId": chara_id, "userChara": presets[str(chara_id)]["playerChara"]})
+        for chara_id in chara_ids
+    )
     lobby.NPCS_LOCKED = lambda room: room.id in probe.sequences
     from local_room_lobby import RPC_STATUS_OK
     from native_match_protocol import match_info_for_state, validate_native_result
@@ -59,7 +69,7 @@ def main():
         round_seconds = int(os.environ.get("FESTI_LIVE_GAME_SECONDS", "300"))
         if round_seconds not in (60, 300):
             raise ValueError("Unexpected playtest duration")
-        rule.update(teamPlayerCount=1 + (room.npc_count + 1) // 2, gameTime=round_seconds)
+        rule.update(teamPlayerCount=max(room.team_sizes()), gameTime=round_seconds)
         return fixed
 
     probe.match_fixed_data = match_fixed_data
@@ -67,21 +77,19 @@ def main():
 
     def match_roster(room, peers):
         roster = human_roster(room, peers)
-        if room.npc_count == 0:
+        if not room.npcs:
             return roster
-        presets = battle.fighter_presets()
         config = battle.load_config()
-        for index, chara_id in enumerate(battle.DEFAULT_CPU_CHARAS[:room.npc_count]):
-            team = index % 2
+        for npc in room.npcs:
+            chara_id = npc.chara["charaId"]
             player = deepcopy(presets[str(chara_id)])
             player.pop("userIconPath", None)
             player_id = len(roster["players"]) + 1
-            user_id = f"re-npc-{room.id}-{index}"
-            player.update(userId=user_id, name=f"NPC {index + 1}", team=team,
+            player.update(userId=npc.user_id, name=npc.name, team=npc.team,
                           customMatchId=room.id, playerId=player_id, playerType=2, isBroadcasting=False,
                           playerAi={"charaAiId": battle.cpu_ai_id(chara_id, base_rule, config),
                                     "assistAiId": config["assistAiId"]})
-            player["playerChara"]["userId"] = user_id
+            player["playerChara"]["userId"] = npc.user_id
             roster["players"].append(player)
         return roster
 
@@ -228,7 +236,7 @@ def main():
                 elif (type(value) is int and value in available_rules
                       and (value == room.rule or room.id not in probe.sequences)):
                     if value != room.rule:
-                        room.npc_count = 0
+                        self.lobby.set_npc_count(room, 0)
                     room.rule = value
                     error = 0
             elif type(value) is int and value == 1 and self.account.player_id in room.battle_accounts:

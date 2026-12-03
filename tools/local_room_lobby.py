@@ -1,6 +1,7 @@
 """Shared LAN lobby for the local Festibattle RE services."""
 
 import json
+import random
 import secrets
 import socket
 import struct
@@ -25,7 +26,9 @@ RECONNECT = "/api/custom-match/reconnect-prizm-room"
 NPCS = "/api/custom-match/npcs"
 TICKET_TTL = 90
 ROOM_CAPACITY = 12
+TEAM_CAPACITY = ROOM_CAPACITY // 2
 ROOM_NPC_CAPACITY = ROOM_CAPACITY - 2
+NPC_PLAYER_ID_BASE = 2_000_000_000
 JOIN_CREATED = 4001
 JOIN_BY_CODE = 4002
 JOIN_AFTER_BATTLE = 4006
@@ -46,6 +49,46 @@ class Account:
         return self.profile["user"]
 
 
+def room_entry(player_id, user_id, team, ready):
+    return {1: {1: player_id, 2: user_id}, 2: team, 3: ready, 4: False}
+
+
+def send_member_notification(peers, command, entry, name=None):
+    data = {1: entry}
+    if name is not None:
+        data[2] = name
+    body = msgpack.packb(data)
+    for peer in peers:
+        try:
+            peer.send_notification(401, command, body)
+        except OSError:
+            continue
+
+
+@dataclass(frozen=True)
+class RoomNpc:
+    player_id: int
+    user_id: str
+    name: str
+    team: int
+    chara: dict
+
+    def entry(self):
+        return room_entry(self.player_id, self.user_id, self.team, True)
+
+    def profile(self):
+        return {
+            "user": {
+                "userId": self.user_id, "name": self.name, "comment": "", "level": 1,
+                "playerCharaId": self.chara["charaId"], "subEmblemIds": [],
+                "relationshipStatus": {"friend": 0, "follow": 0, "block": 0},
+                "onlineStatus": {"isOnline": True},
+            },
+            "chara": self.chara,
+            "isLeader": False,
+        }
+
+
 @dataclass
 class Room:
     host: int
@@ -56,7 +99,18 @@ class Room:
     tickets: dict = field(default_factory=dict)
     battle_accounts: dict = field(default_factory=dict)
     battle_teams: dict = field(default_factory=dict)
-    npc_count: int = 0
+    npcs: list[RoomNpc] = field(default_factory=list)
+    next_npc_id: int = 0
+
+    def team_sizes(self, *, rejoining=None):
+        sizes = [0, 0]
+        teams = self.battle_teams | {pid: peer.team for pid, peer in self.members.items()}
+        for player_id, team in teams.items():
+            if player_id != rejoining:
+                sizes[team] += 1
+        for npc in self.npcs:
+            sizes[npc.team] += 1
+        return sizes
 
 
 class Lobby:
@@ -66,6 +120,8 @@ class Lobby:
         self.guest_ids = {}
         self.lock = RLock()
         self.npc_rule = None
+        self.npc_characters = ()
+        self.npc_objective_characters = None
         self.npcs_locked = lambda room: False
 
     def account(self, profile, guest, main_player_id):
@@ -89,6 +145,42 @@ class Lobby:
             room.battle_teams = {pid: peer.team for pid, peer in room.members.items()}
             room.expires = time.monotonic() + 900
 
+    def _characters_to_add(self, room, count):
+        current = len(room.npcs)
+        if count <= current or self.npc_objective_characters is None:
+            return self.npc_characters[current:count]
+
+        occupied = {npc.chara["charaId"] for npc in room.npcs}
+        objective, support = [], []
+        for chara in self.npc_characters:
+            chara_id = chara["charaId"]
+            if chara_id not in occupied:
+                pool = objective if chara_id in self.npc_objective_characters else support
+                pool.append(chara)
+        random.shuffle(objective)
+        random.shuffle(support)
+        return (objective + support)[:count - current]
+
+    def set_npc_count(self, room, count):
+        """Change the roster with the lobby lock held, then notify all real clients."""
+        sizes = room.team_sizes()
+        joined = []
+        for index, chara in enumerate(self._characters_to_add(room, count), start=len(room.npcs)):
+            team = int(sizes[1] < sizes[0])
+            npc_id = room.next_npc_id
+            room.next_npc_id += 1
+            npc = RoomNpc(NPC_PLAYER_ID_BASE + npc_id, f"re-npc-{room.id}-{npc_id}",
+                          f"NPC {index + 1}", team, chara)
+            joined.append(npc)
+            sizes[team] += 1
+        left = room.npcs[count:]
+        room.npcs[count:] = []
+        room.npcs.extend(joined)
+        for npc in reversed(left):
+            send_member_notification(room.members.values(), PLAYER_LEFT, npc.entry(), npc.name)
+        for npc in joined:
+            send_member_notification(room.members.values(), PLAYER_JOINED, npc.entry(), npc.name)
+
     def request(self, path, account, body, tcp_address, udp_address):
         with self.lock:
             for code, room in list(self.rooms.items()):
@@ -106,17 +198,20 @@ class Lobby:
                     return 404, {}
                 host = account.player_id == room.host
                 editable = host and not self.npcs_locked(room)
+                reserved_players = len(room.members.keys() | room.battle_teams.keys())
+                max_count = min(ROOM_NPC_CAPACITY, len(self.npc_characters),
+                                ROOM_CAPACITY - reserved_players)
                 if body:
                     if not host:
                         return 403, {}
                     if body.get("roomId") != room.id or not editable:
                         return 409, {}
                     count = body.get("count")
-                    if type(count) is not int or not 0 <= count <= ROOM_NPC_CAPACITY:
+                    if type(count) is not int or not 0 <= count <= max_count:
                         return 400, {}
-                    room.npc_count = count
-                return 200, {"roomId": room.id, "count": room.npc_count,
-                             "maxCount": ROOM_NPC_CAPACITY, "editable": editable}
+                    self.set_npc_count(room, count)
+                return 200, {"roomId": room.id, "count": len(room.npcs),
+                             "maxCount": max_count, "editable": editable}
             if path == RECONNECT:
                 if not mine or account.player_id not in mine[1].battle_accounts:
                     return 404, {}
@@ -144,6 +239,7 @@ class Lobby:
                 code, room = mine
                 players = [dict(peer.account.profile, isLeader=pid == room.host)
                            for pid, peer in room.members.items()]
+                players.extend(npc.profile() for npc in room.npcs)
                 host = room.members.get(room.host)
                 host_name = host.account.user["name"] if host else account.user["name"]
                 return 200, {"customMatch": {"customMatchId": room.id, "customMatchCode": code,
@@ -155,7 +251,7 @@ class Lobby:
             room = self.rooms.get(code)
             if not room or room.host not in room.members:
                 return 200, {}
-            if mine or room.battle_accounts or len(room.members) >= ROOM_CAPACITY:
+            if mine or room.battle_accounts or len(room.members) + len(room.npcs) >= ROOM_CAPACITY:
                 return 409, {}
             return 200, {"prizmRoom": self._ticket(room, account, tcp_address, udp_address)}
 
@@ -251,19 +347,11 @@ class RoomSession(PrizmSession):
         self.send(t, 9, b"\0" + struct.pack("<H", len(token)) + token + b"\0\0")
 
     def _entry(self):
-        return {1: {1: self.account.player_id, 2: self.account.user["userId"]},
-                2: self.team, 3: self.is_battle_ready, 4: False}
+        return room_entry(self.account.player_id, self.account.user["userId"], self.team, self.is_battle_ready)
 
     def _notify(self, peers, command):
-        data = {1: self._entry()}
-        if command in (PLAYER_JOINED, PLAYER_LEFT):
-            data[2] = self.account.user["name"]
-        body = msgpack.packb(data)
-        for peer in peers:
-            try:
-                peer.send_notification(401, command, body)
-            except OSError:
-                continue
+        name = self.account.user["name"] if command in (PLAYER_JOINED, PLAYER_LEFT) else None
+        send_member_notification(peers, command, self._entry(), name)
 
     def _join(self, cmd, request):
         room, player = self.room, self.account.player_id
@@ -280,13 +368,16 @@ class RoomSession(PrizmSession):
             peers = ()
         elif player in room.members or any(player in r.members for r in self.lobby.rooms.values()):
             return {3: 12}, ()
-        elif len(peers) >= ROOM_CAPACITY:
-            return {3: 14}, ()
         else:
+            sizes = room.team_sizes(rejoining=player if cmd == JOIN_AFTER_BATTLE else None)
             self.team = (room.battle_teams[player] if cmd == JOIN_AFTER_BATTLE
-                         else int(sum(peer.team == 0 for peer in peers) > len(peers) // 2))
+                         else int(sizes[1] < sizes[0]))
+            if sizes[self.team] >= TEAM_CAPACITY:
+                return {3: 14}, ()
             room.members[player] = self
-        return {1: [peer._entry() for peer in room.members.values()],
+        entries = [peer._entry() for peer in room.members.values()]
+        entries.extend(npc.entry() for npc in room.npcs)
+        return {1: entries,
                 2: {1: True, 2: room.rule}, 3: 0, 4: True}, peers
 
     def _leave(self, explicit=False):
