@@ -55,7 +55,7 @@ public final class DgsLoopbackProbe {
     private final String assetHash;
     private final List<ZipFile> assetZips = new ArrayList<>();
     private final ExecutorService workers = Executors.newFixedThreadPool(12);
-    private final String allocationAnnotations;
+    private final Path allocationAnnotations;
     private volatile boolean gameServerReady;
     private volatile Long readyAdvertisedAt;
     private volatile boolean matchProvisioned;
@@ -72,9 +72,7 @@ public final class DgsLoopbackProbe {
         dataVersion = Integer.parseInt(new String(Files.readAllBytes(root.resolve("version.txt")),
                                                   StandardCharsets.US_ASCII).trim());
         assetHash = new String(Files.readAllBytes(root.resolve("asset-hash.txt")), StandardCharsets.US_ASCII).trim();
-        Path allocation = root.resolve("alloc-annotations.json");
-        allocationAnnotations = Files.isRegularFile(allocation)
-                ? new String(Files.readAllBytes(allocation), StandardCharsets.US_ASCII) : null;
+        allocationAnnotations = this.root.resolve("alloc-annotations.json");
         for (String apk : Files.readAllLines(root.resolve("asset-zips.txt"), StandardCharsets.US_ASCII)) {
             assetZips.add(new ZipFile(apk));
         }
@@ -442,7 +440,8 @@ public final class DgsLoopbackProbe {
             return "Starting";
         }
         Long advertisedAt = readyAdvertisedAt;
-        return allocationAnnotations != null && !Files.exists(root.resolve("allocation-hold")) && advertisedAt != null
+        return Files.isRegularFile(allocationAnnotations) && !Files.exists(root.resolve("allocation-hold"))
+                && advertisedAt != null
                 && System.nanoTime() - advertisedAt >= ALLOCATION_DELAY
                 ? "Allocated" : "Ready";
     }
@@ -454,15 +453,15 @@ public final class DgsLoopbackProbe {
     }
 
     private String gameServer(String state) {
-        String annotations = allocationAnnotations;
-        if (state.equals("Allocated")) {
-            try {
-                annotations = new String(Files.readAllBytes(root.resolve("alloc-annotations.json")), StandardCharsets.US_ASCII);
-            } catch (IOException error) {
-                throw new IllegalStateException("Allocation data unavailable", error);
-            }
+        if (!state.equals("Allocated")) {
+            return gameServer(state, "{}");
         }
-        return gameServer(state, state.equals("Allocated") ? annotations : "{}");
+        try {
+            String annotations = new String(Files.readAllBytes(allocationAnnotations), StandardCharsets.US_ASCII);
+            return gameServer(state, annotations);
+        } catch (IOException error) {
+            throw new IllegalStateException("Allocation data unavailable", error);
+        }
     }
 
     private void watchAgones(OutputStream output) throws IOException {

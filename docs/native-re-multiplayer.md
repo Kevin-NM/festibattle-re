@@ -25,7 +25,7 @@
 | --- | --- |
 | Main 客戶端 | `emulator-5556`、日文按鈕測試版 `re.fest.tst05` |
 | Guest 客戶端 | `emulator-5554`、日文按鈕測試版 `re.fest.tst05` |
-| 原生 DGS | Guest 的 `re.fest.dgs11`，虛擬顯示器 |
+| 原生 DGS | Guest 的 `re.fest.dgs12`，虛擬顯示器 |
 | 測試 HTTPS | `192.168.1.114:4446`、`:4447` |
 | 測試 Prizm | `:17889`、`:17890` |
 | 對戰通道 | Windows UDP `17910` → ADB TCP `17912` → Android UDP `7979` |
@@ -39,9 +39,9 @@ NPC 的房間身分由伺服器產生，無需註冊或登入。開戰配置沿�
 
 NPC 按鈕固定在「チーム編集」左側，同一列的兩顆按鈕由 Unity 一起繪製、捲動及裁切。從按鈕上開始向上或向下拖動也能捲動名單。
 
-房主可在「チーム編集」移動真人或 NPC 到另一隊或「観戦」，也可交換不同隊的成員。兩端會同步更新，NPC 移動時保留原有的名稱及角色。雙人參戰時兩隊皆須有人，隊伍人數最多相差一個。兩位真人都在「観戦」時，按「一括追加」補滿兩隊各六位 NPC，客端按「準備完了にする」後由房主開戰。觀戰席上的 NPC 只留在房間名單。
+房主可在「チーム編集」移動真人或 NPC 到另一隊或「観戦」，也可交換不同隊的成員。兩端會同步更新，NPC 移動時保留原有的名稱及角色。兩位真人可各自參戰或觀戰。參戰名單包含兩隊的真人和 NPC，每隊至少一位，兩隊人數最多相差一位。開戰前由客端按「準備完了にする」，再由房主開始。觀戰席上的 NPC 只留在房間名單。
 
-全 NPC 對局仍以 Open Match 票券配置原生 DGS。票券中的參賽玩家清單為空，DGS 透過原生 NPC 入場流程建立 12 位參賽者。兩台客戶端使用觀戰專用的連線、名單與結算 API，讀取同一場 DGS 結算。觀戰帳號保留原房的重連資格。
+Open Match 票券只列出真人參戰者，全 NPC 對局會使用空白參賽者清單。DGS 依房間名單加入兩隊的 NPC。真人參戰者和觀戰者各自使用對應的連線、名單與結算 API，並取得同一場 DGS 的結果。兩種角色都保留原房的重連資格。
 
 兩台客戶端需安裝以 `--npc-room-button` 建置的新版 ARM64 拆分。觀戰時由原生觀戰流程處理轉場，結算會以中立隊伍處理沒有參戰隊伍的觀戰者。兩端從結算選「ホーム」並確認，即可回到同一個私人房。
 
@@ -61,7 +61,7 @@ python -u work/guest-re/launch-live-re-test.py
 
 第一個命令只檢查，第二個還原受版本控制的實測腳本並套用本機結算修正。`prepare-live-round.py` 會使用已建置的 `work/guest-re/live-re-run/bridge.jar` 檢查或恢復虛擬顯示器與 ADB 轉送，再啟動 DGS 等待對局分配。若 Java fixture 改動，先以 Android 35 jar 編譯 `DgsLoopbackProbe.java`、`DgsDtlsProbe.java`，再以既有 D8 產生 `work/guest-re/live-re-run/dgs/probe.jar`。 `restart-live-re-dgs.py` 會推送建置好的 jar。
 
-用 `tools/native_re/build_dgs_room_size.py --npc-spectators` 搭配 `work/guest-re/server-scene-smoke-live/` 的五個數字迴路版 DGS 拆分檔建置隔離版 `re.fest.dgs11`。安裝後在該套件沙箱產生伺服器私鑰，用同一張本機 CA 簽發公開葉憑證，再於 `session.json` 設定 `"server_package": "re.fest.dgs11"`。每局開始前，大廳將本場配置寫入 DGS 的 app 私有目錄。單數參賽者的對局保留一個空席，客戶端由當局的隔離分配資料讀取同一人數。全 NPC 對局使用專屬值，讓原生暖機在零真人參賽時仍呼叫 NPC 入場。安裝在兩台 MuMu 的客戶端仍使用 `re.fest.tst05`。
+用 `tools/native_re/build_dgs_room_size.py --npc-spectators` 搭配 `work/guest-re/server-scene-smoke-live/` 的五個數字迴路版 DGS 拆分檔建置隔離版 `re.fest.dgs12`。安裝後在該套件沙箱產生伺服器私鑰，用同一張本機 CA 簽發公開葉憑證，再於 `session.json` 設定 `"server_package": "re.fest.dgs12"`。大廳分別寫入本場參戰人數與全 NPC 標記，讓全 NPC 對局可以用單數參戰名單開場。單數參戰保留一個空席，客戶端依當局分配讀取同一人數。兩台 MuMu 的客戶端使用 `re.fest.tst05`。
 
 兩端測試設定分別連到 4446、4447，進入私人房，一端建立、另一端輸入房碼，客端準備後房主開始。完賽後在結果頁選「ホーム」並確認返回房間，兩端都確認後會準備下一場的 DGS。客端若遇到旁裝版的商店連線提示，關閉後便可進入原房。建置新 APK 時可在 `tools/guest_re/build.py` 加上 `--npc-room-button` 啟用房間畫面接點。按鈕的房間狀態與權限由隔離大廳提供。
 

@@ -17,7 +17,7 @@ from elftools.elf.elffile import ELFFile
 
 BASE_PACKAGE = "re.fest.dgss8"
 ROOM_SIZE_PACKAGE = "re.fest.dgs10"
-SPECTATOR_PACKAGE = "re.fest.dgs11"
+SPECTATOR_PACKAGE = "re.fest.dgs12"
 NATIVE = "lib/arm64-v8a/libil2cpp.so"
 NATIVE_SHA256 = "39313c5e31917f097f6da850979ac2579661aa84ba0d3db611819ef6c34c9d60"
 PLAYER_COUNT_SITE = 0xE113620
@@ -236,18 +236,17 @@ spectator_flag:
     bl local_open
     tbnz w0, #31, reject_spectator_flag
     mov w19, w0
-    strb wzr, [sp, #16]
     add x1, sp, #16
-    mov w2, #1
+    mov w2, #2
     bl local_read
-    cmp x0, #1
+    cmp x0, #2
     cset w8, eq
-    strb w8, [sp, #17]
+    strb w8, [sp, #18]
     mov w0, w19
     bl local_close
-    ldrb w8, [sp, #17]
+    ldrb w8, [sp, #18]
     cbz w8, reject_spectator_flag
-    ldrb w8, [sp, #16]
+    ldrb w8, [sp, #17]
     cmp w8, #83
     cset w0, eq
     b return_flag

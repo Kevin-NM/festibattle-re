@@ -40,11 +40,13 @@ def prepare(room_code, rule_id, match_id, fixed, roster, *, spectator_count=0, p
     content = HERE / "live-re-run/dgs/content"
     humans = [player for player in roster["players"] if player["playerType"] == 1]
     dummies = [player for player in roster["players"] if player["playerType"] == 2]
-    if (len(humans), spectator_count) not in ((2, 0), (0, 2)) or not roster["players"]:
+    if not 0 <= spectator_count <= 2 or len(humans) + spectator_count != 2 or not roster["players"]:
         raise ValueError("Unexpected participant and spectator counts")
     package = session.get("server_package")
-    if spectator_count and package != "re.fest.dgs11":
-        raise ValueError("NPC-only rounds require the isolated spectator DGS")
+    if spectator_count and package not in ("re.fest.dgs11", "re.fest.dgs12"):
+        raise ValueError("Rounds with spectators require the isolated spectator DGS")
+    if package == "re.fest.dgs11" and not humans and len(dummies) % 2:
+        raise ValueError("Odd NPC-only rosters require re.fest.dgs12")
     rule = fixed["matchData"]["rule"]
     now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     ticket_id, backfill_id = str(uuid4()), str(uuid4())
@@ -110,10 +112,13 @@ def prepare(room_code, rule_id, match_id, fixed, roster, *, spectator_count=0, p
     spec.loader.exec_module(fixture)
     fixture.DEVICE = "emulator-5554"
     remote = session["remote"]
-    if package in ("re.fest.dgs10", "re.fest.dgs11"):
+    if package in ("re.fest.dgs10", "re.fest.dgs11", "re.fest.dgs12"):
         # Write the requested participant count before Agones releases the round.
-        # ASCII B through L encode counts 2 through 12 in a single byte.
-        count_code = "S" if spectator_count else chr(ord("A") - 1 + len(roster["players"]))
+        # ASCII B through L encode roster size. The next byte flags NPC-only
+        # rounds on dgs12. The older dgs11 used S in place of the size.
+        count_code = chr(ord("A") - 1 + len(roster["players"]))
+        if not humans:
+            count_code = count_code + "S" if package == "re.fest.dgs12" else "S"
         fixture.shell(f"run-as {package} sh -c "
                       f"'umask 077; printf %s {count_code} > files/room-size.new && "
                       "mv files/room-size.new files/room-size'")

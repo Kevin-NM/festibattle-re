@@ -116,9 +116,9 @@ def on_rpc(self, t, op, cmd, request_id, body):
             if role != "leader":
                 return reply(6)
             sizes = room.team_sizes()
-            if (len(peers) != 2 or len({peer.account.user["userId"] for peer in peers}) != 2
-                    or not (len(players) == 2 and all(sizes) and max(sizes) - min(sizes) <= 1
-                            or len(spectators) == 2 and sizes == [6, 6])):
+            if (len(players) + len(spectators) != 2
+                    or len({peer.account.user["userId"] for peer in peers}) != 2
+                    or not all(sizes) or abs(sizes[0] - sizes[1]) > 1):
                 return reply(8)
             if any(peer is not self and not peer.is_battle_ready for peer in peers):
                 return reply(9)
