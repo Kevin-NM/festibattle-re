@@ -53,6 +53,13 @@ ROOM_MASK_CLIP = 0xFEE9BFC  # UnityEngine.UI.RectMask2D.PerformClipping
 ROOM_MASK_CLIP_ENTRY = 0xD10303FF
 ROOM_POINTER_EVENTS = {0x8099C38: 1, 0x8099CA0: 0}  # SingleTouchButton down, click
 ROOM_POINTER_ENTRY = 0xF81F0FFE
+GAME_SET_SELF_TEAM_CALL = 0x8B13EF8  # GameSetEventSystem.OnUpdate
+GET_SELF_TEAM = 0x9591848  # EntityQuery.GetSingleton<SelfTeam>
+QUERY_ENTITY_COUNT = 0xF6786A8  # EntityQuery.CalculateEntityCount
+TEAM_NONE_BYTE = 0xFF
+SPECTATOR_ROOM_LOADING_BRANCH = 0x874D72C  # HomeScene.OnMatchingSequenceStartedCustomMatch
+SPECTATOR_ROOM_LOADING_CHECK = 0x36000D00  # tbz w0, #0, #0x874d8cc
+CONTINUE_MATCH_WITHOUT_ROOM_LOADING = 0x874D8CC
 # Unity 2022.3 methods in the original library verified by NATIVE_PATCHES.
 ROOM_LAYOUT_METHODS = {
     "unity_string_impl": 0x7E67004,
@@ -174,6 +181,8 @@ def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
     room_clip_offset = None
     room_pointer_offsets = {}
     room_code_address = None
+    game_set_self_team_offset = None
+    custom_match_loading_offset = None
     if prizm_pin is not None and len(prizm_pin) != 32:
         raise ValueError("Prizm requires a SHA-256 certificate fingerprint")
     with original.open("rb") as stream:
@@ -216,6 +225,14 @@ def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
                 if stream.read(4) != struct.pack("<I", ROOM_POINTER_ENTRY):
                     raise ValueError("unsupported room button pointer entry")
                 room_pointer_offsets[address] = offset
+            game_set_self_team_offset, = elf.address_offsets(GAME_SET_SELF_TEAM_CALL, 4)
+            stream.seek(game_set_self_team_offset)
+            if stream.read(4) != branch_instruction(GAME_SET_SELF_TEAM_CALL, GET_SELF_TEAM, link=True):
+                raise ValueError("unsupported game-set team query")
+            custom_match_loading_offset, = elf.address_offsets(SPECTATOR_ROOM_LOADING_BRANCH, 4)
+            stream.seek(custom_match_loading_offset)
+            if stream.read(4) != struct.pack("<I", SPECTATOR_ROOM_LOADING_CHECK):
+                raise ValueError("unsupported custom-match spectator loading branch")
 
     asm = scratch / "original.S"
     lines = [".text"]
@@ -329,6 +346,8 @@ def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
         ])
         addresses.append(f"--defsym=npc_room_count_continue={ROOM_PLAYER_COUNT + 4:#x}")
         addresses.append(f"--defsym=npc_room_clip_continue={ROOM_MASK_CLIP + 4:#x}")
+        addresses.extend((f"--defsym=get_self_team={GET_SELF_TEAM:#x}",
+                          f"--defsym=query_entity_count={QUERY_ENTITY_COUNT:#x}"))
         addresses.extend(f"--defsym={name}={address:#x}" for name, address in ROOM_LAYOUT_METHODS.items())
         for name, symbol in (("room_pipe_number", "atoi"), ("room_pipe_write", "write")):
             addresses.append(f"--defsym={name}={functions[symbol][0]:#x}")
@@ -367,6 +386,21 @@ def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
             "adrp x16, unity_string_impl",
             "add x16, x16, :lo12:unity_string_impl",
             "br x16",
+            # A spectator has no SelfTeam entity. Keep the native query for players.
+            ".global game_set_self_team",
+            "game_set_self_team:",
+            "stp x0, x1, [sp, #-32]!",
+            "str x30, [sp, #16]",
+            "mov x1, xzr",
+            "bl query_entity_count",
+            "mov w8, w0",
+            "ldr x30, [sp, #16]",
+            "ldp x0, x1, [sp], #32",
+            "cbz w8, spectator_team_none",
+            "b get_self_team",
+            "spectator_team_none:",
+            f"mov w0, #{TEAM_NONE_BYTE}",
+            "ret",
         ])
     asm.write_text("\n".join(lines) + "\n", encoding="ascii")
     layout = scratch / "layout.ld"
@@ -423,6 +457,13 @@ def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
         for address, offset in room_pointer_offsets.items():
             stream.seek(offset)
             stream.write(branch_instruction(address, entries[f"npc_pointer_{address:x}"]))
+        if game_set_self_team_offset is not None:
+            stream.seek(game_set_self_team_offset)
+            stream.write(branch_instruction(GAME_SET_SELF_TEAM_CALL, entries["game_set_self_team"], link=True))
+        if custom_match_loading_offset is not None:
+            # The native spectator sequence owns the transition after room handoff.
+            stream.seek(custom_match_loading_offset)
+            stream.write(branch_instruction(SPECTATOR_ROOM_LOADING_BRANCH, CONTINUE_MATCH_WITHOUT_ROOM_LOADING))
     if room_code is not None:
         append_executable_tail(original, room_code)
 

@@ -1,4 +1,4 @@
-"""Assign the real two-player room to the waiting native DGS fixture."""
+"""Assign the private room to the waiting native DGS fixture."""
 
 from base64 import b64encode
 from contextlib import closing
@@ -34,22 +34,30 @@ def room(port):
         return msgpack.unpackb(response.read(), raw=False)["customMatch"]
 
 
-def prepare(room_code, rule_id, match_id, fixed, roster, *, prepare_only=False):
+def prepare(room_code, rule_id, match_id, fixed, roster, *, spectator_count=0, prepare_only=False):
     session_file = HERE / "live-re-run/session.json"
     session = json.loads(session_file.read_text())
     content = HERE / "live-re-run/dgs/content"
     humans = [player for player in roster["players"] if player["playerType"] == 1]
     dummies = [player for player in roster["players"] if player["playerType"] == 2]
-    if len(humans) != 2:
-        raise ValueError("The native fixture expects two real players")
+    if (len(humans), spectator_count) not in ((2, 0), (0, 2)) or not roster["players"]:
+        raise ValueError("Unexpected participant and spectator counts")
+    package = session.get("server_package")
+    if spectator_count and package != "re.fest.dgs11":
+        raise ValueError("NPC-only rounds require the isolated spectator DGS")
     rule = fixed["matchData"]["rule"]
     now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     ticket_id, backfill_id = str(uuid4()), str(uuid4())
     annotations = json.loads((content / "alloc-annotations.json").read_text())
     # The native DGS starts admitting bots after this many human players arrive.
+    # Native custom-match initialization requires a ticket even when its player list is empty.
     annotations.update(roomId=match_id, roomCode=room_code, ruleId=str(rule_id),
-                       ticketIds=json.dumps([ticket_id]), botMatchPlayerCount=str(len(humans) if dummies else 0))
+                       ticketIds=json.dumps([ticket_id]),
+                       botMatchPlayerCount=str(len(humans) if dummies else 0),
+                       spectatorCount=str(spectator_count))
     (content / "alloc-annotations.json").write_text(json.dumps(annotations), encoding="ascii")
+    (content / "fixture-roster.json").write_text(json.dumps({"humans": len(humans), "npcs": len(dummies)}),
+                                                encoding="ascii")
     for name, key, value in (
         ("alloc-room", "roomCode", room_code),
         ("alloc-rule", "matchRuleId", rule_id),
@@ -102,17 +110,18 @@ def prepare(room_code, rule_id, match_id, fixed, roster, *, prepare_only=False):
     spec.loader.exec_module(fixture)
     fixture.DEVICE = "emulator-5554"
     remote = session["remote"]
-    if session.get("server_package") == "re.fest.dgs10":
+    if package in ("re.fest.dgs10", "re.fest.dgs11"):
         # Write the requested participant count before Agones releases the round.
         # ASCII B through L encode counts 2 through 12 in a single byte.
-        count_code = chr(ord("A") - 1 + len(roster["players"]))
-        fixture.shell("run-as re.fest.dgs10 sh -c "
+        count_code = "S" if spectator_count else chr(ord("A") - 1 + len(roster["players"]))
+        fixture.shell(f"run-as {package} sh -c "
                       f"'umask 077; printf %s {count_code} > files/room-size.new && "
                       "mv files/room-size.new files/room-size'")
-    files = ("alloc-annotations.json", "alloc-match.msgpack", "alloc-room.msgpack", "alloc-rule.msgpack",
+    files = ("alloc-annotations.json", "fixture-roster.json", "alloc-match.msgpack", "alloc-room.msgpack", "alloc-rule.msgpack",
              "match-provision.msgpack", f"open-match/{ticket_id}.json", "open-match/backfill.txt",
-             "open-match/ack.json", "open-match/create.json", "alloc-player-0.msgpack", "alloc-player-1.msgpack",
-             "joined-0.msgpack", "joined-1.msgpack", "dummy-players.msgpack", "finish-matching.msgpack")
+             "open-match/ack.json", "open-match/create.json", "dummy-players.msgpack", "finish-matching.msgpack")
+    files += tuple(f"{prefix}-{index}.msgpack" for index in range(len(humans))
+                   for prefix in ("alloc-player", "joined"))
     for filename in files:
         fixture.adb("push", str(content / filename), f"{remote}/content/{filename}")
     if prepare_only:
@@ -124,7 +133,7 @@ def prepare(room_code, rule_id, match_id, fixed, roster, *, prepare_only=False):
         if fixture.shell(f"test -f {remote}/content/match-ready.txt && echo ready || true") == "ready":
             session.update(match_id=match_id, room_code=room_code, ready=True)
             session_file.write_text(json.dumps(session), encoding="ascii")
-            print(f"Native DGS ready: humans={len(humans)} NPCs={len(dummies)}", flush=True)
+            print(f"Native DGS ready: humans={len(humans)} NPCs={len(dummies)} spectators={spectator_count}", flush=True)
             return
         sleep(1)
     raise ValueError("Native match readiness timed out")

@@ -19,7 +19,7 @@ def match_info_for_state(roster, state, match_id, room_code):
     if (not isinstance(joined, list) or any(type(index) is not int for index in joined)
             or len(set(joined)) != len(joined) or any(index not in range(len(humans)) for index in joined)):
         raise ValueError("Invalid native joined-player indices")
-    if state.get("finished"):
+    if state["finished"]:
         if (len(joined) != len(humans) or (dummies and not dummies_joined)
                 or any(player.get("team") is None for player in players)):
             raise ValueError("Cannot finalize a roster before all participants join")
@@ -39,8 +39,36 @@ def validate_native_result(native, roster, match_id):
     if not isinstance(result, dict):
         raise ValueError("Native result is incomplete")
     players = result.get("playerResults", [])
-    expected = {(player["playerId"], player["userId"]) for player in roster["players"]}
+    expected = {(player["playerId"], player["userId"], player.get("team")) for player in roster["players"]}
     if (not isinstance(players, list) or any(not isinstance(player, dict) for player in players)
             or len(players) != len(expected)
-            or {(player.get("playerId"), player.get("userId")) for player in players} != expected):
+            or {(player.get("playerId"), player.get("userId"), player.get("team")) for player in players} != expected):
         raise ValueError("Native result players do not match this room")
+
+
+def spectator_result(native):
+    """Serialize the shared native outcome in the spectator response shape."""
+    result = native["result"]
+    match = result.get("matchResult")
+    overall = result.get("overallResult")
+    if not isinstance(match, dict) or not isinstance(overall, dict):
+        raise ValueError("Native spectator result is incomplete")
+    players = sorted(result["playerResults"], key=lambda player: (player["totalScoreRanking"], player["playerId"]))
+    battle = {
+        "matchResult": match,
+        "overallResult": overall,
+        "playerRanking": [{"playerId": player["playerId"], "team": player["team"],
+                           "rank": player["totalScoreRanking"], "score": player["totalScore"]}
+                          for player in players],
+        "playerResultSummaries": [player["resultSummary"] for player in players],
+    }
+    mvp = result.get("matchMvpPlayerId")
+    if any(player["playerId"] == mvp for player in players):
+        battle["mvpPlayerInfo"] = {"playerId": mvp, "mvpType": 1}
+    return {
+        "battleResult": battle,
+        "battleMembers": [{"userId": player["userId"], "status": {"friend": 0, "follow": 0, "block": 0},
+                           "topicLiveSubscriptionStatus": {"isSubscribing": False}} for player in players],
+        "winTeamMemberSummaries": [{"userId": player["userId"], "mainEmblemId": None, "subEmblemIds": []}
+                                   for player in players if player["team"] == match.get("winTeam")],
+    }

@@ -13,7 +13,7 @@ fixture.DEVICE = "emulator-5554"
 session = json.loads((HERE / "live-re-run/session.json").read_text())
 remote = session["remote"]
 package = session.get("server_package", "re.fest.dgss8")
-if package not in {"re.fest.dgss8", "re.fest.dgs10"}:
+if package not in {"re.fest.dgss8", "re.fest.dgs10", "re.fest.dgs11"}:
     raise SystemExit("Unexpected native playtest package")
 display_log = fixture.shell("cat /data/local/tmp/festidgs-live-bridge.log")
 display = re.search(r"DISPLAY=(\d+)", display_log)
@@ -22,7 +22,7 @@ if not display or f'"FestiDgsPlaytest", displayId {display[1]}"' not in fixture.
 display = display[1]
 assert re.fullmatch(r"/data/local/tmp/festidgs\.[A-Za-z0-9]{6}", remote)
 fixture.shell(f"am force-stop {package}")
-if package == "re.fest.dgs10":
+if package in {"re.fest.dgs10", "re.fest.dgs11"}:
     fixture.shell(f"run-as {package} rm -f files/room-size")
 for line in fixture.shell("ps -A -o PID,ARGS").splitlines():
     if "app_process /system/bin DgsLoopbackProbe " + remote + "/content" in line:

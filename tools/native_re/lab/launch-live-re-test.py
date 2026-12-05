@@ -58,7 +58,7 @@ def main():
         for chara_id in chara_ids
     )
     lobby.NPCS_LOCKED = lambda room: room.id in probe.sequences
-    from native_match_protocol import match_info_for_state, validate_native_result
+    from native_match_protocol import match_info_for_state, spectator_result, validate_native_result
     probe.battle_host = lobby.HOST
     probe.PROBE_WINDOW = 900
     session_file = HERE / "live-re-run/session.json"
@@ -110,8 +110,8 @@ def main():
                     f"cat {session['remote']}/content/match-state.json"],
                     capture_output=True, text=True, timeout=5)
         state = json.loads(result.stdout) if result.returncode == 0 else {}
-        roster = entry[2]
-        payload = match_info_for_state(roster, state, entry[1]["gameServer"]["battleMatchId"], session.get("room_code"))
+        payload = match_info_for_state(entry.roster, state, entry.allocation["gameServer"]["battleMatchId"],
+                                       session.get("room_code"))
         phase = "final" if state.get("finished") else "matching"
         print(f"[live roster] phase={phase} count={len(payload['players'])}", flush=True)
         return payload
@@ -120,7 +120,7 @@ def main():
 
     def current_match_result(entry, request, user_id):
         nonlocal cached_result, completed_match
-        match_id = entry[1]["gameServer"]["battleMatchId"]
+        match_id = entry.allocation["gameServer"]["battleMatchId"]
         with result_lock:
             if cached_result is None or cached_result[0] != match_id:
                 session = json.loads(session_file.read_text())
@@ -130,13 +130,17 @@ def main():
                     native = lobby.app.msgpack.unpackb(result.stdout, raw=False, strict_map_key=False)
                 except (ValueError, lobby.app.msgpack.UnpackException) as error:
                     raise ValueError("Native result has not been received") from error
-                validate_native_result(native, entry[2], match_id)
-                cached_result = (match_id, result.stdout)
-            lobby.app.bootstrap.remember_dgs_finish(cached_result[1])
-            wire = lobby.app.bootstrap.client_battle_finish_body(match_id, user_id=user_id)
+                validate_native_result(native, entry.roster, match_id)
+                cached_result = (match_id, result.stdout, native)
+            if entry.spectator:
+                data = spectator_result(cached_result[2])
+            else:
+                lobby.app.bootstrap.remember_dgs_finish(cached_result[1])
+                wire = lobby.app.bootstrap.client_battle_finish_body(match_id, user_id=user_id)
+                data = lobby.app.msgpack.unpackb(wire, raw=False, strict_map_key=False)
             completed_match = match_id
-        print("[live result] served the actual native settlement", flush=True)
-        return lobby.app.msgpack.unpackb(wire, raw=False, strict_map_key=False)
+        print(f"[live result] native settlement match={match_id} spectator={entry.spectator}", flush=True)
+        return data
 
     probe.match_finish_payload = current_match_result
     # Allow only this lab's authenticated result route through the existing save contexts.
@@ -175,7 +179,7 @@ def main():
                       "host": lobby.HOST, "port": probe.DGS_PORT}, "matchFixedData": fixed}
         for player in roster["players"]:
             if player["playerType"] == 1:
-                probe.assignments[player["userId"]] = (monotonic() + 900, allocation, roster)
+                probe.assignments[player["userId"]] = probe.Assignment(monotonic() + 900, allocation, roster)
     needs_restart = bool(probe.assignments)
     restart_future = None
     restart_lock = Lock()
@@ -198,7 +202,7 @@ def main():
                 restart_future = restart_pool.submit(restart_native)
             return restart_future
 
-    def prepare_allocation(room, room_code, allocation, roster):
+    def prepare_allocation(room, room_code, allocation, roster, spectators):
         nonlocal needs_restart, restart_future
         try:
             if needs_restart:
@@ -219,7 +223,7 @@ def main():
                 # are occupied in this match, including its one empty seat.
                 allocation["gameServer"]["name"] = f"festi-re-{chr(64 + player_count)}"
             allocator.prepare(room_code, room.rule, allocation["gameServer"]["battleMatchId"],
-                              allocation["matchFixedData"], roster)
+                              allocation["matchFixedData"], roster, spectator_count=len(spectators))
         except subprocess.SubprocessError as error:
             raise ValueError("Native allocation commands failed") from error
 
@@ -245,10 +249,16 @@ def main():
                         self.lobby.set_npc_count(room, 0)
                     room.rule = value
                     error = 0
-            elif type(value) is int and value == 1 and self.account.player_id in room.battle_accounts:
-                # Leaving the results returns the player to the same private room.
+            elif type(value) is int and self.account.player_id in room.battle_accounts:
                 entry = probe.assignments.get(self.account.user["userId"])
-                if entry and entry[1]["gameServer"]["battleMatchId"] == completed_match:
+                settled = entry is not None and entry.allocation["gameServer"]["battleMatchId"] == completed_match
+                if value == 0 and settled and entry.spectator:
+                    # The spectator results screen sends a positive vote when it opens.
+                    error = 0
+                elif value == 1:
+                    # The negative vote confirms that this player has left the results.
+                    error = 0
+                if value == 1 and settled:
                     probe.sequences.pop(room.id, None)
                     if return_match != completed_match:
                         return_match = completed_match
@@ -257,7 +267,6 @@ def main():
                         returned_players.add(self.account.player_id)
                         if room.battle_accounts.keys() <= returned_players:
                             schedule_restart()
-                error = 0
             self.send_rpc(t, op, 401, cmd, request_id, RPC_STATUS_OK, lobby.app.msgpack.packb({1: error}))
             if cmd == 4035 and error == 0:
                 for peer in tuple(room.members.values()):

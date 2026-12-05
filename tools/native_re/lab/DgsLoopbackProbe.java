@@ -59,6 +59,8 @@ public final class DgsLoopbackProbe {
     private volatile boolean gameServerReady;
     private volatile Long readyAdvertisedAt;
     private volatile boolean matchProvisioned;
+    private int expectedPlayers = 2;
+    private boolean expectDummies;
     private final Set<Integer> joinedPlayers = ConcurrentHashMap.newKeySet();
     private volatile boolean dummiesJoined;
     private volatile boolean matchingFinished;
@@ -92,6 +94,10 @@ public final class DgsLoopbackProbe {
         Files.write(pending, state.toString().getBytes(StandardCharsets.UTF_8));
         Files.move(pending, root.resolve("match-state.json"), StandardCopyOption.ATOMIC_MOVE,
                    StandardCopyOption.REPLACE_EXISTING);
+    }
+
+    private boolean rosterAdmitted() {
+        return matchProvisioned && joinedPlayers.size() == expectedPlayers && (!expectDummies || dummiesJoined);
     }
 
     private static String line(InputStream input) throws IOException {
@@ -259,6 +265,13 @@ public final class DgsLoopbackProbe {
                                 && hasAllocationField(requestBody, "room")
                                 && hasAllocationField(requestBody, "rule")) {
                             body = root.resolve("match-provision.msgpack");
+                            Path fixtureRoster = root.resolve("fixture-roster.json");
+                            if (Files.isRegularFile(fixtureRoster)) {
+                                JSONObject counts = new JSONObject(new String(Files.readAllBytes(fixtureRoster),
+                                                                               StandardCharsets.UTF_8));
+                                expectedPlayers = counts.getInt("humans");
+                                expectDummies = counts.getInt("npcs") > 0;
+                            }
                             matchProvisioned = true;
                         }
                         break;
@@ -266,13 +279,14 @@ public final class DgsLoopbackProbe {
                         label = path;
                         if (matchProvisioned && hasAllocationField(requestBody, "match")) {
                             body = root.resolve("empty.msgpack");
+                            publishMatchState();
                             Files.write(root.resolve("match-ready.txt"), new byte[]{1});
                         }
                         break;
                     case "/internal/dgs/match-player-joined":
                         label = path;
                         if (matchProvisioned && hasAllocationField(requestBody, "match")) {
-                            for (int player = 0; player < 2; player++) {
+                            for (int player = 0; player < expectedPlayers; player++) {
                                 if (hasAllocationField(requestBody, "player-" + player)) {
                                     body = root.resolve("joined-" + player + ".msgpack");
                                     joinedPlayers.add(player);
@@ -284,7 +298,7 @@ public final class DgsLoopbackProbe {
                         break;
                     case "/internal/dgs/finish-matching":
                         label = path;
-                        if (joinedPlayers.size() == 2 && hasAllocationField(requestBody, "match")) {
+                        if (rosterAdmitted() && hasAllocationField(requestBody, "match")) {
                             body = root.resolve("finish-matching.msgpack");
                             matchingFinished = true;
                             publishMatchState();
@@ -313,13 +327,13 @@ public final class DgsLoopbackProbe {
                     case "/internal/dgs/update-battle-status":
                     case "/internal/dgs/match-player-disconnected":
                         label = path;
-                        if (joinedPlayers.size() == 2 && hasAllocationField(requestBody, "match")) {
+                        if (rosterAdmitted() && hasAllocationField(requestBody, "match")) {
                             body = root.resolve("empty.msgpack");
                         }
                         break;
                     case "/internal/dgs/battle-finish":
                         label = path;
-                        if (matchingFinished && joinedPlayers.size() == 2 && hasAllocationField(requestBody, "match")) {
+                        if (matchingFinished && hasAllocationField(requestBody, "match")) {
                             Path pending = root.resolve("match-result.pending");
                             Files.write(pending, requestBody);
                             Files.move(pending, root.resolve("match-result.msgpack"), StandardCopyOption.ATOMIC_MOVE,

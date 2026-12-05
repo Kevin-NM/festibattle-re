@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from native_match_protocol import match_info_for_state, validate_native_result
+from native_match_protocol import match_info_for_state, spectator_result, validate_native_result
 
 
 class NativeMatchProtocolTests(unittest.TestCase):
@@ -48,12 +48,37 @@ class NativeMatchProtocolTests(unittest.TestCase):
     def test_settlement_must_match_both_player_ids_and_user_ids(self):
         native = {"battleMatchId": "match", "result": {"playerResults": copy.deepcopy(self.roster["players"])}}
         validate_native_result(native, self.roster, "match")
+        native["result"]["playerResults"][0]["team"] = 1
+        with self.assertRaises(ValueError):
+            validate_native_result(native, self.roster, "match")
+        native["result"]["playerResults"][0]["team"] = 0
         native["result"]["playerResults"][0]["userId"] = "another-user"
         with self.assertRaises(ValueError):
             validate_native_result(native, self.roster, "match")
         native["battleMatchId"] = "old"
         with self.assertRaises(ValueError):
             validate_native_result(native, self.roster, "match")
+
+    def test_spectator_result_only_contains_the_native_npc_participants(self):
+        npcs = [{"playerId": index, "userId": f"npc{index}", "team": (index - 1) // 6, "playerType": 2}
+                for index in range(1, 13)]
+        self.roster["players"] = npcs
+        state = dict(self.state, joined=[], dummies_joined=True, finished=True)
+        self.assertEqual(self.payload(state), self.roster)
+        with self.assertRaises(ValueError):
+            self.payload(dict(state, dummies_joined=False))
+
+        players = [dict(npc, totalScore=100 - rank, totalScoreRanking=rank, resultSummary={"playerId": rank})
+                   for rank, npc in enumerate(npcs, start=1)]
+        native = {"battleMatchId": "match", "result": {"matchResult": {"winTeam": 0}, "overallResult": {},
+                  "playerResults": list(reversed(players)), "matchMvpPlayerId": 1}}
+        validate_native_result(native, self.roster, "match")
+        payload = spectator_result(native)
+        self.assertNotIn("playerResult", payload["battleResult"])
+        self.assertEqual([member["userId"] for member in payload["battleMembers"]], [npc["userId"] for npc in npcs])
+        self.assertEqual([member["userId"] for member in payload["winTeamMemberSummaries"]],
+                         [npc["userId"] for npc in npcs[:6]])
+        self.assertEqual(payload["battleResult"]["mvpPlayerInfo"]["playerId"], 1)
 
 
 if __name__ == "__main__":

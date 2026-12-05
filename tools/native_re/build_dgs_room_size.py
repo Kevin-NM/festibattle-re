@@ -1,4 +1,4 @@
-"""Build a disposable DGS split set that supports an empty seat in odd rosters."""
+"""Build a disposable DGS with custom-room roster support."""
 
 import argparse
 from copy import copy
@@ -17,25 +17,60 @@ from elftools.elf.elffile import ELFFile
 
 BASE_PACKAGE = "re.fest.dgss8"
 ROOM_SIZE_PACKAGE = "re.fest.dgs10"
+SPECTATOR_PACKAGE = "re.fest.dgs11"
 NATIVE = "lib/arm64-v8a/libil2cpp.so"
 NATIVE_SHA256 = "39313c5e31917f097f6da850979ac2579661aa84ba0d3db611819ef6c34c9d60"
 PLAYER_COUNT_SITE = 0xE113620
 PLAYER_COUNT_ADD = bytes.fromhex("0001090b")
 ROOM_SIZE_STUB = 0xFF159A0
 ROOM_SIZE_STUB_SPACE = 320
+SPECTATOR_STUB_SPACE = 512
+MATCHING_READY_SITE = 0xEF0F9B4
+MATCHING_READY_SELECT = bytes.fromhex("e0d79f1a")
+NPC_ADMISSION_SITE = 0xEF18874
+NPC_ADMISSION_BRANCH = bytes.fromhex("602c0054")
+ADMIT_NPCS = 0xEF18878
+NO_PLAYERS = 0xEF18E00
+SPECTATOR_WARMUP_SITE = 0xEF18CCC
+SPECTATOR_WARMUP_BRANCH = bytes.fromhex("41040054")
+WAIT_FOR_WARMUP = 0xEF18D54
+CLIENT_READY_SITE = 0xEDBBC48
+CLIENT_READY_BRANCH = bytes.fromhex("6b050054")
+WAIT_FOR_CLIENT_READY = 0xEDBBCF4
+CONNECTED_ROLE_SITE = 0xEE0844C
+CONNECTED_ROLE_BRANCH = bytes.fromhex("c8fb0737")
+CHECK_NEXT_CONNECTION = 0xEE083C4
 
 
-def patch_room_size(original, scratch):
+def patch_room_size(original, scratch, package=ROOM_SIZE_PACKAGE):
     if sha256(original).hexdigest() != NATIVE_SHA256:
         raise ValueError("The source DGS does not match the verified numeric-loopback build")
 
     elf = ELFFile(BytesIO(original))
     site_offset, = elf.address_offsets(PLAYER_COUNT_SITE, 4)
-    stub_offset, = elf.address_offsets(ROOM_SIZE_STUB, ROOM_SIZE_STUB_SPACE)
+    spectators = package == SPECTATOR_PACKAGE
+    stub_space = SPECTATOR_STUB_SPACE if spectators else ROOM_SIZE_STUB_SPACE
+    stub_offset, = elf.address_offsets(ROOM_SIZE_STUB, stub_space)
     if original[site_offset:site_offset + 4] != PLAYER_COUNT_ADD:
         raise ValueError("Unexpected native player count calculation")
-    if any(original[stub_offset:stub_offset + ROOM_SIZE_STUB_SPACE]):
+    if any(original[stub_offset:stub_offset + stub_space]):
         raise ValueError("The native room-size code slot is in use")
+    if spectators:
+        ready_offset, = elf.address_offsets(MATCHING_READY_SITE, 4)
+        if original[ready_offset:ready_offset + 4] != MATCHING_READY_SELECT:
+            raise ValueError("Unexpected native matching readiness check")
+        admission_offset, = elf.address_offsets(NPC_ADMISSION_SITE, 4)
+        if original[admission_offset:admission_offset + 4] != NPC_ADMISSION_BRANCH:
+            raise ValueError("Unexpected native NPC admission branch")
+        warmup_offset, = elf.address_offsets(SPECTATOR_WARMUP_SITE, 4)
+        if original[warmup_offset:warmup_offset + 4] != SPECTATOR_WARMUP_BRANCH:
+            raise ValueError("Unexpected native warmup branch")
+        client_ready_offset, = elf.address_offsets(CLIENT_READY_SITE, 4)
+        if original[client_ready_offset:client_ready_offset + 4] != CLIENT_READY_BRANCH:
+            raise ValueError("Unexpected native client readiness branch")
+        connected_offset, = elf.address_offsets(CONNECTED_ROLE_SITE, 4)
+        if original[connected_offset:connected_offset + 4] != CONNECTED_ROLE_BRANCH:
+            raise ValueError("Unexpected native shutdown role branch")
 
     plt = elf.get_section_by_name(".plt")
     symbols = elf.get_section_by_name(".dynsym")
@@ -88,8 +123,8 @@ original_count:
     ldp x19, x30, [sp], #32
     b native_continue
 room_size_path:
-    .asciz "/data/user/0/{ROOM_SIZE_PACKAGE}/files/room-size"
-""", encoding="ascii")
+    .asciz "/data/user/0/{package}/files/room-size"
+""" + (SPECTATOR_ADMISSION if spectators else ""), encoding="ascii")
     layout = scratch / "room-size.ld"
     layout.write_text(f"SECTIONS {{ . = {ROOM_SIZE_STUB:#x}; .text : {{ *(.text) }} }}", encoding="ascii")
     obj, code = scratch / "room-size.o", scratch / "room-size.elf"
@@ -97,20 +132,134 @@ room_size_path:
     subprocess.run([
         "ld.lld.exe", "-m", "aarch64elf", "--no-relax", "-T", layout,
         *(f"--defsym=local_{name}={address:#x}" for name, address in functions.items()),
+        f"--defsym=admit_npcs={ADMIT_NPCS:#x}", f"--defsym=no_players={NO_PLAYERS:#x}",
+        f"--defsym=ready_continue={MATCHING_READY_SITE + 4:#x}",
+        f"--defsym=warmup_continue={SPECTATOR_WARMUP_SITE + 4:#x}",
+        f"--defsym=wait_warmup={WAIT_FOR_WARMUP:#x}",
+        f"--defsym=client_ready_continue={CLIENT_READY_SITE + 4:#x}",
+        f"--defsym=wait_client_ready={WAIT_FOR_CLIENT_READY:#x}",
+        f"--defsym=keep_connection={CONNECTED_ROLE_SITE + 4:#x}",
+        f"--defsym=check_next_connection={CHECK_NEXT_CONNECTION:#x}",
         f"--defsym=native_continue={PLAYER_COUNT_SITE + 4:#x}", "-e", "room_size", obj, "-o", code,
     ], check=True)
     with code.open("rb") as stream:
-        stub = ELFFile(stream).get_section_by_name(".text").data()
-    if len(stub) > ROOM_SIZE_STUB_SPACE:
+        executable = ELFFile(stream)
+        stub = executable.get_section_by_name(".text").data()
+        if spectators:
+            symbols = executable.get_section_by_name(".symtab")
+            gate, = symbols.get_symbol_by_name("spectator_admission")
+            readiness, = symbols.get_symbol_by_name("spectator_ready")
+            warmup, = symbols.get_symbol_by_name("spectator_warmup")
+            client_ready, = symbols.get_symbol_by_name("spectator_client_ready")
+            connected, = symbols.get_symbol_by_name("spectator_connected")
+    if len(stub) > stub_space:
         raise ValueError("The room-size stub exceeds the checked code slot")
     result = bytearray(original)
     result[stub_offset:stub_offset + len(stub)] = stub
-    delta = ROOM_SIZE_STUB - PLAYER_COUNT_SITE
-    struct.pack_into("<I", result, site_offset, 0x14000000 | ((delta // 4) & 0x3FFFFFF))
+    write_branch(result, site_offset, PLAYER_COUNT_SITE, ROOM_SIZE_STUB)
+    if spectators:
+        write_branch(result, ready_offset, MATCHING_READY_SITE, readiness["st_value"])
+        write_branch(result, admission_offset, NPC_ADMISSION_SITE, gate["st_value"])
+        write_branch(result, warmup_offset, SPECTATOR_WARMUP_SITE, warmup["st_value"])
+        write_branch(result, client_ready_offset, CLIENT_READY_SITE, client_ready["st_value"])
+        write_branch(result, connected_offset, CONNECTED_ROLE_SITE, connected["st_value"])
     return result
 
 
-def repack(apk, output, scratch):
+def write_branch(binary, offset, site, target):
+    delta = target - site
+    if delta % 4 or not -(1 << 27) <= delta < (1 << 27):
+        raise ValueError("Native branch target is outside ARM64 range")
+    struct.pack_into("<I", binary, offset, 0x14000000 | ((delta // 4) & 0x3FFFFFF))
+
+
+# Retain native readiness and admission for ordinary rooms. A spectator-only
+# allocation can enter custom matching before the first fighter is spawned,
+# then use the same JoinDummyPlayers call with zero human fighters. After the
+# spectator matching phase, let the actual NPC roster satisfy fighter warmup.
+# With no fighter setup requests, publish the setup event so spectators can
+# finish loading. Start the battle after both spectators send their ready RPCs.
+SPECTATOR_ADMISSION = """
+.p2align 2
+spectator_admission:
+    b.ne continue_admission
+    bl spectator_flag
+    cbz w0, reject_admission
+continue_admission:
+    b admit_npcs
+reject_admission:
+    b no_players
+spectator_ready:
+    b.gt continue_ready
+    bl spectator_flag
+    b ready_continue
+continue_ready:
+    mov w0, #1
+    b ready_continue
+spectator_warmup:
+    b.eq continue_warmup
+    bl spectator_flag
+    cbnz w0, continue_warmup
+    b wait_warmup
+continue_warmup:
+    b warmup_continue
+spectator_client_ready:
+    str x0, [sp, #-16]!
+    bl spectator_flag
+    mov w8, w0
+    ldr x0, [sp], #16
+    cbz w8, compare_client_ready
+    lsr x9, x21, #32
+    cbnz x9, require_spectator_ready
+    mov w0, wzr
+    b compare_client_ready
+require_spectator_ready:
+    mov w0, #2
+compare_client_ready:
+    cmp w27, w0, uxtb
+    b.ge continue_client_ready
+    b wait_client_ready
+continue_client_ready:
+    b client_ready_continue
+spectator_connected:
+    tbz w8, #0, keep_spectator_connection
+    bl spectator_flag
+    cbnz w0, keep_spectator_connection
+    b check_next_connection
+keep_spectator_connection:
+    b keep_connection
+spectator_flag:
+    stp x19, x30, [sp, #-32]!
+    adr x0, room_size_path
+    mov w1, wzr
+    mov w2, wzr
+    bl local_open
+    tbnz w0, #31, reject_spectator_flag
+    mov w19, w0
+    strb wzr, [sp, #16]
+    add x1, sp, #16
+    mov w2, #1
+    bl local_read
+    cmp x0, #1
+    cset w8, eq
+    strb w8, [sp, #17]
+    mov w0, w19
+    bl local_close
+    ldrb w8, [sp, #17]
+    cbz w8, reject_spectator_flag
+    ldrb w8, [sp, #16]
+    cmp w8, #83
+    cset w0, eq
+    b return_flag
+reject_spectator_flag:
+    mov w0, wzr
+return_flag:
+    ldp x19, x30, [sp], #32
+    ret
+"""
+
+
+def repack(apk, output, scratch, package=ROOM_SIZE_PACKAGE):
     with ZipFile(apk) as original, ZipFile(output, "w") as updated:
         for entry in original.infolist():
             filename = entry.filename
@@ -119,10 +268,10 @@ def repack(apk, output, scratch):
             if filename in {"AndroidManifest.xml", "resources.arsc"}:
                 data = original.read(entry)
                 for encoding in ("ascii", "utf-16le"):
-                    data = data.replace(BASE_PACKAGE.encode(encoding), ROOM_SIZE_PACKAGE.encode(encoding))
+                    data = data.replace(BASE_PACKAGE.encode(encoding), package.encode(encoding))
                 updated.writestr(copy(entry), data)
             elif filename == NATIVE:
-                updated.writestr(copy(entry), patch_room_size(original.read(entry), scratch))
+                updated.writestr(copy(entry), patch_room_size(original.read(entry), scratch, package))
             else:
                 with original.open(entry) as source, updated.open(copy(entry), "w") as target:
                     shutil.copyfileobj(source, target, length=1024 * 1024)
@@ -133,10 +282,15 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--build-tools", type=Path, required=True)
+    parser.add_argument("--npc-spectators", action="store_true", help="enable NPC-only rounds in a separate package")
     args = parser.parse_args()
+    target_package = SPECTATOR_PACKAGE if args.npc_spectators else ROOM_SIZE_PACKAGE
     packages = sorted(args.source.glob("*.apk"))
     if len(packages) != 5 or args.output.exists():
         parser.error("Provide the five numeric-loopback DGS splits and a new output directory")
+    with ZipFile(args.source / "base.apk") as base:
+        if b"http://127.0.0.1:12289" not in base.read("assets/bin/Data/level0"):
+            parser.error("The DGS startup scene must use numeric loopback for the fixture")
     tools = args.build_tools.resolve()
     signer = tools / "lib/apksigner.jar"
     environment = dict(os.environ, FESTI_ROOM_SIZE_SIGN_PASS=token_hex(24))
@@ -153,7 +307,7 @@ def main():
         unsigned, aligned = scratch / "unsigned.apk", scratch / "aligned.apk"
         for apk in packages:
             print(f"Building {apk.name}", flush=True)
-            repack(apk, unsigned, scratch)
+            repack(apk, unsigned, scratch, target_package)
             signed = staged / apk.name
             subprocess.run([tools / "zipalign.exe", "-P", "16", "-f", "4", unsigned, aligned], check=True)
             subprocess.run([
@@ -162,7 +316,7 @@ def main():
             ], check=True, env=environment)
             subprocess.run(["java", "-jar", signer, "verify", signed], check=True)
             package = subprocess.check_output([tools / "aapt2.exe", "dump", "packagename", signed], text=True).strip()
-            if package != ROOM_SIZE_PACKAGE:
+            if package != target_package:
                 raise ValueError(f"Unexpected package for {apk.name}")
         staged.rename(args.output)
     print("Verified all DGS room-size APK splits")
