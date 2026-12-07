@@ -226,32 +226,35 @@ def _create_preset(params):
 
 
 def _record_purchase(slot_id, purchase):
-    st = sd.load_state()
-    for s in st["slots"]:
-        if s.get("id") != slot_id:
-            continue
-        s.setdefault("purchases", []).append(purchase)
-        sd.save_state(st)
-        return s
-    return None
+    with sd._LOCK:
+        st = sd.load_state()
+        for s in st["slots"]:
+            if s.get("id") != slot_id:
+                continue
+            s.setdefault("purchases", []).append(purchase)
+            sd.save_state(st)
+            return s
+        return None
+
+
+def _shown_jewels(slot):
+    """(free, paid) the game currently shows; raises if it cannot be built."""
+    jewel = _profile(slot).get("jewel") or {}
+    return int(jewel.get("free") or 0), int(jewel.get("paid") or 0)
 
 
 def _credit(free=0, paid=0, purchase=None):
-    """Add jewels to the active slot, seeding from the displayed values."""
+    """Add jewels (and record the purchase) on the active slot in one write.
+
+    Returns None when the slot or its current balance cannot be read, so a
+    broken preview never overwrites the balance with only the added amount.
+    """
     slot = sd.get_active_slot()
-    acc = _account_preview(slot)
     try:
-        cur_f = int(acc.get("free") or 0)
-        cur_p = int(acc.get("paid") or 0)
-        upd = sd.update_slot(slot["id"], None, {
-            "freeJewel": cur_f + int(free),
-            "paidJewel": cur_p + int(paid),
-        })
-    except (TypeError, ValueError):
+        return sd.add_jewels(slot["id"], free, paid, purchase, balance=_shown_jewels)
+    except Exception as e:
+        print(f"  ! jewel credit failed: {e}", flush=True)
         return None
-    if upd is not None and purchase:
-        upd = _record_purchase(slot["id"], purchase) or upd
-    return upd
 
 
 def _set_dirty(flag):
@@ -262,9 +265,10 @@ def _set_dirty(flag):
     page show an explicit "apply / restart" banner instead of silently
     appearing to do nothing.
     """
-    st = sd.load_state()
-    st["dirty"] = bool(flag)
-    sd.save_state(st)
+    with sd._LOCK:
+        st = sd.load_state()
+        st["dirty"] = bool(flag)
+        sd.save_state(st)
 
 PAGE = open(os.path.join(HERE, "dashboard_page.html"), encoding="utf-8").read()
 

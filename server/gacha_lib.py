@@ -17,7 +17,6 @@ import json
 import os
 import random
 import re
-import threading
 import time
 import uuid
 from collections import OrderedDict
@@ -26,6 +25,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import savedata_lib as sd
+import state_store
 import gacha_archive as ga
 import gacha_filter as gf
 import rank_lib
@@ -41,7 +41,8 @@ TOP_FILE = os.path.join(RAW_DIR, "0004_api_user_top.res.bin")
 GACHA_TOP_FILE = os.path.join(RAW_DIR, "0087_api_gacha_top.res.bin")
 STATE_PATH = os.path.join(HERE, "gacha_state.json")
 
-_LOCK = threading.RLock()
+# One lock for every local state file, shared with the dashboard process.
+_LOCK = sd._LOCK
 _RNG = random.SystemRandom()
 
 # ResourceType enum (dump/cs/DiffableCs/net/Game/Net/ResourceType.cs)
@@ -419,25 +420,15 @@ def _empty_slot_state():
 
 
 def load_state():
-    with _LOCK:
-        if not os.path.isfile(STATE_PATH):
-            return {"slots": {}}
-        try:
-            with open(STATE_PATH, encoding="utf-8") as f:
-                st = json.load(f)
-            if not isinstance(st.get("slots"), dict):
-                st = {"slots": {}}
-            return st
-        except Exception:
-            return {"slots": {}}
+    # A damaged file is kept and restored from its backup; returning an empty
+    # state here would let the next save wipe every pulled item.
+    return state_store.read_json(
+        STATE_PATH, lambda: {"slots": {}},
+        lambda st: isinstance(st, dict) and isinstance(st.get("slots"), dict))
 
 
 def save_state(st):
-    with _LOCK:
-        tmp = STATE_PATH + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(st, f, ensure_ascii=False, indent=1)
-        os.replace(tmp, STATE_PATH)
+    state_store.write_json(STATE_PATH, st, indent=1)
 
 
 def slot_state(st, slot_id):

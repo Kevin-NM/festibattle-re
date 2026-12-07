@@ -17,20 +17,20 @@ State lives in server/slots.json:
       ]
     }
 """
-import json
 from contextvars import ContextVar
 from copy import deepcopy
 import os
-import threading
 import time
 from uuid import uuid4
 
 import account_presets
+import state_store
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE_PATH = os.path.join(HERE, "slots.json")
 
-_LOCK = threading.RLock()
+# Shared with gacha_lib and the other process (see state_store).
+_LOCK = state_store.LOCK
 REQUEST_SLOT = ContextVar("request_slot", default=None)
 PROFILE_IMAGE_PREFIX = "ugc/local-profile/"
 
@@ -51,29 +51,22 @@ def _empty_state():
     return {"active": DEFAULT_SLOT["id"], "slots": [dict(DEFAULT_SLOT)]}
 
 
+def _valid_state(st):
+    return isinstance(st, dict) and isinstance(st.get("slots"), list) and bool(st["slots"])
+
+
 def load_state():
     with _LOCK:
         if not os.path.isfile(STATE_PATH):
             st = _empty_state()
             _write(st)
             return st
-        try:
-            with open(STATE_PATH, encoding="utf-8") as f:
-                st = json.load(f)
-            if not isinstance(st.get("slots"), list) or not st["slots"]:
-                st = _empty_state()
-            return st
-        except Exception:
-            st = _empty_state()
-            _write(st)
-            return st
+        # A damaged file is kept and restored from its backup, never reset.
+        return state_store.read_json(STATE_PATH, _empty_state, _valid_state)
 
 
 def _write(st):
-    tmp = STATE_PATH + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(st, f, ensure_ascii=False, indent=2)
-    os.replace(tmp, STATE_PATH)
+    state_store.write_json(STATE_PATH, st, indent=2)
 
 
 def save_state(st):
@@ -231,37 +224,46 @@ def update_profile(slot_id, changes, *, name=None):
 
 def set_jewels(slot_id, free=None, paid=None):
     """Set a slot's jewel balances outright (used by the local gacha server)."""
-    st = load_state()
-    for s in st["slots"]:
-        if s.get("id") != slot_id:
-            continue
-        ov = s.setdefault("overrides", {})
-        if free is not None:
-            ov["freeJewel"] = int(free)
-        if paid is not None:
-            ov["paidJewel"] = int(paid)
-        save_state(st)
-        return s
-    return None
+    with _LOCK:
+        st = load_state()
+        for s in st["slots"]:
+            if s.get("id") != slot_id:
+                continue
+            ov = s.setdefault("overrides", {})
+            if free is not None:
+                ov["freeJewel"] = int(free)
+            if paid is not None:
+                ov["paidJewel"] = int(paid)
+            save_state(st)
+            return s
+        return None
 
 
-def add_jewels(slot_id, free=0, paid=0, purchase=None):
-    """Add jewels to a slot (used by the dashboard / local jewel shop)."""
-    st = load_state()
-    for s in st["slots"]:
-        if s.get("id") != slot_id:
-            continue
-        ov = s.setdefault("overrides", {})
-        try:
-            ov["freeJewel"] = int(ov.get("freeJewel", 0)) + int(free)
-            ov["paidJewel"] = int(ov.get("paidJewel", 0)) + int(paid)
-        except (TypeError, ValueError):
-            return None
-        if purchase:
-            s.setdefault("purchases", []).append(purchase)
-        save_state(st)
-        return s
-    return None
+def add_jewels(slot_id, free=0, paid=0, purchase=None, balance=None):
+    """Add jewels to a slot in one locked read-modify-write.
+
+    `balance(slot)` supplies the visible (free, paid) balance for a slot whose
+    overrides do not store one yet; it must raise instead of guessing, so a
+    failed lookup can never reset the balance to just the added amount.
+    """
+    free, paid = int(free), int(paid)
+    with _LOCK:
+        st = load_state()
+        for s in st["slots"]:
+            if s.get("id") != slot_id:
+                continue
+            ov = s.setdefault("overrides", {})
+            if ("freeJewel" not in ov or "paidJewel" not in ov) and balance is not None:
+                shown_free, shown_paid = balance(s)
+                ov.setdefault("freeJewel", shown_free)
+                ov.setdefault("paidJewel", shown_paid)
+            ov["freeJewel"] = int(ov.get("freeJewel", 0)) + free
+            ov["paidJewel"] = int(ov.get("paidJewel", 0)) + paid
+            if purchase:
+                s.setdefault("purchases", []).append(purchase)
+            save_state(st)
+            return s
+        return None
 
 
 # ---------------------------------------------------------------------------
