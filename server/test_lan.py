@@ -66,6 +66,16 @@ class LanRoutingTest(unittest.TestCase):
             return error.code
         return 200
 
+    def assert_transfer_refused(self, data):
+        # 422 + ApiError type 5: the client's transfer dialog shows its own
+        # failure message instead of the generic reboot.
+        with self.assertRaises(HTTPError) as caught:
+            self.game("/api/account-auth/auth-migration-number", data)
+        self.assertEqual(caught.exception.code, 422)
+        error = msgpack.unpackb(caught.exception.read(), raw=False)
+        self.assertEqual((error["code"], error["type"]), (422, 5))
+        self.assertTrue(error["message"])
+
     def test_existing_guest_logs_in_with_its_legacy_login_id(self):
         boot, _ = self.game("/api/game/bootstrap", {})
         self.assertEqual((boot["bootType"], boot["sunsetTexts"]), (1, []))
@@ -105,12 +115,11 @@ class LanRoutingTest(unittest.TestCase):
         legacy = bootstrap.account_lib.legacy_login_id(self.guest)
         with patch.object(net, "LAN_PEERS", {}):
             wrong = {"number": code["number"], "password": "nope"}
-            self.assertEqual(self.status("/api/account-auth/auth-migration-number", wrong), 404)
+            self.assert_transfer_refused(wrong)
             moved, _ = self.game("/api/account-auth/auth-migration-number",
                                  {"number": code["number"], "password": code["password"]})
             # Single use, and the old device's loginId stops working.
-            self.assertEqual(self.status("/api/account-auth/auth-migration-number",
-                                         {"number": code["number"], "password": code["password"]}), 404)
+            self.assert_transfer_refused({"number": code["number"], "password": code["password"]})
             self.assertEqual(self.status("/api/user/login", {"loginId": legacy}), 404)
             _, headers = self.game("/api/user/login", {"loginId": moved["loginId"]})
             top, _ = self.game("/api/user/top", {}, headers["Authorization"])

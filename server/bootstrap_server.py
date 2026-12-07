@@ -315,6 +315,17 @@ ROUTES = {
 # registration and transfers are answered by H._account_route instead)
 AUTH_ROUTES = set()
 
+# Colopl's ApiHandler hands an ApiError back to the calling screen only on
+# HTTP 422; any other status takes its exception path, which shows the
+# generic 「エラーが発生しました。再起動します。」 and reboots.  BootScene's
+# global error handler switches on the type: 1 shows the message in its own
+# 「エラー」 dialog before the screen's handler runs, while 5 skips straight
+# to the screen's handler, so the transfer dialog's 「ログインに失敗しました」
+# is the only one the player sees.
+API_ERROR_STATUS = 422
+API_ERROR_TYPE = 5
+TRANSFER_FAILED_TEXT = "引継ぎコードまたはパスワードが正しくありません。"
+
 # Real captured responses (camelCase, exact server bytes).  DGS_CAPTURED=0
 # falls back to the hand-built PascalCase payloads below.
 RAW_DIR = os.path.normpath(os.path.join(HERE, "..", "data", "capture", "raw"))
@@ -1776,8 +1787,14 @@ class H(BaseHTTPRequestHandler):
         device = self.headers.get("App-User-Agent", "")
         try:
             if path == "/api/account-auth/auth-migration-number":
-                login_id = account_lib.redeem_code(_field(request, "number"),
-                                                   _field(request, "password"))
+                try:
+                    login_id = account_lib.redeem_code(_field(request, "number"),
+                                                       _field(request, "password"))
+                except account_lib.AccountError as error:
+                    # The transfer dialog shows its own failure message and
+                    # stays open for another try.
+                    self._api_error(method, path, error, TRANSFER_FAILED_TEXT)
+                    return
                 print("  route=account:transfer -> new loginId issued", flush=True)
                 self._send_msgpack(method, mp_map({"loginId": login_id}))
                 return
@@ -1819,6 +1836,18 @@ class H(BaseHTTPRequestHandler):
         who = "main" if binding == account_lib.MAIN else binding["id"]
         print(f"  route=account:login -> {who}", flush=True)
         self._send_msgpack(method, resp, extra)
+
+    def _api_error(self, method, name, error, message):
+        """Answer with the msgpack ApiError the calling screen handles itself."""
+        print(f"  ! {name} refused: {error} -> {API_ERROR_STATUS}", flush=True)
+        body = mp_map({"message": message, "code": API_ERROR_STATUS,
+                       "type": API_ERROR_TYPE})
+        self.send_response(API_ERROR_STATUS)
+        self.send_header("Content-Type", "application/msgpack")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if method != "HEAD":
+            self.wfile.write(body)
 
     def _route_failed(self, name, error, status=500, trace=True):
         """Answer a failed game API call with an HTTP error instead of 200.
