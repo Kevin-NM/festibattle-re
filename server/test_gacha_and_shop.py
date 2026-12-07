@@ -4,7 +4,10 @@ import local_data  # noqa: E402
 
 local_data.require()  # skip on a clone without data/ and certs
 
+from http.client import HTTPConnection  # noqa: E402
+from http.server import ThreadingHTTPServer  # noqa: E402
 import json  # noqa: E402
+import threading  # noqa: E402
 from pathlib import Path  # noqa: E402
 from tempfile import TemporaryDirectory  # noqa: E402
 import unittest  # noqa: E402
@@ -94,8 +97,73 @@ class GachaSpinTest(LocalStateTest):
         sd.restore_jewels(NOAH, {})
         self.assertEqual(self.jewels(), (None, None))
 
+    def test_short_balance_is_refused_without_charge(self):
+        product = self.product(gl.RT_JEWEL, 10)
+        cost = product["costAmount"]
+        sd.set_jewels(NOAH, free=cost - 2, paid=1)
+        with self.assertRaises(gl.SpinRefused):
+            self.spin(product)
+        self.assertEqual(self.jewels(), (cost - 2, 1))
+        self.assertEqual(self.history(), [])
+
+        paid_product = self.product(gl.RT_PAID_JEWEL, 1)
+        sd.set_jewels(NOAH, free=99999, paid=paid_product["costAmount"] - 1)
+        with self.assertRaises(gl.SpinRefused):
+            self.spin(paid_product)  # free jewels never pay for a paid-only pull
+        self.assertEqual(self.history(), [])
+
+    def test_free_jewel_cost_uses_paid_jewels_for_the_rest(self):
+        product = self.product(gl.RT_JEWEL, 10)
+        cost = product["costAmount"]
+        sd.set_jewels(NOAH, free=cost - 30, paid=50)
+        self.spin(product)
+        self.assertEqual(self.jewels(), (0, 20))
+
+    def test_unknown_product_is_refused(self):
+        sd.set_jewels(NOAH, free=5000, paid=0)
+        with self.assertRaises(gl.SpinRefused):
+            gl.handle_spin(msgpack.packb({"gachaProductId": 987654321}), msgpack)
+        self.assertEqual(self.jewels(), (5000, 0))
+
     def history(self):
         return gl.slot_state(gl.load_state(), NOAH)["history"]
+
+
+class GameApiErrorTest(LocalStateTest):
+    """Failed game API calls answer with an HTTP error, not an empty 200."""
+
+    def setUp(self):
+        super().setUp()
+        self.enterContext(patch.object(bootstrap.traceback, "print_exc"))
+        server = ThreadingHTTPServer(("127.0.0.1", 0), bootstrap.H)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        self.port = server.server_port
+
+    def post(self, path, payload):
+        conn = HTTPConnection("127.0.0.1", self.port, timeout=10)
+        self.addCleanup(conn.close)
+        conn.request("POST", path, msgpack.packb(payload),
+                     {"Content-Type": "application/msgpack"})
+        response = conn.getresponse()
+        response.read()
+        return response.status
+
+    def test_short_balance_spin_gets_409(self):
+        sd.set_jewels(NOAH, free=0, paid=0)
+        product = next(p for g in gl.gacha_top()["gachaList"] for p in g["products"]
+                       if p.get("costType") == gl.RT_JEWEL and p.get("costAmount"))
+        self.assertEqual(self.post("/api/gacha/spin", {"gachaProductId": product["id"]}), 409)
+        self.assertEqual(self.jewels(), (0, 0))
+
+    def test_failing_chara_route_gets_500(self):
+        path = next(iter(bootstrap._CHARA_WRITE_ROUTES))
+        failing = dict(bootstrap._CHARA_WRITE_ROUTES, **{path: lambda body: 1 / 0})
+        with patch.object(bootstrap, "_CHARA_WRITE_ROUTES", failing):
+            self.assertEqual(self.post(path, {}), 500)
+        with patch.object(bootstrap, "chara_set_player", side_effect=KeyError("x")):
+            self.assertEqual(self.post("/api/chara/set-player", {}), 500)
 
 
 class PurchaseTest(LocalStateTest):

@@ -48,7 +48,7 @@ class ContentLengthTest(unittest.TestCase):
     def test_invalid_and_oversized_lengths(self):
         for value, status in (("abc", 400), ("-1", 400), ("1e3", 400), ("٣", 400), ("11", 413)):
             with self.subTest(value=value):
-                with self.assertRaises(http_util.BadLength) as caught:
+                with self.assertRaises(http_util.BadRequest) as caught:
                     http_util.content_length(headers(Content_Length=value), 10)
                 self.assertEqual(caught.exception.status, status)
 

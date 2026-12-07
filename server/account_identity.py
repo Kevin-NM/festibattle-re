@@ -8,6 +8,7 @@ See ``account.example.json`` for the expected shape.
 """
 import json
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOCAL_PATH = os.path.join(HERE, "account.local.json")
@@ -35,6 +36,12 @@ def _load():
 
 
 _VALUES = _load()
+_MISSING = sorted(k for k in _PLACEHOLDER if _VALUES[k] == _PLACEHOLDER[k])
+if _MISSING:
+    # Not an error (a fresh clone has no archived account), but say so: the
+    # server then answers with placeholder IDs, not the original account.
+    print(f"[account_identity] WARNING: no {', '.join(_MISSING)} in account.local.json "
+          "or DGS_* env; using placeholder IDs", file=sys.stderr, flush=True)
 LOGIN_ID = _VALUES["loginId"]
 TOKEN = _VALUES["token"]
 USER_ID = _VALUES["userId"]

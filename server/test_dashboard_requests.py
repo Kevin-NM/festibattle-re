@@ -91,6 +91,16 @@ class BodyLengthTest(DashboardRequestTest):
         self.assertEqual(self.raw_post(str(dashboard.MAX_BODY_BYTES + 1)), b"413")
         self.assertIn(self.slot["id"], self.slot_ids())
 
+    def test_body_that_is_not_a_json_object_is_rejected(self):
+        for raw in (b"{not json", b"[1, 2]", b"\xff\xfe"):
+            with self.subTest(raw=raw):
+                with socket.create_connection(("127.0.0.1", self.port), timeout=5) as conn:
+                    conn.sendall(b"POST /api/delete HTTP/1.1\r\nHost: 127.0.0.1:%d\r\n"
+                                 b"Content-Type: application/json\r\nContent-Length: %d\r\n\r\n"
+                                 % (self.port, len(raw)) + raw)
+                    self.assertEqual(conn.recv(4096).split(b" ", 2)[1], b"400")
+        self.assertIn(self.slot["id"], self.slot_ids())
+
 
 class LaunchTest(unittest.TestCase):
     def setUp(self):

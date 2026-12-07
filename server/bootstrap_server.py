@@ -264,11 +264,10 @@ def _load_register_user():
         with open(os.path.join(RAW_DIR, "0004_api_user_top.res.bin"), "rb") as f:
             top = msgpack.unpackb(f.read(), raw=False, strict_map_key=False)
         return top["userPersistentData"]["user"]
-    except Exception:
+    except (OSError, KeyError, TypeError, ValueError) as e:
+        print(f"[dgs-bootstrap] WARNING: no captured user/top ({e!r}); "
+              "new saves register with a placeholder user", flush=True)
         return {"userId": account_identity.USER_ID, "name": "Noah"}
-
-
-REGISTER_USER = _load_register_user()
 
 
 def register_body():
@@ -276,8 +275,10 @@ def register_body():
 
     The official service stopped new registrations, so this private server
     does not create a fresh account: it restores the archived account instead.
+    The user is read per call: an import-time copy ran before RAW_DIR existed
+    and silently fell back to the placeholder user.
     """
-    return mp_map({"loginId": ACCOUNT_LOGIN_ID, "user": REGISTER_USER})
+    return mp_map({"loginId": ACCOUNT_LOGIN_ID, "user": _load_register_user()})
 
 
 ROUTES = {
@@ -1650,9 +1651,14 @@ class H(BaseHTTPRequestHandler):
                 data.update(dict(parse_qsl(qs, keep_blank_values=True)))
             if body:
                 try:
-                    data.update(json.loads(body.decode("utf-8")))
-                except Exception:
-                    pass
+                    posted = json.loads(body.decode("utf-8"))
+                except (UnicodeDecodeError, json.JSONDecodeError) as e:
+                    posted = e
+                if not isinstance(posted, dict):
+                    print(f"  ! savedata request body is not a JSON object: {api}", flush=True)
+                    self.send_error(400, "Request body must be a JSON object")
+                    return True
+                data.update(posted)
             status, obj = sdsrv.api_dispatch(api, data)
             payload = json.dumps(obj, ensure_ascii=False).encode("utf-8")
             print(f"  route=web:savedata-api:{api} -> {status}", flush=True)
@@ -1694,6 +1700,18 @@ class H(BaseHTTPRequestHandler):
         except LookupError:
             self.send_error(409, "The LAN device's save is unavailable")
 
+    def _route_failed(self, name, error, status=500, trace=True):
+        """Answer a failed game API call with an HTTP error instead of 200.
+
+        An empty 200 made the client believe the change happened while the
+        save did not; an error makes it reload from the server instead.
+        """
+        if trace:
+            traceback.print_exc()
+        print(f"  ! {name} failed: {error!r} -> {status}", flush=True)
+        self.close_connection = True
+        self.send_error(status)
+
     def _handle_request(self, method, advertised_host):
         p0 = self.path.split("?", 1)[0].rstrip("/")
         artwork_upload = p0 in ("/api/generated-contents/upload-icon",
@@ -1702,7 +1720,7 @@ class H(BaseHTTPRequestHandler):
                  else MAX_BODY_BYTES)
         try:
             ln = http_util.content_length(self.headers, limit)
-        except http_util.BadLength as error:
+        except http_util.BadRequest as error:
             print(f"  ! {method} {p0}: {error}", flush=True)
             self.close_connection = True
             self.send_error(error.status)
@@ -1743,11 +1761,12 @@ class H(BaseHTTPRequestHandler):
                     for r in obj.get("gachaRewards") or [])
                 print(f"  route=gacha:spin product={prods.get('id')} "
                       f"gacha={prods.get('gachaId')} [{pulled}]", flush=True)
+            except gacha_lib.SpinRefused as e:
+                self._route_failed("gacha spin refused", e, 409, trace=False)
+                return
             except Exception as e:
-                traceback.print_exc()
-                print(f"  ! gacha spin failed: {e} (serving recorded response)",
-                      flush=True)
-                resp = b"\x80"
+                self._route_failed("gacha spin", e)
+                return
             print(f"  -> 200 application/msgpack gacha spin ({len(resp)}B)",
                   flush=True)
             self.send_response(200)
@@ -1761,7 +1780,8 @@ class H(BaseHTTPRequestHandler):
             try:
                 obj = android_deposit(body)
             except Exception as e:
-                print(f"  ! deposit failed: {e}", flush=True)
+                traceback.print_exc()
+                print(f"  ! deposit failed: {e!r}", flush=True)
                 obj = {"paymentResult": 202}
             resp = msgpack.packb(obj, use_bin_type=True)
             print(f"  route=deposit:android paymentResult={obj.get('paymentResult')}", flush=True)
@@ -1775,8 +1795,8 @@ class H(BaseHTTPRequestHandler):
             try:
                 obj = chara_set_player(body)
             except Exception as e:
-                print(f"  ! set-player failed: {e}", flush=True)
-                obj = {}
+                self._route_failed("set-player", e)
+                return
             resp = msgpack.packb(obj, use_bin_type=True)
             print(f"  route=chara:set-player ({len(resp)}B)", flush=True)
             self.send_response(200)
@@ -1797,8 +1817,8 @@ class H(BaseHTTPRequestHandler):
                     query = dict(parse_qsl(self.path.partition("?")[2]))
                     obj = _CHARA_READ_ROUTES[p0](query)
             except Exception as e:
-                print(f"  ! {name} failed: {e}", flush=True)
-                obj = {}
+                self._route_failed(name, e)
+                return
             resp = msgpack.packb(obj, use_bin_type=True)
             print(f"  route=chara:{name} ({len(resp)}B)", flush=True)
             self.send_response(200)

@@ -1233,11 +1233,9 @@ def handle_spin(body, msgpack):
 
         gacha, product = _products().get(product_id, (None, None))
         if product is None:
-            # unknown product: treat as a 1-pull on the generic pool
-            gacha = {"id": 99001, "name": "フェスバ+オールスターガチャ①",
-                     "products": [], "recommendedRewardList": []}
-            product = {"id": product_id, "gachaId": 99001, "spinCount": 1,
-                       "costType": RT_JEWEL, "costAmount": 0}
+            # The client only offers products from gacha/top, so anything else
+            # is a stale or forged request; it used to become a free pull.
+            raise SpinRefused(f"unknown gachaProductId {product_id}")
         gid = _to_int(product.get("gachaId"))
 
         # Stamp cards are disabled offline: the client's 10-pull confirm
@@ -1252,11 +1250,23 @@ def handle_spin(body, msgpack):
         cost = max(0, _to_int(product.get("costAmount")))
         ticket_delta = {}
         if cost_type == RT_PAID_JEWEL:
-            paid = max(0, paid - cost)
+            if paid < cost:
+                raise SpinRefused(f"paid jewels {paid} < cost {cost}")
+            paid -= cost
         elif cost_type == RT_GACHA_TICKET:
-            ticket_delta = _consume_ticket(pdata, _to_int(product.get("costId")), cost)
+            ticket_id = _to_int(product.get("costId"))
+            if _ticket_balance(pdata, ticket_id) < cost:
+                raise SpinRefused(f"gacha ticket {ticket_id}: {_ticket_balance(pdata, ticket_id)} < cost {cost}")
+            ticket_delta = _consume_ticket(pdata, ticket_id, cost)
         elif cost_type == RT_JEWEL:
-            free = max(0, free - cost)
+            # Free jewels first, the rest from paid ones: the client's confirm
+            # dialog shows this split (GachaCostDiff "AdditionalAmount") and
+            # offers the jewel shop (GoShop) when even the total is short.
+            if free + paid < cost:
+                raise SpinRefused(f"jewels {free}+{paid} < cost {cost}")
+            from_free = min(free, cost)
+            free -= from_free
+            paid -= cost - from_free
         jewel["paid"] = paid
         jewel["free"] = free
 
@@ -1440,6 +1450,18 @@ def handle_spin(body, msgpack):
                 "homeResume": True,
             },
         }
+
+
+class SpinRefused(Exception):
+    """A spin the client should not have sent (unknown product, balance short).
+
+    Nothing is charged or saved; the server answers with an HTTP error.
+    """
+
+
+def _ticket_balance(pdata, ticket_id):
+    return sum(_to_int(t.get("amount")) for t in pdata.get("gachaTickets") or []
+               if not ticket_id or _to_int(t.get("gachaTicketId")) == ticket_id)
 
 
 def _consume_ticket(pdata, ticket_id, amount):

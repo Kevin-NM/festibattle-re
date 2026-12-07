@@ -10,8 +10,8 @@ def _digits(text):
     return text.isascii() and text.isdigit()
 
 
-class BadLength(ValueError):
-    """Content-Length the server will not read; `status` is the reply code."""
+class BadRequest(ValueError):
+    """A request body the server refuses; `status` is the reply code."""
 
     def __init__(self, status, message):
         super().__init__(message)
@@ -19,7 +19,7 @@ class BadLength(ValueError):
 
 
 def content_length(headers, limit):
-    """Return the request body length, or raise BadLength.
+    """Return the request body length, or raise BadRequest.
 
     A non-numeric or negative length is rejected (400) so a request can
     neither crash the handler nor make `rfile.read` wait for the peer to
@@ -30,10 +30,10 @@ def content_length(headers, limit):
         return 0
     raw = raw.strip()
     if not _digits(raw):
-        raise BadLength(400, f"invalid Content-Length {raw[:20]!r}")
+        raise BadRequest(400, f"invalid Content-Length {raw[:20]!r}")
     length = int(raw)
     if length > limit:
-        raise BadLength(413, f"body of {length} bytes exceeds {limit}")
+        raise BadRequest(413, f"body of {length} bytes exceeds {limit}")
     return length
 
 

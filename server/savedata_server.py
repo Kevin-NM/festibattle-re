@@ -82,7 +82,8 @@ def _ensure_hook_daemon():
                            | getattr(subprocess, "CREATE_NO_WINDOW", 0)),
         )
         return True
-    except Exception:
+    except OSError as error:
+        print(f"[savedata] billing hook daemon failed to start: {error!r}", flush=True)
         return False
 
 
@@ -510,14 +511,17 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def _body(self):
-        """Parsed JSON body ({} when empty or not JSON); raises BadLength."""
+        """Parsed JSON object body ({} when empty); raises BadRequest."""
         n = http_util.content_length(self.headers, MAX_BODY_BYTES)
         if not n:
             return {}
         try:
-            return json.loads(self.rfile.read(n).decode("utf-8"))
-        except Exception:
-            return {}
+            body = json.loads(self.rfile.read(n).decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as error:
+            raise http_util.BadRequest(400, f"請求內容不是有效的 JSON：{error}") from None
+        if not isinstance(body, dict):
+            raise http_util.BadRequest(400, "請求內容必須是 JSON 物件")
+        return body
 
     def _query(self):
         qs = self.path.split("?", 1)[1] if "?" in self.path else ""
@@ -583,7 +587,7 @@ class Handler(BaseHTTPRequestHandler):
         p = self.path.split("?", 1)[0]
         try:
             body = self._body()
-        except http_util.BadLength as error:
+        except http_util.BadRequest as error:
             self.close_connection = True
             self._json({"ok": False, "error": str(error)}, error.status)
             return

@@ -44,17 +44,21 @@ def _size(adb, serial):
         m = re.search(r"(\d+)x(\d+)", out)
         if m:
             return int(m.group(1)), int(m.group(2))
-    except Exception:
-        pass
+        _log("wm size: no size in %r; assuming 1080x1920" % out[-200:])
+    except (OSError, subprocess.SubprocessError) as e:
+        _log("wm size failed: %r; assuming 1080x1920" % e)
     return 1080, 1920
 
 
 def _run(adb, serial, *args):
     try:
-        subprocess.run([adb, "-s", serial] + list(args), capture_output=True,
-                       timeout=15)
-    except Exception:
-        pass
+        r = subprocess.run([adb, "-s", serial] + list(args), capture_output=True,
+                           timeout=15)
+        if r.returncode:
+            _log("adb %s exit %d: %r" % (" ".join(args[:3]), r.returncode,
+                                         (r.stderr or r.stdout)[-200:]))
+    except (OSError, subprocess.SubprocessError) as e:
+        _log("adb %s failed: %r" % (" ".join(args[:3]), e))
 
 
 def _screencap(adb, serial):
@@ -62,10 +66,12 @@ def _screencap(adb, serial):
         raw = subprocess.run([adb, "-s", serial, "exec-out", "screencap", "-p"],
                              capture_output=True, timeout=15).stdout
         if not raw:
+            _log("screencap returned nothing")
             return None
         from PIL import Image
         return Image.open(io.BytesIO(raw)).convert("RGB")
-    except Exception:
+    except Exception as e:  # adb, PIL import or a truncated PNG
+        _log("screencap failed: %r" % e)
         return None
 
 
