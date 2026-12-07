@@ -1,7 +1,7 @@
 """Who is playing: loginId -> save, session tokens and transfer codes.
 
 The game stores the loginId it gets from /api/user/register or from a
-transfer (タイトル > メニュー > アカウント連携 > 引き継ぎコード) and sends it to
+transfer (タイトル > ≡ > データ連携 > 引継ぎコードで連携) and sends it to
 /api/user/login; every later API call carries the session token from the
 login response.  The server picks the save from those, not from the
 client's IP address or the port it connected to.

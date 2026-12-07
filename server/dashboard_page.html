@@ -386,8 +386,8 @@ function renderSlots(){
   }
 }
 function render(){renderAccount();renderShop();renderHistory();renderSlots();renderRankSlots();renderMainTransfer();}
-// 引き継ぎコード: entered on a device's title screen (メニュー > アカウント連携 >
-// 引き継ぎコード) to play this save there.  Single use; the save leaves the
+// 引き継ぎコード: entered on a device's title screen (≡ > データ連携 >
+// 引継ぎコードで連携) to play this save there.  Single use; the save leaves the
 // device it was on before.
 function transferRow(id){
   const t=(state.transfer||{})[id]||{};
