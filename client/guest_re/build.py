@@ -70,6 +70,15 @@ CLICK_TRANSFER_CODE_ENTRY = 0xD10303FF  # sub sp, sp, #0xc0
 ADJUST_ACCOUNT_LINK = 0x84292E4
 ADJUST_ACCOUNT_LINK_ENTRY = 0xA9BF4FFE  # stp x30, x19, [sp, #-0x10]!
 RET = 0xD65F03C0
+# Guest RE has no Google Play Billing. Two async MoveNext methods show
+# "ストアへ接続できませんでした" and then finish exactly like the no-error path, so each
+# conditional branch to that path becomes unconditional: (check, original word, target).
+BILLING_FAILURE_DIALOGS = (
+    # TitleScene._InitializeBilling: IBilling.Initialize returned false (title "確認").
+    (0x88E7178, 0x37001780, 0x88E7468),  # tbnz w0, #0, #0x88e7468
+    # HomeScene.CheckIncompletePurchase: BillingResult has a message (title "接続失敗").
+    (0x8740760, 0x34002268, 0x8740BAC),  # cbz w8, #0x8740bac
+)
 SPECTATOR_ROOM_LOADING_BRANCH = 0x874D72C  # HomeScene.OnMatchingSequenceStartedCustomMatch
 SPECTATOR_ROOM_LOADING_CHECK = 0x36000D00  # tbz w0, #0, #0x874d8cc
 CONTINUE_MATCH_WITHOUT_ROOM_LOADING = 0x874D8CC
@@ -212,6 +221,22 @@ def skip_account_link_tracking(binary):
             raise ValueError(f"unsupported Adjust account-link entry at {ADJUST_ACCOUNT_LINK:#x}")
         stream.seek(offset)
         stream.write(struct.pack("<I", RET))
+
+
+def skip_billing_failure_dialogs(binary):
+    """Finish the title and home billing checks quietly when the store is unavailable."""
+    with binary.open("r+b") as stream:
+        elf = ELFFile(stream)
+        offsets = []
+        for check, expected, _done in BILLING_FAILURE_DIALOGS:
+            offset, = elf.address_offsets(check, 4)
+            stream.seek(offset)
+            if stream.read(4) != struct.pack("<I", expected):
+                raise ValueError(f"unsupported billing result check at {check:#x}")
+            offsets.append(offset)
+        for offset, (check, _expected, done) in zip(offsets, BILLING_FAILURE_DIALOGS):
+            stream.seek(offset)
+            stream.write(branch_instruction(check, done))
 
 
 def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
@@ -815,6 +840,7 @@ def repack(apk, unsigned, dex, scratch, web_ca, asset_index, prizm_pin=None, dtl
                 if il2cpp:
                     redirect_sns_links(original)
                     skip_account_link_tracking(original)
+                    skip_billing_failure_dialogs(original)
                 target.writestr(entry, original.read_bytes())
             elif entry.filename == DTLS_METADATA and dtls_ca is not None:
                 target.writestr(entry, replace_dtls_anchor(source.read(entry), dtls_ca))

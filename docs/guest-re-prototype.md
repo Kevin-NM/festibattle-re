@@ -18,6 +18,8 @@ Guest RE 的 `BuildConfig` 提供 Android 版本代碼 `99` 與版本名稱 `2.1
 
 `--web-ca` 指定 WebView 對遊戲網域驗證 HTTPS 所用的本機 CA 公開憑證。遊戲 API 仍使用 RE 客戶端原有的信任設定。使用同一台本機伺服器時，兩者需信任該服務的憑證。WebView 只允許 `api`、`app`、`asset`、`image` 四個遊戲子網域的 HTTPS 連線。這條路徑由 Guest RE 自己設定，Wi‑Fi Proxy 和其他 App 無需修改。[WebView ProxyController](https://developer.android.com/reference/androidx/webkit/ProxyController)
 
+Guest RE 不經過 Google Play 計費（模擬器與重簽 APK 都會回報「In-app billing API version 3 is not supported」）。原本登入時 `TitleScene._InitializeBilling`（標題「確認」）和進首頁後 `HomeScene.CheckIncompletePurchase`（標題「接続失敗」）會顯示「ストアへ接続できませんでした。」，按 OK 後流程照常。`build.py` 的 `skip_billing_failure_dialogs` 把這兩處的判斷改成直接走沒有錯誤的分支：計費初始化與未完成購買檢查照常呼叫，失敗時只是不再跳框。遊戲內寶石商店仍無法以 Google Play 購買。
+
 自訂房測試可加上 `--prizm-cert <Prizm 伺服器公開憑證.pem>`。Guest RE 的原生 Prizm 會比對該憑證的 SHA‑256 指紋。Prizm 服務要提供與打包時相同的葉憑證，並在憑證的主體替代名稱中包含服務回傳的 TCP 位址。更換測試憑證時，需重建 Guest RE 的 ARM64 分割 APK。
 
 ## 在區網測試
