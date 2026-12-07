@@ -2,6 +2,7 @@ package re.fest.guest.setup;
 
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -40,6 +41,7 @@ final class GuestAssets {
         if (files == null) {
             throw new IOException("Guest storage is unavailable");
         }
+        refreshUnityData(context, files);
         Path cache = files.toPath().resolve("cache/caches");
         Path markers = cache.resolve(".guest-assets");
         Files.createDirectories(markers);
@@ -66,6 +68,28 @@ final class GuestAssets {
             }
         } finally {
             Files.deleteIfExists(temporary);
+        }
+    }
+
+    /**
+     * Unity copies global-metadata.dat out of the APK once and reuses the copy
+     * while unity.ver keeps the same build GUID.  Guest updates patch that file
+     * without changing the GUID, so drop the stamp after an update and let
+     * Unity copy the installed version again.
+     */
+    private static void refreshUnityData(Context context, File files) throws IOException {
+        File stamp = new File(files, "il2cpp/unity.ver");
+        if (!stamp.isFile()) {
+            return;
+        }
+        long updated;
+        try {
+            updated = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
+        } catch (PackageManager.NameNotFoundException e) {
+            throw new IOException("Guest package is unavailable", e);
+        }
+        if (stamp.lastModified() < updated && !stamp.delete()) {
+            throw new IOException("Cannot refresh Unity data after the update");
         }
     }
 

@@ -70,6 +70,10 @@ CLICK_TRANSFER_CODE_ENTRY = 0xD10303FF  # sub sp, sp, #0xc0
 ADJUST_ACCOUNT_LINK = 0x84292E4
 ADJUST_ACCOUNT_LINK_ENTRY = 0xA9BF4FFE  # stp x30, x19, [sp, #-0x10]!
 RET = 0xD65F03C0
+# NativeBillingAndroid reaches Java through "jp.colopl.libs" + "." + this literal.
+# Guest points it at OfflineHelper (same length), which answers locally.
+BILLING_HELPER_LITERAL = b"billing.BillingHelper"
+OFFLINE_BILLING_LITERAL = b"billing.OfflineHelper"
 # Guest RE has no Google Play Billing. Two async MoveNext methods show
 # "ストアへ接続できませんでした" and then finish exactly like the no-error path, so each
 # conditional branch to that path becomes unconditional: (check, original word, target).
@@ -221,6 +225,24 @@ def skip_account_link_tracking(binary):
             raise ValueError(f"unsupported Adjust account-link entry at {ADJUST_ACCOUNT_LINK:#x}")
         stream.seek(offset)
         stream.write(struct.pack("<I", RET))
+
+
+def redirect_billing_helper(metadata):
+    """Point the game's Java billing class literal at the Guest OfflineHelper."""
+    if len(OFFLINE_BILLING_LITERAL) != len(BILLING_HELPER_LITERAL):
+        raise ValueError("Billing class literals must keep the same length")
+    _sanity, _version, table, table_size, data, data_size = struct.unpack_from("<6I", metadata)
+    if _sanity != 0xFAB11BAF or table + table_size > len(metadata) or data + data_size > len(metadata):
+        raise ValueError("Unsupported il2cpp metadata header")
+    found = []
+    for index in range(table_size // 8):
+        length, start = struct.unpack_from("<II", metadata, table + index * 8)
+        if metadata[data + start:data + start + length] == BILLING_HELPER_LITERAL:
+            found.append(data + start)
+    if len(found) != 1:
+        raise ValueError("Expected exactly one billing.BillingHelper string literal")
+    offset = found[0]
+    return metadata[:offset] + OFFLINE_BILLING_LITERAL + metadata[offset + len(OFFLINE_BILLING_LITERAL):]
 
 
 def skip_billing_failure_dialogs(binary):
@@ -782,7 +804,11 @@ def compile_launcher(scratch, build_tools, android_jar, webkit_aar):
     webkit_classes = scratch / "webkit.jar"
     with ZipFile(webkit_aar) as archive:
         webkit_classes.write_bytes(archive.read("classes.jar"))
-    classpath = os.pathsep.join(map(str, (android_jar, webkit_classes)))
+    stubs = scratch / "stubs"
+    stubs.mkdir()
+    run("javac", "--release", "8", "-encoding", "UTF-8", "-classpath", android_jar,
+        "-d", stubs, *sorted((SOURCE / "stubs").glob("*.java")))
+    classpath = os.pathsep.join(map(str, (android_jar, webkit_classes, stubs)))
     run("javac", "--release", "8", "-encoding", "UTF-8", "-classpath", classpath,
         "-d", classes, *sorted(SOURCE.glob("*.java")))
     run("java", "-cp", build_tools / "lib" / "d8.jar", "com.android.tools.r8.D8", "--lib", android_jar,
@@ -842,8 +868,11 @@ def repack(apk, unsigned, dex, scratch, web_ca, asset_index, prizm_pin=None, dtl
                     skip_account_link_tracking(original)
                     skip_billing_failure_dialogs(original)
                 target.writestr(entry, original.read_bytes())
-            elif entry.filename == DTLS_METADATA and dtls_ca is not None:
-                target.writestr(entry, replace_dtls_anchor(source.read(entry), dtls_ca))
+            elif entry.filename == DTLS_METADATA:
+                metadata = redirect_billing_helper(source.read(entry))
+                if dtls_ca is not None:
+                    metadata = replace_dtls_anchor(metadata, dtls_ca)
+                target.writestr(entry, metadata)
             else:
                 target.writestr(entry, source.read(entry))
         if is_base:
