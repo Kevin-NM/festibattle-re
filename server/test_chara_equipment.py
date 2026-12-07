@@ -1,5 +1,10 @@
 """Exercise the character editor through the local MessagePack API."""
 
+import local_data  # noqa: E402
+
+local_data.require()  # skip on a clone without data/ and certs
+
+
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import redirect_stdout
 from http.server import ThreadingHTTPServer

@@ -1,5 +1,10 @@
 """Regression coverage using the workspace's offline account and master data."""
 
+import local_data  # noqa: E402
+
+local_data.require()  # skip on a clone without data/ and certs
+
+
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest

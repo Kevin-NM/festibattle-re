@@ -1,14 +1,19 @@
 """The native result belongs to the authenticated participant, not the archive."""
 
-from pathlib import Path
-import sys
-import unittest
-from unittest.mock import patch
-
-import msgpack
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "server"))
-import bootstrap_server as bootstrap
+import local_data  # noqa: E402
+
+local_data.require()  # skip on a clone without data/ and certs
+
+import unittest  # noqa: E402
+from unittest.mock import patch  # noqa: E402
+
+import msgpack  # noqa: E402
+
+import bootstrap_server as bootstrap  # noqa: E402
 
 
 class NativeSettlementTest(unittest.TestCase):

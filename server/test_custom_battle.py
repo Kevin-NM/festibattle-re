@@ -1,4 +1,9 @@
 """Invariants for the competitive seed; run: python -m unittest discover -s dgs -p test_custom_battle.py."""
+
+import local_data  # noqa: E402
+
+local_data.require()  # skip on a clone without data/ and certs
+
 import unittest
 from collections import Counter
 import copy

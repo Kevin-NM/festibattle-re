@@ -1,5 +1,10 @@
 """Regression coverage for LAN routing and native endpoint advertising."""
 
+import local_data  # noqa: E402
+
+local_data.require()  # skip on a clone without data/ and certs
+
+
 from contextlib import redirect_stdout
 from base64 import urlsafe_b64decode
 from http.server import ThreadingHTTPServer

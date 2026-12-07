@@ -440,7 +440,7 @@ class PrizmSession:
 
 def tls_handle(conn, addr):
     try:
-        tls = ctx.wrap_socket(conn, server_side=True)
+        tls = tls_context().wrap_socket(conn, server_side=True)
     except Exception as e:
         log(f"TLS handshake failed: {e!r}")
         try:
@@ -491,16 +491,23 @@ def relay_handle(client, addr):
             pass
 
 
-ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-ctx.load_cert_chain(CERT, KEY)
-
-
 def _sni(sock, name, context):
     log(f"SNI {name!r}")
     return None
 
 
-ctx.sni_callback = _sni
+_CONTEXT = None
+
+
+def tls_context():
+    """Server TLS context, built on first use so importing needs no certificate."""
+    global _CONTEXT
+    if _CONTEXT is None:
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context.load_cert_chain(CERT, KEY)
+        context.sni_callback = _sni
+        _CONTEXT = context
+    return _CONTEXT
 
 
 def serve(host, port, handler):

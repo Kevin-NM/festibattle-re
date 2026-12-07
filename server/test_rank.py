@@ -1,4 +1,9 @@
 """Regression coverage for per-slot hero RP across the Dashboard and game."""
+
+import local_data  # noqa: E402
+
+local_data.require()  # skip on a clone without data/ and certs
+
 from contextlib import redirect_stdout
 from http.server import ThreadingHTTPServer
 from io import StringIO

@@ -1,5 +1,14 @@
 """Exercise both HTTPS and native Prizm TLS listeners with isolated saves."""
 
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "server"))
+import local_data  # noqa: E402
+
+local_data.require()  # skip on a clone without data/ and certs
+
+
 from contextlib import ExitStack, redirect_stdout
 from http.client import HTTPConnection, HTTPSConnection
 from io import StringIO

@@ -1,5 +1,10 @@
 """Exercise the episode routes through the same HTTP handler as the client."""
 
+import local_data  # noqa: E402
+
+local_data.require()  # skip on a clone without data/ and certs
+
+
 from contextlib import redirect_stdout
 from http.server import ThreadingHTTPServer
 from io import StringIO

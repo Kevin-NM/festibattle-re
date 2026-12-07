@@ -1,0 +1,150 @@
+"""Gacha charges and pity, jewel purchases, and dashboard save-slot actions."""
+
+import local_data  # noqa: E402
+
+local_data.require()  # skip on a clone without data/ and certs
+
+import json  # noqa: E402
+from pathlib import Path  # noqa: E402
+from tempfile import TemporaryDirectory  # noqa: E402
+import unittest  # noqa: E402
+from unittest.mock import patch  # noqa: E402
+
+import msgpack  # noqa: E402
+
+import bootstrap_server as bootstrap  # noqa: E402
+import gacha_lib as gl  # noqa: E402
+import savedata_lib as sd  # noqa: E402
+import savedata_server as dashboard  # noqa: E402
+
+NOAH = sd.DEFAULT_SLOT["id"]
+
+
+class LocalStateTest(unittest.TestCase):
+    def setUp(self):
+        temp = Path(self.enterContext(TemporaryDirectory()))
+        self.enterContext(patch.object(sd, "STATE_PATH", str(temp / "slots.json")))
+        self.enterContext(patch.object(gl, "STATE_PATH", str(temp / "gacha.json")))
+        self.enterContext(patch("builtins.print"))
+
+    def jewels(self, slot_id=NOAH):
+        slot = next(s for s in sd.load_state()["slots"] if s["id"] == slot_id)
+        return slot["overrides"].get("freeJewel"), slot["overrides"].get("paidJewel")
+
+
+class GachaSpinTest(LocalStateTest):
+    def product(self, cost_type, spin_count):
+        for gacha in gl.gacha_top()["gachaList"]:
+            for product in gacha["products"]:
+                if (product.get("costType"), product.get("spinCount")) == (cost_type, spin_count) \
+                        and product.get("costAmount"):
+                    return product
+        self.skipTest(f"no product with costType={cost_type} spinCount={spin_count}")
+
+    def spin(self, product):
+        body = msgpack.packb({"gachaProductId": product["id"]})
+        return gl.handle_spin(body, msgpack)
+
+    def test_free_jewel_ten_pull_charges_once_and_guarantees_three_star(self):
+        product = self.product(gl.RT_JEWEL, 10)
+        sd.set_jewels(NOAH, free=5000, paid=7)
+        for spins in range(1, 6):
+            result = self.spin(product)
+            rewards = result["gachaRewards"]
+            self.assertEqual(len(rewards), 10)
+            self.assertTrue(any(r.get("rarity", 0) >= 3 for r in self.history()[-1]["rewards"]))
+            self.assertEqual(self.jewels(), (5000 - spins * product["costAmount"], 7))
+            jewel = result["commonData"]["userPersistentData"]["jewel"]
+            self.assertEqual((jewel["free"], jewel["paid"]), self.jewels())
+        self.assertEqual(len(self.history()), 5)
+
+    def test_paid_jewel_pull_charges_paid_jewels_only(self):
+        product = self.product(gl.RT_PAID_JEWEL, 1)
+        sd.set_jewels(NOAH, free=300, paid=200)
+        self.spin(product)
+        self.assertEqual(self.jewels(), (300, 200 - product["costAmount"]))
+
+    def test_pulled_items_reach_the_next_login(self):
+        product = self.product(gl.RT_JEWEL, 10)
+        sd.set_jewels(NOAH, free=5000, paid=0)
+        self.spin(product)
+        inventory = gl.slot_state(gl.load_state(), NOAH)
+        profile = gl.apply_slot_profile(gl._unpack_file(gl.TOP_FILE), sd.get_active_slot(), inventory)
+        owned_skins = {r["charaSkinId"] for r in profile["userPersistentData"]["charaSkins"]}
+        self.assertTrue(set(map(int, inventory["charaSkins"])) <= owned_skins)
+
+    def history(self):
+        return gl.slot_state(gl.load_state(), NOAH)["history"]
+
+
+class PurchaseTest(LocalStateTest):
+    def shop_product(self):
+        products = [p for p in dashboard._load_shop() if int(p.get("jewelAmount") or 0)]
+        if not products:
+            self.skipTest("no jewel products in the captured shop list")
+        return products[0]
+
+    def test_android_deposit_credits_once_and_records_the_purchase(self):
+        product = self.shop_product()
+        before = self.jewels()
+        receipt = json.dumps({"productId": product["productId"]})
+        result = bootstrap.android_deposit(msgpack.packb({"receiptData": receipt}))
+        self.assertEqual(result["paymentResult"], 101)
+        paid = int(product.get("jewelAmount") or 0)
+        free = int(product.get("bonusJewelAmount") or 0)
+        self.assertEqual(self.jewels(), (before[0] + free, before[1] + paid))
+        jewel = result["commonData"]["userPersistentData"]["jewel"]
+        self.assertEqual((jewel["free"], jewel["paid"]), self.jewels())
+        purchases = sd.get_active_slot()["purchases"]
+        self.assertEqual([p["productId"] for p in purchases], [product["productId"]])
+
+    def test_unknown_receipt_is_refused_without_credit(self):
+        before = self.jewels()
+        receipt = json.dumps({"productId": "not-a-product"})
+        result = bootstrap.android_deposit(msgpack.packb({"receiptData": receipt}))
+        self.assertEqual(result, {"paymentResult": 202})
+        self.assertEqual(self.jewels(), before)
+
+    def test_dashboard_buy_and_grant_add_to_the_balance(self):
+        product = self.shop_product()
+        before = self.jewels()
+        status, result = dashboard.api_dispatch("/api/buy", {"productId": product["productId"]})
+        self.assertEqual((status, result["ok"]), (200, True))
+        status, result = dashboard.api_dispatch("/api/grant", {"free": "100", "paid": "0"})
+        self.assertTrue(result["ok"])
+        paid = int(product.get("jewelAmount") or 0)
+        free = int(product.get("bonusJewelAmount") or 0)
+        self.assertEqual(self.jewels(), (before[0] + free + 100, before[1] + paid))
+        self.assertFalse(dashboard.api_dispatch("/api/grant", {"free": "x"})[1]["ok"])
+
+
+class SlotActionTest(LocalStateTest):
+    def test_create_select_and_delete(self):
+        _, created = dashboard.api_dispatch("/api/create", {"label": "second"})
+        slot_id = created["slot"]["id"]
+        self.assertTrue(dashboard.api_dispatch("/api/select", {"id": slot_id})[1]["ok"])
+        self.assertEqual(sd.get_active_slot()["id"], slot_id)
+        self.assertFalse(dashboard.api_dispatch("/api/select", {"id": "missing"})[1]["ok"])
+
+        # Deleting the active save falls back to the first one.
+        self.assertTrue(dashboard.api_dispatch("/api/delete", {"id": slot_id})[1]["ok"])
+        self.assertEqual(sd.get_active_slot()["id"], NOAH)
+        # The original archive save can never be deleted.
+        self.assertFalse(dashboard.api_dispatch("/api/delete", {"id": NOAH})[1]["ok"])
+        self.assertEqual([s["id"] for s in sd.load_state()["slots"]], [NOAH])
+
+    def test_update_rejects_invalid_extra_json(self):
+        _, created = dashboard.api_dispatch("/api/create", {"label": "edit me"})
+        slot_id = created["slot"]["id"]
+        _, result = dashboard.api_dispatch("/api/update", {"id": slot_id, "extra": "[1, 2]"})
+        self.assertFalse(result["ok"])
+        _, result = dashboard.api_dispatch("/api/update", {"id": slot_id, "name": "Renamed",
+                                                           "extra": '{"user": {"tutorialStep": 13}}'})
+        self.assertTrue(result["ok"])
+        slot = next(s for s in sd.load_state()["slots"] if s["id"] == slot_id)
+        self.assertEqual(slot["overrides"]["name"], "Renamed")
+        self.assertEqual(slot["overrides"]["extra"], {"user": {"tutorialStep": 13}})
+
+
+if __name__ == "__main__":
+    unittest.main()

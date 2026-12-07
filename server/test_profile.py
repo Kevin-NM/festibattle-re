@@ -1,5 +1,10 @@
 """Regression coverage for the game's profile and artwork APIs."""
 
+import local_data  # noqa: E402
+
+local_data.require()  # skip on a clone without data/ and certs
+
+
 from contextlib import redirect_stdout
 from dataclasses import replace
 from datetime import datetime

@@ -8,11 +8,13 @@ from unittest.mock import patch
 import msgpack
 
 import game_nav
+from local_data import needs_local_data
 import gacha_lib as gl
 import savedata_lib as sd
 import savedata_server as dashboard
 
 
+@needs_local_data
 class GachaForceFileTest(unittest.TestCase):
     def test_malformed_force_file_is_ignored_and_the_spin_still_succeeds(self):
         temp = Path(self.enterContext(TemporaryDirectory()))
@@ -65,6 +67,7 @@ class GameNavTest(unittest.TestCase):
             self.assertFalse(game_nav.refresh_gacha("missing-adb.exe", "127.0.0.1:16416"))
         self.assertEqual(self.calls, [])
 
+    @needs_local_data
     def test_dashboard_passes_its_adb_and_serial(self):
         with patch.object(game_nav, "refresh_gacha", return_value=True) as refresh, \
                 patch("gacha_filter.save_filter", return_value={}):
