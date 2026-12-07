@@ -318,13 +318,21 @@ AUTH_ROUTES = set()
 # Colopl's ApiHandler hands an ApiError back to the calling screen only on
 # HTTP 422; any other status takes its exception path, which shows the
 # generic 「エラーが発生しました。再起動します。」 and reboots.  BootScene's
-# global error handler switches on the type: 1 shows the message in its own
-# 「エラー」 dialog before the screen's handler runs, while 5 skips straight
-# to the screen's handler, so the transfer dialog's 「ログインに失敗しました」
-# is the only one the player sees.
+# global error handler switches on the type: 0 shows the message in an
+# 「エラー」 dialog and then reboots to the title, 1 and 2 show it and hand
+# the error back to the screen, and 5 hands it back without a dialog.
 API_ERROR_STATUS = 422
-API_ERROR_TYPE = 5
+API_ERROR_REBOOT = 0
+API_ERROR_SILENT = 5
+# The transfer dialog shows its own 「ログインに失敗しました」 and stays open.
 TRANSFER_FAILED_TEXT = "引継ぎコードまたはパスワードが正しくありません。"
+OPEN_ON_MAIN_TEXT = ("このセーブデータは Main エミュレーターで使用中です。"
+                     "ダッシュボードで別のセーブデータを選んでください。")
+SAVE_UNAVAILABLE_TEXT = "この端末のセーブデータが見つかりません。"
+NOT_LOGGED_IN_TEXT = "ログイン情報を確認できません。タイトル画面に戻ります。"
+UNKNOWN_ACCOUNT_TEXT = ("この端末のアカウントが見つかりません。"
+                        "タイトル画面右下の「≡」→「データ連携」→「引継ぎコードで連携」から"
+                        "セーブデータを連携してください。")
 
 # Real captured responses (camelCase, exact server bytes).  DGS_CAPTURED=0
 # falls back to the hand-built PascalCase payloads below.
@@ -1737,7 +1745,8 @@ class H(BaseHTTPRequestHandler):
             self._route_failed("account lookup", error)
             return
         if binding is None and not local and not title_route(path):
-            self.send_error(401, "Log in from the title screen first")
+            self._refuse(method, path, 401, "Log in from the title screen first",
+                         NOT_LOGGED_IN_TEXT)
             return
         if binding is None or binding == account_lib.MAIN:
             lan = context = None
@@ -1746,18 +1755,20 @@ class H(BaseHTTPRequestHandler):
         else:
             try:
                 if binding["id"] == main_save_id():
-                    self.send_error(409, "This save is open on the Main emulator; pick "
-                                         "another save in the local Dashboard")
+                    self._refuse(method, path, 409, "This save is open on the Main emulator; "
+                                 "pick another save in the local Dashboard", OPEN_ON_MAIN_TEXT)
                     return
             except LookupError:
-                self.send_error(409, "This device's save is unavailable")
+                self._refuse(method, path, 409, "This device's save is unavailable",
+                             SAVE_UNAVAILABLE_TEXT)
                 return
             context = sd.REQUEST_SLOT.set(binding)
             lan = LAN_CLIENT.set(True)
         try:
             self._handle_request(method, advertised_host)
         except LookupError:
-            self.send_error(409, "This device's save is unavailable")
+            self._refuse(method, path, 409, "This device's save is unavailable",
+                         SAVE_UNAVAILABLE_TEXT)
         finally:
             if context is not None:
                 sd.REQUEST_SLOT.reset(context)
@@ -1793,7 +1804,8 @@ class H(BaseHTTPRequestHandler):
                 except account_lib.AccountError as error:
                     # The transfer dialog shows its own failure message and
                     # stays open for another try.
-                    self._api_error(method, path, error, TRANSFER_FAILED_TEXT)
+                    self._api_error(method, path, error, TRANSFER_FAILED_TEXT,
+                                    API_ERROR_SILENT)
                     return
                 print("  route=account:transfer -> new loginId issued", flush=True)
                 self._send_msgpack(method, mp_map({"loginId": login_id}))
@@ -1818,13 +1830,19 @@ class H(BaseHTTPRequestHandler):
                     raise
                 binding = account_lib.MAIN
         except account_lib.AccountError as error:
-            self._route_failed(path, error, error.status, trace=False)
+            if error.status == 404:
+                # The loginId stored on the device names no save; show why
+                # before the reboot so the player can use a transfer code.
+                self._api_error(method, path, error, UNKNOWN_ACCOUNT_TEXT, API_ERROR_REBOOT)
+            else:
+                self._route_failed(path, error, error.status, trace=False)
             return
         if binding == account_lib.MAIN:
             context = sd.REQUEST_SLOT.set(None)
         else:
             if binding["id"] == main_save_id():
-                self._route_failed(path, LookupError("save is open on Main"), 409, trace=False)
+                self._api_error(method, path, "save is open on Main", OPEN_ON_MAIN_TEXT,
+                                API_ERROR_REBOOT)
                 return
             context = sd.REQUEST_SLOT.set(binding)
         lan = LAN_CLIENT.set(binding != account_lib.MAIN or LAN_CLIENT.get())
@@ -1837,11 +1855,18 @@ class H(BaseHTTPRequestHandler):
         print(f"  route=account:login -> {who}", flush=True)
         self._send_msgpack(method, resp, extra)
 
-    def _api_error(self, method, name, error, message):
-        """Answer with the msgpack ApiError the calling screen handles itself."""
-        print(f"  ! {name} refused: {error} -> {API_ERROR_STATUS}", flush=True)
-        body = mp_map({"message": message, "code": API_ERROR_STATUS,
-                       "type": API_ERROR_TYPE})
+    def _refuse(self, method, path, status, reason, message):
+        """Refuse a request: game APIs get an ApiError the client can show
+        before rebooting to the title, anything else a plain HTTP error."""
+        if path.startswith("/api/"):
+            self._api_error(method, path, f"{reason} ({status})", message, API_ERROR_REBOOT)
+        else:
+            self.send_error(status, reason)
+
+    def _api_error(self, method, name, error, message, error_type):
+        """Answer with a msgpack ApiError; see API_ERROR_STATUS for the types."""
+        print(f"  ! {name} refused: {error} -> {API_ERROR_STATUS} type {error_type}", flush=True)
+        body = mp_map({"message": message, "code": API_ERROR_STATUS, "type": error_type})
         self.send_response(API_ERROR_STATUS)
         self.send_header("Content-Type", "application/msgpack")
         self.send_header("Content-Length", str(len(body)))

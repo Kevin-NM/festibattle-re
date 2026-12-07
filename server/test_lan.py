@@ -59,22 +59,25 @@ class LanRoutingTest(unittest.TestCase):
         with urlopen(request, timeout=5) as response:
             return msgpack.unpackb(response.read(), raw=False, strict_map_key=False), response.headers
 
-    def status(self, route, data=None, auth=None):
-        try:
-            self.game(route, data, auth)
-        except HTTPError as error:
-            return error.code
-        return 200
-
-    def assert_transfer_refused(self, data):
-        # 422 + ApiError type 5: the client's transfer dialog shows its own
-        # failure message instead of the generic reboot.
+    def api_error(self, route, data=None, auth=None):
+        """Return (type, message) of the 422 ApiError a refused call answers."""
         with self.assertRaises(HTTPError) as caught:
-            self.game("/api/account-auth/auth-migration-number", data)
+            self.game(route, data, auth)
         self.assertEqual(caught.exception.code, 422)
         error = msgpack.unpackb(caught.exception.read(), raw=False)
-        self.assertEqual((error["code"], error["type"]), (422, 5))
-        self.assertTrue(error["message"])
+        self.assertEqual(error["code"], 422)
+        return error["type"], error["message"]
+
+    def assert_refused_then_reboot(self, message, route, data=None, auth=None):
+        # Type 0: the client shows the message, then reboots to the title,
+        # instead of the generic 「エラーが発生しました」.
+        self.assertEqual(self.api_error(route, data, auth), (0, message))
+
+    def assert_transfer_refused(self, data):
+        # Type 5: the transfer dialog shows its own failure message and
+        # stays open instead of the generic reboot.
+        self.assertEqual(self.api_error("/api/account-auth/auth-migration-number", data),
+                         (5, bootstrap.TRANSFER_FAILED_TEXT))
 
     def test_existing_guest_logs_in_with_its_legacy_login_id(self):
         boot, _ = self.game("/api/game/bootstrap", {})
@@ -120,7 +123,8 @@ class LanRoutingTest(unittest.TestCase):
                                  {"number": code["number"], "password": code["password"]})
             # Single use, and the old device's loginId stops working.
             self.assert_transfer_refused({"number": code["number"], "password": code["password"]})
-            self.assertEqual(self.status("/api/user/login", {"loginId": legacy}), 404)
+            self.assert_refused_then_reboot(bootstrap.UNKNOWN_ACCOUNT_TEXT,
+                                            "/api/user/login", {"loginId": legacy})
             _, headers = self.game("/api/user/login", {"loginId": moved["loginId"]})
             top, _ = self.game("/api/user/top", {}, headers["Authorization"])
         self.assertEqual(top["userPersistentData"]["user"]["userId"], self.peer_id)
@@ -129,14 +133,17 @@ class LanRoutingTest(unittest.TestCase):
         with patch.object(net, "LAN_PEERS", {}):
             boot, _ = self.game("/api/game/bootstrap")
             self.assertEqual(boot["bootType"], 1)
-            self.assertEqual(self.status("/api/user/top", {}), 401)
-            self.assertEqual(self.status("/api/user/top", {}, "Bearer forged"), 401)
-            self.assertEqual(self.status("/api/user/login", {"loginId": "unknown"}), 404)
+            self.assert_refused_then_reboot(bootstrap.NOT_LOGGED_IN_TEXT, "/api/user/top", {})
+            self.assert_refused_then_reboot(bootstrap.NOT_LOGGED_IN_TEXT, "/api/user/top", {},
+                                            "Bearer forged")
+            self.assert_refused_then_reboot(bootstrap.UNKNOWN_ACCOUNT_TEXT,
+                                            "/api/user/login", {"loginId": "unknown"})
 
     def test_login_to_the_save_open_on_main_is_refused(self):
         sd.select_slot(self.guest["id"])
         legacy = bootstrap.account_lib.legacy_login_id(self.guest)
-        self.assertEqual(self.status("/api/user/login", {"loginId": legacy}), 409)
+        self.assert_refused_then_reboot(bootstrap.OPEN_ON_MAIN_TEXT,
+                                        "/api/user/login", {"loginId": legacy})
 
     def test_guest_gets_local_notices(self):
         provision, _ = self.game("/api/game/provision")
@@ -167,12 +174,13 @@ class LanRoutingTest(unittest.TestCase):
             with self.subTest(route=route), self.assertRaises(HTTPError) as error:
                 urlopen(self.url + route, timeout=5)
             self.assertEqual(error.exception.code, 403)
-        with patch.object(net, "LAN_PEERS", {}), self.assertRaises(HTTPError) as error:
-            self.game("/api/user/top", {})
-        self.assertEqual(error.exception.code, 401)
+        with patch.object(net, "LAN_PEERS", {}):
+            self.assert_refused_then_reboot(bootstrap.NOT_LOGGED_IN_TEXT, "/api/user/top", {})
         sd.select_slot(self.guest["id"])
+        self.assert_refused_then_reboot(bootstrap.OPEN_ON_MAIN_TEXT, "/api/user/top", {})
+        # Anything outside the game API still gets a plain HTTP error.
         with self.assertRaises(HTTPError) as error:
-            self.game("/api/user/top", {})
+            urlopen(self.url + "/web/notice", timeout=5)
         self.assertEqual(error.exception.code, 409)
 
     def test_guest_custom_room_uses_the_dashboard_identity(self):
