@@ -1748,6 +1748,12 @@ class H(BaseHTTPRequestHandler):
             self._refuse(method, path, 401, "Log in from the title screen first",
                          NOT_LOGGED_IN_TEXT)
             return
+        if (binding not in (None, account_lib.MAIN) and title_route(path)
+                and self._open_on_main(binding)):
+            # The title screen needs no save.  Refusing it too would show the
+            # reason again after every reboot; the login (by loginId) refuses
+            # once, when the player taps to start.
+            binding = None
         if binding is None or binding == account_lib.MAIN:
             lan = context = None
             if binding is None and not local:
@@ -1854,6 +1860,13 @@ class H(BaseHTTPRequestHandler):
         who = "main" if binding == account_lib.MAIN else binding["id"]
         print(f"  route=account:login -> {who}", flush=True)
         self._send_msgpack(method, resp, extra)
+
+    @staticmethod
+    def _open_on_main(binding):
+        try:
+            return binding["id"] == main_save_id()
+        except LookupError:
+            return False
 
     def _refuse(self, method, path, status, reason, message):
         """Refuse a request: game APIs get an ApiError the client can show

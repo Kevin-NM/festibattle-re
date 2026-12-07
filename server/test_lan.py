@@ -140,10 +140,18 @@ class LanRoutingTest(unittest.TestCase):
                                             "/api/user/login", {"loginId": "unknown"})
 
     def test_login_to_the_save_open_on_main_is_refused(self):
-        sd.select_slot(self.guest["id"])
         legacy = bootstrap.account_lib.legacy_login_id(self.guest)
+        # The title still starts after the reboot, so the reason is shown
+        # once per tap to start instead of on every boot.
+        _, headers = self.game("/api/user/login", {"loginId": legacy})  # Main has another save
+        sd.select_slot(self.guest["id"])
+        self.game("/api/game/provision", {}, headers["Authorization"])
+        boot, _ = self.game("/api/game/bootstrap", {}, headers["Authorization"])
+        self.assertEqual(boot["bootType"], 1)
         self.assert_refused_then_reboot(bootstrap.OPEN_ON_MAIN_TEXT,
                                         "/api/user/login", {"loginId": legacy})
+        self.assert_refused_then_reboot(bootstrap.OPEN_ON_MAIN_TEXT, "/api/user/top", {},
+                                        headers["Authorization"])
 
     def test_guest_gets_local_notices(self):
         provision, _ = self.game("/api/game/provision")
