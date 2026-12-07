@@ -23,9 +23,18 @@ if errorlevel 1 (
   goto failed
 )
 
+rem Device and LAN settings: environment, then server\settings.local.json.
+set "CFG_OK="
+for /f "usebackq tokens=1,* delims==" %%A in (`"%PY%" %PY_ARGS% server\local_settings.py --batch`) do (
+  set "CFG_%%A=%%B"
+  set "CFG_OK=1"
+)
+if not defined CFG_OK (
+  echo [X] 無法讀取本機設定。請執行 python server\local_settings.py 查看錯誤。
+  goto failed
+)
+
 if /i "%~1"=="_server" goto server
-if not defined DGS_ADB set "DGS_ADB=C:\Program Files\Netease\MuMuPlayer\nx_main\adb.exe"
-if not defined DGS_SERIAL set "DGS_SERIAL=127.0.0.1:16416"
 
 "%PY%" %PY_ARGS% lobby\lan_room_server.py --check-running
 if not errorlevel 1 goto ready
@@ -46,14 +55,13 @@ if errorlevel 1 (
 )
 start "" "http://127.0.0.1:8090/"
 if /i "%~1"=="game" (
-  "%DGS_ADB%" -s "%DGS_SERIAL%" shell am force-stop jp.colopl.gvg
-  "%DGS_ADB%" -s "%DGS_SERIAL%" shell am start -n jp.colopl.gvg/jp.colopl.app.activity.StartActivity
+  "%CFG_ADB%" -s "%CFG_MAIN_SERIAL%" shell am force-stop %CFG_GAME_PACKAGE%
+  "%CFG_ADB%" -s "%CFG_MAIN_SERIAL%" shell am start -n %CFG_GAME_ACTIVITY%
 )
 exit /b 0
 
 :server
-if not defined FESTIBATTLE_LAN_HOST set "FESTIBATTLE_LAN_HOST=192.168.1.114"
-"%PY%" %PY_ARGS% -u lobby\lan_room_server.py --guest-host "%FESTIBATTLE_LAN_HOST%" --guest-prizm-cert "server\certs\prizm_lan.crt" --guest-artwork-port 4480
+"%PY%" %PY_ARGS% -u lobby\lan_room_server.py --guest-host "%CFG_GUEST_HOST%" --guest-prizm-cert "server\certs\prizm_lan.crt" --guest-artwork-port 4480
 if not errorlevel 1 exit /b 0
 
 :failed

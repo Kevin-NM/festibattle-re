@@ -4,8 +4,9 @@
 # Example: seed_cache.sh data/assets/a/__settings/x_<hash>.ab __settings/x.ab <hash>
 # Device cache file becomes: files/cache/caches/<relative_name>.<version>
 set -e
-ADB="C:/Program Files/Netease/MuMuPlayer/nx_main/adb.exe"
-DEV="127.0.0.1:16416"
+# Same environment overrides as server/local_settings.py.
+ADB="${DGS_ADB:-C:/Program Files/Netease/MuMuPlayer/nx_main/adb.exe}"
+DEV="${DGS_SERIAL:-127.0.0.1:16416}"
 BASE="/sdcard/Android/data/jp.colopl.gvg/files/cache/caches"
 LOCAL="$1"; REL="$2"; VER="$3"
 [ -n "$LOCAL" ] && [ -n "$REL" ] && [ -n "$VER" ] || { echo "usage: $0 <local_file> <relative_name> <version>"; exit 2; }

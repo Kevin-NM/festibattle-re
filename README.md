@@ -9,15 +9,30 @@
 - Windows、Python 3.12，需安裝 `msgpack`
 - MuMu Player（含 ADB），以及已安裝的 RE 客戶端
 - 本機遊戲資料，放在 `data/`（見 [data/README.md](data/README.md)）
-- 選用：儀表板的購買掛鉤需要 `work/scratch_frida/venv16`（frida 16.7.19）
+- 選用：儀表板的購買掛鉤需要 frida 16.7.19 的 Python 環境（位置見下方 `frida_python` 設定）
 
 ## 第一次設定
 
 1. 依 [data/README.md](data/README.md) 放入遊戲資料與擷取回應。
 2. 將 `server/account.example.json` 複製為 `server/account.local.json`，填入封存的帳號身分。沒有這個檔案時，伺服器會改用佔位身分啟動。
 3. 確認 `server/certs/` 已放好本機憑證；Guest 至少需要 `prizm_lan.crt`。
+4. 模擬器或網路和預設不同時，將 `server/settings.example.json` 複製為 `server/settings.local.json`，只留下要改的項目。
 
-`account.local.json`、`certs/`、存檔與 log 都只留在本機，不會進入 Git。
+`account.local.json`、`settings.local.json`、`certs/`、存檔與 log 都只留在本機，不會進入 Git。
+
+### 本機設定
+
+start.bat、遊戲伺服器、儀表板和購買掛鉤都讀同一份設定（`server/local_settings.py`）。順序是環境變數 → `server/settings.local.json` → 預設值。執行 `python server/local_settings.py` 可看到目前的值和來源。
+
+| 項目 | 環境變數 | 預設 |
+|---|---|---|
+| `adb` | `DGS_ADB` | MuMu 內建的 `adb.exe` |
+| `main_serial` | `DGS_SERIAL` | `127.0.0.1:16416` |
+| `guest_serial` | `DGS_GUEST_SERIAL` | `127.0.0.1:16384` |
+| `guest_host` | `DGS_GUEST_HOST` | `192.168.1.114` |
+| `frida_python` | `DGS_FRIDA_PY` | `work/scratch_frida/venv16/Scripts/python.exe` |
+
+舊名稱 `FESTIB_ADB`、`FESTIB_SERIAL`、`FESTIBATTLE_LAN_HOST` 仍可使用，但同時設定時以新名稱為準。`client/native_re/lab/` 的實驗腳本還沒有改用這份設定。
 
 ## 啟動
 
@@ -31,7 +46,7 @@
 .\start.bat game
 ```
 
-可用環境變數 `DGS_ADB`、`DGS_SERIAL`、`FESTIBATTLE_LAN_HOST` 覆寫 ADB 路徑、裝置序號和區網位址（預設 `192.168.1.114`）。服務使用的連接埠：Main `443`、`7888`；Guest `4445`、`17888`；頭像 `4480`；儀表板 `8090`。
+ADB 路徑、裝置序號和區網位址見上方〈本機設定〉。服務使用的連接埠：Main `443`、`7888`；Guest `4445`、`17888`；頭像 `4480`；儀表板 `8090`。
 
 ## 目錄
 
@@ -52,7 +67,7 @@
 python run_tests.py
 ```
 
-依序執行 `server`、`lobby`、`client`、`research` 的單元測試；也可只指定其中幾個，例如 `python run_tests.py lobby`。
+依序執行 `server`、`lobby`、`client`、`research` 的單元測試；也可只指定其中幾個，例如 `python run_tests.py lobby`。需要本機遊戲資料、擷取回應或憑證的測試，在缺少這些檔案時（例如剛 clone 下來）會顯示為 skipped，結尾會印出總數與跳過數。
 
 ## 文件
 

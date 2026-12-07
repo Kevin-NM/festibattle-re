@@ -17,6 +17,7 @@
 !/server/*.py
 !/server/dashboard_page.html
 !/server/account.example.json
+!/server/settings.example.json
 
 # Game data (local only); keep the folder layout and its notes.
 !/data/

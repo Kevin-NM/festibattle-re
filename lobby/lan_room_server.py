@@ -23,6 +23,7 @@ import bootstrap_server as bootstrap
 import custom_battle
 import device_registry
 import gacha_lib
+import local_settings
 import network_config as net
 import profile_lib
 import prizm_server as prizm
@@ -305,7 +306,7 @@ def main():
     parser.add_argument("--check-running", action="store_true", help="Check the shared lobby on Main HTTPS")
     parser.add_argument("--guest-host", type=lambda value: str(IPv4Address(value)))
     parser.add_argument("--guest-peer", type=lambda value: str(IPv4Address(value)))
-    parser.add_argument("--guest-serial", default="127.0.0.1:16384")
+    parser.add_argument("--guest-serial", default=local_settings.GUEST_SERIAL)
     parser.add_argument("--guest-prizm-cert", type=Path)
     parser.add_argument("--guest-prizm-key", type=Path, default=prizm.KEY)
     parser.add_argument("--main-https", type=int, default=443)

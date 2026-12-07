@@ -25,9 +25,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 JS_PATH = os.path.join(HERE, "billing_hook.js")
 LOG_PATH = os.path.join(ROOT, "server", "billing_hook.log")
-PACKAGE = "jp.colopl.gvg"
-ADB = os.environ.get("FESTIB_ADB", r"C:\Program Files\Netease\MuMuPlayer\nx_main\adb.exe")
-SERIAL = os.environ.get("FESTIB_SERIAL", "127.0.0.1:16416")
+sys.path.insert(0, os.path.join(ROOT, "server"))
+import local_settings  # noqa: E402  (same ADB / Main serial as start.bat and the dashboard)
+
+PACKAGE = local_settings.GAME_PACKAGE
+ADB = local_settings.ADB
+SERIAL = local_settings.MAIN_SERIAL
 FRIDA_SERVER = "/data/local/tmp/frida-server"
 LOCK_PORT = 8097
 # Attaching during Unity JNI_OnLoad (first ~1-2s of process life) SIGSEGVs the

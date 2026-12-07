@@ -33,6 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import savedata_lib as sd  # noqa: E402
 import account_presets  # noqa: E402
+import local_settings  # noqa: E402
 import device_registry  # noqa: E402
 import network_config as net  # noqa: E402
 import rank_lib  # noqa: E402
@@ -44,12 +45,11 @@ except Exception:
     msgpack = None
     HAVE_MSGPACK = False
 
-ADB = os.environ.get(
-    "DGS_ADB", r"C:\Program Files\Netease\MuMuPlayer\nx_main\adb.exe"
-)
-SERIAL = os.environ.get("DGS_SERIAL", "127.0.0.1:16416")
-PACKAGE = "jp.colopl.gvg"
-ACTIVITY = "jp.colopl.gvg/jp.colopl.app.activity.StartActivity"
+# Device settings: environment, then server/settings.local.json (local_settings).
+ADB = local_settings.ADB
+SERIAL = local_settings.MAIN_SERIAL
+PACKAGE = local_settings.GAME_PACKAGE
+ACTIVITY = local_settings.GAME_ACTIVITY
 
 RAW_DIR = os.path.normpath(os.path.join(HERE, "..", "data", "capture", "raw"))
 TOP_FILE = "0004_api_user_top.res.bin"
@@ -60,8 +60,7 @@ PAY_FILE = "0005_api_payments_list.json"
 # The client must stay on frida 16.x: the on-device server is 16.7.19 and
 # billing_hook.js needs the Java bridge that frida 17 API scripts no longer
 # bundle.  venv16 ships the matching 16.7.19 client.
-FRIDA_PY = os.path.normpath(os.path.join(
-    HERE, "..", "work", "scratch_frida", "venv16", "Scripts", "python.exe"))
+FRIDA_PY = local_settings.FRIDA_PYTHON
 HOOK_DAEMON = os.path.normpath(os.path.join(
     HERE, "..", "client", "billing_autohook.py"))
 
