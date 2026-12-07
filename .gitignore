@@ -13,6 +13,13 @@
 /multiplayer/unity/ProjectSettings/*
 !/multiplayer/unity/ProjectSettings/ProjectVersion.txt
 !/state.json
+# Local server: source only. Account identity, certificates, logs and
+# dashboard-written state (slots, gacha, devices, match history) stay local.
+!/dgs/
+/dgs/*
+!/dgs/*.py
+!/dgs/dashboard_page.html
+!/dgs/account.example.json
 !/assets/
 /assets/**
 !/assets/README.md

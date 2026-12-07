@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>フェスバ+ — ADMIN</title>
+<style>
+:root{--bg:#0b1026;--card:#151c3d;--card2:#1d2650;--pink:#ff5fa2;--cyan:#59d7ff;
+--gold:#ffd166;--text:#eef3ff;--muted:#8b96c9;--line:#2a3468;--green:#6ee7a8}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Yu Gothic",sans-serif;
+background:radial-gradient(1200px 600px at 20% -10%,#23306e 0%,transparent 60%),
+radial-gradient(900px 500px at 100% 0%,#5a1c53 0%,transparent 55%),var(--bg);
+color:var(--text);min-height:100vh}
+header{display:flex;align-items:center;gap:18px;padding:26px 34px 10px;flex-wrap:wrap}
+.logo{font-size:34px;font-weight:900;letter-spacing:2px;
+background:linear-gradient(90deg,#ffd166,#ff5fa2 55%,#59d7ff);
+-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 2px 10px rgba(255,95,162,.35))}
+.sub{color:var(--muted);font-size:13px;letter-spacing:3px}
+#slotTag{margin-left:auto;color:var(--cyan);font-size:12px;letter-spacing:1px;
+border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#0e1533}
+main{max-width:1080px;margin:10px auto 60px;padding:0 26px}
+.panel{background:linear-gradient(180deg,#141b3c,#101631);border:1px solid var(--line);
+border-radius:18px;padding:20px 22px;margin-bottom:22px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:0 0 16px;gap:12px;flex-wrap:wrap}
+.bar h2{margin:0;font-size:15px;letter-spacing:2px;color:var(--cyan)}
+.bar h2 small{color:var(--muted);letter-spacing:1px;font-weight:400;font-size:11px;margin-left:6px}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 18px;font-weight:700;
+font-size:14px;color:#fff;background:linear-gradient(135deg,#3a4bb5,#2a357f);
+transition:.15s transform,.15s filter}button:hover{transform:translateY(-1px);filter:brightness(1.15)}
+button.primary{background:linear-gradient(135deg,#ff5fa2,#c02f7a)}
+button.gold{background:linear-gradient(135deg,#ffd166,#d99b1e);color:#241a00}
+button.ghost{background:#232b58;border:1px solid var(--line)}
+button.buy{background:linear-gradient(135deg,#2fbf8f,#1c8a67)}
+button.danger{background:#4a1a2c;border:1px solid #7a2a48;color:#ff9cbb}
+button.sm{padding:7px 12px;font-size:12px;border-radius:8px}
+.hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+background:#0e1533;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.avatar{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-size:26px;font-weight:900;color:#241a00;background:linear-gradient(135deg,#ffd166,#ff5fa2);flex:none}
+.who{flex:1;min-width:150px}
+.pname{font-size:24px;font-weight:800;letter-spacing:1px}
+.meta{color:var(--muted);font-size:11px;margin-top:3px;word-break:break-all}
+.jewels{display:flex;gap:12px}
+.j{background:#181f45;border:1px solid var(--line);border-radius:12px;padding:10px 16px;text-align:right;min-width:110px}
+.j span{display:block;color:var(--muted);font-size:11px;letter-spacing:2px}
+.j b{font-size:24px;color:var(--gold)}
+.j.paid b{color:var(--pink)}
+.stats{display:flex;gap:10px;margin:14px 0 0;flex-wrap:wrap}
+.chip{background:#0e1533;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12px;color:#cdd6ff}
+.chip b{color:var(--gold)}
+.quick{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.quick>span{color:var(--muted);font-size:12px;letter-spacing:2px;margin-right:4px}
+.dirty{display:none;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;
+background:#3a2c10;border:1px solid #9a7420;border-radius:12px;padding:10px 14px;
+color:var(--gold);font-size:12px;line-height:1.6}
+.dirty.show{display:flex}
+.dirty span{flex:1;min-width:180px}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.prod{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.prodTop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.prodTop b{font-size:14px;line-height:1.4}
+.tag{font-size:10px;letter-spacing:1px;border-radius:999px;padding:2px 8px;flex:none;
+background:#3a2660;color:#e5b8ff;border:1px solid #5b3a8f}
+.amount{color:var(--cyan);font-size:13px}
+.note{color:var(--muted);font-size:11px;line-height:1.6;white-space:pre-line;
+display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.priceRow{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+.priceRow s{color:var(--muted);font-size:12px}
+.priceRow b{color:var(--gold);font-size:20px}
+.history{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+.hrow{display:flex;gap:12px;align-items:center;background:#0e1533;border:1px solid var(--line);
+border-radius:10px;padding:8px 12px;font-size:12px}
+.hrow .t{color:var(--muted);flex:none}
+.hrow .p{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hrow .a{color:var(--green);flex:none}
+.empty{color:var(--muted);font-size:12px;padding:8px 2px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:18px}
+.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.presets[hidden],#presetWebView[hidden]{display:none}
+.preset{display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.preset h3,.preset p{margin:0}
+.preset p{flex:1;line-height:1.6}
+button:disabled{cursor:wait;opacity:.55}
+.slot{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+border-radius:16px;padding:18px;position:relative;overflow:hidden}
+.slot.active{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 12px 30px rgba(255,95,162,.18)}
+.slot.active:before{content:"ACTIVE";position:absolute;top:12px;right:-30px;transform:rotate(45deg);
+background:var(--pink);color:#fff;font-size:11px;font-weight:900;letter-spacing:2px;padding:4px 36px}
+.slot h3{margin:0 0 2px;font-size:20px}
+.slot .meta{margin-bottom:12px}
+.episode-toggle{display:inline-flex;align-items:center;gap:8px;min-height:36px;
+margin:2px 0 8px;cursor:pointer;font-size:13px}
+.episode-toggle input{width:16px;height:16px;margin:0;accent-color:var(--pink)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.edit{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);display:none}
+.edit.open{display:block}
+.row{display:flex;gap:10px;margin-bottom:8px}
+.row label{flex:1;font-size:12px;color:var(--muted);min-width:0}
+.row input,.row textarea,.row select{width:100%;margin-top:4px;background:#0d1430;border:1px solid var(--line);
+color:var(--text);border-radius:8px;padding:8px 10px;font-size:14px;font-family:inherit}
+.row textarea{font-family:Consolas,monospace;font-size:12px;min-height:92px;resize:vertical}
+.rank-editor{border:0;margin:0;padding:0;min-width:0}
+.rank-status{min-height:1.6em;margin:8px 0 0;color:var(--muted);font-size:12px}
+.hint{color:var(--muted);font-size:12px;line-height:1.8;background:#0e1533;border:1px solid var(--line);
+border-radius:12px;padding:12px 16px;margin-top:4px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+background:#101a44;border:1px solid var(--cyan);color:var(--text);padding:10px 18px;border-radius:10px;
+opacity:0;transition:.25s;font-size:13px;max-width:86vw;z-index:9}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{border-color:var(--pink)}
+#deviceCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.device-card{background:#0e1533;border:1px solid var(--line);border-radius:12px;padding:14px}
+.device-card h3{margin:0;font-size:15px;overflow-wrap:anywhere}
+.device-card .row{margin-top:10px}
+.device-card .row label{min-width:0}
+.device-card .chip{display:inline-block;margin-top:8px}
+.device-card .online{color:var(--green)}
+.device-card .conflict{color:var(--gold)}
+#devicePanel a{color:var(--cyan)}
+#deviceStatus:empty{display:none}
+@media (max-width:600px){
+  header{padding:16px 14px 6px;gap:10px}
+  .logo{font-size:26px}
+  #slotTag{margin-left:0}
+  main{padding:0 14px}
+  .panel{padding:16px 14px;border-radius:14px}
+  .hero{gap:12px}
+  .j{min-width:92px;padding:8px 12px}
+  .j b{font-size:20px}
+  .row input{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">フェスバ+</div>
+  <div class="sub">ADMIN DASHBOARD / 保存用</div>
+  <div id="slotTag">-</div>
+</header>
+<main>
+  <section class="panel">
+    <div class="bar">
+      <h2>ACCOUNT <small>active save-slot</small></h2>
+      <button class="gold" onclick="launch()">▶ ゲーム起動</button>
+    </div>
+    <div id="dirtyBar" class="dirty">
+      <span>変更はまだゲーム側に読み込まれていません。ゲームはログイン時（POST /api/user/top）にしかプロフィールを取得しないため、再起動で反映されます。</span>
+      <button class="gold sm" onclick="applyNow()">今すぐ反映（再起動）</button>
+    </div>
+    <div class="hero">
+      <div class="avatar" id="accAvatar">?</div>
+      <div class="who">
+        <div class="pname" id="accName">-</div>
+        <div class="meta" id="accMeta">-</div>
+      </div>
+      <div class="jewels">
+        <div class="j"><span>無償ジュエル</span><b id="accFree">-</b></div>
+        <div class="j paid"><span>有償ジュエル</span><b id="accPaid">-</b></div>
+      </div>
+    </div>
+    <div class="stats" id="accStats"></div>
+    <div class="quick">
+      <span>クイック付与</span>
+      <button class="ghost sm" onclick="grant(1000,0)">+1000 無償</button>
+      <button class="ghost sm" onclick="grant(0,1000)">+1000 有償</button>
+      <button class="ghost sm" onclick="grant(10000,0)">+10000 無償</button>
+    </div>
+  </section>
+
+  <section id="devicePanel" class="panel" aria-labelledby="deviceTitle" hidden>
+    <div class="bar">
+      <h2 id="deviceTitle">裝置管理</h2>
+      <button id="deviceRefresh" class="ghost sm" type="button" onclick="loadDevices()">重新偵測</button>
+    </div>
+    <div id="deviceCards"></div>
+    <p id="deviceStatus" class="hint" role="status"></p>
+    <div class="hint">此處顯示 ADB 連線與本機存檔綁定。遊戲登入尚未接入。<a href="#savePanel">建立玩家存檔</a></div>
+  </section>
+
+  <section class="panel" aria-labelledby="presetTitle">
+    <div class="bar"><h2 id="presetTitle">離線帳號預設</h2></div>
+    <div class="presets" id="presets">
+      <div class="preset">
+        <h3>圖鑑全開</h3>
+        <p class="meta">解鎖本機主資料中的可玩英雄、造型與配色、飾品、風格卡、徽章、EX 技能、表情、稱號與創作素材。</p>
+        <button type="button" class="ghost sm" data-preset="collection">建立圖鑑存檔</button>
+      </div>
+      <div class="preset">
+        <h3>滿等測試帳號</h3>
+        <p class="meta">同時解鎖圖鑑、提升等級至上限，並將所有英雄設為 Legend。</p>
+        <button type="button" class="primary sm" data-preset="max-level">建立滿等存檔</button>
+      </div>
+    </div>
+    <p class="hint" id="presetStatus" role="status">建立後可從下方存檔列表選擇，重新登入遊戲即可套用。</p>
+    <p class="hint" id="presetWebView" hidden>在電腦上的本機 Dashboard 建立預設，再從下方選擇存檔。</p>
+  </section>
+
+  <section id="savePanel" class="panel">
+    <div class="bar">
+      <h2>SAVE DATA</h2>
+      <button class="primary" onclick="createSlot()">＋ 新規セーブ</button>
+    </div>
+    <div id="slots" class="slots"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="rankTitle">
+    <div class="bar">
+      <h2 id="rankTitle">英雄排位</h2>
+      <span class="chip" id="rankOverall" hidden></span>
+    </div>
+    <form id="rankForm">
+      <div class="row"><label>編輯存檔<select id="rankSlot"></select></label></div>
+      <fieldset class="rank-editor" id="rankEditor" disabled>
+        <div class="row"><label>英雄<select id="rankHero"></select></label></div>
+        <div class="row">
+          <label>目前 RP<input id="rankCurrent" type="number" min="0" step="1" required></label>
+          <label>歷史最高 RP<input id="rankBest" type="number" min="0" step="1" required></label>
+        </div>
+        <label class="episode-toggle"><input id="rankLegend" type="checkbox"> Legend 段位</label>
+        <div class="actions">
+          <button type="submit" class="primary sm">儲存排位</button>
+          <button type="button" class="ghost sm" id="rankAllLegend">全部設為 Legend</button>
+        </div>
+      </fieldset>
+      <p class="rank-status" id="rankStatus" role="status"></p>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="bar">
+      <h2>JEWEL SHOP <small>ローカル ¥0 購入</small></h2>
+      <span class="meta">原本の販売リストを復元 ・ 履歴はスロットごと</span>
+    </div>
+    <div class="shop" id="shop"></div>
+    <div class="bar" style="margin-top:18px">
+      <h2>購入履歴 <small>active slot</small></h2>
+    </div>
+    <div class="history" id="history"></div>
+  </section>
+
+  <section class="panel">
+    <div class="bar">
+      <h2>GACHA FILTER <small>ガチャ一覧の絞り込み</small></h2>
+      <button class="primary" onclick="applyFilter()">適用</button>
+    </div>
+    <div class="row">
+      <label>搜尋（名稱・說明）<input id="gq" placeholder="初音未來 / 白貓 / 復刻"></label>
+    </div>
+    <div class="row">
+      <label>系列<select id="gg"></select></label>
+      <label>開始年份<input id="gy0" type="number" min="2024" max="2026" placeholder="2024"></label>
+      <label>結束年份<input id="gy1" type="number" min="2024" max="2026" placeholder="2026"></label>
+    </div>
+    <label class="chip" style="display:inline-flex;gap:8px;align-items:center;cursor:pointer">
+      <input id="gh" type="checkbox" style="accent-color:var(--pink)"> 隱藏復刻（略過重複橫幅）
+    </label>
+    <div class="hint" id="gfilterInfo">-</div>
+  </section>
+
+  <div class="hint">
+    選擇存檔後按「ゲーム起動」：伺服器會以該存檔的名字、寶石、等級與任意 JSON 覆寫回傳帳號資料。<br>
+    遊戲只在登入時（<code>POST /api/user/top</code>）拉一次個人資料，所以 dashboard 的修改要按「今すぐ反映（再起動）」或「ゲーム起動」才會出現在遊戲內（約 20 秒）。<br>
+    珠寶商店的商品直接來自錄製的 <code>/api/payments/list</code>，本頁以 ¥0 記帳（沙盒用，不經過 Google Play）。<br>
+    遊戲內商店的日圓價格按鈕仍會走 Google Play Billing，離線時會出現「エラーが発生しました(-2)」，請用本頁的 ¥0 購入。
+  </div>
+</main>
+<div id="toast" class="toast"></div>
+<script>
+let state={active:null,activeLabel:'',slots:[],account:{},shop:[],purchases:[],dirty:false};
+/* When served inside the game WebView the page lives under /web/contact,
+   so its JSON endpoints are namespaced under /web/savedata. */
+const BASE=location.pathname.startsWith('/web/')?'/web/savedata':'';
+const PRESET_LABELS={collection:'圖鑑全開','max-level':'滿等測試帳號'};
+const q=s=>document.querySelector(s);
+function toast(m,err){const t=q('#toast');t.textContent=m;t.classList.toggle('err',!!err);
+t.classList.add('show');clearTimeout(toast._h);toast._h=setTimeout(()=>t.classList.remove('show'),2400);}
+/* The in-game WebView re-issues requests as GET without a body, so every
+   action travels as query parameters (works identically in the PC browser). */
+async function api(path,params){
+  const qs=params?Object.keys(params).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(params[k])).join('&'):'';
+  const r=await fetch(BASE+path+(qs?'?'+qs:''),{cache:'no-store'});
+  return await r.json();
+}
+function esc(s){return (s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function fmt(n){return n==null||n===''?'-':Number(n).toLocaleString('ja-JP');}
+function renderAccount(){
+  const a=state.account||{};
+  q('#accAvatar').textContent=(a.name||'?').toString().slice(0,1).toUpperCase();
+  q('#accName').textContent=a.name||'-';
+  q('#accMeta').textContent='userId '+(a.userId||'-');
+  q('#accFree').textContent=fmt(a.free);
+  q('#accPaid').textContent=fmt(a.paid);
+  q('#slotTag').textContent='ACTIVE: '+(state.activeLabel||state.active||'-')+(state.dirty?' ・ 未反映':'');
+  q('#dirtyBar').classList.toggle('show',!!state.dirty);
+  q('#accStats').innerHTML=[
+    ['Lv',a.level],
+    ['EXP',a.exp==null?null:(a.nextLevelExp==null?'MAX':fmt(a.exp)+' / '+fmt(a.nextLevelExp))],
+    ['英雄',a.charas],['造型',a.skins],['飾品',a.accessories],['風格卡',a.styleCards],
+    ['徽章',a.badges],['EX 技能',a.extraSkills],['表情',a.emotes],['稱號',a.emblems],
+    ['創作素材',a.ugcMaterials],['ガチャ券',a.tickets]
+  ].map(([k,v])=>'<span class="chip">'+k+' <b>'+esc(v??'-')+'</b></span>').join('');
+}
+function renderShop(){
+  q('#shop').innerHTML=(state.shop||[]).map(p=>{
+    const bonus=p.bonusJewelAmount?` + ${p.bonusJewelAmount} 無償`:'';
+    return `<div class="prod">
+      <div class="prodTop"><b>${esc(p.productName)}</b>
+        <span class="tag">${p.layoutType===2?'限定':'通常'}</span></div>
+      <div class="amount">◆ ${fmt(p.jewelAmount)} 有償${bonus}</div>
+      <div class="note">${esc(p.note||'')}</div>
+      <div class="priceRow"><s>¥${fmt(p.price)}</s><b>¥0</b>
+        <button class="buy sm" style="margin-left:auto" onclick="buy('${p.productId}')">購入</button></div>
+    </div>`;
+  }).join('')||'<div class="empty">ショップデータが見つかりません。</div>';
+}
+function renderHistory(){
+  const ps=(state.purchases||[]).slice().reverse().slice(0,40);
+  q('#history').innerHTML=ps.length?ps.map(p=>`<div class="hrow">
+      <span class="t">${esc((p.ts||'').replace('T',' '))}</span>
+      <span class="p">${esc(p.productName||p.productId)}</span>
+      <span class="a">+${fmt(p.paid)} 有償 / +${fmt(p.free)} 無償 ・ ¥0</span>
+    </div>`).join(''):'<div class="empty">まだ購入はありません。</div>';
+}
+function renderSlots(){
+  const box=q('#slots');box.innerHTML='';
+  for(const s of state.slots){
+    const o=s.overrides||{};
+    const el=document.createElement('div');
+    el.className='slot'+(s.id===state.active?' active':'');
+    el.innerHTML=`
+      <h3>${esc(s.label)}</h3>
+      <div class="meta">ID: ${esc(s.id)} ・ ${esc(s.created)} ・ 購入 ${(s.purchases||[]).length} 件</div>
+      <div class="stats">
+        <span class="chip">名義 <b>${esc(o.name||'-')}</b></span>
+        <span class="chip">無償 <b>${esc(o.freeJewel??'-')}</b></span>
+        <span class="chip">有償 <b>${esc(o.paidJewel??'-')}</b></span>
+        <span class="chip">Lv <b>${esc(s.preset==='max-level'?'MAX':(o.level??'-'))}</b></span>
+        ${PRESET_LABELS[s.preset]?'<span class="chip">'+esc(PRESET_LABELS[s.preset])+'</span>':''}
+        ${o.extra?'<span class="chip">JSON <b>✓</b></span>':''}
+      </div>
+      <label class="episode-toggle"><input type="checkbox" ${s.unlockEpisodes?'checked':''}
+        onchange="setEpisodeUnlock('${s.id}',this)"> 劇情全開</label>
+      <div class="actions">
+        <button class="gold sm" onclick="launch('${s.id}')">ゲーム起動</button>
+        <button class="ghost sm" onclick="selectSlot('${s.id}')">選択</button>
+        <button class="ghost sm" onclick="toggleEdit('${s.id}')">編集</button>
+        ${s.id==='noah'?'':`<button class="danger sm" onclick="delSlot('${s.id}')">削除</button>`}
+      </div>
+      <div class="edit" id="edit-${s.id}">
+        <div class="row"><label>スロット名<input id="lb-${s.id}" value="${esc(s.label)}"></label></div>
+        <div class="row"><label>表示名<input id="n-${s.id}" value="${esc(o.name||'')}"></label></div>
+        <div class="row">
+          <label>無償宝石<input id="f-${s.id}" type="number" value="${esc(o.freeJewel??'')}"></label>
+          <label>有償宝石<input id="p-${s.id}" type="number" value="${esc(o.paidJewel??'')}"></label>
+        </div>
+        <div class="row">
+          <label>プレイヤーLv<input id="l-${s.id}" type="number" value="${esc(s.preset==='max-level'?'500':(o.level??''))}" ${s.preset==='max-level'?'disabled':''}></label>
+          <label>EXP<input id="e-${s.id}" type="number" value="${esc(o.exp??'')}" ${s.preset==='max-level'?'disabled':''}></label>
+        </div>
+        <div class="row"><label>JSON 覆寫（userPersistentData に深いマージ）<textarea id="x-${s.id}" spellcheck="false">${esc(JSON.stringify(o.extra||{},null,2))}</textarea></label></div>
+        <div class="actions"><button class="primary sm" onclick="saveSlot('${s.id}')">保存</button></div>
+      </div>`;
+    box.appendChild(el);
+  }
+}
+function render(){renderAccount();renderShop();renderHistory();renderSlots();renderRankSlots();}
+async function refresh(){
+  state=await api('/api/state');
+  render();
+  if(!BASE) await loadDevices();
+}
+
+const DEVICE_STATUS={device:'ADB 已連線',offline:'ADB 未連線',unauthorized:'ADB 待授權',unknown:'ADB 狀態未知'};
+function renderDevices(devices){
+  const box=q('#deviceCards');
+  box.replaceChildren();
+  const assigned=new Map(devices.filter(device=>!device.main&&device.slotId)
+    .map(device=>[device.slotId,device.serial]));
+  const mainSlot=devices.find(device=>device.main)?.slotId;
+  for(const device of devices){
+    const slot=state.slots.find(entry=>entry.id===device.slotId);
+    const card=document.createElement('article');
+    card.className='device-card';
+    const status=DEVICE_STATUS[device.status]||'ADB 狀態未知';
+    card.innerHTML=`<h3>${esc(device.label)}</h3>
+      <div class="meta">${esc(device.serial)}</div>
+      <span class="chip ${device.status==='device'?'online':''}">${esc(status)}</span>`;
+    if(device.main){
+      const save=document.createElement('p');
+      save.className='hint';
+      save.textContent='Dashboard 管理裝置 · '+(slot?.label||'未選擇存檔');
+      card.append(save);
+    }else{
+      const form=document.createElement('form');
+      const options=state.slots.map(entry=>{
+        const unavailable=entry.id===mainSlot||(assigned.has(entry.id)&&assigned.get(entry.id)!==device.serial);
+        return `<option value="${esc(entry.id)}" ${entry.id===device.slotId?'selected':''}
+          ${unavailable&&entry.id!==device.slotId?'disabled':''}>${esc(entry.label)}</option>`;
+      }).join('');
+      form.innerHTML=`<div class="row"><label>裝置名稱<input name="label" maxlength="60" required value="${esc(device.label)}"></label></div>
+        <div class="row"><label>玩家存檔<select name="slotId"><option value="">未綁定</option>${options}</select></label></div>
+        <button class="primary sm" type="submit">儲存綁定</button>`;
+      form.addEventListener('submit',event=>{
+        event.preventDefault();
+        saveDevice(device.serial,form);
+      });
+      card.append(form);
+      if(device.slotId&&device.slotId===mainSlot){
+        const conflict=document.createElement('p');
+        conflict.className='hint conflict';
+        conflict.textContent='Main 目前也選了這個存檔。請為其中一台改選其他存檔。';
+        card.append(conflict);
+      }
+    }
+    box.append(card);
+  }
+}
+
+async function loadDevices(){
+  const panel=q('#devicePanel');
+  const button=q('#deviceRefresh');
+  panel.hidden=false;
+  button.disabled=true;
+  q('#deviceStatus').textContent='正在偵測裝置…';
+  try{
+    const result=await api('/api/devices');
+    if(!result.ok)throw new Error(result.error||'無法讀取裝置');
+    renderDevices(result.devices);
+    q('#deviceStatus').textContent=result.adbError;
+  }catch(error){
+    q('#deviceStatus').textContent=error.message||'無法讀取裝置';
+  }finally{
+    button.disabled=false;
+  }
+}
+
+async function saveDevice(serial,form){
+  const button=form.querySelector('button');
+  const fields=new FormData(form);
+  button.disabled=true;
+  try{
+    const response=await fetch('/api/devices',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({serial,label:fields.get('label'),slotId:fields.get('slotId')})});
+    const result=await response.json();
+    if(!response.ok||!result.ok)throw new Error(result.error||'無法儲存綁定');
+    renderDevices(result.devices);
+    q('#deviceStatus').textContent=result.adbError;
+    toast('已儲存裝置綁定');
+  }catch(error){
+    toast(error.message||'無法儲存綁定',true);
+  }finally{
+    button.disabled=false;
+  }
+}
+let rankData=null;
+let rankRequest=0;
+function renderRankSlots(){
+  const select=q('#rankSlot');
+  const previous=select.value;
+  select.innerHTML=state.slots.map(s=>`<option value="${esc(s.id)}">${esc(s.label)}</option>`).join('');
+  select.value=state.slots.some(s=>s.id===previous)?previous:state.active;
+  if(select.value&&(!rankData||select.value!==previous))loadRank();
+}
+function renderRank(data,heroId){
+  rankData=data;
+  const heroes=q('#rankHero');
+  heroes.innerHTML=data.heroes.map(h=>`<option value="${h.id}">${esc(h.name)}</option>`).join('');
+  if(data.heroes.some(h=>String(h.id)===heroId))heroes.value=heroId;
+  const overall=q('#rankOverall');
+  overall.textContent='總合 Rank '+data.overall.level+' ・ '+fmt(data.overall.point)+' RP';
+  overall.hidden=false;
+  q('#rankEditor').disabled=!data.heroes.length;
+  q('#rankAllLegend').title='每位英雄 '+fmt(data.fullLegendPoint)+' RP，總合 Rank 達上限';
+  renderRankHero();
+}
+function renderRankHero(){
+  const hero=rankData?.heroes.find(h=>String(h.id)===q('#rankHero').value);
+  q('#rankCurrent').value=hero?.current??'';
+  q('#rankBest').value=hero?.best??'';
+  q('#rankLegend').checked=!!hero?.legend;
+  q('#rankStatus').textContent=hero?'目前段位 '+hero.rank+'。總合 RP 由各英雄的歷史最高 RP 加總。':'此存檔尚未解鎖英雄。';
+}
+async function loadRank(){
+  const request=++rankRequest;
+  rankData=null;
+  q('#rankEditor').disabled=true;
+  q('#rankOverall').hidden=true;
+  q('#rankStatus').textContent='讀取排位中…';
+  try{
+    const data=await api('/api/rank',{id:q('#rankSlot').value});
+    if(request!==rankRequest)return;
+    if(!data.ok)throw new Error(data.error);
+    renderRank(data);
+  }catch(error){
+    if(request===rankRequest)q('#rankStatus').textContent=error.message||'無法讀取排位';
+  }
+}
+q('#rankSlot').addEventListener('change',loadRank);
+q('#rankHero').addEventListener('change',renderRankHero);
+q('#rankCurrent').addEventListener('change',()=>{
+  const best=q('#rankBest');
+  if(q('#rankCurrent').valueAsNumber>best.valueAsNumber)best.value=q('#rankCurrent').value;
+});
+q('#rankLegend').addEventListener('change',()=>{
+  const current=q('#rankCurrent');
+  const best=q('#rankBest');
+  const minimum=rankData.legendMinimum;
+  if(q('#rankLegend').checked){
+    if(!(current.valueAsNumber>=minimum))current.value=minimum;
+    if(!(best.valueAsNumber>=current.valueAsNumber))best.value=current.value;
+  }
+});
+async function saveRank(params){
+  const slot=q('#rankSlot');
+  const editor=q('#rankEditor');
+  const id=slot.value, heroId=q('#rankHero').value;
+  slot.disabled=editor.disabled=true;
+  try{
+    const data=await api('/api/rank',{id,...params});
+    if(!data.ok)throw new Error(data.error);
+    state.dirty=data.dirty;
+    renderAccount();
+    renderRank(data,heroId);
+    const message=params.allLegend?'已將所有持有英雄設為 Legend。':'已儲存排位。';
+    toast(message+(id===state.active?'重新登入遊戲後套用。':'選取此存檔再登入遊戲即可套用。'));
+  }catch(error){
+    toast(error.message||'排位儲存失敗',true);
+  }finally{
+    slot.disabled=editor.disabled=false;
+  }
+}
+q('#rankForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  saveRank({charaId:q('#rankHero').value,current:q('#rankCurrent').value,
+    best:q('#rankBest').value,legend:q('#rankLegend').checked?'1':'0'});
+});
+q('#rankAllLegend').addEventListener('click',()=>saveRank({allLegend:'1'}));
+function toggleEdit(id){q('#edit-'+id).classList.toggle('open');}
+async function setEpisodeUnlock(id,input){
+  const enabled=input.checked;
+  input.disabled=true;
+  try{
+    const result=await api('/api/episode-unlock',{id,enabled:enabled?'1':'0'});
+    if(!result.ok)throw new Error(result.error||'劇情設定儲存失敗');
+    const slot=state.slots.find(s=>s.id===id);
+    if(slot)slot.unlockEpisodes=result.unlockEpisodes;
+    toast((enabled?'已開啟':'已關閉')+'劇情全開。重新進入遊戲的劇情頁即可更新。');
+  }catch(error){
+    input.checked=!enabled;
+    toast(error.message||'劇情設定儲存失敗',true);
+  }finally{
+    input.disabled=false;
+  }
+}
+async function selectSlot(id){await api('/api/select',{id});toast('已選擇存檔：'+id);refresh();}
+async function createSlot(){
+  const label=prompt('新規セーブの名前','セーブ '+(state.slots.length+1));
+  if(label===null)return;
+  await api('/api/create',{label});toast('已建立新存檔');refresh();
+}
+async function createPreset(preset){
+  const buttons=Array.from(document.querySelectorAll('[data-preset]'));
+  const status=q('#presetStatus');
+  buttons.forEach(button=>button.disabled=true);
+  status.textContent='正在建立'+PRESET_LABELS[preset]+'…';
+  try{
+    const response=await fetch('/api/create-preset',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({preset})
+    });
+    const result=await response.json();
+    if(!response.ok||!result.ok)throw new Error(result.error||'建立失敗');
+    status.textContent='已建立「'+result.slot.label+'」。請從存檔列表選擇或啟動。';
+    await refresh();
+  }catch(error){
+    status.textContent=error.message||'無法連線至本機 Dashboard';
+  }finally{
+    buttons.forEach(button=>button.disabled=false);
+  }
+}
+async function delSlot(id){if(!confirm('削除しますか？ '+id))return;await api('/api/delete',{id});refresh();}
+async function grant(free,paid){
+  const r=await api('/api/grant',{free,paid});
+  toast(r.ok?'已付与 '+fmt(free+paid)+' ジュエル':'付与失敗',!r.ok);refresh();
+}
+async function buy(pid){
+  const p=(state.shop||[]).find(x=>x.productId===pid)||{};
+  const r=await api('/api/buy',{productId:pid});
+  if(r.ok)toast('購入しました：'+(p.productName||pid)+'（¥0）');
+  else toast('購入失敗：'+(r.error||''),true);
+  refresh();
+}
+async function saveSlot(id){
+  const s=state.slots.find(x=>x.id===id);if(!s)return;
+  const extra=q('#x-'+id).value.trim();
+  if(extra){try{JSON.parse(extra);}catch(e){toast('JSON エラー：'+e.message,true);return;}}
+  const body={id,label:q('#lb-'+id).value||s.label,
+    name:q('#n-'+id).value,freeJewel:q('#f-'+id).value,
+    paidJewel:q('#p-'+id).value,
+    extra};
+  if(s.preset!=='max-level'){
+    body.level=q('#l-'+id).value;
+    body.exp=q('#e-'+id).value;
+  }
+  const r=await api('/api/update',body);
+  toast(r.ok?'已儲存':'保存失敗',!r.ok);refresh();
+}
+async function launch(id){
+  if(id)await api('/api/select',{id});
+  const r=await api('/api/launch',{});
+  toast(r.ok?'ゲームを起動しました（変更を反映）':'起動失敗：'+(r.error||''),!r.ok);
+  setTimeout(refresh,1200);
+}
+async function applyNow(){
+  const r=await api('/api/launch',{});
+  toast(r.ok?'再起動して反映しています…約20秒お待ちください':'起動失敗：'+(r.error||''),!r.ok);
+  setTimeout(refresh,1500);
+}
+async function refreshFilter(){
+  const r=await api('/api/gacha_filter');
+  if(!r.ok){q('#gfilterInfo').textContent='無法讀取扭蛋篩選：'+(r.error||'');return;}
+  const c=r.config||{};
+  q('#gq').value=c.query||'';
+  q('#gh').checked=!!c.hide_revival;
+  q('#gy0').value=c.year_from||'';
+  q('#gy1').value=c.year_to||'';
+  const sel=q('#gg');
+  if(!sel.options.length){
+    sel.innerHTML='<option value="">すべて</option>'+r.groups.map(g=>'<option value="'+esc(g.key)+'">'+esc(g.label)+'</option>').join('');
+  }
+  sel.value=c.group||'';
+  q('#gfilterInfo').textContent='顯示 '+r.shown+' / '+r.total+' 件。'+(r.fallback?'（條件命中 0 件，已自動顯示全部避免遊戲卡死）':'')+'變更需重新啟動遊戲（或按「今すぐ反映」）才會反映在扭蛋一覽。';
+}
+async function applyFilter(){
+  const r=await api('/api/gacha_filter',{
+    hide_revival:q('#gh').checked?1:0,
+    query:q('#gq').value,
+    group:q('#gg').value,
+    year_from:q('#gy0').value,
+    year_to:q('#gy1').value
+  });
+  toast(r.ok?'已套用：'+r.shown+' / '+r.total+' 件'+(r.fallback?'（0 件命中、自動顯示全部）':'')+'（回ホーム再進ガチャ即生效，免重啟）':'套用失敗：'+(r.error||''),!r.ok);
+  refreshFilter();
+}
+if(BASE){
+  q('#presets').hidden=true;
+  q('#presetStatus').hidden=true;
+  q('#presetWebView').hidden=false;
+}else{
+  document.querySelectorAll('[data-preset]').forEach(button=>{
+    button.addEventListener('click',()=>createPreset(button.dataset.preset));
+  });
+}
+refresh();
+refreshFilter();
+</script>
+</body>
+</html>

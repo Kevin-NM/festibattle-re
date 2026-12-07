@@ -1,0 +1,5 @@
+{
+  "loginId": "<archived loginId from the captured /api/user/register response>",
+  "token": "<archived bearer token from the captured /api/user/login response>",
+  "userId": "<archived userId from the captured /api/user/top response>"
+}
