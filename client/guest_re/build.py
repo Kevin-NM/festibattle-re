@@ -64,6 +64,12 @@ SNS_LINK_BUTTONS = (0x88C3E08, 0x88C3E94, 0x88C3F20, 0x88C3FAC)
 SNS_LINK_ENTRY = 0xD10203FF  # sub sp, sp, #0x80
 CLICK_TRANSFER_CODE = 0x88C4140
 CLICK_TRANSFER_CODE_ENTRY = 0xD10303FF  # sub sp, sp, #0xc0
+# AdjustManager._OnAccountLinkSucceeded reads the logged-in user's analytics
+# data, which does not exist yet on the title screen, and its NullReference
+# aborted ClickCode before the success dialog. It only reports to Adjust.
+ADJUST_ACCOUNT_LINK = 0x84292E4
+ADJUST_ACCOUNT_LINK_ENTRY = 0xA9BF4FFE  # stp x30, x19, [sp, #-0x10]!
+RET = 0xD65F03C0
 SPECTATOR_ROOM_LOADING_BRANCH = 0x874D72C  # HomeScene.OnMatchingSequenceStartedCustomMatch
 SPECTATOR_ROOM_LOADING_CHECK = 0x36000D00  # tbz w0, #0, #0x874d8cc
 CONTINUE_MATCH_WITHOUT_ROOM_LOADING = 0x874D8CC
@@ -195,6 +201,17 @@ def redirect_sns_links(binary):
         for button in SNS_LINK_BUTTONS:
             stream.seek(offsets[button])
             stream.write(branch_instruction(button, CLICK_TRANSFER_CODE))
+
+
+def skip_account_link_tracking(binary):
+    """Return from the Adjust account-link handler before it touches user data."""
+    with binary.open("r+b") as stream:
+        offset, = ELFFile(stream).address_offsets(ADJUST_ACCOUNT_LINK, 4)
+        stream.seek(offset)
+        if stream.read(4) != struct.pack("<I", ADJUST_ACCOUNT_LINK_ENTRY):
+            raise ValueError(f"unsupported Adjust account-link entry at {ADJUST_ACCOUNT_LINK:#x}")
+        stream.seek(offset)
+        stream.write(struct.pack("<I", RET))
 
 
 def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
@@ -797,6 +814,7 @@ def repack(apk, unsigned, dex, scratch, web_ca, asset_index, prizm_pin=None, dtl
                 patch_native(original, scratch, NATIVE_PATCHES[entry.filename], pin, npc_button and il2cpp)
                 if il2cpp:
                     redirect_sns_links(original)
+                    skip_account_link_tracking(original)
                 target.writestr(entry, original.read_bytes())
             elif entry.filename == DTLS_METADATA and dtls_ca is not None:
                 target.writestr(entry, replace_dtls_anchor(source.read(entry), dtls_ca))
