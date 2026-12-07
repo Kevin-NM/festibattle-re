@@ -320,6 +320,35 @@ def _gacha_filter_api(params):
     }
 
 
+# Paths that only read; everything else changes saves, devices or the game.
+READ_ONLY_ROUTES = {"/api/state", "/api/gacha_filter", "/api/rank"}
+
+
+def is_mutation(path, params):
+    """Whether a dashboard API request changes state."""
+    params = params or {}
+    if path == "/api/gacha_filter":
+        return any(key in params for key in GACHA_FILTER_KEYS)
+    if path == "/api/rank":
+        return "charaId" in params or params.get("allLegend") == "1"
+    return path not in READ_ONLY_ROUTES
+
+
+def cross_site(headers, schemes=("http",)):
+    """True when a browser says the request came from another site.
+
+    Blocks pages elsewhere from driving the API with <img>/<form>/fetch;
+    the dashboard's own page sends same-origin requests (or none of these
+    headers at all, like command-line clients).
+    """
+    host = headers.get("Host")
+    origin = headers.get("Origin")
+    if origin is not None and origin not in {f"{scheme}://{host}" for scheme in schemes}:
+        return True
+    site = headers.get("Sec-Fetch-Site")
+    return site is not None and site not in ("same-origin", "none")
+
+
 def api_dispatch(p, params=None):
     """Shared JSON API for both the PC dashboard and the in-game WebView.
 
@@ -476,15 +505,23 @@ class Handler(BaseHTTPRequestHandler):
         qs = self.path.split("?", 1)[1] if "?" in self.path else ""
         return dict(parse_qsl(qs, keep_blank_values=True))
 
-    def _devices(self, method):
+    def _trusted(self, method, message="請從本機 Dashboard 操作"):
+        """Loopback client, our own Host (no DNS rebinding), same-site page,
+        and JSON for every POST; otherwise answer 403 and return False."""
         host = self.headers.get("Host")
         port = self.server.server_port
-        if (not IPv4Address(self.client_address[0]).is_loopback
-                or host not in (f"127.0.0.1:{port}", f"localhost:{port}")
-                or self.headers.get("Origin") not in (None, f"http://{host}")
-                or (method == "POST" and self.headers.get_content_type() != "application/json")):
-            self.close_connection = True
-            self._json({"ok": False, "error": "請從本機 Dashboard 管理裝置"}, 403)
+        if (IPv4Address(self.client_address[0]).is_loopback
+                and host in (f"127.0.0.1:{port}", f"localhost:{port}")
+                and not cross_site(self.headers)
+                and (method != "POST"
+                     or self.headers.get_content_type() == "application/json")):
+            return True
+        self.close_connection = True
+        self._json({"ok": False, "error": message}, 403)
+        return False
+
+    def _devices(self, method):
+        if not self._trusted(method, "請從本機 Dashboard 管理裝置"):
             return
         connected, adb_error = device_registry.discover(ADB)
         state = sd.load_state()
@@ -523,8 +560,7 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(data)
         else:
-            status, obj = api_dispatch(p, self._query())
-            self._json(obj, status)
+            self._api("GET", p, self._query())
 
     def do_POST(self):
         p = self.path.split("?", 1)[0]
@@ -532,23 +568,25 @@ class Handler(BaseHTTPRequestHandler):
             self._devices("POST")
             return
         if p == "/api/create-preset":
-            port = self.server.server_port
-            host = self.headers.get("Host")
-            origin = self.headers.get("Origin")
-            if (not IPv4Address(self.client_address[0]).is_loopback
-                    or host not in (f"127.0.0.1:{port}", f"localhost:{port}")
-                    or origin not in (None, f"http://{host}")
-                    or self.headers.get_content_type() != "application/json"):
-                self.close_connection = True
-                self._json({"ok": False, "error": "請從本機 Dashboard 建立預設"}, 403)
+            if not self._trusted("POST", "請從本機 Dashboard 建立預設"):
                 return
             body = self._body()
             status, obj = _create_preset(body if isinstance(body, dict) else {})
             self._json(obj, status)
             return
         params = self._query()
-        params.update(self._body())
-        status, obj = api_dispatch(p, params)
+        body = self._body()
+        if isinstance(body, dict):
+            params.update(body)
+        self._api("POST", p, params)
+
+    def _api(self, method, path, params):
+        if not self._trusted(method):
+            return
+        if method != "POST" and is_mutation(path, params):
+            self._json({"ok": False, "error": "變更請用 POST（application/json）"}, 405)
+            return
+        status, obj = api_dispatch(path, params)
         self._json(obj, status)
 
 

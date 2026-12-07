@@ -1635,6 +1635,12 @@ class H(BaseHTTPRequestHandler):
             return True
         if p.startswith("/web/savedata/"):
             api = p[len("/web/savedata"):].rstrip("/") or "/"
+            # The WebView can only send GET, so refuse requests a browser marks
+            # as coming from another site (e.g. an <img> pointing here).
+            if sdsrv.cross_site(self.headers, ("http", "https")):
+                print(f"  ! cross-site savedata request refused: {api}", flush=True)
+                self.send_error(403, "Cross-site request")
+                return True
             data = {}
             qs = self.path.split("?", 1)[1] if "?" in self.path else ""
             if qs:

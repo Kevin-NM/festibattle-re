@@ -282,9 +282,18 @@ const PRESET_LABELS={collection:'圖鑑全開','max-level':'滿等測試帳號',
 const q=s=>document.querySelector(s);
 function toast(m,err){const t=q('#toast');t.textContent=m;t.classList.toggle('err',!!err);
 t.classList.add('show');clearTimeout(toast._h);toast._h=setTimeout(()=>t.classList.remove('show'),2400);}
-/* The in-game WebView re-issues requests as GET without a body, so every
-   action travels as query parameters (works identically in the PC browser). */
+/* The in-game WebView re-issues requests as GET without a body, so there every
+   action travels as query parameters; the game server rejects cross-site ones. */
 async function api(path,params){
+  /* The PC dashboard only accepts changes as same-origin JSON POSTs; values
+     are sent as strings, exactly as the query string used to carry them. */
+  if(!BASE&&path!=='/api/devices'){
+    const body={};
+    for(const k of Object.keys(params||{}))body[k]=String(params[k]);
+    const r=await fetch(path,{method:'POST',cache:'no-store',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    return await r.json();
+  }
   const qs=params?Object.keys(params).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(params[k])).join('&'):'';
   const r=await fetch(BASE+path+(qs?'?'+qs:''),{cache:'no-store'});
   return await r.json();
