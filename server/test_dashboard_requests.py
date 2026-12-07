@@ -5,6 +5,8 @@ from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
 import json
 from pathlib import Path
+import socket
+import subprocess
 from tempfile import TemporaryDirectory
 import threading
 import unittest
@@ -72,6 +74,66 @@ class DashboardRequestTest(unittest.TestCase):
         status, result = self.call("POST", "/api/delete", {"id": self.slot["id"]}, headers)
         self.assertEqual((status, result["ok"]), (200, True))
         self.assertNotIn(self.slot["id"], self.slot_ids())
+
+
+class BodyLengthTest(DashboardRequestTest):
+    def raw_post(self, length_header):
+        with socket.create_connection(("127.0.0.1", self.port), timeout=5) as conn:
+            conn.sendall((f"POST /api/delete HTTP/1.1\r\nHost: 127.0.0.1:{self.port}\r\n"
+                          f"Content-Type: application/json\r\n"
+                          f"Content-Length: {length_header}\r\n\r\n").encode())
+            return conn.recv(4096).split(b" ", 2)[1]
+
+    def test_bad_content_length_is_rejected_without_waiting(self):
+        # Before the fix "-1" made rfile.read wait for the client to hang up.
+        self.assertEqual(self.raw_post("-1"), b"400")
+        self.assertEqual(self.raw_post("abc"), b"400")
+        self.assertEqual(self.raw_post(str(dashboard.MAX_BODY_BYTES + 1)), b"413")
+        self.assertIn(self.slot["id"], self.slot_ids())
+
+
+class LaunchTest(unittest.TestCase):
+    def setUp(self):
+        temp = Path(self.enterContext(TemporaryDirectory()))
+        self.enterContext(patch.object(sd, "STATE_PATH", str(temp / "slots.json")))
+        self.hook = self.enterContext(patch.object(dashboard, "_ensure_hook_daemon"))
+        dashboard._set_dirty(True)
+
+    def launch(self, *results):
+        replies = iter(results)
+
+        def run(args, **kwargs):
+            code, out, err = next(replies)
+            return subprocess.CompletedProcess(args, code, out, err)
+
+        with patch.object(dashboard.subprocess, "run", side_effect=run):
+            return dashboard.api_dispatch("/api/launch", {})
+
+    def test_success_clears_pending_changes(self):
+        status, result = self.launch((0, "", ""), (0, "Starting: Intent { cmp=x }", ""))
+        self.assertEqual((status, result), (200, {"ok": True}))
+        self.assertFalse(sd.load_state()["dirty"])
+        self.hook.assert_called_once()
+
+    def test_adb_failures_are_reported_and_keep_pending_changes(self):
+        for results, shown in (
+            ([(1, "", "adb: device '127.0.0.1:16416' not found")], "not found"),
+            ([(0, "", ""), (0, "Starting: Intent\nError: Activity class {x} does not exist.", "")],
+             "does not exist"),
+        ):
+            with self.subTest(results=results):
+                status, result = self.launch(*results)
+                self.assertEqual(status, 200)
+                self.assertFalse(result["ok"])
+                self.assertIn(shown, result["error"])
+                self.assertTrue(sd.load_state()["dirty"])
+        self.hook.assert_not_called()
+
+    def test_missing_adb_is_reported(self):
+        with patch.object(dashboard.subprocess, "run", side_effect=FileNotFoundError("adb.exe")):
+            status, result = dashboard.api_dispatch("/api/launch", {})
+        self.assertFalse(result["ok"])
+        self.assertTrue(sd.load_state()["dirty"])
 
 
 class CrossSiteTest(unittest.TestCase):

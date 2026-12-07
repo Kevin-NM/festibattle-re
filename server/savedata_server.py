@@ -35,6 +35,7 @@ import savedata_lib as sd  # noqa: E402
 import account_presets  # noqa: E402
 import local_settings  # noqa: E402
 import device_registry  # noqa: E402
+import http_util  # noqa: E402
 import network_config as net  # noqa: E402
 import rank_lib  # noqa: E402
 
@@ -50,6 +51,7 @@ ADB = local_settings.ADB
 SERIAL = local_settings.MAIN_SERIAL
 PACKAGE = local_settings.GAME_PACKAGE
 ACTIVITY = local_settings.GAME_ACTIVITY
+MAX_BODY_BYTES = 4 * 1024 * 1024
 
 RAW_DIR = os.path.normpath(os.path.join(HERE, "..", "data", "capture", "raw"))
 TOP_FILE = "0004_api_user_top.res.bin"
@@ -256,6 +258,25 @@ def _credit(free=0, paid=0, purchase=None):
         return None
 
 
+def _adb_shell(args, timeout):
+    """Run `adb shell` on the main device; raise RuntimeError if it failed.
+
+    adb exits non-zero when the device is missing, but `am start` reports a
+    bad activity only in its output ("Error: ..."), so both are checked.
+    """
+    result = subprocess.run([ADB, "-s", SERIAL, "shell", *args],
+                            capture_output=True, text=True, errors="replace",
+                            timeout=timeout,
+                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    output = "\n".join(part.strip() for part in (result.stdout, result.stderr) if part.strip())
+    failed = result.returncode != 0 or any(
+        line.startswith(("Error", "error:", "Exception")) for line in output.splitlines())
+    if failed:
+        detail = output.splitlines()[-1] if output else f"exit {result.returncode}"
+        raise RuntimeError(f"adb {' '.join(args[:2])} 失敗（{SERIAL}）：{detail}")
+    return output
+
+
 def _set_dirty(flag):
     """Remember whether slots.json changed since the client last logged in.
 
@@ -460,17 +481,14 @@ def api_dispatch(p, params=None):
         return 200, {"ok": upd is not None, "product": prod, "purchase": purchase}
     if p == "/api/launch":
         try:
-            subprocess.run([ADB, "-s", SERIAL, "shell", "am", "force-stop", PACKAGE],
-                           capture_output=True, timeout=20,
-                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-            subprocess.run([ADB, "-s", SERIAL, "shell", "am", "start", "-n", ACTIVITY],
-                           capture_output=True, timeout=30,
-                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-            _ensure_hook_daemon()
-            _set_dirty(False)
-            return 200, {"ok": True}
-        except Exception as e:
+            _adb_shell(["am", "force-stop", PACKAGE], 20)
+            _adb_shell(["am", "start", "-n", ACTIVITY], 30)
+        except (OSError, subprocess.SubprocessError, RuntimeError) as e:
+            # Keep the "changes pending" flag: the game never reloaded them.
             return 200, {"ok": False, "error": str(e)}
+        _ensure_hook_daemon()
+        _set_dirty(False)
+        return 200, {"ok": True}
     return 404, {"error": "not found"}
 
 
@@ -492,7 +510,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def _body(self):
-        n = int(self.headers.get("Content-Length", 0) or 0)
+        """Parsed JSON body ({} when empty or not JSON); raises BadLength."""
+        n = http_util.content_length(self.headers, MAX_BODY_BYTES)
         if not n:
             return {}
         try:
@@ -519,7 +538,7 @@ class Handler(BaseHTTPRequestHandler):
         self._json({"ok": False, "error": message}, 403)
         return False
 
-    def _devices(self, method):
+    def _devices(self, method, body=None):
         if not self._trusted(method, "請從本機 Dashboard 管理裝置"):
             return
         connected, adb_error = device_registry.discover(ADB)
@@ -528,7 +547,6 @@ class Handler(BaseHTTPRequestHandler):
         slots = state["slots"]
         try:
             if method == "POST":
-                body = self._body()
                 if not isinstance(body, dict):
                     raise ValueError("裝置資料格式錯誤")
                 device_registry.bind(body.get("serial"), body.get("label"), body.get("slotId"),
@@ -563,18 +581,22 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         p = self.path.split("?", 1)[0]
+        try:
+            body = self._body()
+        except http_util.BadLength as error:
+            self.close_connection = True
+            self._json({"ok": False, "error": str(error)}, error.status)
+            return
         if p == "/api/devices":
-            self._devices("POST")
+            self._devices("POST", body)
             return
         if p == "/api/create-preset":
             if not self._trusted("POST", "請從本機 Dashboard 建立預設"):
                 return
-            body = self._body()
             status, obj = _create_preset(body if isinstance(body, dict) else {})
             self._json(obj, status)
             return
         params = self._query()
-        body = self._body()
         if isinstance(body, dict):
             params.update(body)
         self._api("POST", p, params)

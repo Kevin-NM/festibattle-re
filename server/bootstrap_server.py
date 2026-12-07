@@ -32,6 +32,7 @@ import device_registry
 import episode_lib
 import friend_lib
 import guest_prizm
+import http_util
 import match_history
 import network_config as net
 import profile_lib
@@ -246,6 +247,15 @@ def migration_number_body():
 # Bearer token from the captured /api/user/login response.
 ACCOUNT_TOKEN = account_identity.TOKEN
 AUTH_HEADERS = {"Authorization": "Bearer " + ACCOUNT_TOKEN}
+
+# Largest non-upload request body read into memory (artwork uploads have
+# their own limit based on profile_lib.MAX_IMAGE_BYTES).
+MAX_BODY_BYTES = 16 * 1024 * 1024
+
+def credential_body(path):
+    """True for requests whose body carries the account's login identifiers."""
+    return (path in ("/api/user/login", "/api/user/register")
+            or path.startswith("/api/account-auth/"))
 
 
 def _load_register_user():
@@ -1421,23 +1431,16 @@ class H(BaseHTTPRequestHandler):
             return True
         size = os.path.getsize(full)
         start, end = 0, size - 1
-        rng = self.headers.get("Range")
         status = 200
-        if rng and rng.startswith("bytes="):
-            s, _, e = rng[6:].partition("-")
-            try:
-                start = int(s) if s else 0
-                end = int(e) if e else size - 1
-            except ValueError:
-                start, end = 0, size - 1
-            start = max(0, start)
-            end = min(end, size - 1)
-            if start > end:
-                self.send_response(416)
-                self.send_header("Content-Range", f"bytes */{size}")
-                self.send_header("Content-Length", "0")
-                self.end_headers()
-                return True
+        span = http_util.parse_range(self.headers.get("Range"), size)
+        if span == http_util.UNSATISFIABLE:
+            self.send_response(416)
+            self.send_header("Content-Range", f"bytes */{size}")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return True
+        if span is not None:
+            start, end = span
             status = 206
         length = end - start + 1
         self.send_response(status)
@@ -1693,19 +1696,26 @@ class H(BaseHTTPRequestHandler):
 
     def _handle_request(self, method, advertised_host):
         p0 = self.path.split("?", 1)[0].rstrip("/")
-        ln = int(self.headers.get("Content-Length", 0) or 0)
         artwork_upload = p0 in ("/api/generated-contents/upload-icon",
                                 "/api/generated-contents/upload-image")
-        if artwork_upload and ln > (profile_lib.MAX_IMAGE_BYTES + 2) // 3 * 4 + 65536:
-            self.send_error(413)
+        limit = ((profile_lib.MAX_IMAGE_BYTES + 2) // 3 * 4 + 65536 if artwork_upload
+                 else MAX_BODY_BYTES)
+        try:
+            ln = http_util.content_length(self.headers, limit)
+        except http_util.BadLength as error:
+            print(f"  ! {method} {p0}: {error}", flush=True)
+            self.close_connection = True
+            self.send_error(error.status)
             return
         body = self.rfile.read(ln) if ln else b""
         ts = datetime.datetime.now().strftime("%H:%M:%S.%f")[:-3]
         print(f"\n{'='*70}\n[{ts}] {method} {self.path}  (peer {self.client_address[0]})", flush=True)
         for k, v in self.headers.items():
-            print(f"    {k}: {v}", flush=True)
+            print(f"    {k}: {http_util.log_header(k, v)}", flush=True)
         if body and artwork_upload:
             print(f"  body: artwork upload ({len(body)}B)", flush=True)
+        elif body and credential_body(p0):
+            print(f"  body: {len(body)}B hidden (login identifiers)", flush=True)
         elif body:
             hx = body.hex() if len(body) <= 512 else body[:128].hex() + f"...({len(body)}B)"
             print(f"  body ({len(body)}B) hex: {hx}", flush=True)
@@ -1960,7 +1970,7 @@ class H(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(resp)))
         for k, v in extra.items():
             self.send_header(k, v)
-            print(f"  res-header {k}: {v}", flush=True)
+            print(f"  res-header {k}: {http_util.log_header(k, v)}", flush=True)
         self.end_headers()
         self.wfile.write(resp)
         preview = resp.hex() if len(resp) <= 512 else resp[:32].hex() + "..."
