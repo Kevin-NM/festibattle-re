@@ -18,9 +18,8 @@ from socketserver import BaseRequestHandler, ThreadingTCPServer
 class RoomReconnectTest(unittest.TestCase):
     def test_room_npc_count_requires_the_current_room_host(self):
         lobby = Lobby(14101101)
-        lobby.npc_rule = lobby.rule
+        lobby.npc_rules[lobby.rule] = {1, 3, 5}
         lobby.npc_characters = tuple({"charaId": chara_id} for chara_id in range(1, 14))
-        lobby.npc_objective_characters = {1, 3, 5}
         main = Account(1, {"user": {"userId": "main", "name": "Main"}})
         guest = Account(2, {"user": {"userId": "guest", "name": "Guest"}})
         lobby.request(CREATE, main, {}, "tcp", "udp")
@@ -39,7 +38,7 @@ class RoomReconnectTest(unittest.TestCase):
         self.assertEqual(request(main, {"roomId": room.id, "count": 11})[0], 400)
         self.assertEqual(request(main, {"roomId": room.id, "count": 1})[1]["count"], 1)
         first_npc = room.npcs[0]
-        self.assertIn(first_npc.chara["charaId"], lobby.npc_objective_characters)
+        self.assertIn(first_npc.chara["charaId"], lobby.npc_rules[lobby.rule])
         for peer in room.members.values():
             service, command, body = peer.send_notification.call_args.args
             self.assertEqual((service, command), (401, PLAYER_JOINED))
@@ -49,7 +48,7 @@ class RoomReconnectTest(unittest.TestCase):
         self.assertEqual(room.team_sizes(), [6, 6])
         heroes = [npc.chara["charaId"] for npc in room.npcs]
         self.assertEqual(len(set(heroes)), 10)
-        self.assertEqual(set(heroes[:3]), lobby.npc_objective_characters)
+        self.assertEqual(set(heroes[:3]), lobby.npc_rules[lobby.rule])
         for account in (main, guest):
             _, info = lobby.request(INFO, account, {}, "tcp", "udp")
             players = info["customMatch"]["players"]
@@ -69,9 +68,8 @@ class RoomReconnectTest(unittest.TestCase):
 
     def test_room_npc_fill_uses_only_fighter_vacancies(self):
         lobby = Lobby(14101101)
-        lobby.npc_rule = lobby.rule
+        lobby.npc_rules[lobby.rule] = {1, 3, 5}
         lobby.npc_characters = tuple({"charaId": chara_id} for chara_id in range(1, 18))
-        lobby.npc_objective_characters = {1, 3, 5}
         main = Account(1, {"user": {"userId": "main", "name": "Main"}})
         guest = Account(2, {"user": {"userId": "guest", "name": "Guest"}})
         lobby.request(CREATE, main, {}, "tcp", "udp")

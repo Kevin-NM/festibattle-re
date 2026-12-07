@@ -116,9 +116,11 @@ def on_rpc(self, t, op, cmd, request_id, body):
             if role != "leader":
                 return reply(6)
             sizes = room.team_sizes()
+            solo = self.lobby.settings_catalog.get(room.rule, {}).get("modeId") == 5
             if (len(players) + len(spectators) != 2
                     or len({peer.account.user["userId"] for peer in peers}) != 2
-                    or not all(sizes) or abs(sizes[0] - sizes[1]) > 1):
+                    or not 2 <= sum(sizes) <= self.lobby.participant_limit(room.rule)
+                    or (not solo and (not all(sizes) or abs(sizes[0] - sizes[1]) > 1))):
                 return reply(8)
             if any(peer is not self and not peer.is_battle_ready for peer in peers):
                 return reply(9)

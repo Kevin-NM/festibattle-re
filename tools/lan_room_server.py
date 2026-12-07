@@ -16,7 +16,9 @@ from threading import Thread
 
 import msgpack
 
-from local_room_lobby import CREATE, INFO, LOOKUP, NPCS, RECONNECT, Lobby, RoomSession
+from local_room_lobby import BATTLE_SETTINGS, CREATE, INFO, LOOKUP, NPCS, RECONNECT, Lobby, RoomSession
+
+JSON_ROOM_ROUTES = (NPCS, BATTLE_SETTINGS)
 import bootstrap_server as bootstrap
 import custom_battle
 import device_registry
@@ -92,11 +94,11 @@ class RoomRequest(socketserver.BaseRequestHandler):
 class RoomAPI(bootstrap.H):
     def _handle_request(self, method, advertised_host):
         path = self.path.split("?", 1)[0].rstrip("/")
-        if path not in (CREATE, LOOKUP, INFO, NPCS, RECONNECT):
+        if path not in (CREATE, LOOKUP, INFO, RECONNECT, *JSON_ROOM_ROUTES):
             return super()._handle_request(method, advertised_host)
 
         status, data = self._room_response(method, path, advertised_host)
-        if path == NPCS:
+        if path in JSON_ROOM_ROUTES:
             payload = json.dumps(data).encode("utf-8")
             self.send_response(status)
             self.send_header("Content-Type", "application/json")
@@ -121,7 +123,7 @@ class RoomAPI(bootstrap.H):
             self.wfile.write(payload)
 
     def _room_response(self, method, path, advertised_host):
-        allowed = ("GET", "POST") if path == NPCS else ("GET",) if path in (INFO, RECONNECT) else ("POST",)
+        allowed = ("GET", "POST") if path in JSON_ROOM_ROUTES else ("GET",) if path in (INFO, RECONNECT) else ("POST",)
         if method not in allowed:
             self.close_connection = True
             return 405, {}
@@ -139,7 +141,7 @@ class RoomAPI(bootstrap.H):
                 self.close_connection = True
                 return 400, {}
             raw = self.rfile.read(length)
-            if path == NPCS:
+            if path in JSON_ROOM_ROUTES:
                 request = json.loads(raw) if method == "POST" else {}
                 if method == "POST" and not request:
                     return 400, {}
@@ -153,7 +155,7 @@ class RoomAPI(bootstrap.H):
         lobby = self.server.room_lobby
         slot = sd.REQUEST_SLOT.get()
         guest = slot is not None
-        if path == NPCS:
+        if path in JSON_ROOM_ROUTES:
             profile = {"user": {"userId": bootstrap.friend_lib.public_id(slot)}} if guest else {}
             account = lobby.account(profile, guest, prizm.PLAYER_ID)
             return lobby.request(path, account, request, *self.server.room_endpoints)

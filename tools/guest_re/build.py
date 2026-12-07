@@ -797,7 +797,7 @@ def main():
     parser.add_argument("--web-ca", type=Path, required=True, help="public PEM certificate for Guest WebView")
     parser.add_argument("--dtls-ca", type=Path, help="public CA fitting the existing Unity DTLS metadata slots")
     parser.add_argument("--npc-room-button", action="store_true",
-                        help="show the NPC control on the native private-room screen")
+                        help="show the NPC and battle settings controls on the private-room screen")
     parser.add_argument("--prizm-cert", type=Path, help="public PEM leaf certificate for the local Prizm service")
     parser.add_argument("--keystore", type=Path, required=True)
     parser.add_argument("--assets", type=Path, default=SOURCE.parents[1] / "assets")

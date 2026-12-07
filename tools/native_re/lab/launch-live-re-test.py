@@ -43,13 +43,32 @@ def main():
     probe = load("live_probe", "probe-battle-allocation.py")
     allocator = load("live_allocator", "allocate-live-re-dgs.py")
     from local_room_lobby import RPC_STATUS_OK, SPECTATOR_TEAM, TEAM_LIMITS
-    lobby.NPC_RULE = base_rule
+    from room_battle_settings import ROOM_TIMES, apply_settings, stage_presets
     presets = battle.fighter_presets()
     config = battle.load_config()
+    default_seconds = int(os.environ.get("FESTI_LIVE_GAME_SECONDS", "300"))
+    if default_seconds not in ROOM_TIMES[1:]:
+        raise ValueError("Unsupported default round duration")
+    lobby.DEFAULT_SECONDS = default_seconds
+    maps = battle.custom_maps
+    archived = battle._capture(maps.CATALOGUE_CAPTURE)["customMatchRuleSummaries"]
+    for entry in (*archived, *maps.extra_summaries(archived)):
+        rule_id = entry["matchRuleId"]
+        if rule_id not in available_rules:
+            continue
+        match = battle._data_for_rule(rule_id, config)["matchData"]
+        rule = match["rule"]
+        lobby.SETTINGS_CATALOG[rule_id] = {
+            "id": rule_id, "modeId": entry["matchRuleType"],
+            "mode": entry["name"], "stage": entry["stage"]["name"],
+            "presets": stage_presets(match), "playerLimit": rule["teamCount"] * rule["teamPlayerCount"],
+        }
+    objective_ai = {2: frozenset(battle.ANTENNA_AI_BY_CHARA), 4: frozenset(battle.CANNON_ESCORT_AI_BY_CHARA)}
+    lobby.NPC_RULES = {rule_id: objective_ai.get(entry["modeId"], ()) if config["randomCpuCharacters"] else None
+                       for rule_id, entry in lobby.SETTINGS_CATALOG.items()}
     chara_ids = config["cpuCharaIds"]
     if config["randomCpuCharacters"]:
         chara_ids = sorted(map(int, presets))
-        lobby.NPC_OBJECTIVE_CHARACTERS = frozenset(battle.CANNON_ESCORT_AI_BY_CHARA)
     else:
         # The fixed list comes from the solo room. Reuse it in order if more seats open up.
         chara_ids = islice(cycle(chara_ids), sum(TEAM_LIMITS.values()))
@@ -69,11 +88,10 @@ def main():
     returned_players = set()
     def match_fixed_data(room):
         fixed = battle._data_for_rule(room.rule, battle.load_config())
-        rule = fixed["matchData"]["rule"]
-        round_seconds = int(os.environ.get("FESTI_LIVE_GAME_SECONDS", "300"))
-        if round_seconds not in (60, 300):
-            raise ValueError("Unexpected playtest duration")
-        rule.update(teamPlayerCount=max(room.team_sizes()), gameTime=round_seconds)
+        match = fixed["matchData"]
+        if match["rule"]["teamCount"] == 2:
+            match["rule"]["teamPlayerCount"] = max(room.team_sizes())
+        apply_settings(match, room.settings, default_seconds)
         return fixed
 
     probe.match_fixed_data = match_fixed_data
@@ -81,8 +99,6 @@ def main():
 
     def match_roster(room, peers):
         roster = human_roster(room, peers)
-        if not room.npcs:
-            return roster
         config = battle.load_config()
         for npc in room.npcs:
             if npc.team == SPECTATOR_TEAM:
@@ -93,10 +109,13 @@ def main():
             player_id = len(roster["players"]) + 1
             player.update(userId=npc.user_id, name=npc.name, team=npc.team,
                           customMatchId=room.id, playerId=player_id, playerType=2, isBroadcasting=False,
-                          playerAi={"charaAiId": battle.cpu_ai_id(chara_id, base_rule, config),
+                          playerAi={"charaAiId": battle.cpu_ai_id(chara_id, room.rule, config),
                                     "assistAiId": config["assistAiId"]})
             player["playerChara"]["userId"] = npc.user_id
             roster["players"].append(player)
+        if lobby.SETTINGS_CATALOG[room.rule]["modeId"] == 5:
+            for team, player in enumerate(roster["players"]):
+                player["team"] = team
         return roster
 
     probe.match_roster = match_roster
@@ -245,9 +264,7 @@ def main():
                     error = 6
                 elif (type(value) is int and value in available_rules
                       and (value == room.rule or room.id not in probe.sequences)):
-                    if value != room.rule:
-                        self.lobby.set_npc_count(room, 0)
-                    room.rule = value
+                    self.lobby.change_rule(room, value)
                     error = 0
             elif type(value) is int and self.account.player_id in room.battle_accounts:
                 entry = probe.assignments.get(self.account.user["userId"])
@@ -269,11 +286,7 @@ def main():
                             schedule_restart()
             self.send_rpc(t, op, 401, cmd, request_id, RPC_STATUS_OK, lobby.app.msgpack.packb({1: error}))
             if cmd == 4035 and error == 0:
-                for peer in tuple(room.members.values()):
-                    try:
-                        peer.send_notification(401, 4036, lobby.app.msgpack.packb({1: room.rule}))
-                    except OSError:
-                        continue
+                self.lobby.notify_rule(room)
             print(f"[live lobby] Prizm {cmd} error={error} value={value if type(value) is int else None}",
                   flush=True)
 

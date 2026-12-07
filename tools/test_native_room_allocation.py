@@ -1,11 +1,10 @@
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
-from threading import RLock
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-from local_room_lobby import Room, RoomNpc, SPECTATOR_TEAM
+from local_room_lobby import Lobby, Room, RoomNpc, SPECTATOR_TEAM
 
 
 spec = spec_from_file_location(
@@ -18,7 +17,8 @@ spec.loader.exec_module(probe)
 class NativeRoomAllocationTests(unittest.TestCase):
     def make_room(self, host_team, guest_team, npc_teams):
         room = Room(host=1, rule=42)
-        lobby = SimpleNamespace(lock=RLock(), begin_battle=Mock())
+        lobby = Lobby(room.rule)
+        lobby.begin_battle = Mock()
         for index, team in enumerate((host_team, guest_team), start=1):
             room.members[index] = SimpleNamespace(
                 room=room, lobby=lobby, code="123456", team=team, is_battle_ready=True,
@@ -70,6 +70,14 @@ class NativeRoomAllocationTests(unittest.TestCase):
                 room = self.make_room(0, SPECTATOR_TEAM, npc_teams)
                 self.assertEqual(self.send(room.members[1], probe.START_SEQUENCE, {1: room.rule}), 8)
                 self.assertFalse(probe.sequences)
+
+    def test_solo_rule_uses_participant_limit_without_team_balance(self):
+        for teams, expected in (([0] * 4, 0), ([0] * 5, 8)):
+            with self.subTest(npcs=teams), patch.object(probe, "sequences", {}):
+                room = self.make_room(0, 0, teams)
+                host = room.members[1]
+                host.lobby.settings_catalog[room.rule] = {"modeId": 5, "playerLimit": 6}
+                self.assertEqual(self.send(host, probe.START_SEQUENCE, {1: room.rule}), expected)
 
 
 if __name__ == "__main__":

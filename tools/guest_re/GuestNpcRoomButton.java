@@ -28,6 +28,7 @@ import javax.net.ssl.HttpsURLConnection;
 final class GuestNpcRoomButton implements Application.ActivityLifecycleCallbacks {
     private static final String GAME_ACTIVITY = "jp.colopl.app.activity.StartActivity";
     private static final String NPC_PATH = "/api/custom-match/npcs";
+    private static final String SETTINGS_PATH = "/api/custom-match/battle-settings";
     private static final long POLL_MS = 1500;
     private static boolean installed;
 
@@ -46,6 +47,11 @@ final class GuestNpcRoomButton implements Application.ActivityLifecycleCallbacks
     private long pressedAt;
     private String authorization;
     private String published = "";
+    private GuestBattleSettings settings;
+    private boolean settingsAvailable;
+    private boolean settingsProbeRunning;
+    private long settingsProbeAfter;
+    private int roomGeneration;
 
     static void install(Application application) {
         if (installed) {
@@ -109,6 +115,7 @@ final class GuestNpcRoomButton implements Application.ActivityLifecycleCallbacks
             ui.removeCallbacks(tick);
             game = null;
             state = null;
+            leaveSettings();
             render();
         }
     }
@@ -128,9 +135,13 @@ final class GuestNpcRoomButton implements Application.ActivityLifecycleCallbacks
             if (!busy && SystemClock.uptimeMillis() >= pollAfter) {
                 request(null, -1);
             }
+            if (!settingsAvailable && !settingsProbeRunning && SystemClock.uptimeMillis() >= settingsProbeAfter) {
+                probeSettings();
+            }
         } else {
             state = null;
             pollAfter = 0;
+            leaveSettings();
             render();
         }
         ui.postDelayed(tick, 300);
@@ -166,6 +177,25 @@ final class GuestNpcRoomButton implements Application.ActivityLifecycleCallbacks
     }
 
     private RoomState loadState(RoomState previous, int count) throws IOException, JSONException {
+        JSONObject selection = null;
+        if (previous != null) {
+            selection = new JSONObject();
+            selection.put("roomId", previous.roomId);
+            selection.put("count", count);
+        }
+        RoomResponse response = requestJson(NPC_PATH, selection, 2048);
+        if (response.status == 404 || response.status == 409) {
+            return null;
+        }
+        if (response.status != 200) {
+            throw new IOException("The NPC control was unavailable");
+        }
+        JSONObject data = response.data;
+        return new RoomState(data.getString("roomId"), data.getInt("count"),
+                             data.getInt("maxCount"), data.getBoolean("editable"));
+    }
+
+    private RoomResponse requestJson(String path, JSONObject selection, int limit) throws IOException, JSONException {
         if (authorization == null) {
             HttpsURLConnection login = GuestWebRoute.openGameApi("/api/user/login");
             try {
@@ -182,39 +212,85 @@ final class GuestNpcRoomButton implements Application.ActivityLifecycleCallbacks
             }
         }
 
-        HttpsURLConnection request = GuestWebRoute.openGameApi(NPC_PATH);
+        HttpsURLConnection request = GuestWebRoute.openGameApi(path);
         try {
             request.setRequestProperty("Authorization", authorization);
-            if (previous != null) {
-                JSONObject selection = new JSONObject();
-                selection.put("roomId", previous.roomId);
-                selection.put("count", count);
+            if (selection != null) {
                 send(request, "application/json", selection.toString().getBytes(StandardCharsets.UTF_8));
             }
             int status = request.getResponseCode();
-            if (status == 404 || status == 409) {
-                return null;
-            }
             if (status != 200) {
-                throw new IOException("The NPC control was unavailable");
+                if (status == 401) {
+                    authorization = null;
+                }
+                return new RoomResponse(status, null);
             }
             try (InputStream input = request.getInputStream()) {
                 ByteArrayOutputStream body = new ByteArrayOutputStream();
                 byte[] chunk = new byte[256];
                 int read;
                 while ((read = input.read(chunk)) != -1) {
-                    if (body.size() + read > 2048) {
-                        throw new IOException("The NPC response exceeded the expected size");
+                    if (body.size() + read > limit) {
+                        throw new IOException("The room response exceeded the expected size");
                     }
                     body.write(chunk, 0, read);
                 }
-                JSONObject data = new JSONObject(new String(body.toByteArray(), StandardCharsets.UTF_8));
-                return new RoomState(data.getString("roomId"), data.getInt("count"),
-                                     data.getInt("maxCount"), data.getBoolean("editable"));
+                return new RoomResponse(status, new JSONObject(new String(body.toByteArray(), StandardCharsets.UTF_8)));
             }
         } finally {
             request.disconnect();
         }
+    }
+
+    private void probeSettings() {
+        settingsProbeRunning = true;
+        int generation = roomGeneration;
+        requestSettings(null, response -> {
+            if (generation != roomGeneration) {
+                return;
+            }
+            settingsProbeRunning = false;
+            settingsProbeAfter = SystemClock.uptimeMillis() + POLL_MS;
+            if (response.status == 200 && roomVisible()) {
+                setSettingsAvailable(true);
+            }
+        });
+    }
+
+    private void leaveSettings() {
+        if (settings != null) {
+            settings.close();
+            settings = null;
+        }
+        if (settingsAvailable || settingsProbeRunning) {
+            roomGeneration++;
+            settingsProbeRunning = false;
+            settingsProbeAfter = 0;
+            setSettingsAvailable(false);
+        }
+    }
+
+    private void setSettingsAvailable(boolean available) {
+        try {
+            Os.setenv("FESTI_ROOM_SETTINGS_CONTROL", available ? "1" : "0", true);
+            settingsAvailable = available;
+        } catch (ErrnoException ignored) {
+            // Retry on the next room update.
+        }
+    }
+
+    private void requestSettings(JSONObject selection, java.util.function.Consumer<RoomResponse> callback) {
+        network.execute(() -> {
+            RoomResponse response;
+            try {
+                response = requestJson(SETTINGS_PATH, selection, 32768);
+            } catch (IOException | JSONException unavailable) {
+                authorization = null;
+                response = new RoomResponse(0, null);
+            }
+            RoomResponse result = response;
+            ui.post(() -> callback.accept(result));
+        });
     }
 
     private static void send(HttpsURLConnection connection, String contentType, byte[] wire) throws IOException {
@@ -255,6 +331,13 @@ final class GuestNpcRoomButton implements Application.ActivityLifecycleCallbacks
     }
 
     private void perform(int action, long time) {
+        if (action == 'S') {
+            if (roomVisible() && settingsAvailable && settings == null) {
+                settings = new GuestBattleSettings(game, this::requestSettings, () -> settings = null);
+                settings.open();
+            }
+            return;
+        }
         if (!roomVisible() || state == null || !state.editable || busy) {
             pressedAt = 0;
             return;
@@ -275,6 +358,16 @@ final class GuestNpcRoomButton implements Application.ActivityLifecycleCallbacks
         } else if (action == 'A' || full) {
             int count = full || (held && state.count > 0) ? 0 : fillMode ? state.maxCount : state.count + 1;
             request(state, count);
+        }
+    }
+
+    static final class RoomResponse {
+        final int status;
+        final JSONObject data;
+
+        RoomResponse(int status, JSONObject data) {
+            this.status = status;
+            this.data = data;
         }
     }
 

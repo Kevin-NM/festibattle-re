@@ -20,10 +20,11 @@ from local_room_lobby import Lobby, RoomSession
 HOST = "192.168.1.114"
 GUEST_SERIAL = "127.0.0.1:16384"
 DEFAULT_ROOM_RULE = None
-NPC_RULE = None
+NPC_RULES = {}
 NPC_CHARACTERS = ()
-NPC_OBJECTIVE_CHARACTERS = None
 NPCS_LOCKED = None
+SETTINGS_CATALOG = {}
+DEFAULT_SECONDS = 300
 MAIN_TEST_REQUEST = ContextVar("main_test_request", default=False)
 existing_active_slot = app.sd.get_active_slot
 
@@ -97,11 +98,12 @@ def listeners(stack, args):
     app.net.LAN_PEERS = {HOST: GUEST_SERIAL}
     lobby = Lobby(DEFAULT_ROOM_RULE if DEFAULT_ROOM_RULE is not None
                   else app.custom_battle.available_room_rules()[0])
-    if NPC_RULE is not None:
-        lobby.npc_rule = NPC_RULE
+    if NPC_RULES:
+        lobby.npc_rules = NPC_RULES
         lobby.npc_characters = NPC_CHARACTERS
-        lobby.npc_objective_characters = NPC_OBJECTIVE_CHARACTERS
         lobby.npcs_locked = NPCS_LOCKED
+    lobby.settings_catalog = SETTINGS_CATALOG
+    lobby.default_seconds = DEFAULT_SECONDS
     https = app.tls_context(app.bootstrap.CERT, app.bootstrap.KEY)
     prizm = app.tls_context(args.guest_prizm_cert, args.guest_prizm_key)
     artwork = stack.enter_context(app.ArtworkHTTP((HOST, args.guest_artwork_port), HOST))
