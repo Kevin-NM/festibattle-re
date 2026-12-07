@@ -280,6 +280,12 @@ td.a{white-space:nowrap}
     <dl class="stat-grid" id="accStats"></dl>
     <div class="acct-foot">
       <div class="transfer" id="mainTransfer"></div>
+      <label class="quick"><span data-i18n="gameLang.label"></span>
+        <select id="gameLangSel">
+          <option value="ja">日本語</option>
+          <option value="zh-TW">繁體中文</option>
+        </select>
+      </label>
       <div class="quick">
         <span data-i18n="quick.label"></span>
         <button class="sm" onclick="grant(1000,0)" data-i18n="quick.free1000"></button>
@@ -422,6 +428,9 @@ td.a{white-space:nowrap}
   "jewel.free": "免費寶石",
   "jewel.paid": "付費寶石",
   "quick.label": "快速發放",
+  "gameLang.label": "遊戲文字",
+  "gameLang.done": "已切換遊戲文字語言，重新啟動遊戲後套用",
+  "gameLang.failed": "無法切換遊戲文字語言",
   "quick.free1000": "+1000 免費",
   "quick.paid1000": "+1000 付費",
   "quick.free10000": "+10000 免費",
@@ -617,6 +626,9 @@ td.a{white-space:nowrap}
   "jewel.free": "無償ジュエル",
   "jewel.paid": "有償ジュエル",
   "quick.label": "クイック付与",
+  "gameLang.label": "ゲーム内テキスト",
+  "gameLang.done": "ゲーム内テキストの言語を切り替えました。ゲームを再起動すると反映されます",
+  "gameLang.failed": "ゲーム内テキストの言語を切り替えられませんでした",
   "quick.free1000": "+1000 無償",
   "quick.paid1000": "+1000 有償",
   "quick.free10000": "+10000 無償",
@@ -805,6 +817,7 @@ td.a{white-space:nowrap}
   ["請選擇有效的帳號預設", "有効なプリセットを選んでください"],
   ["本機主資料或帳號樣板無法載入", "ローカルのマスターデータまたはアカウントテンプレートを読み込めません"],
   ["劇情全開設定無效", "ストーリー全開放の設定が無効です"],
+  ["遊戲語言設定無效", "ゲーム内テキストの言語設定が無効です"],
   ["JSON 覆寫必須是物件", "JSON 上書きはオブジェクトにしてください", "extra must be a JSON object"],
   ["數量無效", "数量が無効です", "bad amount"],
   ["找不到此商品", "商品が見つかりません", "unknown product"],
@@ -919,6 +932,7 @@ function renderAccount(){
     esc(state.activeLabel||state.active||'-')+'</b>'+
     (state.dirty?'<span class="badge warn">'+esc(t('tag.pending'))+'</span>':'');
   q('#dirtyBar').hidden=!state.dirty;
+  q('#gameLangSel').value=state.gameLanguage||'ja';
   q('#accStats').innerHTML=[
     ['Lv',a.level],
     ['EXP',a.exp==null?null:(a.nextLevelExp==null?'MAX':fmt(a.exp)+' / '+fmt(a.nextLevelExp))],
@@ -927,6 +941,19 @@ function renderAccount(){
     [t('stat.emotes'),a.emotes],[t('stat.emblems'),a.emblems],[t('stat.ugcMaterials'),a.ugcMaterials],
     [t('stat.tickets'),a.tickets]
   ].map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(typeof v==='number'?fmt(v):(v??'-'))+'</dd></div>').join('');
+}
+async function setGameLanguage(select){
+  select.disabled=true;
+  try{
+    const result=await api('/api/game-language',{lang:select.value});
+    if(!result.ok)throw new Error(srv(result.error)||t('gameLang.failed'));
+    toast(t('gameLang.done'));
+  }catch(error){
+    toast(error.message||t('gameLang.failed'),true);
+  }finally{
+    select.disabled=false;
+    refresh();
+  }
 }
 async function grant(free,paid){
   const r=await api('/api/grant',{free,paid});
@@ -1404,6 +1431,7 @@ async function refresh(){
   if(!BASE) await loadDevices();
 }
 q('#langSel').addEventListener('change',event=>setLang(event.target.value));
+q('#gameLangSel').addEventListener('change',event=>setGameLanguage(event.target));
 applyStaticText();
 q('#presetStatus').textContent=t('preset.hint');
 if(BASE){

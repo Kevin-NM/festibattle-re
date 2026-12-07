@@ -34,6 +34,7 @@ import custom_maps
 import device_registry
 import episode_lib
 import friend_lib
+import game_language
 import state_store
 import guest_prizm
 import http_util
@@ -883,6 +884,12 @@ def response_for(path, advertised_host=None):
             if guest:
                 raise
             print(f"  ! slot override failed: {e}", flush=True)
+    if HAVE_MSGPACK and p == "/api/fixed-data/check-version":
+        language = game_language.REQUEST_LANGUAGE.get()
+        try:
+            body = game_language.localize_check_version(body, language)
+        except (OSError, ValueError, msgpack.UnpackException) as error:
+            print(f"  ! {language} fixed data unavailable, serving Japanese: {error}", flush=True)
     if HAVE_MSGPACK and p in rank_lib.ROUTES:
         data = msgpack.unpackb(body, raw=False, strict_map_key=False)
         if data.get("gradeInfo" if p == rank_lib.HOME_PATH else "userGrade"):
@@ -1304,9 +1311,18 @@ class H(BaseHTTPRequestHandler):
             self.end_headers()
             print(f"  -> 404 fixed-data type {data_type} not cached: {full}", flush=True)
             return True
-        with open(full, "rb") as f:
-            data = f.read()
-        print(f"  route=fixed-data:{data_type} (ver={q.get('dataVersion')})", flush=True)
+        language = game_language.REQUEST_LANGUAGE.get()
+        try:
+            data = game_language.localized_fixed_data(data_type, language)
+        except (OSError, ValueError, msgpack.UnpackException) as error:
+            print(f"  ! {language} fixed data {data_type} unavailable, serving Japanese: {error}",
+                  flush=True)
+            data = None
+        if data is None:
+            language = game_language.ORIGINAL
+            with open(full, "rb") as f:
+                data = f.read()
+        print(f"  route=fixed-data:{data_type} (ver={q.get('dataVersion')}, {language})", flush=True)
         self.send_response(200)
         self.send_header("Content-Type", "application/msgpack")
         self.send_header("Content-Length", str(len(data)))
@@ -1633,6 +1649,58 @@ class H(BaseHTTPRequestHandler):
         self._dispatch(method, local, net.MUMU_HOST if local else net.LAN_HOST)
 
     def _dispatch(self, method, local, advertised_host):
+        """Answer one request in the game text language of its client."""
+        try:
+            language = game_language.language_for(local, self.client_address[0])
+        except (OSError, state_store.StateCorruptError) as error:
+            print(f"  ! game language unreadable, using Japanese: {error}", flush=True)
+            language = game_language.ORIGINAL
+        token = game_language.REQUEST_LANGUAGE.set(language)
+        try:
+            if not self._serve_game_language(method, local):
+                self._dispatch_request(method, local, advertised_host)
+        finally:
+            game_language.REQUEST_LANGUAGE.reset(token)
+
+    def _serve_game_language(self, method, local):
+        """GET /re/game-language?lang=<code>: the Guest RE launcher picks the
+        game text language for this device before it starts the game.
+
+        A LAN device sets the language for its own address; this PC's
+        loopback sets the Main emulator's.  Applies from the next game start.
+        """
+        path, _, query = self.path.partition("?")
+        if path.rstrip("/") != "/re/game-language":
+            return False
+        language = dict(parse_qsl(query)).get("lang", "")
+        status, answer = 200, {"ok": True, "lang": language}
+        if method != "GET":
+            status, answer = 405, {"ok": False, "error": "use GET"}
+        elif language not in game_language.LANGUAGES:
+            status, answer = 400, {"ok": False, "error": "unknown language",
+                                   "languages": list(game_language.LANGUAGES)}
+        else:
+            try:
+                if local:
+                    game_language.set_main_language(language)
+                else:
+                    game_language.set_peer_language(self.client_address[0], language)
+            except (OSError, state_store.StateCorruptError) as error:
+                self._route_failed("game language", error)
+                return True
+        who = "main" if local else self.client_address[0]
+        print(f"\n[game-language] {method} {who} -> {status} {language!r}", flush=True)
+        payload = json.dumps(answer).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(payload)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        if method != "HEAD":
+            self.wfile.write(payload)
+        return True
+
+    def _dispatch_request(self, method, local, advertised_host):
         """Pick the save for this request, then answer it.
 
         The bearer token from /api/user/login decides the save.  Without a

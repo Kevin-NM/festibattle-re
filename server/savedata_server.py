@@ -36,6 +36,7 @@ import account_lib  # noqa: E402
 import account_presets  # noqa: E402
 import local_settings  # noqa: E402
 import device_registry  # noqa: E402
+import game_language  # noqa: E402
 import http_util  # noqa: E402
 import network_config as net  # noqa: E402
 import rank_lib  # noqa: E402
@@ -340,6 +341,19 @@ def _gacha_filter_api(params):
 READ_ONLY_ROUTES = {"/api/state", "/api/gacha_filter", "/api/rank"}
 
 
+def _game_language_api(params):
+    """Game text language of the Main emulator; changes apply on restart."""
+    language = params.get("lang")
+    if language is not None:
+        if language not in game_language.LANGUAGES:
+            return 400, {"ok": False, "error": "遊戲語言設定無效"}
+        if language != game_language.main_language():
+            game_language.set_main_language(language)
+            _set_dirty(True)
+    return 200, {"ok": True, "lang": game_language.main_language(),
+                 "languages": list(game_language.LANGUAGES)}
+
+
 def is_mutation(path, params):
     """Whether a dashboard API request changes state."""
     params = params or {}
@@ -347,6 +361,8 @@ def is_mutation(path, params):
         return any(key in params for key in GACHA_FILTER_KEYS)
     if path == "/api/rank":
         return "charaId" in params or params.get("allLegend") == "1"
+    if path == "/api/game-language":
+        return "lang" in params
     return path not in READ_ONLY_ROUTES
 
 
@@ -386,6 +402,7 @@ def api_dispatch(p, params=None):
             "dirty": bool(st.get("dirty")),
             "transfer": account_lib.summary(),
             "mainAccount": account_lib.MAIN,
+            "gameLanguage": game_language.main_language(),
         }
     if p == "/api/transfer-code":
         return _transfer_code(params)
@@ -393,6 +410,8 @@ def api_dispatch(p, params=None):
         return _gacha_filter_api(params)
     if p == "/api/rank":
         return _rank_api(params)
+    if p == "/api/game-language":
+        return _game_language_api(params)
     if p == "/api/episode-unlock":
         value = params.get("enabled")
         if value not in ("1", "0"):

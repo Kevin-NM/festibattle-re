@@ -10,6 +10,7 @@
 !/client/
 !/research/
 !/docs/
+!/i18n/
 
 # Local server: source only. Account identity, certificates, logs and
 # dashboard-written state (slots, gacha, devices, match history) stay local.
