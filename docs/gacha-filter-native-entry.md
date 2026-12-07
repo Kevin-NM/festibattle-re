@@ -1,6 +1,8 @@
 # 扭蛋篩選：原生入口方案
 
-狀態：**提案，尚未實作**。在使用者選定方案前，客戶端與伺服器行為都不變。
+狀態：**方案 A 已實作（2026-12-07，只改伺服器）**；B1／B2 尚未實作。〈待驗證〉的實機確認仍未做。
+
+方案 A 的實際落點：頁面在 `server/gacha_web.py`（zh-TW／ja-JP，語言與儀表板共用 `festibattle.dashboard.lang`），套用路由 `GET /web/gacha/filter/apply`，每存檔設定與 `ft` 簽章在 `server/gacha_filter.py`，`server/game_nav.py` 已刪除。測試：`server/test_gacha_filter_entry.py`。與下文提案的差異：A4 的提示文字只做了「切到其他畫面再回來」一種（B1 未做）；`ft` 過期、跨站、存檔已刪除分別回 403 `expired`、403 `cross_site`、409 `no_save`。
 調查日期：2026-12-07。依據：`data/dump/cs`（IL2CPP dump）、`data/extract/libil2cpp.so`（SHA-256 `86afc9a5…`，即 Guest RE 的原始庫）、Main 模擬器實機唯讀檢查、`data/capture` 既有截圖。
 
 ## 結論

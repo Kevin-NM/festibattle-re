@@ -369,16 +369,18 @@ td.a{white-space:nowrap}
       <div><h2 id="gachaTitle" data-i18n="gacha.title"></h2><p class="sec-desc" data-i18n="gacha.small"></p></div>
       <div class="sec-actions"><button class="primary" onclick="applyFilter()" data-i18n="gacha.apply"></button></div>
     </div>
+    <div class="grid2">
+      <label class="field"><span data-i18n="gacha.save"></span><select id="gsave"></select></label>
+      <label class="field"><span data-i18n="gacha.group"></span><select id="gg"></select></label>
+    </div>
     <div class="grid3">
       <label class="field"><span data-i18n="gacha.query"></span><input id="gq" data-i18n-ph="gacha.query.ph"></label>
       <label class="field"><span data-i18n="gacha.yearFrom"></span><input id="gy0" class="num" type="number" min="2024" max="2026" placeholder="2024"></label>
       <label class="field"><span data-i18n="gacha.yearTo"></span><input id="gy1" class="num" type="number" min="2024" max="2026" placeholder="2026"></label>
     </div>
-    <div class="grid2">
-      <label class="field"><span data-i18n="gacha.group"></span><select id="gg"></select></label>
-    </div>
     <label class="toggle"><input id="gh" type="checkbox"> <span data-i18n="gacha.hideRevival"></span></label>
     <p class="status" id="gfilterInfo" role="status"></p>
+    <p class="hint" data-i18n="gacha.ingame"></p>
   </section>
 
   <section id="help" class="sec" aria-labelledby="helpTitle">
@@ -549,7 +551,10 @@ td.a{white-space:nowrap}
   "launch.applying": "正在重新啟動以套用變更…請稍候約 20 秒",
   "launch.failed": "啟動失敗：{error}",
   "gacha.title": "扭蛋篩選",
-  "gacha.small": "決定遊戲扭蛋一覽要顯示哪些卡池",
+  "gacha.small": "每個存檔各自決定扭蛋一覽要顯示哪些卡池",
+  "gacha.save": "套用到的存檔",
+  "gacha.saveMain": "Main 使用中",
+  "gacha.ingame": "遊戲內也能設定：扭蛋頁左下的「特定商取引法の表示」（只會改該裝置登入的存檔）。",
   "gacha.apply": "套用",
   "gacha.query": "搜尋（名稱・說明）",
   "gacha.query.ph": "初音未來 / 白貓 / 復刻",
@@ -741,7 +746,10 @@ td.a{white-space:nowrap}
   "launch.applying": "再起動して反映しています…約 20 秒お待ちください",
   "launch.failed": "起動失敗：{error}",
   "gacha.title": "ガチャ絞り込み",
-  "gacha.small": "ゲームのガチャ一覧に表示するガチャを選ぶ",
+  "gacha.small": "セーブごとに、ガチャ一覧に表示するガチャを選ぶ",
+  "gacha.save": "対象のセーブ",
+  "gacha.saveMain": "Main で使用中",
+  "gacha.ingame": "ゲーム内でも、ガチャ画面左下の「特定商取引法の表示」から設定できます（その端末でログイン中のセーブのみ）。",
   "gacha.apply": "適用",
   "gacha.query": "検索（名前・説明）",
   "gacha.query.ph": "初音ミク / 白猫 / 復刻",
@@ -871,7 +879,7 @@ function setLang(next){
 }
 
 let state={active:null,activeLabel:'',slots:null,account:{},shop:[],purchases:[],dirty:false};
-let lastDevices=null, lastFilter=null;
+let lastDevices=null, lastFilter=null, filterSave='';
 /* When served inside the game WebView the page lives under /web/contact,
    so its JSON endpoints are namespaced under /web/savedata. */
 const BASE=location.pathname.startsWith('/web/')?'/web/savedata':'';
@@ -1331,13 +1339,28 @@ function renderFilter(r,fillInputs){
   q('#gfilterInfo').textContent=t('gacha.info',{shown:r.shown,total:r.total})+
     (r.fallback?t('gacha.fallback'):'')+t('gacha.when');
 }
+/* Each save has its own filter; the list defaults to the save Main uses. */
+function renderFilterSaves(){
+  if(!state.slots)return;
+  const sel=q('#gsave');
+  const wanted=filterSave||state.active;
+  sel.innerHTML=state.slots.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.label||s.id)+
+    (s.id===state.active?' · '+esc(t('gacha.saveMain')):'')+'</option>').join('');
+  sel.value=wanted;
+  if(sel.value!==wanted)sel.value=state.active;
+  if(filterSave&&sel.value!==filterSave){filterSave=sel.value;refreshFilter();}
+}
 async function refreshFilter(){
-  const r=await api('/api/gacha_filter');
+  const r=await api('/api/gacha_filter',filterSave?{save:filterSave}:undefined);
   if(!r.ok){q('#gfilterInfo').textContent=t('gacha.loadFailed',{error:srv(r.error)});return;}
+  filterSave=r.save;
+  if(q('#gsave').options.length)q('#gsave').value=r.save;
   renderFilter(r,true);
 }
+q('#gsave').addEventListener('change',event=>{filterSave=event.target.value;refreshFilter();});
 async function applyFilter(){
   const r=await api('/api/gacha_filter',{
+    save:filterSave,
     hide_revival:q('#gh').checked?1:0,
     query:q('#gq').value,
     group:q('#gg').value,
@@ -1374,7 +1397,7 @@ function showView(fromNav){
 addEventListener('hashchange',()=>showView(true));
 
 /* ---------- 啟動 ---------- */
-function render(){renderAccount();renderSlots();renderMainTransfer();renderRankSlots();renderShop();renderHistory();}
+function render(){renderAccount();renderSlots();renderMainTransfer();renderRankSlots();renderShop();renderHistory();renderFilterSaves();}
 async function refresh(){
   state=await api('/api/state');
   render();

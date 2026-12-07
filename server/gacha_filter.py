@@ -2,8 +2,14 @@
 
 The native ガチャ一覧 dialog has no search box and the client posts an empty
 body to /api/gacha/top, so the only place a filter can live is the mock
-server.  The dashboard writes server/gacha_filter.json and the next gacha-top
-request reshapes the list (the game caches the list until it is restarted).
+server.  The dashboard and the in-game filter page write
+server/gacha_filter.json, one config per save, and the next gacha-top request
+of that save reshapes the list.  The client fetches the list again when the
+gacha scene is rebuilt (leave ガチャ for another tab and come back).
+
+The in-game page sits behind the gacha screen's 特定商取引法の表示 button and
+cannot send the login token with its own requests, so the page carries a
+short-lived signed token (issue_token / verify_token) naming its save.
 
 Config keys
 -----------
@@ -15,13 +21,21 @@ year_from    : first banner year to keep (0 = no limit)
 year_to      : last banner year to keep (0 = no limit)
 """
 
+import hashlib
+import hmac
 import json
 import os
+import shutil
+import threading
+import time
 
 import gacha_archive as ga
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILTER_PATH = os.path.join(HERE, "gacha_filter.json")
+FILE_VERSION = 2
+TOKEN_TTL = 30 * 60
+_FILE_LOCK = threading.Lock()
 
 DEFAULTS = {
     "hide_revival": False,
@@ -43,6 +57,19 @@ GROUP_LABELS = {
     "toaru": "科學超電磁砲",
     "tensura": "轉生史萊姆",
     "original": "原創（非合作）",
+}
+
+GROUP_LABELS_JA = {
+    "monst": "モンスターストライク",
+    "shiro": "白猫プロジェクト",
+    "nyanco": "にゃんこ大戦争",
+    "miku": "初音ミク",
+    "aot": "進撃の巨人",
+    "rezero": "Re:ゼロから始める異世界生活",
+    "tokyo": "東京リベンジャーズ",
+    "toaru": "とある科学の超電磁砲",
+    "tensura": "転生したらスライムだった件",
+    "original": "オリジナル（コラボ以外）",
 }
 
 # Typing Japanese is hard for the user, so the search box also accepts
@@ -77,43 +104,102 @@ def _as_bool(value):
     return bool(value)
 
 
-def load_filter():
-    cfg = dict(DEFAULTS)
+def _clean(cfg):
+    clean = dict(DEFAULTS)
+    if isinstance(cfg, dict):
+        for key in clean:
+            if key in cfg:
+                clean[key] = cfg[key]
+    clean["hide_revival"] = _as_bool(clean.get("hide_revival"))
+    clean["query"] = str(clean.get("query") or "").strip()
+    clean["group"] = str(clean.get("group") or "")
+    for key in ("year_from", "year_to"):
+        try:
+            clean[key] = int(clean.get(key) or 0)
+        except (TypeError, ValueError):
+            clean[key] = 0
+    return clean
+
+
+def main_save_id():
+    """The save the Main emulator (and the dashboard) is using."""
+    import savedata_lib as sd
+    token = sd.REQUEST_SLOT.set(None)
+    try:
+        return sd.get_active_slot()["id"]
+    finally:
+        sd.REQUEST_SLOT.reset(token)
+
+
+def _read_store():
+    """{"version": 2, "saves": {save_id: cfg}} plus "legacy" for the old file.
+
+    The first version kept one flat config for every save.  It is read as
+    the config of the save Main is using, so nothing is lost on upgrade.
+    """
     try:
         with open(FILTER_PATH, encoding="utf-8") as f:
             raw = json.load(f)
-        if isinstance(raw, dict):
-            for key in cfg:
-                if key in raw:
-                    cfg[key] = raw[key]
     except Exception:
-        pass
-    cfg["hide_revival"] = _as_bool(cfg.get("hide_revival"))
-    cfg["query"] = str(cfg.get("query") or "").strip()
-    cfg["group"] = str(cfg.get("group") or "")
-    for key in ("year_from", "year_to"):
-        try:
-            cfg[key] = int(cfg.get(key) or 0)
-        except (TypeError, ValueError):
-            cfg[key] = 0
-    return cfg
+        raw = None
+    if isinstance(raw, dict) and raw.get("version") == FILE_VERSION             and isinstance(raw.get("saves"), dict):
+        saves = {str(k): _clean(v) for k, v in raw["saves"].items()}
+        return {"version": FILE_VERSION, "saves": saves, "legacy": False}
+    saves = {}
+    if isinstance(raw, dict):
+        saves[main_save_id()] = _clean(raw)
+    return {"version": FILE_VERSION, "saves": saves, "legacy": isinstance(raw, dict)}
 
 
-def save_filter(cfg):
-    clean = dict(DEFAULTS)
-    clean["hide_revival"] = _as_bool(cfg.get("hide_revival"))
-    clean["query"] = str(cfg.get("query") or "").strip()
-    clean["group"] = str(cfg.get("group") or "")
-    for key in ("year_from", "year_to"):
-        try:
-            clean[key] = int(cfg.get(key) or 0)
-        except (TypeError, ValueError):
-            clean[key] = 0
-    tmp = FILTER_PATH + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(clean, f, ensure_ascii=False, indent=1)
-    os.replace(tmp, FILTER_PATH)
+def load_filter(save_id=None):
+    """Filter config of a save (default: the save Main is using)."""
+    if save_id is None:
+        save_id = main_save_id()
+    return dict(_read_store()["saves"].get(str(save_id)) or DEFAULTS)
+
+
+def save_filter(save_id, cfg):
+    """Store the filter of one save and return the cleaned config."""
+    clean = _clean(cfg)
+    with _FILE_LOCK:
+        store = _read_store()
+        if store["legacy"] and os.path.exists(FILTER_PATH):
+            shutil.copyfile(FILTER_PATH, FILTER_PATH + ".v1.bak")
+        store["saves"][str(save_id)] = clean
+        out = {"version": FILE_VERSION, "saves": store["saves"]}
+        tmp = FILTER_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, FILTER_PATH)
     return clean
+
+
+def _signature(save_id, expiry):
+    import account_lib
+    message = f"gacha-filter|{save_id}|{expiry}".encode("utf-8")
+    return hmac.new(account_lib.secret().encode("utf-8"), message,
+                    hashlib.sha256).hexdigest()[:32]
+
+
+def issue_token(save_id, now=None):
+    """Token that lets the in-game filter page change one save's filter."""
+    expiry = int((time.time() if now is None else now) + TOKEN_TTL)
+    return f"{save_id}.{expiry}.{_signature(save_id, expiry)}"
+
+
+def verify_token(token, now=None):
+    """The save a token was issued for, or None if it is forged or expired."""
+    try:
+        save_id, expiry, signature = str(token or "").rsplit(".", 2)
+    except ValueError:
+        return None
+    if not save_id or not expiry.isdigit():
+        return None
+    if int(expiry) < (time.time() if now is None else now):
+        return None
+    if not hmac.compare_digest(signature, _signature(save_id, int(expiry))):
+        return None
+    return save_id
 
 
 def group_of(name):

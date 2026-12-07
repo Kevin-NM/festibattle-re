@@ -27,6 +27,7 @@ import savedata_lib as sd  # galgame save-slot overrides (shared with savedata_s
 import savedata_server as sdsrv  # save-select page + JSON API (also served in-game)
 import assist_lib
 import gacha_lib  # local gacha simulator (replaces the static recorded spin)
+import gacha_web  # gacha screen WebViews: banner detail + list filter
 import battle_lib  # offline practice-ground (single-player) battle seed
 import custom_battle  # separate custom-room local-authority seed
 import custom_maps
@@ -1218,135 +1219,18 @@ h1{font-size:20px}h2{font-size:16px;margin-top:24px}</style></head><body>
 }
 
 
-def _gacha_detail_page(gid=None):
-    """ガチャ詳細 WebView: banner info + the in-game gacha filter panel.
+def _gacha_page_slot():
+    """The save the gacha filter pages act on, or None before login.
 
-    The client opens /web/gacha/detail/<id> for the 提供内容 tab and
-    /web/news/show/ (empty id) for the ガチャ詳細 tab of archived banners.
-    Both tabs therefore lead to this server-side filter (the native gacha
-    list has no search UI).
+    A LAN device without a save may only see the title screen, so it must
+    not get a token for the Main emulator's save.
     """
-    import gacha_filter as gf
-    import gacha_archive as ga
-    meta = next((m for m in ga.load() if m["id"] == gid), None)
-    name = (meta or {}).get("name") or ""
-    start = (meta or {}).get("start") or ""
-    end = (meta or {}).get("end") or ""
-    estimated = False
-    if not name:
-        for g in gacha_lib.gacha_top().get("gachaList") or []:
-            if gacha_lib._to_int(g.get("id")) == gid:
-                name = g.get("name") or ""
-                start = (g.get("startAt") or "")[:10]
-                end = (g.get("endAt") or "")[:10]
-                break
-    if not name:
-        name = "所有扭蛋橫幅"
-    cfg = gf.load_filter()
-    universe = list(gacha_lib.gacha_top().get("gachaList") or []) + \
-        gacha_lib._archive_entries()
-    shown, fell_back = gf.apply_filter(universe, cfg)
-    labels = gf.GROUP_LABELS
-    opts = "".join(
-        '<option value="%s"%s>%s</option>' % (
-            k, " selected" if cfg.get("group") == k else "", v)
-        for k, v in labels.items())
-    checked = " checked" if cfg.get("hide_revival") else ""
-    if start and end:
-        period = "期間 %s ～ %s" % (start, end)
-        estimated = bool(meta)
-    elif start:
-        period = "初出 %s（結束日未記錄）" % start
-    else:
-        period = ""
-    import json as _json
-    cfg_js = _json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/")
-    pool_note = ""
+    if sd.REQUEST_SLOT.get() is None and LAN_CLIENT.get():
+        return None
     try:
-        gentry = next((g for g in universe
-                       if gacha_lib._to_int(g.get("id")) == gid), None)
-        if gentry is not None:
-            pools = gacha_lib.build_pools(gentry, {})
-            sum5 = sum(float(r.get("weight") or 0)
-                       for r in (pools.get(5) or {}).values())
-            pool_note = (
-                "<div class='note'>本池 ★5 陣容 %d 件（總 %.1f%%）・"
-                "★4 %d 件・★3 %d 件・★2 %d 件。</div>" % (
-                    len(pools.get(5) or {}), sum5, len(pools.get(4) or {}),
-                    len(pools.get(3) or {}), len(pools.get(2) or {})))
-    except Exception:
-        pool_note = ""
-    prob_html = (
-        "<div class='card'><label>官方提供割合（單抽）</label>"
-        "<table style='width:100%;font-size:12px;border-collapse:collapse'>"
-        "<tr><th align='left'>稀有度</th><th align='center'>割合</th>"
-        "<th align='left'>內容</th></tr>"
-        "<tr><td>★5</td><td align='center'>3.2%</td>"
-        "<td>バトルウェア（pickup 各 0.4%）</td></tr>"
-        "<tr><td>★4</td><td align='center'>10%</td><td>アクセサリー</td></tr>"
-        "<tr><td>★3</td><td align='center'>30%</td>"
-        "<td>アクセサリー 10% ＋ バッジ 20%</td></tr>"
-        "<tr><td>★2</td><td align='center'>56.8%</td><td>バッジ</td></tr>"
-        "</table>"
-        "<div class='note'>來源：遊戲內官方告示（AppMedia 轉錄）。"
-        "一般池不含合作物品；合作池限自身系列；復刻池限當時已釋出物品；"
-        "NPC 角色不入池。</div>" + pool_note + "</div>")
-    return (
-        "<!doctype html><html lang='ja'><head><meta charset='utf-8'>"
-        "<meta name='viewport' content='width=device-width,initial-scale=1'>"
-        "<style>"
-        ":root{--pink:#ff5fa2;--cyan:#59d7ff;--gold:#ffd166}"
-        "*{box-sizing:border-box}"
-        "body{margin:0;padding:14px;font-family:'Segoe UI','Yu Gothic',sans-serif;"
-        "color:#eef3ff;background:linear-gradient(160deg,#141b3c,#0b1026 60%,#241033)}"
-        "h1{font-size:16px;margin:0 0 2px;color:var(--cyan)}"
-        ".sub{font-size:11px;color:#8b96c9;margin-bottom:12px}"
-        ".card{background:#151c3d;border:1px solid #2a3468;border-radius:14px;padding:14px;margin-bottom:12px}"
-        "label{display:block;font-size:11px;color:#8b96c9;margin:8px 0 4px}"
-        "input,select{width:100%;padding:9px 10px;border-radius:9px;border:1px solid #2a3468;"
-        "background:#0d1430;color:#eef3ff;font-size:14px}"
-        ".row{display:flex;gap:10px}.row>div{flex:1}"
-        ".chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px}"
-        ".chk input{width:auto}"
-        "button{width:100%;margin-top:14px;padding:12px;border:0;border-radius:10px;"
-        "font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,#ff5fa2,#c02f7a)}"
-        "button.ghost{background:#232b58;border:1px solid #2a3468;font-size:13px;padding:10px}"
-        "button.gold{background:linear-gradient(135deg,#ffd166,#d99b1e);color:#241a00;font-size:13px;padding:10px}"
-        ".count{margin-top:12px;font-size:12px;color:var(--gold)}"
-        ".note{font-size:11px;color:#8b96c9;line-height:1.7;margin-top:10px}"
-        "</style></head><body>"
-        "<h1>扭蛋篩選</h1>"
-        "<div class='sub'>" + (name + (" ・ " + period if period else "")) + "</div>"
-        + prob_html +
-        "<div class='card'>"
-        "<label>搜尋（名稱・說明）</label>"
-        "<input id='q' placeholder='初音未來 / 白貓 / 復刻' value='" + str(cfg.get("query") or "").replace("'", "&#39;") + "'>"
-        "<label>系列</label>"
-        "<select id='group'><option value=''>全部</option>" + opts + "</select>"
-        "<div class='row'><div><label>開始年份</label>"
-        "<input id='y0' type='number' min='2024' max='2026' placeholder='2024' value='" + (str(cfg.get("year_from") or "")) + "'></div>"
-        "<div><label>結束年份</label>"
-        "<input id='y1' type='number' min='2024' max='2026' placeholder='2026' value='" + (str(cfg.get("year_to") or "")) + "'></div></div>"
-        "<label class='chk'><input id='hide' type='checkbox'" + checked + ">隱藏復刻（略過重複橫幅）</label>"
-        "<button onclick='apply()'>套用此條件</button>"
-        "<button class='ghost' onclick='reset()'>恢復顯示全部</button>"
-        "<div class='count' id='count'>顯示 " + str(len(shown)) + " / " + str(len(universe)) + " 件" + ("（條件命中 0 件，已自動顯示全部避免遊戲卡死）" if fell_back else "") + "</div>"
-        "<div class='note'>套用後會自動關閉此視窗並重新整理（留在扭蛋頁，不需重啟遊戲）。</div>"
-        + ("<div class='note'>結束日以原始票券期限推定。</div>" if estimated and end else "")
-        + "</div>"
-        "<script>var CFG=" + cfg_js + ";"
-        "function qs(){return new URLSearchParams({hide_revival:document.getElementById('hide').checked?1:0,"
-        "query:document.getElementById('q').value,group:document.getElementById('group').value,"
-        "year_from:document.getElementById('y0').value,year_to:document.getElementById('y1').value,navigate:1});}"
-        "async function apply(){var r=await fetch('/web/savedata/api/gacha_filter?'+qs().toString(),{cache:'no-store'});"
-        "var d=await r.json();if(d.ok){document.getElementById('count').textContent="
-        "'顯示 '+d.shown+' / '+d.total+' 件'+(d.fallback?'（0 件命中、已自動顯示全部）':'')+'（'+(d.navigating?'正在重新整理…':'請關閉視窗後重新開啟')+'）';}"
-        "else{document.getElementById('count').textContent='失敗：'+(d.error||'');}}"
-        "async function reset(){document.getElementById('q').value='';document.getElementById('group').value='';"
-        "document.getElementById('y0').value='';document.getElementById('y1').value='';"
-        "document.getElementById('hide').checked=false;await apply();}"
-        "</script></body></html>"
-    )
+        return sd.get_active_slot()
+    except LookupError:
+        return None
 
 
 def web_page(p):
@@ -1358,19 +1242,20 @@ def web_page(p):
                 f'<style>body{{font-family:sans-serif;padding:20px;line-height:1.8;color:#333}}'
                 f'strong{{color:#c62828;font-size:1.1em}}</style>'
                 f'<title>{title}</title><body><h1>{title}</h1><p>{description}</p></body></html>')
-    m = re.match(r"^/web/gacha/detail/(\d+)$", p)
-    if m:
-        try:
-            return _gacha_detail_page(int(m.group(1)))
-        except Exception:
-            traceback.print_exc()
-    # Archived banners' ガチャ詳細 tab loads /web/news/show/ with no id;
-    # use it as a second in-game entry to the filter panel.
-    if p in ("/web/news/show", "/web/news/show/"):
-        try:
-            return _gacha_detail_page(None)
-        except Exception:
-            traceback.print_exc()
+    # Gacha screen WebViews (server/gacha_web.py): the ガチャ詳細 dialog shows
+    # the banner, the 特定商取引法の表示 button hosts the gacha-list filter.
+    try:
+        m = re.match(r"^/web/gacha/detail/(\d+)$", p)
+        if m:
+            return gacha_web.detail_page(int(m.group(1)))
+        if p == "/web/news/show":
+            return gacha_web.news_page()
+        if re.match(r"^/web/gacha/commercial(/|$)", p):
+            return gacha_web.filter_page(_gacha_page_slot())
+        if re.match(r"^/web/tos/fund(/|$)", p):
+            return gacha_web.guide_page(_gacha_page_slot())
+    except Exception:
+        traceback.print_exc()
     for k, v in WEB_PAGES.items():
         if p.startswith(k):
             return v
@@ -1713,6 +1598,35 @@ class H(BaseHTTPRequestHandler):
             return True
         return False
 
+    def _serve_gacha_filter_apply(self, method):
+        """GET /web/gacha/filter/apply: the in-game filter page saves here."""
+        if self.path.split("?", 1)[0].rstrip("/") != gacha_web.APPLY_PATH:
+            return False
+        if method != "GET":  # it changes the filter, so not even HEAD
+            status, obj = 405, {"ok": False, "error": "unknown"}
+        elif sdsrv.cross_site(self.headers, ("http", "https")):
+            print("  ! cross-site gacha filter request refused", flush=True)
+            status, obj = 403, {"ok": False, "error": "cross_site"}
+        else:
+            query = self.path.split("?", 1)[1] if "?" in self.path else ""
+            try:
+                status, obj = gacha_web.apply(dict(parse_qsl(query, keep_blank_values=True)))
+            except (OSError, state_store.StateCorruptError) as error:
+                self._route_failed("gacha filter", error)
+                return True
+        payload = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        print(f"  route=web:gacha-filter-apply -> {status}", flush=True)
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(payload)))
+        self.send_header("Cache-Control", "no-store")
+        if status == 405:
+            self.send_header("Allow", "GET")
+        self.end_headers()
+        if method != "HEAD":
+            self.wfile.write(payload)
+        return True
+
     def _handle(self, method):
         destination = self.connection.getsockname()[0]
         local = destination != net.LAN_HOST and IPv4Address(destination).is_loopback
@@ -1744,7 +1658,10 @@ class H(BaseHTTPRequestHandler):
         except (OSError, state_store.StateCorruptError) as error:
             self._route_failed("account lookup", error)
             return
-        if binding is None and not local and not title_route(path):
+        # The in-game gacha filter page cannot send the login token with its
+        # own fetch(); its request carries a signed page token instead.
+        if (binding is None and not local and not title_route(path)
+                and path != gacha_web.APPLY_PATH):
             self._refuse(method, path, 401, "Log in from the title screen first",
                          NOT_LOGGED_IN_TEXT)
             return
@@ -1931,6 +1848,8 @@ class H(BaseHTTPRequestHandler):
             self._account_route(method, p0, body, advertised_host)
             return
         if self._serve_savedata(method, body):
+            return
+        if self._serve_gacha_filter_apply(method):
             return
         if method in ("GET", "HEAD") and self._serve_profile_artwork(method, p0):
             return

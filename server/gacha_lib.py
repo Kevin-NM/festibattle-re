@@ -1208,11 +1208,27 @@ def patch_gacha_top(data):
             continue
         data.setdefault("gachaList", []).append(entry)
 
-    # Dashboard-driven filter (search / series / year / hide revivals).  The
-    # client normally caches this list, so a restart is needed to see changes.
-    # An empty list deadlocks the native cabinet scene -> fall back to all.
-    data["gachaList"], _fb = gf.apply_filter(data.get("gachaList") or [])
+    # Per-save filter (search / series / year / hide revivals) set from the
+    # dashboard or the in-game filter page.  The client keeps this list until
+    # the gacha scene is rebuilt.  An empty list deadlocks the native cabinet
+    # scene -> fall back to all.
+    save_id = slot.get("id") if slot else "noah"
+    data["gachaList"], _fb = gf.apply_filter(data.get("gachaList") or [],
+                                             gf.load_filter(save_id))
     return data
+
+
+def filter_summary(cfg):
+    """How a filter config shapes the full gacha list (live + archive)."""
+    universe = list(gacha_top().get("gachaList") or []) + _archive_entries()
+    shown, fallback = gf.apply_filter(universe, cfg)
+    return {
+        "total": len(universe),
+        "shown": len(shown),
+        "matched": len(gf.filter_entries(universe, cfg)),
+        "fallback": fallback,
+        "years": sorted({y for y in map(gf._entry_year, universe) if y}),
+    }
 
 
 def handle_spin(body, msgpack):

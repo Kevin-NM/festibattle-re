@@ -65,6 +65,11 @@ def _load():
         return state
 
 
+def secret():
+    """Server-side signing key (created with the account table)."""
+    return _load()["secret"]
+
+
 def _save(state):
     state_store.write_json(str(path()), state)
 

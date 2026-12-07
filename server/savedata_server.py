@@ -312,10 +312,11 @@ GACHA_FILTER_KEYS = ("hide_revival", "query", "group", "year_from", "year_to")
 
 
 def _gacha_filter_api(params):
-    """Read or update the gacha-list filter used by /api/gacha/top.
+    """Read or update the gacha-list filter of one save.
 
-    Any known filter key in the request means "save"; otherwise the current
-    config plus a preview count is returned.
+    `save` picks the save (default: the one Main is using).  Any known filter
+    key in the request means "save"; otherwise the current config plus a
+    preview count is returned.
     """
     try:
         import gacha_filter as gf
@@ -323,37 +324,16 @@ def _gacha_filter_api(params):
     except Exception as e:  # pragma: no cover - surfaced in the dashboard
         return 200, {"ok": False, "error": str(e)}
 
-    navigating = False
+    save_id = str(params.get("save") or "") or gf.main_save_id()
+    if not any(slot.get("id") == save_id for slot in sd.load_state()["slots"]):
+        return 400, {"ok": False, "error": "save slot no longer exists"}
     if any(k in params for k in GACHA_FILTER_KEYS):
-        cfg = gf.save_filter(params)
-        # In-game page only: close the dialog, go ホーム -> ガチャ so the
-        # client re-fetches /api/gacha/top and shows the new filter at once.
-        if str(params.get("navigate") or "").lower() in ("1", "true", "yes", "on"):
-            try:
-                import game_nav
-                navigating = game_nav.refresh_gacha(ADB, SERIAL)
-            except Exception:
-                navigating = False
+        cfg = gf.save_filter(save_id, params)
     else:
-        cfg = gf.load_filter()
-
-    live = list(gl.gacha_top().get("gachaList") or [])
-    archive = gl._archive_entries()
-    universe = live + archive
-    matched = gf.filter_entries(universe, cfg)
-    shown, fallback = gf.apply_filter(universe, cfg)
-    years = sorted({gf._entry_year(e) for e in universe if gf._entry_year(e)})
-    return 200, {
-        "ok": True,
-        "config": cfg,
-        "total": len(universe),
-        "shown": len(shown),
-        "matched": len(matched),
-        "fallback": fallback,
-        "years": years,
-        "groups": [{"key": k, "label": v} for k, v in gf.GROUP_LABELS.items()],
-        "navigating": navigating,
-    }
+        cfg = gf.load_filter(save_id)
+    return 200, dict(
+        gl.filter_summary(cfg), ok=True, save=save_id, config=cfg,
+        groups=[{"key": k, "label": v} for k, v in gf.GROUP_LABELS.items()])
 
 
 # Paths that only read; everything else changes saves, devices or the game.
