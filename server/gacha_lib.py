@@ -1388,8 +1388,15 @@ def handle_spin(body, msgpack):
             ],
         })
         del ss["history"][:-100]
-        save_state(st)
+        # Charge first, then hand out the items; if saving the items fails,
+        # refund so a failed write never leaves free items or lost jewels.
+        charged_from = sd.jewel_overrides(slot_id)
         sd.set_jewels(slot_id, free=free, paid=paid)
+        try:
+            save_state(st)
+        except Exception:
+            sd.restore_jewels(slot_id, charged_from)
+            raise
 
         product_out = dict(product)
         if isinstance(card, dict) and stamp_result:

@@ -239,6 +239,36 @@ def set_jewels(slot_id, free=None, paid=None):
         return None
 
 
+JEWEL_KEYS = ("freeJewel", "paidJewel")
+
+
+def jewel_overrides(slot_id):
+    """A slot's stored jewel overrides, to undo a later set_jewels call."""
+    with _LOCK:
+        for s in load_state()["slots"]:
+            if s.get("id") == slot_id:
+                ov = s.get("overrides") or {}
+                return {k: ov[k] for k in JEWEL_KEYS if k in ov}
+        return {}
+
+
+def restore_jewels(slot_id, saved):
+    """Put back the overrides returned by jewel_overrides (absent keys removed)."""
+    with _LOCK:
+        st = load_state()
+        for s in st["slots"]:
+            if s.get("id") != slot_id:
+                continue
+            ov = s.setdefault("overrides", {})
+            for k in JEWEL_KEYS:
+                if k in saved:
+                    ov[k] = saved[k]
+                else:
+                    ov.pop(k, None)
+            save_state(st)
+            return
+
+
 def add_jewels(slot_id, free=0, paid=0, purchase=None, balance=None):
     """Add jewels to a slot in one locked read-modify-write.
 

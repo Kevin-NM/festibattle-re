@@ -73,6 +73,27 @@ class GachaSpinTest(LocalStateTest):
         owned_skins = {r["charaSkinId"] for r in profile["userPersistentData"]["charaSkins"]}
         self.assertTrue(set(map(int, inventory["charaSkins"])) <= owned_skins)
 
+    def test_failed_item_save_refunds_the_charge(self):
+        product = self.product(gl.RT_JEWEL, 10)
+        sd.set_jewels(NOAH, free=5000, paid=7)
+        charge = patch.object(sd, "set_jewels", wraps=sd.set_jewels)
+        with patch.object(gl, "save_state", side_effect=PermissionError("locked")), charge as charged:
+            with self.assertRaises(PermissionError):
+                self.spin(product)
+        charged.assert_called_once()  # the charge happened, then was refunded
+        self.assertEqual(self.jewels(), (5000, 7))
+        self.assertEqual(self.history(), [])
+
+    def test_refund_restores_the_stored_overrides_exactly(self):
+        sd.set_jewels(NOAH, free=40, paid=3)
+        saved = sd.jewel_overrides(NOAH)
+        sd.set_jewels(NOAH, free=1, paid=2)
+        sd.restore_jewels(NOAH, saved)
+        self.assertEqual(self.jewels(), (40, 3))
+        # A slot that never stored a balance gets none back either.
+        sd.restore_jewels(NOAH, {})
+        self.assertEqual(self.jewels(), (None, None))
+
     def history(self):
         return gl.slot_state(gl.load_state(), NOAH)["history"]
 
