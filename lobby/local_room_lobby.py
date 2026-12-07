@@ -10,7 +10,8 @@ import time
 from dataclasses import dataclass, field, replace
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
-from threading import Lock, RLock
+from queue import SimpleQueue
+from threading import Lock, RLock, Thread
 from uuid import uuid4
 
 import msgpack
@@ -29,6 +30,7 @@ NPCS = "/api/custom-match/npcs"
 BATTLE_SETTINGS = "/api/custom-match/battle-settings"
 TICKET_TTL = 90
 ROOM_CAPACITY = 12
+WRITER_DRAIN_SECONDS = 5
 TEAM_CAPACITY = ROOM_CAPACITY // 2
 SPECTATOR_TEAM = 100
 TEAM_LIMITS = {0: TEAM_CAPACITY, 1: TEAM_CAPACITY, SPECTATOR_TEAM: 4}
@@ -444,10 +446,45 @@ class RoomSession(PrizmSession):
         self.account = None
         self.team = None
         self.send_lock = Lock()
+        self.outgoing = SimpleQueue()
+        self.writer = None
 
     def send(self, t, op, payload, ack=None):
-        with self.send_lock:
-            super().send(t, op, payload, ack)
+        """Send now before the handshake; afterwards queue for this session's writer.
+
+        Lobby code sends while holding `lobby.lock`.  Queueing keeps one slow
+        or stalled client (30 s socket timeout) from holding that lock and
+        stalling every other player and the room HTTP API, while the single
+        writer still delivers each client's frames in order.
+        """
+        if self.writer is None:
+            with self.send_lock:
+                super().send(t, op, payload, ack)
+        else:
+            self.outgoing.put((t, op, payload, ack))
+
+    def start_writer(self):
+        self.writer = Thread(target=self._write_loop, name=f"prizm-writer-{self.session_id[:8]}",
+                             daemon=True)
+        self.writer.start()
+
+    def _write_loop(self):
+        while (frame := self.outgoing.get()) is not None:
+            try:
+                with self.send_lock:
+                    PrizmSession.send(self, *frame)
+            except OSError:
+                try:
+                    self.sock.shutdown(socket.SHUT_RDWR)  # ends the reader as well
+                except OSError:
+                    pass
+                return
+
+    def stop_writer(self, timeout=WRITER_DRAIN_SECONDS):
+        """Let queued frames (e.g. the LEAVE reply) go out before the socket closes."""
+        if self.writer is not None:
+            self.outgoing.put(None)
+            self.writer.join(timeout)
 
     def _hello(self, payload):
         if len(payload) < 6:
@@ -589,6 +626,7 @@ class RoomSession(PrizmSession):
             t, op, _, _, payload = reader.read_frame()
             if (t, op) != (1, 2) or not self._hello(payload):
                 return
+            self.start_writer()
             while True:
                 t, op, seq, ack, payload = reader.read_frame()
                 if seq is not None:
@@ -605,4 +643,5 @@ class RoomSession(PrizmSession):
             pass
         finally:
             self._leave()
+            self.stop_writer()
             self.sock.close()
