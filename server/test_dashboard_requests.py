@@ -69,6 +69,19 @@ class DashboardRequestTest(unittest.TestCase):
                 self.assertEqual(self.call("POST", "/api/delete", delete, headers, host)[0], 403)
         self.assertIn(self.slot["id"], self.slot_ids())
 
+    def test_transfer_code_issue_and_revoke(self):
+        headers = {"Origin": f"http://127.0.0.1:{self.port}"}
+        status, result = self.call("POST", "/api/transfer-code", {"id": self.slot["id"]}, headers)
+        self.assertEqual(status, 200)
+        code = result["code"]
+        self.assertEqual(len(str(code["number"])), 12)
+        state = self.call("GET", "/api/state")[1]
+        self.assertEqual(state["transfer"][self.slot["id"]]["code"], code)
+        self.assertEqual(self.call("GET", f"/api/transfer-code?id={self.slot['id']}")[0], 405)
+        self.assertEqual(self.call("POST", "/api/transfer-code", {"id": "missing"}, headers)[0], 404)
+        self.call("POST", "/api/transfer-code", {"id": self.slot["id"], "action": "revoke"}, headers)
+        self.assertNotIn(self.slot["id"], self.call("GET", "/api/state")[1]["transfer"])
+
     def test_own_page_can_change_state(self):
         headers = {"Origin": f"http://127.0.0.1:{self.port}", "Sec-Fetch-Site": "same-origin"}
         status, result = self.call("POST", "/api/delete", {"id": self.slot["id"]}, headers)

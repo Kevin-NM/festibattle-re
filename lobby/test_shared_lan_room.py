@@ -49,7 +49,7 @@ class SharedLanRoomTest(unittest.TestCase):
             stack.enter_context(patch.object(lan_room_server.profile_lib, "IMAGE_DIR", state))
             artwork_file = state / ("a" * 64 + ".png")
             artwork_file.write_bytes(b"\x89PNG\r\n\x1a\n test artwork")
-            guest = sd.create_slot("Guest test")
+            guest = self.guest = sd.create_slot("Guest test")
             registry.write_text(json.dumps({
                 "guest-adb": {"slotId": guest["id"], "playerId": friend_lib.public_id(guest)}
             }), encoding="utf-8")
@@ -106,13 +106,14 @@ class SharedLanRoomTest(unittest.TestCase):
             image.close()
 
         main_auth = api(main_https, "POST", "/api/user/login", {})[2]
-        guest_auth = api(guest_https, "POST", "/api/user/login", {})[2]
+        guest_login = {"loginId": lan_room_server.bootstrap.account_lib.legacy_login_id(self.guest)}
+        guest_auth = api(guest_https, "POST", "/api/user/login", guest_login)[2]
         self.assertTrue(main_auth and guest_auth)
         self.assertNotEqual(main_auth, guest_auth)
-        self.assertEqual(api(main_https, "POST", CREATE, {}, guest_auth)[0], 401)
-        self.assertEqual(api(guest_https, "POST", CREATE, {}, main_auth)[0], 401)
-        self.assertEqual(api(main_https, "GET", RECONNECT, auth=guest_auth)[0], 401)
-        self.assertEqual(api(guest_https, "GET", RECONNECT, auth=main_auth)[0], 401)
+        # The token, not the port, says who is calling; unknown tokens get nothing.
+        for port in (main_https, guest_https):
+            self.assertEqual(api(port, "POST", CREATE, {}, "Bearer forged")[0], 401)
+            self.assertEqual(api(port, "GET", RECONNECT, auth="Bearer forged")[0], 401)
         self.assertEqual(api(main_https, "POST", RECONNECT, {}, main_auth)[0], 405)
         self.assertEqual(api(main_https, "GET", RECONNECT, auth=main_auth)[0], 404)
         catalogue = msgpack.unpackb(lan_room_server.bootstrap.response_for(INFO, "127.0.0.1")[0], raw=False)

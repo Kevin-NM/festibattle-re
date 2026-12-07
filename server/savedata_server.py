@@ -32,6 +32,7 @@ from urllib.parse import parse_qsl
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import savedata_lib as sd  # noqa: E402
+import account_lib  # noqa: E402
 import account_presets  # noqa: E402
 import local_settings  # noqa: E402
 import device_registry  # noqa: E402
@@ -213,6 +214,20 @@ def _rank_api(params):
     return 200, {"ok": True, "dirty": dirty, **rank_lib.dashboard_view(slot, pdata)}
 
 
+def _transfer_code(params):
+    """Issue or revoke the 引き継ぎコード a device enters on the title screen."""
+    slot_id, action = params.get("id"), params.get("action", "issue")
+    if not isinstance(slot_id, str) or action not in ("issue", "revoke"):
+        return 400, {"ok": False, "error": "引き継ぎコードの指定が無効です"}
+    try:
+        if action == "revoke":
+            account_lib.revoke_code(slot_id)
+            return 200, {"ok": True}
+        return 200, {"ok": True, "code": account_lib.issue_code(slot_id)}
+    except account_lib.AccountError as error:
+        return error.status, {"ok": False, "error": "找不到這個存檔"}
+
+
 def _create_preset(params):
     preset = params.get("preset")
     if not isinstance(preset, str) or preset not in account_presets.LABELS:
@@ -389,7 +404,11 @@ def api_dispatch(p, params=None):
             "shop": _load_shop(),
             "purchases": active.get("purchases", []),
             "dirty": bool(st.get("dirty")),
+            "transfer": account_lib.summary(),
+            "mainAccount": account_lib.MAIN,
         }
+    if p == "/api/transfer-code":
+        return _transfer_code(params)
     if p == "/api/gacha_filter":
         return _gacha_filter_api(params)
     if p == "/api/rank":

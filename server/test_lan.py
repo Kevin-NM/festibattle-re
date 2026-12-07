@@ -52,20 +52,28 @@ class LanRoutingTest(unittest.TestCase):
         self.addCleanup(server.shutdown)
         self.url = f"http://127.0.0.1:{server.server_port}"
 
-    def game(self, route, data=None):
-        request = Request(self.url + route, data=None if data is None else msgpack.packb(data))
+    def game(self, route, data=None, auth=None):
+        headers = {"Authorization": auth} if auth else {}
+        request = Request(self.url + route, data=None if data is None else msgpack.packb(data),
+                          headers=headers)
         with urlopen(request, timeout=5) as response:
             return msgpack.unpackb(response.read(), raw=False, strict_map_key=False), response.headers
 
-    def test_guest_account_and_existing_main(self):
+    def status(self, route, data=None, auth=None):
+        try:
+            self.game(route, data, auth)
+        except HTTPError as error:
+            return error.code
+        return 200
+
+    def test_existing_guest_logs_in_with_its_legacy_login_id(self):
         boot, _ = self.game("/api/game/bootstrap", {})
         self.assertEqual((boot["bootType"], boot["sunsetTexts"]), (1, []))
-        register, registration_headers = self.game("/api/user/register", {})
-        self.assertEqual(register["user"]["userId"], self.peer_id)
-        login, headers = self.game("/api/user/login", {"loginId": register["loginId"]})
+        login, headers = self.game("/api/user/login",
+                                   {"loginId": bootstrap.account_lib.legacy_login_id(self.guest)})
         self.assertEqual(login, [])
-        self.assertEqual(headers["Authorization"], registration_headers["Authorization"])
-        guest, _ = self.game("/api/user/top", {})
+        with patch.object(net, "LAN_PEERS", {}):  # the token alone identifies the save
+            guest, _ = self.game("/api/user/top", {}, headers["Authorization"])
         user = guest["userPersistentData"]["user"]
         self.assertEqual((user["name"], user["userId"]), ("Guest", self.peer_id))
         self.cache_command.assert_not_called()
@@ -78,14 +86,58 @@ class LanRoutingTest(unittest.TestCase):
         self.assertNotEqual(main_headers["Authorization"], headers["Authorization"])
         self.assertNotEqual(main["userPersistentData"]["user"]["userId"], self.peer_id)
 
+    def test_register_creates_a_brand_new_save(self):
+        with patch.object(net, "LAN_PEERS", {}):  # a phone the Dashboard never saw
+            before = {s["id"] for s in sd.load_state()["slots"]}
+            register, registration_headers = self.game("/api/user/register", {})
+            created = [s for s in sd.load_state()["slots"] if s["id"] not in before]
+            self.assertEqual(len(created), 1)
+            self.assertEqual(created[0]["preset"], "fresh")
+            self.assertEqual(register["user"]["userId"], friend_lib.public_id(created[0]))
+            self.assertNotEqual(register["loginId"], bootstrap.account_lib.legacy_login_id(created[0]))
+            _, headers = self.game("/api/user/login", {"loginId": register["loginId"]})
+            self.assertEqual(headers["Authorization"], registration_headers["Authorization"])
+            top, _ = self.game("/api/user/top", {}, headers["Authorization"])
+        self.assertEqual(top["userPersistentData"]["user"]["userId"], register["user"]["userId"])
+
+    def test_transfer_code_moves_a_save_to_a_new_device(self):
+        code = bootstrap.account_lib.issue_code(self.guest["id"])
+        legacy = bootstrap.account_lib.legacy_login_id(self.guest)
+        with patch.object(net, "LAN_PEERS", {}):
+            wrong = {"number": code["number"], "password": "nope"}
+            self.assertEqual(self.status("/api/account-auth/auth-migration-number", wrong), 404)
+            moved, _ = self.game("/api/account-auth/auth-migration-number",
+                                 {"number": code["number"], "password": code["password"]})
+            # Single use, and the old device's loginId stops working.
+            self.assertEqual(self.status("/api/account-auth/auth-migration-number",
+                                         {"number": code["number"], "password": code["password"]}), 404)
+            self.assertEqual(self.status("/api/user/login", {"loginId": legacy}), 404)
+            _, headers = self.game("/api/user/login", {"loginId": moved["loginId"]})
+            top, _ = self.game("/api/user/top", {}, headers["Authorization"])
+        self.assertEqual(top["userPersistentData"]["user"]["userId"], self.peer_id)
+
+    def test_device_without_login_only_reaches_the_title(self):
+        with patch.object(net, "LAN_PEERS", {}):
+            boot, _ = self.game("/api/game/bootstrap")
+            self.assertEqual(boot["bootType"], 1)
+            self.assertEqual(self.status("/api/user/top", {}), 401)
+            self.assertEqual(self.status("/api/user/top", {}, "Bearer forged"), 401)
+            self.assertEqual(self.status("/api/user/login", {"loginId": "unknown"}), 404)
+
+    def test_login_to_the_save_open_on_main_is_refused(self):
+        sd.select_slot(self.guest["id"])
+        legacy = bootstrap.account_lib.legacy_login_id(self.guest)
+        self.assertEqual(self.status("/api/user/login", {"loginId": legacy}), 409)
+
     def test_guest_gets_local_notices(self):
         provision, _ = self.game("/api/game/provision")
         notices = provision["tosVersions"]
         self.assertEqual([entry["type"] for entry in notices], [1, 2])
-        for route, entry in zip(("terms", "privacy"), notices, strict=True):
+        for route, entry, text in zip(("terms", "privacy"), notices,
+                                      ("新しいアカウントが作成されます", "ローカル環境"), strict=True):
             with urlopen(f"{self.url}/web/tos/{route}/?version={entry['version']}", timeout=5) as response:
                 self.assertEqual(response.headers.get_content_type(), "text/html")
-                self.assertIn("ローカル環境", response.read().decode("utf-8"))
+                self.assertIn(text, response.read().decode("utf-8"))
         with patch.object(net, "LAN_HOST", None):
             main_provision, _ = self.game("/api/game/provision")
         captured = bootstrap._response_for_base("/api/game/provision")[0]
@@ -108,7 +160,7 @@ class LanRoutingTest(unittest.TestCase):
             self.assertEqual(error.exception.code, 403)
         with patch.object(net, "LAN_PEERS", {}), self.assertRaises(HTTPError) as error:
             self.game("/api/user/top", {})
-        self.assertEqual(error.exception.code, 403)
+        self.assertEqual(error.exception.code, 401)
         sd.select_slot(self.guest["id"])
         with self.assertRaises(HTTPError) as error:
             self.game("/api/user/top", {})

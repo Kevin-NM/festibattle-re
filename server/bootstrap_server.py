@@ -12,6 +12,7 @@ Run:  python -I server/bootstrap_server.py [port]
 """
 import sys, ssl, os, datetime, struct, shutil, glob, json, re, traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from contextvars import ContextVar
 from ipaddress import IPv4Address
 from sqlite3 import Error as DatabaseError
 from threading import Lock
@@ -21,6 +22,7 @@ from uuid import NAMESPACE_URL, uuid5
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import account_identity  # archived login/token/userId (git-ignored local file)
+import account_lib  # loginId / session token -> save
 import savedata_lib as sd  # galgame save-slot overrides (shared with savedata_server)
 import savedata_server as sdsrv  # save-select page + JSON API (also served in-game)
 import assist_lib
@@ -31,6 +33,7 @@ import custom_maps
 import device_registry
 import episode_lib
 import friend_lib
+import state_store
 import guest_prizm
 import http_util
 import match_history
@@ -234,16 +237,6 @@ def predownload_info_body():
 # Account used by the private revival (the one captured on 2026-11-08).
 ACCOUNT_LOGIN_ID = account_identity.LOGIN_ID
 
-
-def migration_number_body():
-    """AccountAuthAuthMigrationNumberResponse { loginId }.
-
-    Accepts ANY transfer code / password: the official service is gone, so the
-    private server simply maps every transfer attempt to the captured account.
-    """
-    return mp_map({"loginId": ACCOUNT_LOGIN_ID})
-
-
 # Bearer token from the captured /api/user/login response.
 ACCOUNT_TOKEN = account_identity.TOKEN
 AUTH_HEADERS = {"Authorization": "Bearer " + ACCOUNT_TOKEN}
@@ -258,6 +251,46 @@ def credential_body(path):
             or path.startswith("/api/account-auth/"))
 
 
+# Title-screen calls that create or pick the account (need the request body).
+ACCOUNT_ROUTES = {"/api/user/login", "/api/user/register",
+                  "/api/account-auth/auth-migration-number"}
+# What a device that has not logged in yet may call from the LAN.
+TITLE_ROUTES = ACCOUNT_ROUTES | {"/api/game/bootstrap", "/api/game/provision",
+                                 "/api/fixed-data/check-version"}
+# Main-emulator features that never answer LAN devices.
+LOCAL_ONLY_ROUTES = {"/api/custom-match/local-start", "/api/match/battle-finish",
+                     "/api/training/start"}
+# True while answering a device other than the Main emulator: it gets the
+# Android-startable title (bootType 1) and the local terms with the
+# "new account" warning.
+LAN_CLIENT = ContextVar("lan_client", default=False)
+
+
+def main_save_id():
+    """The save selected for the Main emulator (ignores this request's save)."""
+    token = sd.REQUEST_SLOT.set(None)
+    try:
+        return sd.get_active_slot()["id"]
+    finally:
+        sd.REQUEST_SLOT.reset(token)
+
+
+def bearer_token(headers):
+    scheme, _, token = (headers.get("Authorization") or "").strip().partition(" ")
+    return token.strip() if scheme.lower() == "bearer" else ""
+
+
+def title_route(path):
+    """Requests allowed before login: title APIs, terms pages and assets."""
+    return (path in TITLE_ROUTES or path.startswith("/web/tos")
+            or not path.startswith(("/api/", "/web/", "/internal/")))
+
+
+def _field(request, name):
+    """Read a request field sent as camelCase or PascalCase."""
+    return request.get(name, request.get(name[:1].upper() + name[1:]))
+
+
 def _load_register_user():
     """Reuse the captured user object from /api/user/top."""
     try:
@@ -270,27 +303,17 @@ def _load_register_user():
         return {"userId": account_identity.USER_ID, "name": "Noah"}
 
 
-def register_body():
-    """UserRegisterResponse { user, loginId }.
-
-    The official service stopped new registrations, so this private server
-    does not create a fresh account: it restores the archived account instead.
-    The user is read per call: an import-time copy ran before RAW_DIR existed
-    and silently fell back to the placeholder user.
-    """
-    return mp_map({"loginId": ACCOUNT_LOGIN_ID, "user": _load_register_user()})
 
 
 ROUTES = {
     "/api/game/bootstrap": bootstrap_body,
     "/api/game/provision": provision_body,
     "/api/game/pre-download-info": predownload_info_body,
-    "/api/account-auth/auth-migration-number": migration_number_body,
-    "/api/user/register": register_body,
 }
 
-# structured routes that must also return the bearer token header
-AUTH_ROUTES = {"/api/user/register"}
+# structured routes that must also return the bearer token header (login,
+# registration and transfers are answered by H._account_route instead)
+AUTH_ROUTES = set()
 
 # Real captured responses (camelCase, exact server bytes).  DGS_CAPTURED=0
 # falls back to the hand-built PascalCase payloads below.
@@ -797,7 +820,7 @@ def response_for(path, advertised_host=None):
     p = path.split("?", 1)[0].rstrip("/")
     advertised_host = advertised_host or net.MUMU_HOST
     guest = sd.REQUEST_SLOT.get()
-    if guest and not EMPTY_MODE:
+    if (guest or LAN_CLIENT.get()) and not EMPTY_MODE:
         if p == "/api/game/bootstrap" and HAVE_MSGPACK and not SUNSET_PROBE:
             data = msgpack.unpackb(body, raw=False, strict_map_key=False)
             if isinstance(data, dict):
@@ -813,17 +836,11 @@ def response_for(path, advertised_host=None):
                 data.pop("TosVersions", None)
                 data["tosVersions"] = [{"type": kind, "version": GUEST_NOTICE_VERSION} for kind in (1, 2)]
                 body = msgpack.packb(data, use_bin_type=True)
+    if guest and not EMPTY_MODE:
         player_id = friend_lib.public_id(guest)
-        if p in ("/api/account-auth/auth-migration-number", "/api/user/register"):
-            login_id = str(uuid5(NAMESPACE_URL, f"festibattle-re:login:{player_id}"))
-            if p == "/api/account-auth/auth-migration-number":
-                return mp_map({"loginId": login_id}), {}
-            user = _load_register_user()
-            user["userId"] = player_id
-            user["name"] = guest.get("overrides", {}).get("name", user["name"])
-            body = mp_map({"loginId": login_id, "user": user})
-        if p in ("/api/user/login", "/api/user/register"):
-            token = uuid5(NAMESPACE_URL, f"festibattle-re:session:{ACCOUNT_TOKEN}:{player_id}")
+        if p == "/api/user/login":
+            # Registration and transfers are answered in H._account_route.
+            token = account_lib.session_token(guest)
             extra = dict(extra, Authorization=f"Bearer {token}")
     if HAVE_MSGPACK and p == "/api/user/top":
         try:
@@ -1152,10 +1169,12 @@ def client_battle_finish_body(battle_match_id=None, user_id=None):
 # --- WebView pages (ToS, help, ...) must be real HTML, not msgpack ---------
 GUEST_NOTICES = {
     "/web/tos/terms": (
-        "ローカル環境の利用案内",
-        "このページは個人保存用のローカルサーバーが表示しています。"
-        "この環境では、ホスト PC に紐づけられたセーブデータでプレイします。"
-        "「同意する」を選ぶとローカル環境の初期設定に進みます。",
+        "新しいアカウントを作成します",
+        "<strong>「同意する」を選ぶと、全く新しいアカウントが作成されます。</strong>"
+        "<br><br>すでにアカウントをお持ちの場合は、この画面を閉じてタイトル画面に戻り、"
+        "「メニュー」→「アカウント連携」→「引き継ぎコード」から、"
+        "ホスト PC のダッシュボードに表示された引き継ぎ番号とパスワードを入力してください。"
+        "<br><br>このページは個人保存用のローカルサーバーが表示しています。",
     ),
     "/web/tos/privacy": (
         "ローカル環境のデータ保存",
@@ -1313,10 +1332,12 @@ def _gacha_detail_page(gid=None):
 
 def web_page(p):
     notice = GUEST_NOTICES.get(p.removesuffix(f"/{GUEST_NOTICE_VERSION}").rstrip("/"))
-    if notice and sd.REQUEST_SLOT.get() is not None:
+    if notice and (sd.REQUEST_SLOT.get() is not None or LAN_CLIENT.get()):
         title, description = notice
         return (f'<!doctype html><html lang="ja"><meta charset="utf-8">'
                 f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+                f'<style>body{{font-family:sans-serif;padding:20px;line-height:1.8;color:#333}}'
+                f'strong{{color:#c62828;font-size:1.1em}}</style>'
                 f'<title>{title}</title><body><h1>{title}</h1><p>{description}</p></body></html>')
     m = re.match(r"^/web/gacha/detail/(\d+)$", p)
     if m:
@@ -1675,30 +1696,129 @@ class H(BaseHTTPRequestHandler):
 
     def _handle(self, method):
         destination = self.connection.getsockname()[0]
-        if destination != net.LAN_HOST and IPv4Address(destination).is_loopback:
-            self._handle_request(method, net.MUMU_HOST)
-            return
-        serial = net.LAN_PEERS.get(self.client_address[0]) if destination == net.LAN_HOST else None
+        local = destination != net.LAN_HOST and IPv4Address(destination).is_loopback
+        self._dispatch(method, local, net.MUMU_HOST if local else net.LAN_HOST)
+
+    def _dispatch(self, method, local, advertised_host):
+        """Pick the save for this request, then answer it.
+
+        The bearer token from /api/user/login decides the save.  Without a
+        known token, a request on this PC's loopback is the Main emulator (as
+        before); one from the LAN may only run the title screen (bootstrap,
+        terms, login, registration, transfer) and download assets.  The old
+        LAN rule (source IP -> ADB serial -> Dashboard binding) is still
+        honoured so devices keep working until they log in again.
+        """
+        self._local = local
         path = self.path.split("?", 1)[0].rstrip("/")
-        if (not serial or serial == sdsrv.SERIAL or path == "/web/contact"
-                or path.startswith(("/web/savedata/", "/internal/"))
-                or path in ("/api/custom-match/local-start", "/api/match/battle-finish",
-                            "/api/training/start")):
+        if not local and (path == "/web/contact"
+                          or path.startswith(("/web/savedata/", "/internal/"))
+                          or path in LOCAL_ONLY_ROUTES):
             self.send_error(403, "LAN route unavailable")
             return
         try:
-            saves = sd.load_state()
-            guest = device_registry.bound_slot(serial, saves["slots"])
-            if guest is None or guest["id"] == sd.get_active_slot(saves)["id"]:
-                self.send_error(409, "Bind this device to a separate save in the local Dashboard")
-                return
-            context = sd.REQUEST_SLOT.set(guest)
+            binding = account_lib.binding_for_token(bearer_token(self.headers))
+            if binding is None and not local:
+                serial = net.LAN_PEERS.get(self.client_address[0])
+                if serial and serial != sdsrv.SERIAL:
+                    binding = device_registry.bound_slot(serial, sd.load_state()["slots"])
+        except (OSError, state_store.StateCorruptError) as error:
+            self._route_failed("account lookup", error)
+            return
+        if binding is None and not local and not title_route(path):
+            self.send_error(401, "Log in from the title screen first")
+            return
+        if binding is None or binding == account_lib.MAIN:
+            lan = context = None
+            if binding is None and not local:
+                lan = LAN_CLIENT.set(True)
+        else:
             try:
-                self._handle_request(method, net.LAN_HOST)
-            finally:
-                sd.REQUEST_SLOT.reset(context)
+                if binding["id"] == main_save_id():
+                    self.send_error(409, "This save is open on the Main emulator; pick "
+                                         "another save in the local Dashboard")
+                    return
+            except LookupError:
+                self.send_error(409, "This device's save is unavailable")
+                return
+            context = sd.REQUEST_SLOT.set(binding)
+            lan = LAN_CLIENT.set(True)
+        try:
+            self._handle_request(method, advertised_host)
         except LookupError:
-            self.send_error(409, "The LAN device's save is unavailable")
+            self.send_error(409, "This device's save is unavailable")
+        finally:
+            if context is not None:
+                sd.REQUEST_SLOT.reset(context)
+            if lan is not None:
+                LAN_CLIENT.reset(lan)
+
+    def _send_msgpack(self, method, body, headers=None):
+        self.send_response(200)
+        self.send_header("Content-Type", "application/msgpack")
+        self.send_header("Content-Length", str(len(body)))
+        for key, value in (headers or {}).items():
+            self.send_header(key, value)
+        self.end_headers()
+        if method != "HEAD":
+            self.wfile.write(body)
+
+    def _account_route(self, method, path, body, advertised_host):
+        """Title-screen login, registration and transfer (引き継ぎ)."""
+        try:
+            request = msgpack.unpackb(body, raw=False, strict_map_key=False) if body else {}
+        except (ValueError, msgpack.UnpackException) as error:
+            self._route_failed(path, error, 400, trace=False)
+            return
+        if not isinstance(request, dict):
+            self._route_failed(path, TypeError("body is not a map"), 400, trace=False)
+            return
+        device = self.headers.get("App-User-Agent", "")
+        try:
+            if path == "/api/account-auth/auth-migration-number":
+                login_id = account_lib.redeem_code(_field(request, "number"),
+                                                   _field(request, "password"))
+                print("  route=account:transfer -> new loginId issued", flush=True)
+                self._send_msgpack(method, mp_map({"loginId": login_id}))
+                return
+            if path == "/api/user/register":
+                slot, login_id = account_lib.register(device)
+                print(f"  route=account:register -> new save {slot['id']}", flush=True)
+                user = _load_register_user()
+                user["userId"] = friend_lib.public_id(slot)
+                user["name"] = slot.get("overrides", {}).get("name", user.get("name"))
+                token = account_lib.session_token(slot)
+                self._send_msgpack(method, mp_map({"loginId": login_id, "user": user}),
+                                   {"Authorization": f"Bearer {token}"})
+                return
+            try:
+                binding = account_lib.binding_for_login(_field(request, "loginId"), device)
+            except account_lib.AccountError:
+                # The Main emulator logs in with the archived loginId, which a
+                # clone without account.local.json does not know; keep this
+                # PC's loopback answering as Main like before.
+                if not getattr(self, "_local", False):
+                    raise
+                binding = account_lib.MAIN
+        except account_lib.AccountError as error:
+            self._route_failed(path, error, error.status, trace=False)
+            return
+        if binding == account_lib.MAIN:
+            context = sd.REQUEST_SLOT.set(None)
+        else:
+            if binding["id"] == main_save_id():
+                self._route_failed(path, LookupError("save is open on Main"), 409, trace=False)
+                return
+            context = sd.REQUEST_SLOT.set(binding)
+        lan = LAN_CLIENT.set(binding != account_lib.MAIN or LAN_CLIENT.get())
+        try:
+            resp, extra = response_for(self.path, advertised_host)
+        finally:
+            LAN_CLIENT.reset(lan)
+            sd.REQUEST_SLOT.reset(context)
+        who = "main" if binding == account_lib.MAIN else binding["id"]
+        print(f"  route=account:login -> {who}", flush=True)
+        self._send_msgpack(method, resp, extra)
 
     def _route_failed(self, name, error, status=500, trace=True):
         """Answer a failed game API call with an HTTP error instead of 200.
@@ -1740,6 +1860,9 @@ class H(BaseHTTPRequestHandler):
             print(f"  body msgpack: {mp_decode(body)[:3000]}", flush=True)
         else:
             print("  body: <empty>", flush=True)
+        if p0 in ACCOUNT_ROUTES and method == "POST" and HAVE_MSGPACK:
+            self._account_route(method, p0, body, advertised_host)
+            return
         if self._serve_savedata(method, body):
             return
         if method in ("GET", "HEAD") and self._serve_profile_artwork(method, p0):

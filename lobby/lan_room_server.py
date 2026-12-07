@@ -179,7 +179,9 @@ class MainAPI(RoomAPI):
             self.send_header("X-Local-Room-Service", HEALTH_MARKER)
             self.end_headers()
             return
-        self._handle_request(method, self.server.advertised_host)
+        # Loopback only (verify_request): the Main emulator, or another save
+        # logged in on it, picked by its bearer token.
+        self._dispatch(method, True, self.server.advertised_host)
 
 
 class GuestAPI(RoomAPI):

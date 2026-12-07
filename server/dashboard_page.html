@@ -91,6 +91,9 @@ border-radius:16px;padding:18px;position:relative;overflow:hidden}
 background:var(--pink);color:#fff;font-size:11px;font-weight:900;letter-spacing:2px;padding:4px 36px}
 .slot h3{margin:0 0 2px;font-size:20px}
 .slot .meta{margin-bottom:12px}
+.transfer{margin-top:10px;font-size:12px;color:#cdd6ff;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.transfer b{font-family:monospace;font-size:14px;letter-spacing:1px;color:#fff}
+.transfer .warn{color:#ffb4a8}
 .episode-toggle{display:inline-flex;align-items:center;gap:8px;min-height:36px;
 margin:2px 0 8px;cursor:pointer;font-size:13px}
 .episode-toggle input{width:16px;height:16px;margin:0;accent-color:var(--pink)}
@@ -155,6 +158,7 @@ opacity:0;transition:.25s;font-size:13px;max-width:86vw;z-index:9}
       <div class="who">
         <div class="pname" id="accName">-</div>
         <div class="meta" id="accMeta">-</div>
+        <div class="transfer" id="mainTransfer"></div>
       </div>
       <div class="jewels">
         <div class="j"><span>無償ジュエル</span><b id="accFree">-</b></div>
@@ -355,6 +359,7 @@ function renderSlots(){
         ${PRESET_LABELS[s.preset]?'<span class="chip">'+esc(PRESET_LABELS[s.preset])+'</span>':''}
         ${o.extra?'<span class="chip">JSON <b>✓</b></span>':''}
       </div>
+      ${transferRow(s.id)}
       <label class="episode-toggle"><input type="checkbox" ${s.unlockEpisodes?'checked':''}
         onchange="setEpisodeUnlock('${s.id}',this)"> 劇情全開</label>
       <div class="actions">
@@ -380,7 +385,33 @@ function renderSlots(){
     box.appendChild(el);
   }
 }
-function render(){renderAccount();renderShop();renderHistory();renderSlots();renderRankSlots();}
+function render(){renderAccount();renderShop();renderHistory();renderSlots();renderRankSlots();renderMainTransfer();}
+// 引き継ぎコード: entered on a device's title screen (メニュー > アカウント連携 >
+// 引き継ぎコード) to play this save there.  Single use; the save leaves the
+// device it was on before.
+function transferRow(id){
+  const t=(state.transfer||{})[id]||{};
+  const code=t.code?`番号 <b>${esc(t.code.number)}</b> パスワード <b>${esc(t.code.password)}</b>`:'未発行';
+  const linked=t.devices?`・連携端末 ${t.devices}${t.lastLogin?'（最終 '+esc(t.lastLogin)+'）':''}`:'';
+  const legacy=t.legacy?'<span class="warn">・旧式ログインID（引き継ぎで更新推奨）</span>':'';
+  return `<div class="transfer">引き継ぎコード：${code}${linked}${legacy}
+    <button class="ghost sm" onclick="issueCode('${esc(id)}')">${t.code?'再発行':'発行'}</button>
+    ${t.code?`<button class="ghost sm" onclick="revokeCode('${esc(id)}')">取消</button>`:''}</div>`;
+}
+function renderMainTransfer(){
+  const box=q('#mainTransfer');
+  if(!box)return;
+  box.innerHTML='Main（選択中のセーブ）'+transferRow(state.mainAccount||'@main').replace('<div class="transfer">','<span>').replace(/<\/div>$/,'</span>');
+}
+async function issueCode(id){
+  if(!confirm('引き継ぎコードを発行しますか？\n入力した端末でこのセーブを遊べるようになり、今までの端末はログインできなくなります。'))return;
+  const r=await api('/api/transfer-code',{id,action:'issue'});
+  toast(r.ok?'引き継ぎコードを発行しました':'発行失敗：'+(r.error||''),!r.ok);refresh();
+}
+async function revokeCode(id){
+  const r=await api('/api/transfer-code',{id,action:'revoke'});
+  toast(r.ok?'引き継ぎコードを取り消しました':'取消失敗：'+(r.error||''),!r.ok);refresh();
+}
 async function refresh(){
   state=await api('/api/state');
   render();
