@@ -61,12 +61,18 @@ MuMu 上的 Main 照舊使用儀表板目前選擇的存檔。登入紀錄與引
 
 ### 遊戲文字語言
 
-日文是原文，磁碟上的資料不會被改。選了繁體中文的客戶端會拿到套用譯文的主資料（fixed-data）；伺服器在 `check-version` 回傳譯文版的雜湊與資料版本，客戶端下次啟動時會重新下載。目前只翻了白貓系 16 名英雄的名字、稱號、介紹與攻略說明，其餘仍是日文；UI 文字包與字型尚未處理。
+日文是原文，磁碟上的資料不會被改。選了繁體中文的客戶端會拿到套用譯文的主資料（fixed-data）；伺服器在 `check-version` 回傳譯文版的雜湊與資料版本，客戶端下次啟動時會重新下載。目前只翻了白貓系 16 名英雄的名字、稱號、介紹與攻略說明，其餘仍是日文；UI 文字包尚未處理。
 
 - **Main**：儀表板「遊戲文字」選單，切換後按「套用」重新啟動遊戲。
 - **區網裝置**：`GET /re/game-language?lang=zh-TW`（或 `ja`）會記住該來源 IP 的語言，供 Guest RE 啟動器使用；未登記的裝置是日文。
 
 選擇存在 `server/game_language.json`（不進 Git）。譯文放在 `i18n/<語言>/fixed-data/<dataType>.json`，每個欄位同時記錄日文原文；原文改變時該欄位保留日文並在伺服器 log 提示。校對過的角色譯稿（Markdown）可用 `python i18n/import_chara_md.py <譯稿>` 轉成 JSON。
+
+遊戲字型 Rodin 是日文字型，約一成常用繁體字（絕、她、您⋯）會變成方框。`client/patch_zh_font.py` 把 Noto Sans TC（Windows 內建，wght 650）缺的 CJK 字補進 Rodin，原有字形不動，並開啟動態字型的多張圖集，輸出新的 `split_UnityDataAssetPack.apk`；和標題選單修補一樣，在 root 模擬器上覆寫已安裝的 split（先備份原檔）：
+
+```powershell
+python client/patch_zh_font.py <已安裝的 split> work/zh_font/split_UnityDataAssetPack.apk
+```
 
 ## 目錄
 
