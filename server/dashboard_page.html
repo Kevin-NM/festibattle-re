@@ -3,162 +3,238 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>フェスバ+</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151821'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23e5638b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#0b1026;--card:#151c3d;--card2:#1d2650;--pink:#ff5fa2;--cyan:#59d7ff;
---gold:#ffd166;--text:#eef3ff;--muted:#8b96c9;--line:#2a3468;--green:#6ee7a8}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","Yu Gothic",sans-serif;
-background:radial-gradient(1200px 600px at 20% -10%,#23306e 0%,transparent 60%),
-radial-gradient(900px 500px at 100% 0%,#5a1c53 0%,transparent 55%),var(--bg);
-color:var(--text);min-height:100vh}
-header{display:flex;align-items:center;gap:18px;padding:26px 34px 10px;flex-wrap:wrap}
-.logo{font-size:34px;font-weight:900;letter-spacing:2px;
-background:linear-gradient(90deg,#ffd166,#ff5fa2 55%,#59d7ff);
--webkit-background-clip:text;background-clip:text;color:transparent;
-filter:drop-shadow(0 2px 10px rgba(255,95,162,.35))}
-.sub{color:var(--muted);font-size:13px;letter-spacing:2px}
-.headRight{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#slotTag{color:var(--cyan);font-size:12px;letter-spacing:1px;
-border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#0e1533}
-.lang{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
-.lang select{background:#0d1430;border:1px solid var(--line);color:var(--text);
-border-radius:8px;padding:5px 8px;font-size:12px;font-family:inherit}
-.toc{position:sticky;top:0;z-index:5;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;
-padding:10px 26px;background:rgba(11,16,38,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.toc a{color:#cdd6ff;text-decoration:none;font-size:12px;letter-spacing:1px;
-border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#0e1533}
-.toc a:hover{border-color:var(--cyan);color:var(--cyan)}
-.toc a[hidden]{display:none}
-main{max-width:1080px;margin:18px auto 60px;padding:0 26px}
-.panel{background:linear-gradient(180deg,#141b3c,#101631);border:1px solid var(--line);
-border-radius:18px;padding:20px 22px;margin-bottom:22px}
-.bar{display:flex;justify-content:space-between;align-items:center;margin:0 0 16px;gap:12px;flex-wrap:wrap}
-.bar h2{margin:0;font-size:16px;letter-spacing:2px;color:var(--cyan)}
-.bar h2 small{color:var(--muted);letter-spacing:1px;font-weight:400;font-size:11px;margin-left:8px}
-.subhead{margin:22px 0 12px;padding-top:16px;border-top:1px dashed var(--line);
-font-size:13px;letter-spacing:2px;color:var(--cyan);font-weight:700}
-button{cursor:pointer;border:0;border-radius:10px;padding:10px 18px;font-weight:700;
-font-size:14px;color:#fff;background:linear-gradient(135deg,#3a4bb5,#2a357f);
-transition:.15s transform,.15s filter}button:hover{transform:translateY(-1px);filter:brightness(1.15)}
-button.primary{background:linear-gradient(135deg,#ff5fa2,#c02f7a)}
-button.gold{background:linear-gradient(135deg,#ffd166,#d99b1e);color:#241a00}
-button.ghost{background:#232b58;border:1px solid var(--line)}
-button.buy{background:linear-gradient(135deg,#2fbf8f,#1c8a67)}
-button.danger{background:#4a1a2c;border:1px solid #7a2a48;color:#ff9cbb}
-button.sm{padding:7px 12px;font-size:12px;border-radius:8px}
-button:disabled{cursor:wait;opacity:.55}
-.hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;
-background:#0e1533;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.avatar{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-font-size:26px;font-weight:900;color:#241a00;background:linear-gradient(135deg,#ffd166,#ff5fa2);flex:none}
-.who{flex:1;min-width:150px}
-.pname{font-size:24px;font-weight:800;letter-spacing:1px}
-.meta{color:var(--muted);font-size:11px;margin-top:3px;word-break:break-all}
-.jewels{display:flex;gap:12px}
-.j{background:#181f45;border:1px solid var(--line);border-radius:12px;padding:10px 16px;text-align:right;min-width:110px}
-.j span{display:block;color:var(--muted);font-size:11px;letter-spacing:2px}
-.j b{font-size:24px;color:var(--gold)}
-.j.paid b{color:var(--pink)}
-.stats{display:flex;gap:10px;margin:14px 0 0;flex-wrap:wrap}
-.chip{background:#0e1533;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12px;color:#cdd6ff}
-.chip b{color:var(--gold)}
-.quick{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
-.quick>span{color:var(--muted);font-size:12px;letter-spacing:2px;margin-right:4px}
-.dirty{display:none;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;
-background:#3a2c10;border:1px solid #9a7420;border-radius:12px;padding:10px 14px;
-color:var(--gold);font-size:12px;line-height:1.6}
-.dirty.show{display:flex}
-.dirty span{flex:1;min-width:180px}
-.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
-.prod{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
-border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.prodTop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.prodTop b{font-size:14px;line-height:1.4}
-.tag{font-size:10px;letter-spacing:1px;border-radius:999px;padding:2px 8px;flex:none;
-background:#3a2660;color:#e5b8ff;border:1px solid #5b3a8f}
-.amount{color:var(--cyan);font-size:13px}
-.note{color:var(--muted);font-size:11px;line-height:1.6;white-space:pre-line;
-display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.priceRow{display:flex;align-items:baseline;gap:8px;margin-top:auto}
-.priceRow s{color:var(--muted);font-size:12px}
-.priceRow b{color:var(--gold);font-size:20px}
-.history{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
-.hrow{display:flex;gap:12px;align-items:center;background:#0e1533;border:1px solid var(--line);
-border-radius:10px;padding:8px 12px;font-size:12px}
-.hrow .t{color:var(--muted);flex:none}
-.hrow .p{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hrow .a{color:var(--green);flex:none}
-.empty{color:var(--muted);font-size:12px;padding:8px 2px}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:18px}
-.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+/* Tokens. One cool-grey family, one accent (the logo's rose).
+   Radius rule: containers 10px, controls 6px, badges 4px. */
+:root{
+  --bg:#0e1016;--surface:#151821;--surface-2:#1b1f2b;--sunken:#11131b;
+  --line:#252a37;--line-strong:#353b4c;
+  --text:#e7e9ef;--muted:#99a0b2;--faint:#7a8195;
+  --accent:#e5638b;--accent-strong:#c4446d;--accent-soft:rgba(229,99,139,.12);
+  --ok:#5fc79b;--warn:#e3b456;--warn-soft:rgba(227,180,86,.1);--danger:#ee8080;
+  --r-lg:10px;--r-md:6px;--r-sm:4px;
+  --sans:"Segoe UI Variable Text","Segoe UI","Microsoft JhengHei UI","Yu Gothic UI","Hiragino Sans","Noto Sans CJK TC",system-ui,sans-serif;
+  --mono:"Cascadia Mono",Consolas,"SFMono-Regular",monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --z-nav:10;--z-toast:20;
+}
+:lang(ja){--sans:"Segoe UI Variable Text","Segoe UI","Yu Gothic UI","Meiryo UI","Hiragino Sans","Noto Sans CJK JP",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 var(--sans);min-height:100dvh}
+h1,h2,h3,p,dl,dd,ul{margin:0}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono);font-size:12px}
+code{font-family:var(--mono);font-size:12px;background:var(--sunken);border:1px solid var(--line);border-radius:var(--r-sm);padding:0 4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+.skip{position:absolute;left:12px;top:-40px;z-index:var(--z-toast);background:var(--surface-2);color:var(--text);
+  padding:6px 12px;border-radius:var(--r-md);text-decoration:none}
+.skip:focus{top:12px}
 [hidden]{display:none!important}
-.preset{display:flex;flex-direction:column;align-items:flex-start;gap:10px;
-background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:16px}
-.preset h3,.preset p{margin:0}
-.preset h3{font-size:15px}
-.preset p{flex:1;line-height:1.6}
-.slot{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
-border-radius:16px;padding:18px;position:relative;overflow:hidden}
-.slot.active{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 12px 30px rgba(255,95,162,.18)}
-.slot.active:before{content:"MAIN";position:absolute;top:12px;right:-30px;transform:rotate(45deg);
-background:var(--pink);color:#fff;font-size:11px;font-weight:900;letter-spacing:2px;padding:4px 36px}
-.slot h3{margin:0 0 2px;font-size:20px;padding-right:40px;overflow-wrap:anywhere}
-.slot .meta{margin-bottom:12px}
-.transfer{margin-top:10px;font-size:12px;color:#cdd6ff;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.transfer b{font-family:monospace;font-size:14px;letter-spacing:1px;color:#fff}
-.transfer .warn{color:#ffb4a8}
-.toggle{display:inline-flex;align-items:center;gap:8px;min-height:36px;
-margin:2px 0 8px;cursor:pointer;font-size:13px}
-.toggle input{width:16px;height:16px;margin:0;accent-color:var(--pink)}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.edit{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);display:none}
-.edit.open{display:block}
-.row{display:flex;gap:10px;margin-bottom:8px}
-.row label{flex:1;font-size:12px;color:var(--muted);min-width:0}
-.row input,.row textarea,.row select{width:100%;margin-top:4px;background:#0d1430;border:1px solid var(--line);
-color:var(--text);border-radius:8px;padding:8px 10px;font-size:14px;font-family:inherit}
-.row textarea{font-family:Consolas,monospace;font-size:12px;min-height:92px;resize:vertical}
-.rank-editor{border:0;margin:0;padding:0;min-width:0}
-.status{min-height:1.6em;margin:8px 0 0;color:var(--muted);font-size:12px}
-.hint{color:var(--muted);font-size:12px;line-height:1.8;background:#0e1533;border:1px solid var(--line);
-border-radius:12px;padding:12px 16px;margin:12px 0 0}
+
+/* Header + section nav */
+.top{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;max-width:1120px;margin:0 auto;padding:20px 24px 14px}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:700;letter-spacing:.02em}
+.logo em{font-style:normal;color:var(--accent)}
+.sub{color:var(--muted);font-size:13px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.main-status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.main-status b{color:var(--text);font-weight:600}
+.lang{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+select,input,textarea{font:inherit;color:var(--text);background:var(--sunken);border:1px solid var(--line-strong);
+  border-radius:var(--r-md);padding:7px 10px;min-height:36px;transition:border-color .2s var(--ease)}
+select:hover,input:hover,textarea:hover{border-color:var(--faint)}
+input::placeholder{color:var(--faint)}
+.lang select{min-height:30px;padding:3px 8px;font-size:12px}
+.toc{position:sticky;top:0;z-index:var(--z-nav);background:rgba(14,16,22,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.toc ul{list-style:none;display:flex;gap:2px;max-width:1120px;margin:0 auto;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+.toc a{display:block;padding:12px 10px;color:var(--muted);text-decoration:none;font-size:13px;white-space:nowrap;
+  border-bottom:2px solid transparent;transition:color .2s var(--ease),border-color .2s var(--ease)}
+.toc a:hover{color:var(--text)}
+.toc a[aria-current="true"]{color:var(--text);border-bottom-color:var(--accent)}
+
+/* Sections */
+main{max-width:1120px;margin:0 auto;padding:20px 24px 72px;display:grid;gap:20px}
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px 24px}
+.sec-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head h2{font-size:17px;font-weight:600;line-height:1.4}
+.sec-desc{color:var(--muted);font-size:13px;margin-top:2px;max-width:65ch}
+.sec-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.subhead{font-size:14px;font-weight:600;margin:28px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* Buttons: primary (accent), secondary (outlined), quiet (text), danger */
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:var(--r-md);min-height:36px;padding:7px 14px;
+  color:var(--text);background:var(--surface-2);border:1px solid var(--line-strong);white-space:nowrap;
+  transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .1s var(--ease)}
+button:hover{background:#232838;border-color:var(--faint)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:progress;transform:none}
+button.primary{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+button.primary:hover{background:#d0507a;border-color:#d0507a}
+button.quiet{background:transparent;border-color:transparent;color:var(--muted);padding-inline:8px}
+button.quiet:hover{color:var(--text);background:var(--surface-2)}
+button.danger{background:transparent;border-color:transparent;color:var(--danger);padding-inline:8px}
+button.danger:hover{background:rgba(238,128,128,.1)}
+button.sm{min-height:30px;padding:4px 10px;font-size:13px}
+
+.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:600;line-height:1;padding:4px 6px;
+  border-radius:var(--r-sm);background:var(--surface-2);color:var(--muted);border:1px solid var(--line-strong);white-space:nowrap}
+.badge.main{background:var(--accent-soft);color:var(--accent);border-color:rgba(229,99,139,.35)}
+.badge.ok{color:var(--ok);border-color:rgba(95,199,155,.35)}
+.badge.warn{color:var(--warn);border-color:rgba(227,180,86,.35)}
+
+.notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid rgba(227,180,86,.35);background:var(--warn-soft);
+  color:#f0d9a5;border-radius:var(--r-md);padding:10px 14px;font-size:13px;margin-bottom:16px}
+.notice span{flex:1;min-width:220px}
+.hint{color:var(--muted);font-size:13px;max-width:72ch;margin-top:12px}
 .hint:empty{display:none}
-.help ul{margin:0;padding-left:20px;color:#cdd6ff;font-size:13px;line-height:1.9}
-code{background:#0d1430;border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:12px}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
-background:#101a44;border:1px solid var(--cyan);color:var(--text);padding:10px 18px;border-radius:10px;
-opacity:0;transition:.25s;font-size:13px;max-width:86vw;z-index:9;pointer-events:none}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.toast.err{border-color:var(--pink)}
-#deviceCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
-.device-card{background:#0e1533;border:1px solid var(--line);border-radius:12px;padding:14px}
-.device-card h3{margin:0;font-size:15px;overflow-wrap:anywhere}
-.device-card .row{margin-top:10px}
-.device-card .chip{display:inline-block;margin-top:8px}
-.device-card .online{color:var(--green)}
-.device-card .conflict{color:var(--gold)}
-@media (max-width:600px){
-  header{padding:16px 14px 6px;gap:10px}
-  .logo{font-size:26px}
-  .headRight{margin-left:0}
-  .toc{padding:8px 10px;justify-content:flex-start}
-  main{padding:0 14px}
-  .panel{padding:16px 14px;border-radius:14px}
-  .hero{gap:12px}
-  .j{min-width:92px;padding:8px 12px}
-  .j b{font-size:20px}
-  .row{flex-wrap:wrap}
-  .row input{font-size:16px}
+.status{min-height:1.6em;margin-top:10px;color:var(--muted);font-size:13px}
+.empty{color:var(--muted);font-size:13px;padding:18px;border:1px dashed var(--line-strong);border-radius:var(--r-md);text-align:center}
+
+/* Account */
+.acct{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center}
+.who{display:flex;align-items:center;gap:14px;min-width:0}
+.avatar{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;flex:none;font-size:20px;font-weight:700;
+  background:var(--accent-soft);color:var(--accent);border:1px solid rgba(229,99,139,.3)}
+.pname{font-size:22px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.meta{color:var(--faint);font-size:12px;overflow-wrap:anywhere}
+.jewels{display:flex;gap:28px}
+.jewels dt{color:var(--muted);font-size:12px}
+.jewels dd{font-size:26px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));margin-top:20px;
+  background:var(--sunken);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.stat-grid div{padding:8px 12px;box-shadow:1px 0 0 var(--line),0 1px 0 var(--line)}
+.stat-grid dt{color:var(--muted);font-size:12px}
+.stat-grid dd{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.acct-foot{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-top:16px}
+.quick{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.quick>span{color:var(--muted);font-size:12px;margin-right:4px}
+
+/* Transfer code line */
+.transfer{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.transfer b{font-family:var(--mono);font-weight:600;color:var(--text);letter-spacing:.04em}
+.transfer .warn{color:var(--warn)}
+
+/* Save list */
+.slot-list{display:grid;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.slot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;padding:14px 16px;background:var(--sunken);
+  border-top:1px solid var(--line);box-shadow:inset 3px 0 0 transparent}
+.slot:first-child{border-top:0}
+.slot.is-main{background:#141620;box-shadow:inset 3px 0 0 var(--accent)}
+.slot-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.slot-title h3{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.slot-stats{display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:6px;font-size:13px}
+.slot-stats div{display:flex;gap:6px}
+.slot-stats dt{color:var(--muted)}
+.slot-stats dd{font-variant-numeric:tabular-nums}
+.slot-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.slot .transfer,.slot .edit{grid-column:1/-1}
+.actions{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--muted);min-height:30px}
+.toggle input{width:16px;height:16px;min-height:0;margin:0;accent-color:var(--accent)}
+.edit{display:none;padding-top:14px;margin-top:4px;border-top:1px dashed var(--line-strong)}
+.edit.open{display:block}
+.new-slot{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px;padding:12px;
+  background:var(--sunken);border:1px solid var(--line);border-radius:var(--r-md)}
+.new-slot label{flex:1;min-width:200px}
+
+/* Forms */
+.field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:0}
+.field input,.field select,.field textarea{width:100%;font-size:14px}
+.field textarea{font-family:var(--mono);font-size:12px;min-height:96px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-bottom:10px}
+.grid3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px 12px;margin-bottom:10px}
+.stack{display:grid;gap:10px;margin-bottom:10px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+
+/* Presets */
+.preset-list{list-style:none;padding:0;display:grid;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.preset-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:12px 16px;
+  background:var(--sunken);border-top:1px solid var(--line)}
+.preset-list li:first-child{border-top:0}
+.preset-list h3{font-size:14px;font-weight:600}
+.preset-list p{color:var(--muted);font-size:13px;max-width:72ch}
+
+/* Devices */
+.device-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.device{background:var(--sunken);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px}
+.device-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.device-head h3{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.device form{margin-top:12px}
+.device .conflict{color:var(--warn);font-size:13px;margin-top:10px}
+.device .note{color:var(--muted);font-size:13px;margin-top:10px}
+
+/* Rank */
+.rank-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 24px;align-items:start}
+
+/* Shop */
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.prod{display:flex;flex-direction:column;gap:6px;padding:14px;background:var(--sunken);border:1px solid var(--line);border-radius:var(--r-md)}
+.prod-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.prod-top b{font-size:14px;font-weight:600;line-height:1.4}
+.amount{font-size:13px;font-variant-numeric:tabular-nums}
+.prod .note{color:var(--faint);font-size:12px;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px}
+.price s{color:var(--faint);font-size:12px}
+.price b{font-size:16px;font-variant-numeric:tabular-nums}
+.price button{margin-left:auto}
+.history-wrap{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:var(--r-md)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{position:sticky;top:0;background:var(--surface-2);color:var(--muted);font-weight:600;text-align:left;padding:8px 12px}
+td{padding:8px 12px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+td.t{color:var(--muted);white-space:nowrap}
+td.a{white-space:nowrap}
+
+/* Help */
+.help-list{padding-left:20px;display:grid;gap:6px;color:var(--muted);max-width:80ch}
+
+/* Loading skeletons */
+.sk{background:linear-gradient(90deg,var(--sunken) 0%,var(--surface-2) 50%,var(--sunken) 100%);background-size:200% 100%;
+  animation:sk 1.4s ease-in-out infinite;border-radius:var(--r-md)}
+.sk-row{height:76px;border-radius:0;border-top:1px solid var(--line)}
+.sk-row:first-child{border-top:0}
+.sk-tile{height:150px}
+@keyframes sk{from{background-position:100% 0}to{background-position:-100% 0}}
+
+.toast{position:fixed;left:50%;bottom:24px;z-index:var(--z-toast);transform:translate(-50%,12px);opacity:0;pointer-events:none;
+  max-width:min(560px,90vw);padding:10px 16px;border-radius:var(--r-md);font-size:13px;
+  background:var(--surface-2);border:1px solid var(--line-strong);border-left:3px solid var(--ok);
+  box-shadow:0 10px 30px rgba(4,6,12,.5);transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{border-left-color:var(--danger)}
+
+@media (max-width:720px){
+  .top{padding:14px 16px 10px}
+  .top-right{margin-left:0;width:100%;justify-content:space-between}
+  main{padding:14px 12px 56px;gap:14px}
+  .sec{padding:16px 14px 18px}
+  .acct{grid-template-columns:1fr}
+  .jewels{gap:20px}
+  .slot,.preset-list li{grid-template-columns:1fr}
+  .slot-side{align-items:flex-start}
+  .grid2,.grid3,.rank-layout{grid-template-columns:1fr}
+  select,input,textarea{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">フェスバ+</div>
-  <div class="sub" data-i18n="page.sub"></div>
-  <div class="headRight">
-    <div id="slotTag">-</div>
+<a class="skip" href="#main" data-i18n="page.skip"></a>
+<header class="top">
+  <div class="brand">
+    <h1 class="logo">フェスバ<em>+</em></h1>
+    <span class="sub" data-i18n="page.sub"></span>
+  </div>
+  <div class="top-right">
+    <div class="main-status" id="slotTag" role="status"></div>
     <label class="lang"><span data-i18n="lang.label"></span>
       <select id="langSel">
         <option value="zh-TW">繁體中文</option>
@@ -167,144 +243,144 @@ opacity:0;transition:.25s;font-size:13px;max-width:86vw;z-index:9;pointer-events
     </label>
   </div>
 </header>
-<nav class="toc">
-  <a href="#account" data-i18n="nav.account"></a>
-  <a href="#saves" data-i18n="nav.saves"></a>
-  <a href="#devices" id="navDevices" data-i18n="nav.devices" hidden></a>
-  <a href="#rank" data-i18n="nav.rank"></a>
-  <a href="#shop" data-i18n="nav.shop"></a>
-  <a href="#gacha" data-i18n="nav.gacha"></a>
-  <a href="#help" data-i18n="nav.help"></a>
+<nav class="toc" aria-label="Sections">
+  <ul>
+    <li><a href="#account" data-i18n="nav.account"></a></li>
+    <li><a href="#saves" data-i18n="nav.saves"></a></li>
+    <li id="navDevices" hidden><a href="#devices" data-i18n="nav.devices"></a></li>
+    <li><a href="#rank" data-i18n="nav.rank"></a></li>
+    <li><a href="#shop" data-i18n="nav.shop"></a></li>
+    <li><a href="#gacha" data-i18n="nav.gacha"></a></li>
+    <li><a href="#help" data-i18n="nav.help"></a></li>
+  </ul>
 </nav>
-<main>
-  <!-- 1. Main 目前使用的存檔 -->
-  <section id="account" class="panel" aria-labelledby="accountTitle">
-    <div class="bar">
-      <h2 id="accountTitle"><span data-i18n="account.title"></span><small data-i18n="account.small"></small></h2>
-      <button class="gold" onclick="launch()" data-i18n="account.launch"></button>
+<main id="main">
+  <section id="account" class="sec" aria-labelledby="accountTitle">
+    <div class="sec-head">
+      <div><h2 id="accountTitle" data-i18n="account.title"></h2><p class="sec-desc" data-i18n="account.small"></p></div>
+      <div class="sec-actions"><button class="primary" onclick="launch()" data-i18n="account.launch"></button></div>
     </div>
-    <div id="dirtyBar" class="dirty">
+    <div id="dirtyBar" class="notice" hidden>
       <span data-i18n-html="dirty.text"></span>
-      <button class="gold sm" onclick="applyNow()" data-i18n="dirty.apply"></button>
+      <button class="sm" onclick="applyNow()" data-i18n="dirty.apply"></button>
     </div>
-    <div class="hero">
-      <div class="avatar" id="accAvatar">?</div>
+    <div class="acct">
       <div class="who">
-        <div class="pname" id="accName">-</div>
-        <div class="meta" id="accMeta">-</div>
-        <div class="transfer" id="mainTransfer"></div>
+        <div class="avatar" id="accAvatar" aria-hidden="true">?</div>
+        <div><div class="pname" id="accName">-</div><div class="meta mono" id="accMeta">-</div></div>
       </div>
-      <div class="jewels">
-        <div class="j"><span data-i18n="jewel.free"></span><b id="accFree">-</b></div>
-        <div class="j paid"><span data-i18n="jewel.paid"></span><b id="accPaid">-</b></div>
-      </div>
+      <dl class="jewels">
+        <div><dt data-i18n="jewel.free"></dt><dd id="accFree">-</dd></div>
+        <div><dt data-i18n="jewel.paid"></dt><dd id="accPaid">-</dd></div>
+      </dl>
     </div>
-    <div class="stats" id="accStats"></div>
-    <div class="quick">
-      <span data-i18n="quick.label"></span>
-      <button class="ghost sm" onclick="grant(1000,0)" data-i18n="quick.free1000"></button>
-      <button class="ghost sm" onclick="grant(0,1000)" data-i18n="quick.paid1000"></button>
-      <button class="ghost sm" onclick="grant(10000,0)" data-i18n="quick.free10000"></button>
+    <dl class="stat-grid" id="accStats"></dl>
+    <div class="acct-foot">
+      <div class="transfer" id="mainTransfer"></div>
+      <div class="quick">
+        <span data-i18n="quick.label"></span>
+        <button class="sm" onclick="grant(1000,0)" data-i18n="quick.free1000"></button>
+        <button class="sm" onclick="grant(0,1000)" data-i18n="quick.paid1000"></button>
+        <button class="sm" onclick="grant(10000,0)" data-i18n="quick.free10000"></button>
+      </div>
     </div>
   </section>
 
-  <!-- 2. 存檔列表與預設 -->
-  <section id="saves" class="panel" aria-labelledby="savesTitle">
-    <div class="bar">
-      <h2 id="savesTitle"><span data-i18n="saves.title"></span><small data-i18n="saves.small"></small></h2>
-      <button class="primary" onclick="createSlot()" data-i18n="saves.new"></button>
+  <section id="saves" class="sec" aria-labelledby="savesTitle">
+    <div class="sec-head">
+      <div><h2 id="savesTitle" data-i18n="saves.title"></h2><p class="sec-desc" data-i18n="saves.small"></p></div>
+      <div class="sec-actions"><button id="newSlotOpen" onclick="openNewSlot()" data-i18n="saves.new"></button></div>
     </div>
-    <div id="slots" class="slots"></div>
-    <div class="subhead" data-i18n="presets.title"></div>
-    <div class="presets" id="presets">
-      <div class="preset">
-        <h3 data-i18n="preset.collection"></h3>
-        <p class="meta" data-i18n="preset.collection.desc"></p>
-        <button type="button" class="ghost sm" data-preset="collection" data-i18n="preset.create"></button>
-      </div>
-      <div class="preset">
-        <h3 data-i18n="preset.max-level"></h3>
-        <p class="meta" data-i18n="preset.max-level.desc"></p>
-        <button type="button" class="primary sm" data-preset="max-level" data-i18n="preset.create"></button>
-      </div>
-      <div class="preset">
-        <h3 data-i18n="preset.fresh"></h3>
-        <p class="meta" data-i18n="preset.fresh.desc"></p>
-        <button type="button" class="ghost sm" data-preset="fresh" data-i18n="preset.create"></button>
-      </div>
+    <form class="new-slot" id="newSlotForm" hidden>
+      <label class="field"><span data-i18n="saves.newPrompt"></span><input id="newSlotLabel" maxlength="60" required></label>
+      <button type="submit" class="primary" data-i18n="saves.newConfirm"></button>
+      <button type="button" class="quiet" onclick="closeNewSlot()" data-i18n="common.cancel"></button>
+    </form>
+    <div id="slots" class="slot-list" aria-busy="true">
+      <div class="sk sk-row"></div><div class="sk sk-row"></div><div class="sk sk-row"></div>
     </div>
-    <p class="hint" id="presetStatus" role="status"></p>
+    <h3 class="subhead" data-i18n="presets.title"></h3>
+    <ul class="preset-list" id="presets">
+      <li><div><h3 data-i18n="preset.collection"></h3><p data-i18n="preset.collection.desc"></p></div>
+        <button type="button" class="sm" data-preset="collection" data-i18n="preset.create"></button></li>
+      <li><div><h3 data-i18n="preset.max-level"></h3><p data-i18n="preset.max-level.desc"></p></div>
+        <button type="button" class="sm" data-preset="max-level" data-i18n="preset.create"></button></li>
+      <li><div><h3 data-i18n="preset.fresh"></h3><p data-i18n="preset.fresh.desc"></p></div>
+        <button type="button" class="sm" data-preset="fresh" data-i18n="preset.create"></button></li>
+    </ul>
+    <p class="status" id="presetStatus" role="status"></p>
     <p class="hint" id="presetWebView" data-i18n="preset.webview" hidden></p>
   </section>
 
-  <!-- 3. 裝置（只在電腦上的本機面板顯示） -->
-  <section id="devices" class="panel" aria-labelledby="deviceTitle" hidden>
-    <div class="bar">
-      <h2 id="deviceTitle"><span data-i18n="devices.title"></span><small data-i18n="devices.small"></small></h2>
-      <button id="deviceRefresh" class="ghost sm" type="button" onclick="loadDevices()" data-i18n="devices.refresh"></button>
+  <section id="devices" class="sec" aria-labelledby="deviceTitle" hidden>
+    <div class="sec-head">
+      <div><h2 id="deviceTitle" data-i18n="devices.title"></h2><p class="sec-desc" data-i18n="devices.small"></p></div>
+      <div class="sec-actions"><button id="deviceRefresh" class="sm" type="button" onclick="loadDevices()" data-i18n="devices.refresh"></button></div>
     </div>
-    <div id="deviceCards"></div>
-    <p id="deviceStatus" class="hint" role="status"></p>
+    <div id="deviceCards" class="device-list"></div>
+    <p id="deviceStatus" class="status" role="status"></p>
     <p class="hint" data-i18n="devices.hint"></p>
   </section>
 
-  <!-- 4. 英雄排位 -->
-  <section id="rank" class="panel" aria-labelledby="rankTitle">
-    <div class="bar">
-      <h2 id="rankTitle" data-i18n="rank.title"></h2>
-      <span class="chip" id="rankOverall" hidden></span>
+  <section id="rank" class="sec" aria-labelledby="rankTitle">
+    <div class="sec-head">
+      <div><h2 id="rankTitle" data-i18n="rank.title"></h2></div>
+      <span class="badge num" id="rankOverall" hidden></span>
     </div>
     <form id="rankForm">
-      <div class="row"><label><span data-i18n="rank.slot"></span><select id="rankSlot"></select></label></div>
-      <fieldset class="rank-editor" id="rankEditor" disabled>
-        <div class="row"><label><span data-i18n="rank.hero"></span><select id="rankHero"></select></label></div>
-        <div class="row">
-          <label><span data-i18n="rank.current"></span><input id="rankCurrent" type="number" min="0" step="1" required></label>
-          <label><span data-i18n="rank.best"></span><input id="rankBest" type="number" min="0" step="1" required></label>
+      <div class="rank-layout">
+        <div class="stack">
+          <label class="field"><span data-i18n="rank.slot"></span><select id="rankSlot"></select></label>
+          <label class="field"><span data-i18n="rank.hero"></span><select id="rankHero" disabled></select></label>
         </div>
-        <label class="toggle"><input id="rankLegend" type="checkbox"> <span data-i18n="rank.legend"></span></label>
-        <div class="actions">
-          <button type="submit" class="primary sm" data-i18n="rank.save"></button>
-          <button type="button" class="ghost sm" id="rankAllLegend" data-i18n="rank.allLegend"></button>
-        </div>
-      </fieldset>
+        <fieldset id="rankEditor" disabled>
+          <div class="grid2">
+            <label class="field"><span data-i18n="rank.current"></span><input id="rankCurrent" class="num" type="number" min="0" step="1" required></label>
+            <label class="field"><span data-i18n="rank.best"></span><input id="rankBest" class="num" type="number" min="0" step="1" required></label>
+          </div>
+          <label class="toggle"><input id="rankLegend" type="checkbox"> <span data-i18n="rank.legend"></span></label>
+          <div class="actions" style="margin-top:8px">
+            <button type="submit" class="primary sm" data-i18n="rank.save"></button>
+            <button type="button" class="sm" id="rankAllLegend" data-i18n="rank.allLegend"></button>
+          </div>
+        </fieldset>
+      </div>
       <p class="status" id="rankStatus" role="status"></p>
     </form>
   </section>
 
-  <!-- 5. 寶石商店與購買紀錄 -->
-  <section id="shop" class="panel" aria-labelledby="shopTitle">
-    <div class="bar">
-      <h2 id="shopTitle"><span data-i18n="shop.title"></span><small data-i18n="shop.small"></small></h2>
-      <span class="meta" data-i18n="shop.meta"></span>
+  <section id="shop" class="sec" aria-labelledby="shopTitle">
+    <div class="sec-head">
+      <div><h2 id="shopTitle" data-i18n="shop.title"></h2><p class="sec-desc" data-i18n="shop.meta"></p></div>
+      <span class="badge" data-i18n="shop.small"></span>
     </div>
-    <div class="shop" id="shopList"></div>
-    <div class="subhead"><span data-i18n="history.title"></span></div>
-    <div class="history" id="history"></div>
+    <div class="shop" id="shopList" aria-busy="true">
+      <div class="sk sk-tile"></div><div class="sk sk-tile"></div><div class="sk sk-tile"></div><div class="sk sk-tile"></div>
+    </div>
+    <h3 class="subhead" data-i18n="history.title"></h3>
+    <div id="history"></div>
   </section>
 
-  <!-- 6. 扭蛋篩選 -->
-  <section id="gacha" class="panel" aria-labelledby="gachaTitle">
-    <div class="bar">
-      <h2 id="gachaTitle"><span data-i18n="gacha.title"></span><small data-i18n="gacha.small"></small></h2>
-      <button class="primary" onclick="applyFilter()" data-i18n="gacha.apply"></button>
+  <section id="gacha" class="sec" aria-labelledby="gachaTitle">
+    <div class="sec-head">
+      <div><h2 id="gachaTitle" data-i18n="gacha.title"></h2><p class="sec-desc" data-i18n="gacha.small"></p></div>
+      <div class="sec-actions"><button class="primary" onclick="applyFilter()" data-i18n="gacha.apply"></button></div>
     </div>
-    <div class="row">
-      <label><span data-i18n="gacha.query"></span><input id="gq" data-i18n-ph="gacha.query.ph"></label>
+    <div class="grid3">
+      <label class="field"><span data-i18n="gacha.query"></span><input id="gq" data-i18n-ph="gacha.query.ph"></label>
+      <label class="field"><span data-i18n="gacha.yearFrom"></span><input id="gy0" class="num" type="number" min="2024" max="2026" placeholder="2024"></label>
+      <label class="field"><span data-i18n="gacha.yearTo"></span><input id="gy1" class="num" type="number" min="2024" max="2026" placeholder="2026"></label>
     </div>
-    <div class="row">
-      <label><span data-i18n="gacha.group"></span><select id="gg"></select></label>
-      <label><span data-i18n="gacha.yearFrom"></span><input id="gy0" type="number" min="2024" max="2026" placeholder="2024"></label>
-      <label><span data-i18n="gacha.yearTo"></span><input id="gy1" type="number" min="2024" max="2026" placeholder="2026"></label>
+    <div class="grid2">
+      <label class="field"><span data-i18n="gacha.group"></span><select id="gg"></select></label>
     </div>
     <label class="toggle"><input id="gh" type="checkbox"> <span data-i18n="gacha.hideRevival"></span></label>
-    <div class="hint" id="gfilterInfo">-</div>
+    <p class="status" id="gfilterInfo" role="status"></p>
   </section>
 
-  <!-- 7. 說明 -->
-  <section id="help" class="panel help" aria-labelledby="helpTitle">
-    <div class="bar"><h2 id="helpTitle" data-i18n="help.title"></h2></div>
-    <ul>
+  <section id="help" class="sec" aria-labelledby="helpTitle">
+    <div class="sec-head"><div><h2 id="helpTitle" data-i18n="help.title"></h2></div></div>
+    <ul class="help-list">
       <li data-i18n-html="help.launch"></li>
       <li data-i18n-html="help.reload"></li>
       <li data-i18n-html="help.transfer"></li>
@@ -313,7 +389,7 @@ opacity:0;transition:.25s;font-size:13px;max-width:86vw;z-index:9;pointer-events
     </ul>
   </section>
 </main>
-<div id="toast" class="toast" role="status"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <!-- UI text. Both languages must have the same keys (server/test_dashboard_i18n.py).
      "server" rows [zh-TW, ja-JP, ...original wording] translate API error messages;
@@ -324,8 +400,7 @@ opacity:0;transition:.25s;font-size:13px;max-width:86vw;z-index:9;pointer-events
   "page.title": "フェスバ+ 本機管理面板",
   "page.sub": "本機保存伺服器管理面板",
   "lang.label": "語言",
-  "tag.active": "Main 目前存檔：{name}",
-  "tag.pending": " ・ 尚未套用",
+  "tag.pending": "尚未套用",
   "nav.account": "目前帳號",
   "nav.saves": "存檔",
   "nav.devices": "裝置",
@@ -355,7 +430,6 @@ opacity:0;transition:.25s;font-size:13px;max-width:86vw;z-index:9;pointer-events
   "stat.emblems": "稱號",
   "stat.ugcMaterials": "創作素材",
   "stat.tickets": "扭蛋券",
-  "transfer.main": "Main（目前存檔）",
   "transfer.label": "引繼碼：",
   "transfer.code": "號碼 <b>{number}</b> 密碼 <b>{password}</b>",
   "transfer.none": "未發行",
@@ -457,7 +531,6 @@ opacity:0;transition:.25s;font-size:13px;max-width:86vw;z-index:9;pointer-events
   "shop.small": "本機 ¥0 購買",
   "shop.meta": "還原官方商品清單 ・ 購買紀錄依存檔分開",
   "shop.limited": "限定",
-  "shop.normal": "一般",
   "shop.amount": "◆ {paid} 付費",
   "shop.bonus": " + {free} 免費",
   "shop.buy": "購買",
@@ -505,14 +578,21 @@ opacity:0;transition:.25s;font-size:13px;max-width:86vw;z-index:9;pointer-events
   "help.transfer": "要在其他裝置使用某個存檔：在存檔卡片發行引繼碼，再到該裝置標題畫面右下「≡ → データ連携 → 引継ぎコードで連携」輸入號碼與密碼。代碼只能用一次。",
   "help.shop": "寶石商店的商品來自錄製的 <code>/api/payments/list</code>，本頁以 ¥0 記帳，不經過 Google Play。",
   "help.ingame": "遊戲內商店：Main 經由電腦端購買掛鉤（需要 frida，見 README），Guest RE 由內建的離線計費處理，購買都記在該裝置的存檔。",
-  "common.unknownError": "未知錯誤"
+  "common.unknownError": "未知錯誤",
+  "page.skip": "跳到主要內容",
+  "tag.main": "Main 目前存檔",
+  "saves.newConfirm": "建立",
+  "saves.empty": "還沒有存檔。可以新增空白存檔，或從下方的預設建立。",
+  "common.cancel": "取消",
+  "history.colTime": "時間",
+  "history.colProduct": "商品",
+  "history.colAmount": "內容"
 },
 "ja-JP": {
   "page.title": "フェスバ+ ローカル管理画面",
   "page.sub": "ローカル保存サーバー管理画面",
   "lang.label": "言語",
-  "tag.active": "Main 選択中：{name}",
-  "tag.pending": " ・ 未反映",
+  "tag.pending": "未反映",
   "nav.account": "アカウント",
   "nav.saves": "セーブデータ",
   "nav.devices": "端末",
@@ -542,7 +622,6 @@ opacity:0;transition:.25s;font-size:13px;max-width:86vw;z-index:9;pointer-events
   "stat.emblems": "称号",
   "stat.ugcMaterials": "クリエイト素材",
   "stat.tickets": "ガチャチケット",
-  "transfer.main": "Main（選択中のセーブ）",
   "transfer.label": "引き継ぎコード：",
   "transfer.code": "番号 <b>{number}</b> パスワード <b>{password}</b>",
   "transfer.none": "未発行",
@@ -644,7 +723,6 @@ opacity:0;transition:.25s;font-size:13px;max-width:86vw;z-index:9;pointer-events
   "shop.small": "ローカル ¥0 購入",
   "shop.meta": "元の販売リストを復元 ・ 購入履歴はセーブごと",
   "shop.limited": "限定",
-  "shop.normal": "通常",
   "shop.amount": "◆ {paid} 有償",
   "shop.bonus": " + {free} 無償",
   "shop.buy": "購入",
@@ -692,7 +770,15 @@ opacity:0;transition:.25s;font-size:13px;max-width:86vw;z-index:9;pointer-events
   "help.transfer": "別の端末でセーブを遊ぶには、セーブカードで引き継ぎコードを発行し、その端末のタイトル画面右下「≡ → データ連携 → 引継ぎコードで連携」で番号とパスワードを入力します。コードは一度だけ使えます。",
   "help.shop": "ジュエルショップの商品は記録済みの <code>/api/payments/list</code> から復元したもので、この画面では ¥0 で記帳します（Google Play は使いません）。",
   "help.ingame": "ゲーム内ショップ：Main は PC 側の購入フック（frida が必要、README 参照）、Guest RE は内蔵のオフライン課金で処理され、どちらもその端末のセーブに記録されます。",
-  "common.unknownError": "不明なエラー"
+  "common.unknownError": "不明なエラー",
+  "page.skip": "メインコンテンツへ移動",
+  "tag.main": "Main 選択中",
+  "saves.newConfirm": "作成",
+  "saves.empty": "セーブがありません。新規セーブを作るか、下のプリセットから作成してください。",
+  "common.cancel": "キャンセル",
+  "history.colTime": "日時",
+  "history.colProduct": "商品",
+  "history.colAmount": "内容"
 },
 "server": [
   ["找不到此存檔", "セーブが見つかりません"],
@@ -755,7 +841,7 @@ function t(key,vars){
 function srv(message){
   if(message==null||message==='')return t('common.unknownError');
   const m=String(message), col=lang==='ja-JP'?1:0;
-  for(const pair of I18N.server)if(pair.includes(m))return pair[col];
+  for(const row of I18N.server)if(row.includes(m))return row[col];
   for(const [re,zh,ja] of I18N.serverPatterns){
     const r=new RegExp(re);
     if(r.test(m))return m.replace(r,col?ja:zh);
@@ -789,7 +875,7 @@ const BASE=location.pathname.startsWith('/web/')?'/web/savedata':'';
 const PRESETS=['collection','max-level','fresh'];
 function q(s){return document.querySelector(s);}
 function toast(m,err){const el=q('#toast');el.textContent=m;el.classList.toggle('err',!!err);
-el.classList.add('show');clearTimeout(toast._h);toast._h=setTimeout(()=>el.classList.remove('show'),2600);}
+el.classList.add('show');clearTimeout(toast._h);toast._h=setTimeout(()=>el.classList.remove('show'),2800);}
 /* The in-game WebView re-issues requests as GET without a body, so there every
    action travels as query parameters; the game server rejects cross-site ones. */
 async function api(path,params){
@@ -818,8 +904,10 @@ function renderAccount(){
   q('#accMeta').textContent=t('account.meta',{id:a.userId||'-'});
   q('#accFree').textContent=fmt(a.free);
   q('#accPaid').textContent=fmt(a.paid);
-  q('#slotTag').textContent=t('tag.active',{name:state.activeLabel||state.active||'-'})+(state.dirty?t('tag.pending'):'');
-  q('#dirtyBar').classList.toggle('show',!!state.dirty);
+  q('#slotTag').innerHTML='<span>'+esc(t('tag.main'))+'</span><b>'+
+    esc(state.activeLabel||state.active||'-')+'</b>'+
+    (state.dirty?'<span class="badge warn">'+esc(t('tag.pending'))+'</span>':'');
+  q('#dirtyBar').hidden=!state.dirty;
   q('#accStats').innerHTML=[
     ['Lv',a.level],
     ['EXP',a.exp==null?null:(a.nextLevelExp==null?'MAX':fmt(a.exp)+' / '+fmt(a.nextLevelExp))],
@@ -827,7 +915,7 @@ function renderAccount(){
     [t('stat.styleCards'),a.styleCards],[t('stat.badges'),a.badges],[t('stat.extraSkills'),a.extraSkills],
     [t('stat.emotes'),a.emotes],[t('stat.emblems'),a.emblems],[t('stat.ugcMaterials'),a.ugcMaterials],
     [t('stat.tickets'),a.tickets]
-  ].map(([k,v])=>'<span class="chip">'+esc(k)+' <b>'+esc(v??'-')+'</b></span>').join('');
+  ].map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(typeof v==='number'?fmt(v):(v??'-'))+'</dd></div>').join('');
 }
 async function grant(free,paid){
   const r=await api('/api/grant',{free,paid});
@@ -854,11 +942,11 @@ function transferInner(id){
   const linked=info.devices?esc(t('transfer.linked',{count:info.devices})+(info.lastLogin?t('transfer.lastLogin',{time:info.lastLogin}):'')):'';
   const legacy=info.legacy?'<span class="warn">'+esc(t('transfer.legacy'))+'</span>':'';
   return `<span>${esc(t('transfer.label'))}${code}${linked}${legacy}</span>
-    <button class="ghost sm" onclick="issueCode('${esc(id)}')">${esc(t(info.code?'transfer.reissue':'transfer.issue'))}</button>
-    ${info.code?`<button class="ghost sm" onclick="revokeCode('${esc(id)}')">${esc(t('transfer.revoke'))}</button>`:''}`;
+    <button class="quiet sm" onclick="issueCode('${esc(id)}')">${esc(t(info.code?'transfer.reissue':'transfer.issue'))}</button>
+    ${info.code?`<button class="danger sm" onclick="revokeCode('${esc(id)}')">${esc(t('transfer.revoke'))}</button>`:''}`;
 }
 function renderMainTransfer(){
-  q('#mainTransfer').innerHTML='<span>'+esc(t('transfer.main'))+'</span>'+transferInner(state.mainAccount||'@main');
+  q('#mainTransfer').innerHTML='<span class="badge main">Main</span>'+transferInner(state.mainAccount||'@main');
 }
 async function issueCode(id){
   if(!confirm(t('transfer.confirm')))return;
@@ -872,50 +960,69 @@ async function revokeCode(id){
 
 /* ---------- 存檔 ---------- */
 function renderSlots(){
-  const box=q('#slots');box.innerHTML='';
+  const box=q('#slots');box.innerHTML='';box.removeAttribute('aria-busy');
+  if(!state.slots.length){box.innerHTML=`<div class="empty">${esc(t('saves.empty'))}</div>`;return;}
   for(const s of state.slots){
     const o=s.overrides||{};
+    const isMain=s.id===state.active;
     const maxLevel=s.preset==='max-level';
-    const el=document.createElement('div');
-    el.className='slot'+(s.id===state.active?' active':'');
+    const id=esc(s.id);
+    const el=document.createElement('article');
+    el.className='slot'+(isMain?' is-main':'');
     el.innerHTML=`
-      <h3>${esc(s.label)}</h3>
-      <div class="meta">${esc(t('slot.meta',{id:s.id,created:s.created,count:(s.purchases||[]).length}))}</div>
-      <div class="stats">
-        <span class="chip">${esc(t('slot.name'))} <b>${esc(o.name||'-')}</b></span>
-        <span class="chip">${esc(t('slot.free'))} <b>${esc(o.freeJewel??'-')}</b></span>
-        <span class="chip">${esc(t('slot.paid'))} <b>${esc(o.paidJewel??'-')}</b></span>
-        <span class="chip">Lv <b>${esc(maxLevel?'MAX':(o.level??'-'))}</b></span>
-        ${PRESETS.includes(s.preset)?'<span class="chip">'+esc(t('preset.'+s.preset))+'</span>':''}
-        ${o.extra?'<span class="chip">JSON <b>✓</b></span>':''}
+      <div>
+        <div class="slot-title"><h3>${esc(s.label)}</h3>
+          ${isMain?'<span class="badge main">Main</span>':''}
+          ${presetBadge(s)}
+          ${o.extra?'<span class="badge">JSON</span>':''}</div>
+        <div class="meta">${esc(t('slot.meta',{id:s.id,created:(s.created||'').replace('T',' '),count:(s.purchases||[]).length}))}</div>
+        <dl class="slot-stats">
+          <div><dt>${esc(t('slot.name'))}</dt><dd>${esc(o.name||'-')}</dd></div>
+          <div><dt>${esc(t('slot.free'))}</dt><dd>${esc(o.freeJewel==null?'-':fmt(o.freeJewel))}</dd></div>
+          <div><dt>${esc(t('slot.paid'))}</dt><dd>${esc(o.paidJewel==null?'-':fmt(o.paidJewel))}</dd></div>
+          <div><dt>Lv</dt><dd>${esc(maxLevel?'MAX':(o.level??'-'))}</dd></div>
+        </dl>
+      </div>
+      <div class="slot-side">
+        <div class="actions">
+          <button class="${isMain?'primary ':''}sm" onclick="launch('${id}')">${esc(t('slot.launch'))}</button>
+          ${isMain?'':`<button class="sm" onclick="selectSlot('${id}')">${esc(t('slot.select'))}</button>`}
+          <button class="quiet sm" aria-expanded="false" aria-controls="edit-${id}" onclick="toggleEdit('${id}',this)">${esc(t('slot.edit'))}</button>
+          ${s.id==='noah'?'':`<button class="danger sm" onclick="delSlot('${id}')">${esc(t('slot.delete'))}</button>`}
+        </div>
+        <label class="toggle"><input type="checkbox" ${s.unlockEpisodes?'checked':''}
+          onchange="setEpisodeUnlock('${id}',this)"> ${esc(t('slot.episodes'))}</label>
       </div>
       <div class="transfer">${transferInner(s.id)}</div>
-      <label class="toggle"><input type="checkbox" ${s.unlockEpisodes?'checked':''}
-        onchange="setEpisodeUnlock('${esc(s.id)}',this)"> ${esc(t('slot.episodes'))}</label>
-      <div class="actions">
-        <button class="gold sm" onclick="launch('${esc(s.id)}')">${esc(t('slot.launch'))}</button>
-        ${s.id===state.active?'':`<button class="ghost sm" onclick="selectSlot('${esc(s.id)}')">${esc(t('slot.select'))}</button>`}
-        <button class="ghost sm" onclick="toggleEdit('${esc(s.id)}')">${esc(t('slot.edit'))}</button>
-        ${s.id==='noah'?'':`<button class="danger sm" onclick="delSlot('${esc(s.id)}')">${esc(t('slot.delete'))}</button>`}
-      </div>
-      <div class="edit" id="edit-${esc(s.id)}">
-        <div class="row"><label>${esc(t('edit.label'))}<input id="lb-${esc(s.id)}" value="${esc(s.label)}"></label></div>
-        <div class="row"><label>${esc(t('edit.name'))}<input id="n-${esc(s.id)}" value="${esc(o.name||'')}"></label></div>
-        <div class="row">
-          <label>${esc(t('edit.free'))}<input id="f-${esc(s.id)}" type="number" value="${esc(o.freeJewel??'')}"></label>
-          <label>${esc(t('edit.paid'))}<input id="p-${esc(s.id)}" type="number" value="${esc(o.paidJewel??'')}"></label>
+      <div class="edit" id="edit-${id}">
+        <div class="grid2">
+          <label class="field">${esc(t('edit.label'))}<input id="lb-${id}" value="${esc(s.label)}"></label>
+          <label class="field">${esc(t('edit.name'))}<input id="n-${id}" value="${esc(o.name||'')}"></label>
+          <label class="field">${esc(t('edit.free'))}<input class="num" id="f-${id}" type="number" value="${esc(o.freeJewel??'')}"></label>
+          <label class="field">${esc(t('edit.paid'))}<input class="num" id="p-${id}" type="number" value="${esc(o.paidJewel??'')}"></label>
+          <label class="field">${esc(t('edit.level'))}<input class="num" id="l-${id}" type="number" value="${esc(maxLevel?'500':(o.level??''))}" ${maxLevel?'disabled':''}></label>
+          <label class="field">${esc(t('edit.exp'))}<input class="num" id="e-${id}" type="number" value="${esc(o.exp??'')}" ${maxLevel?'disabled':''}></label>
         </div>
-        <div class="row">
-          <label>${esc(t('edit.level'))}<input id="l-${esc(s.id)}" type="number" value="${esc(maxLevel?'500':(o.level??''))}" ${maxLevel?'disabled':''}></label>
-          <label>${esc(t('edit.exp'))}<input id="e-${esc(s.id)}" type="number" value="${esc(o.exp??'')}" ${maxLevel?'disabled':''}></label>
-        </div>
-        <div class="row"><label>${esc(t('edit.json'))}<textarea id="x-${esc(s.id)}" spellcheck="false">${esc(JSON.stringify(o.extra||{},null,2))}</textarea></label></div>
-        <div class="actions"><button class="primary sm" onclick="saveSlot('${esc(s.id)}')">${esc(t('edit.save'))}</button></div>
+        <div class="stack"><label class="field">${esc(t('edit.json'))}<textarea id="x-${id}" spellcheck="false">${esc(JSON.stringify(o.extra||{},null,2))}</textarea></label></div>
+        <div class="actions"><button class="primary sm" onclick="saveSlot('${id}')">${esc(t('edit.save'))}</button>
+          <button class="quiet sm" onclick="toggleEdit('${id}')">${esc(t('common.cancel'))}</button></div>
       </div>`;
     box.appendChild(el);
   }
 }
-function toggleEdit(id){q('#edit-'+CSS.escape(id)).classList.toggle('open');}
+/* Preset saves are named after their preset; only tag ones renamed since. */
+function presetBadge(s){
+  if(!PRESETS.includes(s.preset))return '';
+  const names=LANGS.map(l=>I18N[l]['preset.'+s.preset]);
+  return names.includes(s.label)?'':'<span class="badge">'+esc(t('preset.'+s.preset))+'</span>';
+}
+function toggleEdit(id,button){
+  const panel=q('#edit-'+CSS.escape(id));
+  const open=panel.classList.toggle('open');
+  const toggle=button||panel.closest('.slot').querySelector('[aria-controls]');
+  if(toggle)toggle.setAttribute('aria-expanded',String(open));
+  if(open)panel.querySelector('input')?.focus();
+}
 async function setEpisodeUnlock(id,input){
   const enabled=input.checked;
   input.disabled=true;
@@ -936,11 +1043,26 @@ async function selectSlot(id){
   const r=await api('/api/select',{id});
   toast(r.ok?t('slot.selected',{label:slotLabel(id)}):srv(r.error),!r.ok);refresh();
 }
-async function createSlot(){
-  const label=prompt(t('saves.newPrompt'),t('saves.newDefault',{n:state.slots.length+1}));
-  if(label===null)return;
-  await api('/api/create',{label});toast(t('saves.created'));refresh();
+function openNewSlot(){
+  const form=q('#newSlotForm');
+  form.hidden=false;
+  q('#newSlotOpen').hidden=true;
+  const input=q('#newSlotLabel');
+  input.value=t('saves.newDefault',{n:(state.slots||[]).length+1});
+  input.focus();input.select();
 }
+function closeNewSlot(){q('#newSlotForm').hidden=true;q('#newSlotOpen').hidden=false;}
+q('#newSlotForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const button=event.submitter;
+  button.disabled=true;
+  try{
+    const r=await api('/api/create',{label:q('#newSlotLabel').value.trim()});
+    toast(r.ok?t('saves.created'):t('preset.failed'),!r.ok);
+    if(r.ok)closeNewSlot();
+    await refresh();
+  }finally{button.disabled=false;}
+});
 async function delSlot(id){
   if(!confirm(t('slot.deleteConfirm',{label:slotLabel(id)})))return;
   await api('/api/delete',{id});refresh();
@@ -949,7 +1071,7 @@ async function saveSlot(id){
   const s=state.slots.find(x=>x.id===id);if(!s)return;
   const field=p=>q('#'+p+'-'+CSS.escape(id));
   const extra=field('x').value.trim();
-  if(extra){try{JSON.parse(extra);}catch(e){toast(t('slot.jsonError',{error:e.message}),true);return;}}
+  if(extra){try{JSON.parse(extra);}catch(e){toast(t('slot.jsonError',{error:e.message}),true);field('x').focus();return;}}
   const body={id,label:field('lb').value||s.label,
     name:field('n').value,freeJewel:field('f').value,
     paidJewel:field('p').value,
@@ -995,14 +1117,15 @@ function renderDevices(devices,adbError){
   for(const device of devices){
     const slot=slots.find(entry=>entry.id===device.slotId);
     const card=document.createElement('article');
-    card.className='device-card';
-    const status=t('device.status.'+(['device','offline','unauthorized'].includes(device.status)?device.status:'unknown'));
-    card.innerHTML=`<h3>${esc(device.label)}</h3>
-      <div class="meta">${esc(device.serial)}</div>
-      <span class="chip ${device.status==='device'?'online':''}">${esc(status)}</span>`;
+    card.className='device';
+    const known=['device','offline','unauthorized'].includes(device.status)?device.status:'unknown';
+    const tone=known==='device'?'ok':(known==='unauthorized'?'warn':'');
+    card.innerHTML=`<div class="device-head"><div><h3>${esc(device.label)}</h3>
+      <div class="meta mono">${esc(device.serial)}</div></div>
+      <span class="badge ${tone}">${esc(t('device.status.'+known))}</span></div>`;
     if(device.main){
       const save=document.createElement('p');
-      save.className='hint';
+      save.className='note';
       save.textContent=t('device.main',{label:slot?.label||t('device.noSave')});
       card.append(save);
     }else{
@@ -1012,9 +1135,11 @@ function renderDevices(devices,adbError){
         return `<option value="${esc(entry.id)}" ${entry.id===device.slotId?'selected':''}
           ${unavailable&&entry.id!==device.slotId?'disabled':''}>${esc(entry.label)}</option>`;
       }).join('');
-      form.innerHTML=`<div class="row"><label>${esc(t('device.label'))}<input name="label" maxlength="60" required value="${esc(device.label)}"></label></div>
-        <div class="row"><label>${esc(t('device.save'))}<select name="slotId"><option value="">${esc(t('device.unbound'))}</option>${options}</select></label></div>
-        <button class="primary sm" type="submit">${esc(t('device.bind'))}</button>`;
+      form.innerHTML=`<div class="stack">
+          <label class="field">${esc(t('device.label'))}<input name="label" maxlength="60" required value="${esc(device.label)}"></label>
+          <label class="field">${esc(t('device.save'))}<select name="slotId"><option value="">${esc(t('device.unbound'))}</option>${options}</select></label>
+        </div>
+        <button class="sm" type="submit">${esc(t('device.bind'))}</button>`;
       form.addEventListener('submit',event=>{
         event.preventDefault();
         saveDevice(device.serial,form);
@@ -1022,7 +1147,7 @@ function renderDevices(devices,adbError){
       card.append(form);
       if(device.slotId&&device.slotId===mainSlot){
         const conflict=document.createElement('p');
-        conflict.className='hint conflict';
+        conflict.className='conflict';
         conflict.textContent=t('device.conflict');
         card.append(conflict);
       }
@@ -1079,6 +1204,7 @@ function renderRank(data,heroId){
   const heroes=q('#rankHero');
   heroes.innerHTML=data.heroes.map(h=>`<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('');
   if(data.heroes.some(h=>String(h.id)===heroId))heroes.value=heroId;
+  heroes.disabled=!data.heroes.length;
   const overall=q('#rankOverall');
   overall.textContent=t('rank.overall',{level:data.overall.level,point:fmt(data.overall.point)});
   overall.hidden=false;
@@ -1097,6 +1223,7 @@ async function loadRank(){
   const request=++rankRequest;
   rankData=null;
   q('#rankEditor').disabled=true;
+  q('#rankHero').disabled=true;
   q('#rankOverall').hidden=true;
   q('#rankStatus').textContent=t('rank.loading');
   try{
@@ -1150,28 +1277,32 @@ q('#rankAllLegend').addEventListener('click',()=>saveRank({allLegend:'1'}));
 
 /* ---------- 寶石商店 ---------- */
 function renderShop(){
-  q('#shopList').innerHTML=(state.shop||[]).map(p=>{
+  const box=q('#shopList');box.removeAttribute('aria-busy');
+  box.innerHTML=(state.shop||[]).map(p=>{
     const bonus=p.bonusJewelAmount?t('shop.bonus',{free:fmt(p.bonusJewelAmount)}):'';
     return `<div class="prod">
-      <div class="prodTop"><b>${esc(p.productName)}</b>
-        <span class="tag">${esc(t(p.layoutType===2?'shop.limited':'shop.normal'))}</span></div>
+      <div class="prod-top"><b>${esc(p.productName)}</b>
+        ${p.layoutType===2?`<span class="badge main">${esc(t('shop.limited'))}</span>`:''}</div>
       <div class="amount">${esc(t('shop.amount',{paid:fmt(p.jewelAmount)})+bonus)}</div>
       <div class="note">${esc(p.note||'')}</div>
-      <div class="priceRow"><s>¥${fmt(p.price)}</s><b>¥0</b>
-        <button class="buy sm" style="margin-left:auto" onclick="buy('${esc(p.productId)}')">${esc(t('shop.buy'))}</button></div>
+      <div class="price"><s>¥${fmt(p.price)}</s><b>¥0</b>
+        <button class="sm" onclick="buy('${esc(p.productId)}',this)">${esc(t('shop.buy'))}</button></div>
     </div>`;
   }).join('')||`<div class="empty">${esc(t('shop.empty'))}</div>`;
 }
 function renderHistory(){
   const ps=(state.purchases||[]).slice().reverse().slice(0,40);
-  q('#history').innerHTML=ps.length?ps.map(p=>`<div class="hrow">
-      <span class="t">${esc((p.ts||'').replace('T',' '))}</span>
-      <span class="p">${esc(p.productName||p.productId)}</span>
-      <span class="a">${esc(t('history.row',{paid:fmt(p.paid),free:fmt(p.free)}))}</span>
-    </div>`).join(''):`<div class="empty">${esc(t('history.empty'))}</div>`;
+  q('#history').innerHTML=ps.length?`<div class="history-wrap"><table>
+      <thead><tr><th>${esc(t('history.colTime'))}</th><th>${esc(t('history.colProduct'))}</th><th>${esc(t('history.colAmount'))}</th></tr></thead>
+      <tbody>${ps.map(p=>`<tr>
+        <td class="t">${esc((p.ts||'').replace('T',' '))}</td>
+        <td>${esc(p.productName||p.productId)}</td>
+        <td class="a">${esc(t('history.row',{paid:fmt(p.paid),free:fmt(p.free)}))}</td></tr>`).join('')}</tbody>
+    </table></div>`:`<div class="empty">${esc(t('history.empty'))}</div>`;
 }
-async function buy(pid){
+async function buy(pid,button){
   const p=(state.shop||[]).find(x=>x.productId===pid)||{};
+  if(button)button.disabled=true;
   const r=await api('/api/buy',{productId:pid});
   if(r.ok)toast(t('shop.bought',{name:p.productName||pid}));
   else toast(t('shop.buyFailed',{error:srv(r.error)}),true);
@@ -1215,12 +1346,38 @@ async function applyFilter(){
   refreshFilter();
 }
 
+/* ---------- 導覽：標出目前所在區塊 ---------- */
+function watchSections(){
+  const list=q('.toc ul');
+  const links=new Map([...list.querySelectorAll('a')].map(a=>[a.getAttribute('href').slice(1),a]));
+  let current=null, pending=false;
+  /* The section under the top third of the screen is current; the last one
+     wins at the bottom of the page because it is too short to get there. */
+  function mark(){
+    pending=false;
+    const sections=[...document.querySelectorAll('main > section')].filter(s=>!s.hidden);
+    let best=sections[0];
+    for(const s of sections)if(s.getBoundingClientRect().top<=innerHeight*0.3)best=s;
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)best=sections[sections.length-1];
+    if(!best||best.id===current)return;
+    current=best.id;
+    links.forEach((a,id)=>a.setAttribute('aria-current',String(id===current)));
+    const a=links.get(current);
+    if(a&&list.scrollWidth>list.clientWidth)list.scrollTo({left:Math.max(0,a.offsetLeft-24)});
+  }
+  addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(mark);}},{passive:true});
+  addEventListener('resize',mark);
+  watchSections.mark=mark;
+  mark();
+}
+
 /* ---------- 啟動 ---------- */
 function render(){renderAccount();renderSlots();renderMainTransfer();renderRankSlots();renderShop();renderHistory();}
 async function refresh(){
   state=await api('/api/state');
   render();
   if(!BASE) await loadDevices();
+  watchSections.mark?.();
 }
 q('#langSel').addEventListener('change',event=>setLang(event.target.value));
 applyStaticText();
@@ -1234,6 +1391,7 @@ if(BASE){
     button.addEventListener('click',()=>createPreset(button.dataset.preset));
   });
 }
+watchSections();
 refresh();
 refreshFilter();
 </script>
