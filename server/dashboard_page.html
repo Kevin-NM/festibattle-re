@@ -23,7 +23,7 @@
 }
 :lang(ja){--sans:"Segoe UI Variable Text","Segoe UI","Yu Gothic UI","Meiryo UI","Hiragino Sans","Noto Sans CJK JP",system-ui,sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 var(--sans);min-height:100dvh}
 h1,h2,h3,p,dl,dd,ul{margin:0}
 .num{font-variant-numeric:tabular-nums}
@@ -57,7 +57,10 @@ input::placeholder{color:var(--faint)}
 .toc a{display:block;padding:12px 10px;color:var(--muted);text-decoration:none;font-size:13px;white-space:nowrap;
   border-bottom:2px solid transparent;transition:color .2s var(--ease),border-color .2s var(--ease)}
 .toc a:hover{color:var(--text)}
-.toc a[aria-current="true"]{color:var(--text);border-bottom-color:var(--accent)}
+.toc a[aria-current="page"]{color:var(--text);border-bottom-color:var(--accent)}
+/* One view at a time: the tab in the address (#saves, #rank …) picks it. */
+main > section:not(.is-current){display:none}
+main > .notice{margin-bottom:0}
 
 /* Sections */
 main{max-width:1120px;margin:0 auto;padding:20px 24px 72px;display:grid;gap:20px}
@@ -254,15 +257,15 @@ td.a{white-space:nowrap}
     <li><a href="#help" data-i18n="nav.help"></a></li>
   </ul>
 </nav>
-<main id="main">
+<main id="main" tabindex="-1">
+  <div id="dirtyBar" class="notice" hidden>
+    <span data-i18n-html="dirty.text"></span>
+    <button class="sm" onclick="applyNow()" data-i18n="dirty.apply"></button>
+  </div>
   <section id="account" class="sec" aria-labelledby="accountTitle">
     <div class="sec-head">
       <div><h2 id="accountTitle" data-i18n="account.title"></h2><p class="sec-desc" data-i18n="account.small"></p></div>
       <div class="sec-actions"><button class="primary" onclick="launch()" data-i18n="account.launch"></button></div>
-    </div>
-    <div id="dirtyBar" class="notice" hidden>
-      <span data-i18n-html="dirty.text"></span>
-      <button class="sm" onclick="applyNow()" data-i18n="dirty.apply"></button>
     </div>
     <div class="acct">
       <div class="who">
@@ -1346,30 +1349,29 @@ async function applyFilter(){
   refreshFilter();
 }
 
-/* ---------- 導覽：標出目前所在區塊 ---------- */
-function watchSections(){
+/* ---------- 分頁：網址的 #id 決定顯示哪一區 ---------- */
+let currentView=null;
+function showView(fromNav){
+  const ids=[...document.querySelectorAll('main > section')].filter(v=>!v.hidden).map(v=>v.id);
+  let id=location.hash.slice(1);
+  /* Other anchors (the skip link's #main) keep the view that is open. */
+  if(!ids.includes(id))id=currentView&&ids.includes(currentView)?currentView:ids[0];
+  currentView=id;
+  document.querySelectorAll('main > section').forEach(v=>v.classList.toggle('is-current',v.id===id));
   const list=q('.toc ul');
-  const links=new Map([...list.querySelectorAll('a')].map(a=>[a.getAttribute('href').slice(1),a]));
-  let current=null, pending=false;
-  /* The section under the top third of the screen is current; the last one
-     wins at the bottom of the page because it is too short to get there. */
-  function mark(){
-    pending=false;
-    const sections=[...document.querySelectorAll('main > section')].filter(s=>!s.hidden);
-    let best=sections[0];
-    for(const s of sections)if(s.getBoundingClientRect().top<=innerHeight*0.3)best=s;
-    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)best=sections[sections.length-1];
-    if(!best||best.id===current)return;
-    current=best.id;
-    links.forEach((a,id)=>a.setAttribute('aria-current',String(id===current)));
-    const a=links.get(current);
-    if(a&&list.scrollWidth>list.clientWidth)list.scrollTo({left:Math.max(0,a.offsetLeft-24)});
+  list.querySelectorAll('a').forEach(a=>{
+    if(a.getAttribute('href')==='#'+id){
+      a.setAttribute('aria-current','page');
+      if(list.scrollWidth>list.clientWidth)list.scrollTo({left:Math.max(0,a.offsetLeft-24)});
+    }else a.removeAttribute('aria-current');
+  });
+  if(fromNav){
+    scrollTo(0,0);
+    const heading=q('#'+id+' h2');
+    if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
   }
-  addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(mark);}},{passive:true});
-  addEventListener('resize',mark);
-  watchSections.mark=mark;
-  mark();
 }
+addEventListener('hashchange',()=>showView(true));
 
 /* ---------- 啟動 ---------- */
 function render(){renderAccount();renderSlots();renderMainTransfer();renderRankSlots();renderShop();renderHistory();}
@@ -1377,7 +1379,6 @@ async function refresh(){
   state=await api('/api/state');
   render();
   if(!BASE) await loadDevices();
-  watchSections.mark?.();
 }
 q('#langSel').addEventListener('change',event=>setLang(event.target.value));
 applyStaticText();
@@ -1391,7 +1392,8 @@ if(BASE){
     button.addEventListener('click',()=>createPreset(button.dataset.preset));
   });
 }
-watchSections();
+if(!BASE){q('#devices').hidden=false;q('#navDevices').hidden=false;}
+showView(false);
 refresh();
 refreshFilter();
 </script>
