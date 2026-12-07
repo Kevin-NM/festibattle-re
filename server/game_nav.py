@@ -30,30 +30,11 @@ def _log(msg):
     except Exception:
         pass
 
-_ADB_CANDIDATES = [
-    r"C:\Program Files\Netease\MuMuPlayer\nx_main\adb.exe",
-    r"C:\Program Files\Netease\MuMuPlayerGlobal-12.0\shell\adb.exe",
-]
-
-
-def _adb():
-    for path in _ADB_CANDIDATES:
-        if os.path.isfile(path):
-            return path
-    return shutil.which("adb")
-
-
-def _serial(adb):
-    try:
-        out = subprocess.run([adb, "devices"], capture_output=True, text=True,
-                             timeout=8).stdout
-    except Exception:
-        return None
-    for line in out.splitlines():
-        parts = line.split()
-        if len(parts) >= 2 and parts[1] == "device":
-            return parts[0]
-    return None
+def _resolve_adb(adb):
+    """The configured ADB (DGS_ADB), or one on PATH when that path is absent."""
+    if adb and os.path.isfile(adb):
+        return adb
+    return shutil.which(adb or "adb") or shutil.which("adb")
 
 
 def _size(adb, serial):
@@ -185,19 +166,22 @@ def _settle(adb, serial, w, h, attempts=10, step=0.7):
     _log("settle: gave up")
 
 
-def refresh_gacha(delay=0.6):
-    """Schedule the in-place refresh (close dialog, reopen list) in background."""
+def refresh_gacha(adb, serial, delay=0.6):
+    """Schedule the in-place refresh (close dialog, reopen list) in background.
+
+    `serial` must be the Main emulator (DGS_SERIAL): the filter page is only
+    served to it, and picking the first `adb devices` entry would tap the
+    Guest emulator's screen when both are connected.
+    """
+    adb = _resolve_adb(adb)
+    if not adb or not serial:
+        _log("refresh skipped: adb=%r serial=%r" % (adb, serial))
+        return False
     if not _LOCK.acquire(blocking=False):
         return False
 
     def work():
         try:
-            adb = _adb()
-            if not adb:
-                return
-            serial = _serial(adb)
-            if not serial:
-                return
             w, h = _size(adb, serial)
             time.sleep(delay)
             # とじる sits at the bottom centre of the gacha detail dialog.

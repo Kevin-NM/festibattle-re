@@ -295,7 +295,7 @@ def _gacha_filter_api(params):
         if str(params.get("navigate") or "").lower() in ("1", "true", "yes", "on"):
             try:
                 import game_nav
-                navigating = game_nav.refresh_gacha()
+                navigating = game_nav.refresh_gacha(ADB, SERIAL)
             except Exception:
                 navigating = False
     else:
