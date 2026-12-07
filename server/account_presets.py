@@ -1,11 +1,18 @@
-"""Collection and level presets for dedicated offline save slots."""
+"""Account presets for dedicated offline save slots.
+
+`collection` and `max-level` fill ownership on top of the archived account.
+`fresh` instead rebuilds the archive as a new player who skipped the tutorial.
+"""
 
 from uuid import NAMESPACE_URL, uuid5
 
 COLLECTION = "collection"
 MAX_LEVEL = "max-level"
-LABELS = {COLLECTION: "圖鑑全開", MAX_LEVEL: "滿等測試帳號"}
-PLAYER_NAMES = {COLLECTION: "Collection-Test", MAX_LEVEL: "Max-Test"}
+FRESH = "fresh"
+LABELS = {COLLECTION: "圖鑑全開", MAX_LEVEL: "滿等測試帳號", FRESH: "新帳號"}
+PLAYER_NAMES = {COLLECTION: "Collection-Test", MAX_LEVEL: "Max-Test", FRESH: "New-Player"}
+# Presets that add ownership (and unlock every episode) via apply().
+FILL = (COLLECTION, MAX_LEVEL)
 
 
 def _index(rows, key):
@@ -120,3 +127,114 @@ def apply(pdata, slot):
         pdata["user"]["level"].update(
             level=cap["level"], exp=exp, currentLevelExp=exp, nextLevelExp=None,
         )
+
+
+# ---------------------------------------------------------------------------
+# Fresh account
+#
+# No capture of a newly registered account exists (the archive logged in
+# through a data transfer), so the starting inventory is inferred from it:
+# every launch hero (category 1, displayStartAt at service start) sits at
+# Lv1 owning only its "ユニフォームウェア" costume and that costume's style
+# card, while later heroes are listed without a userChara.  The tutorial is
+# marked finished because the local server does not implement its APIs.
+LAUNCH_AT = "2024-01-01T00:00:00.000+09:00"
+UNIFORM_SKIN_TYPE = 2
+STARTER_EMBLEM = 10000101  # ハロー！フェスティバトル
+STARTER_PLAYER_CHARA = 1   # 赤髪のヒーロー
+
+
+def starter_heroes():
+    import gacha_lib as gl
+
+    return [row for row in gl.charas()
+            if row.get("category") == 1 and row.get("displayStartAt") == LAUNCH_AT]
+
+
+def _uniform(skins, chara_id):
+    return next(skin for skin in skins
+                if skin["charaId"] == chara_id and skin.get("type") == UNIFORM_SKIN_TYPE)
+
+
+def _fresh_chara(template, slot_id, chara_id, skin):
+    uc = template.get("userChara") or {}
+    return {
+        "charaId": chara_id,
+        "userChara": {
+            "userCharaId": _identity(slot_id, "hero", chara_id),
+            "charaId": chara_id,
+            "level": 1, "exp": 0, "skillLevel": 1, "skillExp": 0,
+            "equipSkinId": skin["id"],
+            "equipSkinColorId": skin["colors"][0]["id"],
+            "equipStyleCardId": skin["styleCardId"],
+            "subStyleCardSlots": [{"slotNo": n} for n in range(1, 6)],
+            "badgeSlots": [{"slotNo": n} for n in range(1, 5)],
+            "extraSkillSlots": [{"slotNo": n} for n in range(1, 3)],
+            "equipAccessoryInfo": [],
+            "emotes": dict(uc.get("emotes") or
+                           {"emoteId1": 1, "emoteId2": 2, "emoteId3": 3, "emoteId4": 4}),
+            "bondPoint": 0,
+        },
+        # Same unranked grade the archive and gacha unlocks use; rank_lib
+        # recomputes it, and its presence keeps _ensure_chara_unlocks from
+        # replacing the starter entry.
+        "userCharaGrade": {"playerCharaType": 1, "charaId": chara_id,
+                           "gradeId": 6, "subGradeId": 63, "point": 0},
+    }
+
+
+def reset_fresh(pdata, slot):
+    """Rebuild the archived userPersistentData as a brand-new player.
+
+    Runs before slot overrides and gacha inventory are merged, so anything
+    the player later edits or pulls is layered on top as usual.
+    """
+    import gacha_lib as gl
+
+    slot_id = slot["id"]
+    skins = gl.skins()
+    archived = {row.get("charaId"): row for row in pdata.get("charas") or []
+                if isinstance(row, dict)}
+    starters = {row["id"]: _uniform(skins, row["id"]) for row in starter_heroes()}
+
+    charas = []
+    for hero in sorted((row for row in gl.charas() if row.get("category") == 1),
+                       key=lambda row: (row.get("orderNo") or 0, row["id"])):
+        chara_id = hero["id"]
+        if chara_id in starters:
+            charas.append(_fresh_chara(archived.get(chara_id, {}), slot_id,
+                                       chara_id, starters[chara_id]))
+        else:
+            charas.append({"charaId": chara_id})
+    pdata["charas"] = charas
+    pdata["charaSkins"] = [
+        {"charaSkinId": skin["id"], "equipSkinColorId": skin["colors"][0]["id"],
+         "unlockedColors": [{"charaSkinColorId": skin["colors"][0]["id"], "level": 0}],
+         "stockCount": 0}
+        for skin in starters.values()]
+    pdata["charaStyleCards"] = [
+        {"userCharaStyleCardId": _identity(slot_id, "style", skin["styleCardId"]),
+         "charaStyleCardId": skin["styleCardId"], "level": 1}
+        for skin in starters.values()]
+    for field in ("resources", "charaSkinTokens", "charaAccessories", "badges",
+                  "extraSkills", "charaEmotes", "gachaTickets",
+                  "battleRewardBoosterOptions"):
+        pdata[field] = []
+    pdata["emblems"] = [{"emblemId": STARTER_EMBLEM}]
+    pdata["jewel"] = {"paid": 0, "free": 0}
+    pdata["mannersPoint"] = {"point": 100, "penalties": []}
+
+    user = pdata.setdefault("user", {})
+    for key in ("iconPath", "imagePath"):
+        user.pop(key, None)
+    first_grade = sorted(gl._master(402), key=lambda row: row["level"])
+    next_exp = first_grade[1].get("requirePoint") if len(first_grade) > 1 else None
+    user.update(
+        level={"level": 1, "exp": 0, "currentLevelExp": 0, "nextLevelExp": next_exp},
+        expItemGauge=dict(user.get("expItemGauge") or {}, currentGauge=0),
+        playerCharaId=_identity(slot_id, "hero", STARTER_PLAYER_CHARA),
+        emblemId=STARTER_EMBLEM,
+        subEmblemIds=[],
+        tutorialStep=13,
+    )
+    return pdata

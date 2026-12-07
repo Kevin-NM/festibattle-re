@@ -494,13 +494,16 @@ def merge_inventory(pdata, slot):
 
 def apply_slot_profile(data, slot, inventory):
     """Build the same profile for login, character actions, gacha and preview."""
+    import account_presets
+    preset = slot.get("preset") if slot else None
+    pdata = data.get("userPersistentData") if isinstance(data, dict) else None
+    if isinstance(pdata, dict) and preset == account_presets.FRESH:
+        account_presets.reset_fresh(pdata, slot)
     data = sd.apply_user_top(data, slot)
     pdata = data.get("userPersistentData")
     merge_inventory(pdata, inventory)
-    if isinstance(pdata, dict) and slot and slot.get("preset"):
-        import account_presets
-        if slot["preset"] in account_presets.LABELS:
-            account_presets.apply(pdata, slot)
+    if isinstance(pdata, dict) and preset in account_presets.FILL:
+        account_presets.apply(pdata, slot)
     if isinstance(pdata, dict):
         rank_lib.apply_hero_grades(slot, pdata)
         materials = pdata.setdefault("ugcMaterials", [])

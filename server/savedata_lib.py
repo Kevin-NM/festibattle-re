@@ -100,7 +100,7 @@ def episodes_unlocked(slot):
     value = slot.get("unlockEpisodes")
     if isinstance(value, bool):
         return value
-    return slot.get("preset") in account_presets.LABELS
+    return slot.get("preset") in account_presets.FILL
 
 
 def set_episode_unlock(slot_id, enabled):

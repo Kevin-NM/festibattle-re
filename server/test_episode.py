@@ -44,7 +44,7 @@ class EpisodeTest(unittest.TestCase):
 
     def test_both_presets_unlock_each_chapter_and_serve_its_own_playable_scenarios(self):
         asset_root = Path(bootstrap.ASSETS_DIR, "a", "scenario", "data")
-        for preset in account_presets.LABELS:
+        for preset in account_presets.FILL:
             self.select_preset(preset)
             chapters = self.request(episode.CHAPTER_LIST)["chapterList"]
             self.assertEqual({row["episodeType"] for row in chapters}, {1, 2, 3})

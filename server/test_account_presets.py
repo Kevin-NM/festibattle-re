@@ -74,6 +74,64 @@ class AccountPresetsTest(unittest.TestCase):
                          (500, len(profile["charas"]), len(profile["charaSkins"])))
         self.assertEqual(gl.load_state(), {"slots": {}})
 
+    def test_fresh_account_starts_as_a_new_player_and_keeps_later_pulls(self):
+        import account_presets
+
+        original = self.login()
+        slot = self.create("fresh")
+        self.assertEqual(self.login(), original)
+        sd.select_slot(slot["id"])
+        profile = self.login()
+        user = profile["user"]
+        self.assertEqual((user["name"], user["level"]["level"], user["level"]["exp"]),
+                         ("New-Player", 1, 0))
+        self.assertEqual(user["tutorialStep"], 13)
+        self.assertNotIn("iconPath", user)
+        self.assertEqual(profile["jewel"], {"paid": 0, "free": 0})
+        for field in ("resources", "charaAccessories", "badges", "extraSkills",
+                      "charaSkinTokens", "gachaTickets"):
+            self.assertEqual(profile[field], [], field)
+
+        starters = {row["id"] for row in account_presets.starter_heroes()}
+        self.assertEqual(len(starters), 14)
+        owned = {r["charaId"]: r["userChara"] for r in profile["charas"] if r.get("userChara")}
+        self.assertEqual(owned.keys(), starters)
+        self.assertEqual({(uc["level"], uc["skillLevel"]) for uc in owned.values()}, {(1, 1)})
+        archived_ids = {r["userChara"]["userCharaId"] for r in original["charas"]
+                        if r.get("userChara")}
+        self.assertFalse(archived_ids & {uc["userCharaId"] for uc in owned.values()})
+        self.assertEqual(user["playerCharaId"], owned[1]["userCharaId"])
+        skins = {r["charaSkinId"] for r in profile["charaSkins"]}
+        self.assertEqual(skins, {uc["equipSkinId"] for uc in owned.values()})
+        self.assertEqual({r["charaStyleCardId"] for r in profile["charaStyleCards"]},
+                         {uc["equipStyleCardId"] for uc in owned.values()})
+        self.assertFalse(sd.episodes_unlocked(slot))
+        import profile_lib
+        page = profile_lib.my_page(profile, sd.get_active_slot(), {})["user"]
+        self.assertEqual((page["name"], page["comment"], page["playerCharaId"]),
+                         ("New-Player", "", 1))
+        self.assertEqual(profile, self.login())
+
+        # Edits from the dashboard and gacha pulls layer on top of the reset.
+        sd.update_slot(slot["id"], overrides={"level": 5, "freeJewel": 300})
+        later = next(r for r in gl.charas() if r.get("category") == 1
+                     and r["id"] not in starters)
+        skin = next(s for s in gl.skins() if s["charaId"] == later["id"])
+        state = gl.load_state()
+        inventory = gl.slot_state(state, slot["id"])
+        inventory["charaSkins"][str(skin["id"])] = {
+            "charaSkinId": skin["id"], "equipSkinColorId": skin["colors"][0]["id"],
+            "unlockedColors": [{"charaSkinColorId": skin["colors"][0]["id"], "level": 0}],
+            "stockCount": 0}
+        gl.save_state(state)
+        profile = self.login()
+        self.assertEqual((profile["user"]["level"]["level"], profile["jewel"]["free"]), (5, 300))
+        owned = {r["charaId"] for r in profile["charas"] if r.get("userChara")}
+        self.assertEqual(owned, starters | {later["id"]})
+
+        sd.select_slot(sd.DEFAULT_SLOT["id"])
+        self.assertEqual(self.login(), original)
+
     def test_invalid_preset_does_not_create_a_slot(self):
         before = sd.load_state()
         self.assertEqual(dashboard._create_preset({"preset": "unknown"})[0], 400)

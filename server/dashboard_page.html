@@ -193,6 +193,11 @@ opacity:0;transition:.25s;font-size:13px;max-width:86vw;z-index:9}
         <p class="meta">同時解鎖圖鑑、提升等級至上限，並將所有英雄設為 Legend。</p>
         <button type="button" class="primary sm" data-preset="max-level">建立滿等存檔</button>
       </div>
+      <div class="preset">
+        <h3>新帳號</h3>
+        <p class="meta">略過教學的新玩家：只有 14 位開服英雄（Lv1、制服造型），等級 1、無鑽石與道具，劇情不預先解鎖。</p>
+        <button type="button" class="ghost sm" data-preset="fresh">建立新帳號存檔</button>
+      </div>
     </div>
     <p class="hint" id="presetStatus" role="status">建立後可從下方存檔列表選擇，重新登入遊戲即可套用。</p>
     <p class="hint" id="presetWebView" hidden>在電腦上的本機 Dashboard 建立預設，再從下方選擇存檔。</p>
@@ -273,7 +278,7 @@ let state={active:null,activeLabel:'',slots:[],account:{},shop:[],purchases:[],d
 /* When served inside the game WebView the page lives under /web/contact,
    so its JSON endpoints are namespaced under /web/savedata. */
 const BASE=location.pathname.startsWith('/web/')?'/web/savedata':'';
-const PRESET_LABELS={collection:'圖鑑全開','max-level':'滿等測試帳號'};
+const PRESET_LABELS={collection:'圖鑑全開','max-level':'滿等測試帳號',fresh:'新帳號'};
 const q=s=>document.querySelector(s);
 function toast(m,err){const t=q('#toast');t.textContent=m;t.classList.toggle('err',!!err);
 t.classList.add('show');clearTimeout(toast._h);toast._h=setTimeout(()=>t.classList.remove('show'),2400);}

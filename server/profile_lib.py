@@ -54,7 +54,9 @@ def _my_page(pdata, slot):
     archived = _archive("0130_api_user_my-page.res.bin")
     user = pdata["user"]
     saved = slot.get("profile", {})
-    summary = dict(archived["user"], comment=saved.get("comment", archived["user"]["comment"]),
+    # A fresh account must not inherit the archived player's self-introduction.
+    default_comment = "" if slot.get("preset") == "fresh" else archived["user"]["comment"]
+    summary = dict(archived["user"], comment=saved.get("comment", default_comment),
                    level=user["level"]["level"])
     for key in ("userId", "name", "iconPath", "imagePath", "emblemId", "subEmblemIds",
                 "certificationBadgeType"):
