@@ -39,6 +39,16 @@ except Exception:  # pragma: no cover - msgpack ships with the mock server
 PUBLIC_PORT = net.PRIZM_TCP_PORT
 TLS_PORT = 7889
 HERE = os.path.dirname(os.path.abspath(__file__))
+# Frames above this are refused before buffering, so a peer on the LAN cannot
+# make the reader grow without bound.  Real Prizm messages are far smaller.
+MAX_PAYLOAD = 1 << 22
+# Same limits as lobby/lan_room_server.TLSListener: a stalled handshake or a
+# silent client must not pin a thread.  Clients send Prizm pings (op 1) while
+# connected, and the LAN lobby already runs real sessions with this timeout.
+HANDSHAKE_TIMEOUT = 10
+SESSION_TIMEOUT = 30
+RELAY_TIMEOUT = 60
+
 CERT = os.path.join(HERE, "certs", "prizm.crt")
 KEY = os.path.join(HERE, "certs", "prizm.key")
 
@@ -122,7 +132,7 @@ class FrameReader:
             hdr = 10
         else:
             raise ValueError(f"unknown TcpPacketType {t} (stream: {bytes(self.buf[:16]).hex()})")
-        if ln < 0 or ln > 1 << 22:
+        if ln < 0 or ln > MAX_PAYLOAD:
             raise ValueError(f"bad payload length {ln}")
         self._need(hdr + ln)
         payload = bytes(self.buf[hdr:hdr + ln])
@@ -440,6 +450,7 @@ class PrizmSession:
 
 def tls_handle(conn, addr):
     try:
+        conn.settimeout(HANDSHAKE_TIMEOUT)
         tls = tls_context().wrap_socket(conn, server_side=True)
     except Exception as e:
         log(f"TLS handshake failed: {e!r}")
@@ -449,7 +460,7 @@ def tls_handle(conn, addr):
             pass
         return
     log(f"TLS ok {tls.version()} {tls.cipher()[0]} snid={tls.server_hostname}")
-    tls.settimeout(None)
+    tls.settimeout(SESSION_TIMEOUT)
     PrizmSession(tls, addr).run()
 
 
@@ -457,7 +468,8 @@ def relay_handle(client, addr):
     tag = f"{addr[0]}:{addr[1]}"
     try:
         upstream = socket.create_connection(("127.0.0.1", TLS_PORT), timeout=5)
-        upstream.settimeout(None)
+        upstream.settimeout(RELAY_TIMEOUT)
+        client.settimeout(RELAY_TIMEOUT)
     except Exception as e:
         log(f"relay {tag} upstream connect failed: {e!r}")
         client.close()
