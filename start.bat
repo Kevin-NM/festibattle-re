@@ -27,11 +27,11 @@ if /i "%~1"=="_server" goto server
 if not defined DGS_ADB set "DGS_ADB=C:\Program Files\Netease\MuMuPlayer\nx_main\adb.exe"
 if not defined DGS_SERIAL set "DGS_SERIAL=127.0.0.1:16416"
 
-"%PY%" %PY_ARGS% tools\lan_room_server.py --check-running
+"%PY%" %PY_ARGS% lobby\lan_room_server.py --check-running
 if not errorlevel 1 goto ready
 start "FestibattleRE LAN Rooms" "%ComSpec%" /d /c call "%~f0" _server
 for /l %%N in (1,1,8) do (
-  "%PY%" %PY_ARGS% tools\lan_room_server.py --check-running
+  "%PY%" %PY_ARGS% lobby\lan_room_server.py --check-running
   if not errorlevel 1 goto ready
   ping -n 2 127.0.0.1 >nul
 )
@@ -42,7 +42,7 @@ goto failed
 echo [OK] Main 與 Guest 共用房間服務已就緒。
 "%PY%" %PY_ARGS% -c "import socket; socket.create_connection(('127.0.0.1', 8090), timeout=1).close()" >nul 2>nul
 if errorlevel 1 (
-  start "FestibattleRE Dashboard" "%PY%" %PY_ARGS% -u dgs\savedata_server.py
+  start "FestibattleRE Dashboard" "%PY%" %PY_ARGS% -u server\savedata_server.py
 )
 start "" "http://127.0.0.1:8090/"
 if /i "%~1"=="game" (
@@ -53,7 +53,7 @@ exit /b 0
 
 :server
 if not defined FESTIBATTLE_LAN_HOST set "FESTIBATTLE_LAN_HOST=192.168.1.114"
-"%PY%" %PY_ARGS% -u tools\lan_room_server.py --guest-host "%FESTIBATTLE_LAN_HOST%" --guest-prizm-cert "dgs\certs\prizm_lan.crt" --guest-artwork-port 4480
+"%PY%" %PY_ARGS% -u lobby\lan_room_server.py --guest-host "%FESTIBATTLE_LAN_HOST%" --guest-prizm-cert "server\certs\prizm_lan.crt" --guest-artwork-port 4480
 if not errorlevel 1 exit /b 0
 
 :failed

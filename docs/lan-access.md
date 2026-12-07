@@ -7,7 +7,7 @@
 在專案根目錄執行 DNS。結束時可按 Ctrl+C。
 
 ~~~powershell
-python tools/lan_dns.py --address 192.168.1.114
+python lobby/lan_dns.py --address 192.168.1.114
 ~~~
 
 DNS 在同一個 IP 的 UDP/TCP 53 監聽。它只解析 `*.gvg.colopl.jp`，A 查詢回 Windows IPv4，AAAA 回空答案，其他網域回 `REFUSED`。如需使用不同的本機監聽位址，可指定 `--bind`。Windows Wi‑Fi IP 變更後，DNS、伺服器設定和裝置的 DNS 要一併更新。
@@ -63,7 +63,7 @@ $env:DGS_LAN_PEERS = '192.168.1.114=127.0.0.1:16384'
 若路由器可在 **LAN 的 DHCP DNS** 派發電腦 IP，可啟用選用的上游，讓遊戲網域在電腦回答、一般網域沿用路由器解析。若有按裝置派發 DNS 的功能，可先只對測試裝置啟用。
 
 ~~~powershell
-python tools/lan_dns.py --address 192.168.1.114 --upstream 192.168.1.1 --forward-from 192.168.1.0/24
+python lobby/lan_dns.py --address 192.168.1.114 --upstream 192.168.1.1 --forward-from 192.168.1.0/24
 ~~~
 
 此方式需要電腦持續提供 DNS。使用前應先固定 DHCP 保留給電腦的位址，並核對路由器仍能獨立解析一般網域。路由器的 WAN DNS 要保留原值，避免電腦與路由器互相轉送。對參與測試的裝置，DHCP 派發的 DNS 都應提供相同的遊戲網域覆寫，避免裝置改用其他 DNS 時收到公開位址。裝置重新取得租約後，先核對 `api.gvg.colopl.jp` 回 `192.168.1.114`，以及一般網域仍能解析。若需復原，先將路由器的 LAN DHCP DNS 恢復原值，讓裝置重新取得租約，再關閉電腦上的 DNS。

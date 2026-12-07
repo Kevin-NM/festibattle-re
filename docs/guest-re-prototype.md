@@ -7,12 +7,12 @@ Guest RE 使用獨立的 Android 套件 `re.fest.guest`。開啟後輸入電腦�
 需要原型支援的 RE 客戶端分割 APK 備份、Python 3.12 與 pyelftools、JDK 17、支援 AArch64 的 LLVM、Android SDK Build Tools、Android 平台的 `android.jar` 和 AndroidX WebKit 1.11.0 AAR。使用 Guest RE 專用的本機金鑰，金鑰別名為 `guest-re`，密碼由目前程序的 `GUEST_RE_KS_PASS` 提供。[AndroidX WebKit](https://developer.android.com/jetpack/androidx/releases/webkit)
 
 ~~~powershell
-python tools/guest_re/build.py <備份目錄> <新輸出目錄> --build-tools <BuildTools目錄> --android-jar <android.jar> --webkit-aar <webkit.aar> --web-ca <本機CA公開憑證.crt> --keystore <Guest簽章金鑰>
+python client/guest_re/build.py <備份目錄> <新輸出目錄> --build-tools <BuildTools目錄> --android-jar <android.jar> --webkit-aar <webkit.aar> --web-ca <本機CA公開憑證.crt> --keystore <Guest簽章金鑰>
 ~~~
 
 建置工具檢查支援的 ARM64 函式庫雜湊，驗證每個輸出分割 APK 的簽章。備份 APK、輸出 APK 和簽章金鑰保留在本機。
 
-完整的遊戲資產會從 `assets/a/` 依版本清單驗證後裝入 `split_GuestCacheAssets*.apk`。基礎 APK、既有分割檔與資產分割檔是同一套安裝包，Android 安裝後只顯示一個 Guest RE。單一超過 4 GB 的 APK 需要 ZIP64，Android 的 APK 簽章驗證不支援該格式。[AOSP APK 簽章驗證](https://github.com/aosp-mirror/platform_frameworks_base/blob/master/core/java/android/util/apk/ApkSigningBlockUtils.java), [Android 分割 APK](https://developer.android.com/guide/app-bundle/app-bundle-format)
+完整的遊戲資產會從 `data/assets/a/` 依版本清單驗證後裝入 `split_GuestCacheAssets*.apk`。基礎 APK、既有分割檔與資產分割檔是同一套安裝包，Android 安裝後只顯示一個 Guest RE。單一超過 4 GB 的 APK 需要 ZIP64，Android 的 APK 簽章驗證不支援該格式。[AOSP APK 簽章驗證](https://github.com/aosp-mirror/platform_frameworks_base/blob/master/core/java/android/util/apk/ApkSigningBlockUtils.java), [Android 分割 APK](https://developer.android.com/guide/app-bundle/app-bundle-format)
 
 Guest RE 的 `BuildConfig` 提供 Android 版本代碼 `99` 與版本名稱 `2.12.2`。遊戲會依目前的套件名稱讀取這些欄位，再決定如何載入本機固定資料。
 

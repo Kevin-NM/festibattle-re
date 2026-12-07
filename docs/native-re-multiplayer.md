@@ -1,6 +1,6 @@
 # RE Android 原生雙人對戰實測
 
-這份流程使用既有 RE Android 遊戲、原生 DGS 和兩台 MuMu。它依賴本機保留的遊戲資料、`dgs/`、擷取回覆、已安裝旁裝套件及 `work/guest-re/live-re-run/session.json`，不是可由空白 checkout 直接發布的套件。
+這份流程使用既有 RE Android 遊戲、原生 DGS 和兩台 MuMu。它依賴本機保留的遊戲資料、`server/`、擷取回覆、已安裝旁裝套件及 `work/guest-re/live-re-run/session.json`，不是可由空白 checkout 直接發布的套件。
 
 ## 已修正的交接
 
@@ -11,11 +11,11 @@
 - 原生完賽回報原子保存為 MessagePack，檢查場次及兩位玩家身分，再按已驗證登入者產生個別結算。
 - Prizm 交接期間保留房間參與者及隊伍，完賽後提供新的單次重連票券並處理 `JoinCustomMatchAfterBattle`（4006）。保留期 15 分鐘，明確離房仍會清除房間。
 
-`tools/native_match_protocol.py` 處理名單階段與結果身分檢查；`tools/local_room_lobby.py` 處理重連。`tools/native_re/lab/` 保留實際測試的隔離服務與 Android 探針原始碼。`bootstrap_patch.py` 只保存本機 bootstrap 的結算修正，避免把整個含本機帳密的檔案加入 Git。
+`lobby/native_match_protocol.py` 處理名單階段與結果身分檢查；`lobby/local_room_lobby.py` 處理重連。`client/native_re/lab/` 保留實際測試的隔離服務與 Android 探針原始碼。`bootstrap_patch.py` 保存 bootstrap 的結算修正；目前納入 Git 的 `server/bootstrap_server.py` 已包含這項修正，帳號身分另存於不進 Git 的 `server/account.local.json`。
 
 ## 憑證
 
-`tools/guest_re/build.py --dtls-ca <public-ca.crt>` 可替換這個已知版本中兩個相同的內嵌 DTLS CA 槽位，維持 metadata 長度。輸入必須為 CA 公開憑證，正規化後長度必須符合 1284 bytes；不適用於任意版本。未指定參數時保持原行為。
+`client/guest_re/build.py --dtls-ca <public-ca.crt>` 可替換這個已知版本中兩個相同的內嵌 DTLS CA 槽位，維持 metadata 長度。輸入必須為 CA 公開憑證，正規化後長度必須符合 1284 bytes；不適用於任意版本。未指定參數時保持原行為。
 
 已安裝測試客戶端的 metadata 與此函式產出的內容逐位元組相同。伺服器私鑰在 Android 應用程式沙箱內產生，Windows 只接收公開金鑰並回傳簽發的公開憑證。CA 私鑰、APK、存檔和擷取資料均留在忽略路徑。
 
@@ -60,8 +60,8 @@ Open Match 票券只列出真人參戰者，全 NPC 對局會使用空白參賽�
 先啟動兩台 MuMu 並停止上一個隔離 Windows 服務。以下命令從專案根目錄執行，需保有公開憑證和前述本機資料。
 
 ```powershell
-python tools/native_re/install_lab.py
-python tools/native_re/install_lab.py --write
+python client/native_re/install_lab.py
+python client/native_re/install_lab.py --write
 $env:FESTI_LIVE_CLIENT_PACKAGE = 're.fest.tst05'
 python work/guest-re/prepare-live-round.py
 python -u work/guest-re/launch-live-re-test.py
@@ -69,9 +69,9 @@ python -u work/guest-re/launch-live-re-test.py
 
 第一個命令只檢查，第二個還原受版本控制的實測腳本並套用本機結算修正。`prepare-live-round.py` 會使用已建置的 `work/guest-re/live-re-run/bridge.jar` 檢查或恢復虛擬顯示器與 ADB 轉送，再啟動 DGS 等待對局分配。若 Java fixture 改動，先以 Android 35 jar 編譯 `DgsLoopbackProbe.java`、`DgsDtlsProbe.java`，再以既有 D8 產生 `work/guest-re/live-re-run/dgs/probe.jar`。 `restart-live-re-dgs.py` 會推送建置好的 jar。
 
-用 `tools/native_re/build_dgs_room_size.py --npc-spectators` 搭配 `work/guest-re/server-scene-smoke-live/` 的五個數字迴路版 DGS 拆分檔建置隔離版 `re.fest.dgs12`。安裝後在該套件沙箱產生伺服器私鑰，用同一張本機 CA 簽發公開葉憑證，再於 `session.json` 設定 `"server_package": "re.fest.dgs12"`。大廳分別寫入本場參戰人數與全 NPC 標記，讓全 NPC 對局可以用單數參戰名單開場。單數參戰保留一個空席，客戶端依當局分配讀取同一人數。兩台 MuMu 的客戶端使用 `re.fest.tst05`。
+用 `client/native_re/build_dgs_room_size.py --npc-spectators` 搭配 `work/guest-re/server-scene-smoke-live/` 的五個數字迴路版 DGS 拆分檔建置隔離版 `re.fest.dgs12`。安裝後在該套件沙箱產生伺服器私鑰，用同一張本機 CA 簽發公開葉憑證，再於 `session.json` 設定 `"server_package": "re.fest.dgs12"`。大廳分別寫入本場參戰人數與全 NPC 標記，讓全 NPC 對局可以用單數參戰名單開場。單數參戰保留一個空席，客戶端依當局分配讀取同一人數。兩台 MuMu 的客戶端使用 `re.fest.tst05`。
 
-兩端測試設定分別連到 4446、4447，進入私人房，一端建立、另一端輸入房碼，客端準備後房主開始。完賽後在結果頁選「ホーム」並確認返回房間，兩端都確認後會準備下一場的 DGS。客端若遇到旁裝版的商店連線提示，關閉後便可進入原房。建置新 APK 時可在 `tools/guest_re/build.py` 加上 `--npc-room-button` 啟用房間畫面接點。按鈕的房間狀態與權限由隔離大廳提供。
+兩端測試設定分別連到 4446、4447，進入私人房，一端建立、另一端輸入房碼，客端準備後房主開始。完賽後在結果頁選「ホーム」並確認返回房間，兩端都確認後會準備下一場的 DGS。客端若遇到旁裝版的商店連線提示，關閉後便可進入原房。建置新 APK 時可在 `client/guest_re/build.py` 加上 `--npc-room-button` 啟用房間畫面接點。按鈕的房間狀態與權限由隔離大廳提供。
 
 正式 APK 的私人房地圖清單由連線的大廳回傳。發版前，用正式大廳和候選 APK 核對「ルール選択」的各分類，並以共用 LAN 整合測試核對完整清單。
 
