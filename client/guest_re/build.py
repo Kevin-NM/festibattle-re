@@ -57,6 +57,13 @@ GAME_SET_SELF_TEAM_CALL = 0x8B13EF8  # GameSetEventSystem.OnUpdate
 GET_SELF_TEAM = 0x9591848  # EntityQuery.GetSingleton<SelfTeam>
 QUERY_ENTITY_COUNT = 0xF6786A8  # EntityQuery.CalculateEntityCount
 TEAM_NONE_BYTE = 0xFF
+# TitleAccountLinkScene: LAN accounts have no SNS login, so every SNS button
+# opens the transfer-code dialog instead (ClickSiwa, ClickGoogle, ClickLine,
+# ClickSteam all share the same async-void entry and only take `this`).
+SNS_LINK_BUTTONS = (0x88C3E08, 0x88C3E94, 0x88C3F20, 0x88C3FAC)
+SNS_LINK_ENTRY = 0xD10203FF  # sub sp, sp, #0x80
+CLICK_TRANSFER_CODE = 0x88C4140
+CLICK_TRANSFER_CODE_ENTRY = 0xD10303FF  # sub sp, sp, #0xc0
 SPECTATOR_ROOM_LOADING_BRANCH = 0x874D72C  # HomeScene.OnMatchingSequenceStartedCustomMatch
 SPECTATOR_ROOM_LOADING_CHECK = 0x36000D00  # tbz w0, #0, #0x874d8cc
 CONTINUE_MATCH_WITHOUT_ROOM_LOADING = 0x874D8CC
@@ -171,6 +178,23 @@ def append_executable_tail(binary, code):
         for i, offset in later_sections:
             stream.seek(table + i * header["e_shentsize"] + 0x18)
             stream.write(struct.pack("<Q", offset + alignment))
+
+
+def redirect_sns_links(binary):
+    """Point the title screen's SNS link buttons at the transfer-code dialog."""
+    with binary.open("r+b") as stream:
+        elf = ELFFile(stream)
+        offsets = {}
+        for address, expected in ((CLICK_TRANSFER_CODE, CLICK_TRANSFER_CODE_ENTRY),
+                                  *((button, SNS_LINK_ENTRY) for button in SNS_LINK_BUTTONS)):
+            offset, = elf.address_offsets(address, 4)
+            stream.seek(offset)
+            if stream.read(4) != struct.pack("<I", expected):
+                raise ValueError(f"unsupported account-link entry at {address:#x}")
+            offsets[address] = offset
+        for button in SNS_LINK_BUTTONS:
+            stream.seek(offsets[button])
+            stream.write(branch_instruction(button, CLICK_TRANSFER_CODE))
 
 
 def patch_native(original, scratch, recipe, prizm_pin=None, npc_button=False):
@@ -771,6 +795,8 @@ def repack(apk, unsigned, dex, scratch, web_ca, asset_index, prizm_pin=None, dtl
                 il2cpp = original.name == "libil2cpp.so"
                 pin = prizm_pin if il2cpp else None
                 patch_native(original, scratch, NATIVE_PATCHES[entry.filename], pin, npc_button and il2cpp)
+                if il2cpp:
+                    redirect_sns_links(original)
                 target.writestr(entry, original.read_bytes())
             elif entry.filename == DTLS_METADATA and dtls_ca is not None:
                 target.writestr(entry, replace_dtls_anchor(source.read(entry), dtls_ca))
