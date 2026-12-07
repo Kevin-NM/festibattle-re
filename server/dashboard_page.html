@@ -1,13 +1,14 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>フェスバ+ — ADMIN</title>
+<title>フェスバ+</title>
 <style>
 :root{--bg:#0b1026;--card:#151c3d;--card2:#1d2650;--pink:#ff5fa2;--cyan:#59d7ff;
 --gold:#ffd166;--text:#eef3ff;--muted:#8b96c9;--line:#2a3468;--green:#6ee7a8}
-*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Yu Gothic",sans-serif;
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","Yu Gothic",sans-serif;
 background:radial-gradient(1200px 600px at 20% -10%,#23306e 0%,transparent 60%),
 radial-gradient(900px 500px at 100% 0%,#5a1c53 0%,transparent 55%),var(--bg);
 color:var(--text);min-height:100vh}
@@ -16,15 +17,27 @@ header{display:flex;align-items:center;gap:18px;padding:26px 34px 10px;flex-wrap
 background:linear-gradient(90deg,#ffd166,#ff5fa2 55%,#59d7ff);
 -webkit-background-clip:text;background-clip:text;color:transparent;
 filter:drop-shadow(0 2px 10px rgba(255,95,162,.35))}
-.sub{color:var(--muted);font-size:13px;letter-spacing:3px}
-#slotTag{margin-left:auto;color:var(--cyan);font-size:12px;letter-spacing:1px;
+.sub{color:var(--muted);font-size:13px;letter-spacing:2px}
+.headRight{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#slotTag{color:var(--cyan);font-size:12px;letter-spacing:1px;
 border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#0e1533}
-main{max-width:1080px;margin:10px auto 60px;padding:0 26px}
+.lang{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
+.lang select{background:#0d1430;border:1px solid var(--line);color:var(--text);
+border-radius:8px;padding:5px 8px;font-size:12px;font-family:inherit}
+.toc{position:sticky;top:0;z-index:5;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;
+padding:10px 26px;background:rgba(11,16,38,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc a{color:#cdd6ff;text-decoration:none;font-size:12px;letter-spacing:1px;
+border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#0e1533}
+.toc a:hover{border-color:var(--cyan);color:var(--cyan)}
+.toc a[hidden]{display:none}
+main{max-width:1080px;margin:18px auto 60px;padding:0 26px}
 .panel{background:linear-gradient(180deg,#141b3c,#101631);border:1px solid var(--line);
 border-radius:18px;padding:20px 22px;margin-bottom:22px}
 .bar{display:flex;justify-content:space-between;align-items:center;margin:0 0 16px;gap:12px;flex-wrap:wrap}
-.bar h2{margin:0;font-size:15px;letter-spacing:2px;color:var(--cyan)}
-.bar h2 small{color:var(--muted);letter-spacing:1px;font-weight:400;font-size:11px;margin-left:6px}
+.bar h2{margin:0;font-size:16px;letter-spacing:2px;color:var(--cyan)}
+.bar h2 small{color:var(--muted);letter-spacing:1px;font-weight:400;font-size:11px;margin-left:8px}
+.subhead{margin:22px 0 12px;padding-top:16px;border-top:1px dashed var(--line);
+font-size:13px;letter-spacing:2px;color:var(--cyan);font-weight:700}
 button{cursor:pointer;border:0;border-radius:10px;padding:10px 18px;font-weight:700;
 font-size:14px;color:#fff;background:linear-gradient(135deg,#3a4bb5,#2a357f);
 transition:.15s transform,.15s filter}button:hover{transform:translateY(-1px);filter:brightness(1.15)}
@@ -34,6 +47,7 @@ button.ghost{background:#232b58;border:1px solid var(--line)}
 button.buy{background:linear-gradient(135deg,#2fbf8f,#1c8a67)}
 button.danger{background:#4a1a2c;border:1px solid #7a2a48;color:#ff9cbb}
 button.sm{padding:7px 12px;font-size:12px;border-radius:8px}
+button:disabled{cursor:wait;opacity:.55}
 .hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;
 background:#0e1533;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .avatar{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
@@ -78,25 +92,25 @@ border-radius:10px;padding:8px 12px;font-size:12px}
 .empty{color:var(--muted);font-size:12px;padding:8px 2px}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:18px}
 .presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
-.presets[hidden],#presetWebView[hidden]{display:none}
+[hidden]{display:none!important}
 .preset{display:flex;flex-direction:column;align-items:flex-start;gap:10px;
 background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:16px}
 .preset h3,.preset p{margin:0}
+.preset h3{font-size:15px}
 .preset p{flex:1;line-height:1.6}
-button:disabled{cursor:wait;opacity:.55}
 .slot{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
 border-radius:16px;padding:18px;position:relative;overflow:hidden}
 .slot.active{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 12px 30px rgba(255,95,162,.18)}
-.slot.active:before{content:"ACTIVE";position:absolute;top:12px;right:-30px;transform:rotate(45deg);
+.slot.active:before{content:"MAIN";position:absolute;top:12px;right:-30px;transform:rotate(45deg);
 background:var(--pink);color:#fff;font-size:11px;font-weight:900;letter-spacing:2px;padding:4px 36px}
-.slot h3{margin:0 0 2px;font-size:20px}
+.slot h3{margin:0 0 2px;font-size:20px;padding-right:40px;overflow-wrap:anywhere}
 .slot .meta{margin-bottom:12px}
 .transfer{margin-top:10px;font-size:12px;color:#cdd6ff;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .transfer b{font-family:monospace;font-size:14px;letter-spacing:1px;color:#fff}
 .transfer .warn{color:#ffb4a8}
-.episode-toggle{display:inline-flex;align-items:center;gap:8px;min-height:36px;
+.toggle{display:inline-flex;align-items:center;gap:8px;min-height:36px;
 margin:2px 0 8px;cursor:pointer;font-size:13px}
-.episode-toggle input{width:16px;height:16px;margin:0;accent-color:var(--pink)}
+.toggle input{width:16px;height:16px;margin:0;accent-color:var(--pink)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .edit{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);display:none}
 .edit.open{display:block}
@@ -106,33 +120,35 @@ margin:2px 0 8px;cursor:pointer;font-size:13px}
 color:var(--text);border-radius:8px;padding:8px 10px;font-size:14px;font-family:inherit}
 .row textarea{font-family:Consolas,monospace;font-size:12px;min-height:92px;resize:vertical}
 .rank-editor{border:0;margin:0;padding:0;min-width:0}
-.rank-status{min-height:1.6em;margin:8px 0 0;color:var(--muted);font-size:12px}
+.status{min-height:1.6em;margin:8px 0 0;color:var(--muted);font-size:12px}
 .hint{color:var(--muted);font-size:12px;line-height:1.8;background:#0e1533;border:1px solid var(--line);
-border-radius:12px;padding:12px 16px;margin-top:4px}
+border-radius:12px;padding:12px 16px;margin:12px 0 0}
+.hint:empty{display:none}
+.help ul{margin:0;padding-left:20px;color:#cdd6ff;font-size:13px;line-height:1.9}
+code{background:#0d1430;border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:12px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
 background:#101a44;border:1px solid var(--cyan);color:var(--text);padding:10px 18px;border-radius:10px;
-opacity:0;transition:.25s;font-size:13px;max-width:86vw;z-index:9}
+opacity:0;transition:.25s;font-size:13px;max-width:86vw;z-index:9;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.err{border-color:var(--pink)}
 #deviceCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
 .device-card{background:#0e1533;border:1px solid var(--line);border-radius:12px;padding:14px}
 .device-card h3{margin:0;font-size:15px;overflow-wrap:anywhere}
 .device-card .row{margin-top:10px}
-.device-card .row label{min-width:0}
 .device-card .chip{display:inline-block;margin-top:8px}
 .device-card .online{color:var(--green)}
 .device-card .conflict{color:var(--gold)}
-#devicePanel a{color:var(--cyan)}
-#deviceStatus:empty{display:none}
 @media (max-width:600px){
   header{padding:16px 14px 6px;gap:10px}
   .logo{font-size:26px}
-  #slotTag{margin-left:0}
+  .headRight{margin-left:0}
+  .toc{padding:8px 10px;justify-content:flex-start}
   main{padding:0 14px}
   .panel{padding:16px 14px;border-radius:14px}
   .hero{gap:12px}
   .j{min-width:92px;padding:8px 12px}
   .j b{font-size:20px}
+  .row{flex-wrap:wrap}
   .row input{font-size:16px}
 }
 </style>
@@ -140,18 +156,36 @@ opacity:0;transition:.25s;font-size:13px;max-width:86vw;z-index:9}
 <body>
 <header>
   <div class="logo">フェスバ+</div>
-  <div class="sub">ADMIN DASHBOARD / 保存用</div>
-  <div id="slotTag">-</div>
+  <div class="sub" data-i18n="page.sub"></div>
+  <div class="headRight">
+    <div id="slotTag">-</div>
+    <label class="lang"><span data-i18n="lang.label"></span>
+      <select id="langSel">
+        <option value="zh-TW">繁體中文</option>
+        <option value="ja-JP">日本語</option>
+      </select>
+    </label>
+  </div>
 </header>
+<nav class="toc">
+  <a href="#account" data-i18n="nav.account"></a>
+  <a href="#saves" data-i18n="nav.saves"></a>
+  <a href="#devices" id="navDevices" data-i18n="nav.devices" hidden></a>
+  <a href="#rank" data-i18n="nav.rank"></a>
+  <a href="#shop" data-i18n="nav.shop"></a>
+  <a href="#gacha" data-i18n="nav.gacha"></a>
+  <a href="#help" data-i18n="nav.help"></a>
+</nav>
 <main>
-  <section class="panel">
+  <!-- 1. Main 目前使用的存檔 -->
+  <section id="account" class="panel" aria-labelledby="accountTitle">
     <div class="bar">
-      <h2>ACCOUNT <small>active save-slot</small></h2>
-      <button class="gold" onclick="launch()">▶ ゲーム起動</button>
+      <h2 id="accountTitle"><span data-i18n="account.title"></span><small data-i18n="account.small"></small></h2>
+      <button class="gold" onclick="launch()" data-i18n="account.launch"></button>
     </div>
     <div id="dirtyBar" class="dirty">
-      <span>変更はまだゲーム側に読み込まれていません。ゲームはログイン時（POST /api/user/top）にしかプロフィールを取得しないため、再起動で反映されます。</span>
-      <button class="gold sm" onclick="applyNow()">今すぐ反映（再起動）</button>
+      <span data-i18n-html="dirty.text"></span>
+      <button class="gold sm" onclick="applyNow()" data-i18n="dirty.apply"></button>
     </div>
     <div class="hero">
       <div class="avatar" id="accAvatar">?</div>
@@ -161,131 +195,601 @@ opacity:0;transition:.25s;font-size:13px;max-width:86vw;z-index:9}
         <div class="transfer" id="mainTransfer"></div>
       </div>
       <div class="jewels">
-        <div class="j"><span>無償ジュエル</span><b id="accFree">-</b></div>
-        <div class="j paid"><span>有償ジュエル</span><b id="accPaid">-</b></div>
+        <div class="j"><span data-i18n="jewel.free"></span><b id="accFree">-</b></div>
+        <div class="j paid"><span data-i18n="jewel.paid"></span><b id="accPaid">-</b></div>
       </div>
     </div>
     <div class="stats" id="accStats"></div>
     <div class="quick">
-      <span>クイック付与</span>
-      <button class="ghost sm" onclick="grant(1000,0)">+1000 無償</button>
-      <button class="ghost sm" onclick="grant(0,1000)">+1000 有償</button>
-      <button class="ghost sm" onclick="grant(10000,0)">+10000 無償</button>
+      <span data-i18n="quick.label"></span>
+      <button class="ghost sm" onclick="grant(1000,0)" data-i18n="quick.free1000"></button>
+      <button class="ghost sm" onclick="grant(0,1000)" data-i18n="quick.paid1000"></button>
+      <button class="ghost sm" onclick="grant(10000,0)" data-i18n="quick.free10000"></button>
     </div>
   </section>
 
-  <section id="devicePanel" class="panel" aria-labelledby="deviceTitle" hidden>
+  <!-- 2. 存檔列表與預設 -->
+  <section id="saves" class="panel" aria-labelledby="savesTitle">
     <div class="bar">
-      <h2 id="deviceTitle">裝置管理</h2>
-      <button id="deviceRefresh" class="ghost sm" type="button" onclick="loadDevices()">重新偵測</button>
+      <h2 id="savesTitle"><span data-i18n="saves.title"></span><small data-i18n="saves.small"></small></h2>
+      <button class="primary" onclick="createSlot()" data-i18n="saves.new"></button>
+    </div>
+    <div id="slots" class="slots"></div>
+    <div class="subhead" data-i18n="presets.title"></div>
+    <div class="presets" id="presets">
+      <div class="preset">
+        <h3 data-i18n="preset.collection"></h3>
+        <p class="meta" data-i18n="preset.collection.desc"></p>
+        <button type="button" class="ghost sm" data-preset="collection" data-i18n="preset.create"></button>
+      </div>
+      <div class="preset">
+        <h3 data-i18n="preset.max-level"></h3>
+        <p class="meta" data-i18n="preset.max-level.desc"></p>
+        <button type="button" class="primary sm" data-preset="max-level" data-i18n="preset.create"></button>
+      </div>
+      <div class="preset">
+        <h3 data-i18n="preset.fresh"></h3>
+        <p class="meta" data-i18n="preset.fresh.desc"></p>
+        <button type="button" class="ghost sm" data-preset="fresh" data-i18n="preset.create"></button>
+      </div>
+    </div>
+    <p class="hint" id="presetStatus" role="status"></p>
+    <p class="hint" id="presetWebView" data-i18n="preset.webview" hidden></p>
+  </section>
+
+  <!-- 3. 裝置（只在電腦上的本機面板顯示） -->
+  <section id="devices" class="panel" aria-labelledby="deviceTitle" hidden>
+    <div class="bar">
+      <h2 id="deviceTitle"><span data-i18n="devices.title"></span><small data-i18n="devices.small"></small></h2>
+      <button id="deviceRefresh" class="ghost sm" type="button" onclick="loadDevices()" data-i18n="devices.refresh"></button>
     </div>
     <div id="deviceCards"></div>
     <p id="deviceStatus" class="hint" role="status"></p>
-    <div class="hint">此處顯示 ADB 連線與本機存檔綁定。遊戲登入尚未接入。<a href="#savePanel">建立玩家存檔</a></div>
+    <p class="hint" data-i18n="devices.hint"></p>
   </section>
 
-  <section class="panel" aria-labelledby="presetTitle">
-    <div class="bar"><h2 id="presetTitle">離線帳號預設</h2></div>
-    <div class="presets" id="presets">
-      <div class="preset">
-        <h3>圖鑑全開</h3>
-        <p class="meta">解鎖本機主資料中的可玩英雄、造型與配色、飾品、風格卡、徽章、EX 技能、表情、稱號與創作素材。</p>
-        <button type="button" class="ghost sm" data-preset="collection">建立圖鑑存檔</button>
-      </div>
-      <div class="preset">
-        <h3>滿等測試帳號</h3>
-        <p class="meta">同時解鎖圖鑑、提升等級至上限，並將所有英雄設為 Legend。</p>
-        <button type="button" class="primary sm" data-preset="max-level">建立滿等存檔</button>
-      </div>
-      <div class="preset">
-        <h3>新帳號</h3>
-        <p class="meta">略過教學的新玩家：只有 14 位開服英雄（Lv1、制服造型），等級 1、無鑽石與道具，劇情不預先解鎖。</p>
-        <button type="button" class="ghost sm" data-preset="fresh">建立新帳號存檔</button>
-      </div>
-    </div>
-    <p class="hint" id="presetStatus" role="status">建立後可從下方存檔列表選擇，重新登入遊戲即可套用。</p>
-    <p class="hint" id="presetWebView" hidden>在電腦上的本機 Dashboard 建立預設，再從下方選擇存檔。</p>
-  </section>
-
-  <section id="savePanel" class="panel">
+  <!-- 4. 英雄排位 -->
+  <section id="rank" class="panel" aria-labelledby="rankTitle">
     <div class="bar">
-      <h2>SAVE DATA</h2>
-      <button class="primary" onclick="createSlot()">＋ 新規セーブ</button>
-    </div>
-    <div id="slots" class="slots"></div>
-  </section>
-
-  <section class="panel" aria-labelledby="rankTitle">
-    <div class="bar">
-      <h2 id="rankTitle">英雄排位</h2>
+      <h2 id="rankTitle" data-i18n="rank.title"></h2>
       <span class="chip" id="rankOverall" hidden></span>
     </div>
     <form id="rankForm">
-      <div class="row"><label>編輯存檔<select id="rankSlot"></select></label></div>
+      <div class="row"><label><span data-i18n="rank.slot"></span><select id="rankSlot"></select></label></div>
       <fieldset class="rank-editor" id="rankEditor" disabled>
-        <div class="row"><label>英雄<select id="rankHero"></select></label></div>
+        <div class="row"><label><span data-i18n="rank.hero"></span><select id="rankHero"></select></label></div>
         <div class="row">
-          <label>目前 RP<input id="rankCurrent" type="number" min="0" step="1" required></label>
-          <label>歷史最高 RP<input id="rankBest" type="number" min="0" step="1" required></label>
+          <label><span data-i18n="rank.current"></span><input id="rankCurrent" type="number" min="0" step="1" required></label>
+          <label><span data-i18n="rank.best"></span><input id="rankBest" type="number" min="0" step="1" required></label>
         </div>
-        <label class="episode-toggle"><input id="rankLegend" type="checkbox"> Legend 段位</label>
+        <label class="toggle"><input id="rankLegend" type="checkbox"> <span data-i18n="rank.legend"></span></label>
         <div class="actions">
-          <button type="submit" class="primary sm">儲存排位</button>
-          <button type="button" class="ghost sm" id="rankAllLegend">全部設為 Legend</button>
+          <button type="submit" class="primary sm" data-i18n="rank.save"></button>
+          <button type="button" class="ghost sm" id="rankAllLegend" data-i18n="rank.allLegend"></button>
         </div>
       </fieldset>
-      <p class="rank-status" id="rankStatus" role="status"></p>
+      <p class="status" id="rankStatus" role="status"></p>
     </form>
   </section>
 
-  <section class="panel">
+  <!-- 5. 寶石商店與購買紀錄 -->
+  <section id="shop" class="panel" aria-labelledby="shopTitle">
     <div class="bar">
-      <h2>JEWEL SHOP <small>ローカル ¥0 購入</small></h2>
-      <span class="meta">原本の販売リストを復元 ・ 履歴はスロットごと</span>
+      <h2 id="shopTitle"><span data-i18n="shop.title"></span><small data-i18n="shop.small"></small></h2>
+      <span class="meta" data-i18n="shop.meta"></span>
     </div>
-    <div class="shop" id="shop"></div>
-    <div class="bar" style="margin-top:18px">
-      <h2>購入履歴 <small>active slot</small></h2>
-    </div>
+    <div class="shop" id="shopList"></div>
+    <div class="subhead"><span data-i18n="history.title"></span></div>
     <div class="history" id="history"></div>
   </section>
 
-  <section class="panel">
+  <!-- 6. 扭蛋篩選 -->
+  <section id="gacha" class="panel" aria-labelledby="gachaTitle">
     <div class="bar">
-      <h2>GACHA FILTER <small>ガチャ一覧の絞り込み</small></h2>
-      <button class="primary" onclick="applyFilter()">適用</button>
+      <h2 id="gachaTitle"><span data-i18n="gacha.title"></span><small data-i18n="gacha.small"></small></h2>
+      <button class="primary" onclick="applyFilter()" data-i18n="gacha.apply"></button>
     </div>
     <div class="row">
-      <label>搜尋（名稱・說明）<input id="gq" placeholder="初音未來 / 白貓 / 復刻"></label>
+      <label><span data-i18n="gacha.query"></span><input id="gq" data-i18n-ph="gacha.query.ph"></label>
     </div>
     <div class="row">
-      <label>系列<select id="gg"></select></label>
-      <label>開始年份<input id="gy0" type="number" min="2024" max="2026" placeholder="2024"></label>
-      <label>結束年份<input id="gy1" type="number" min="2024" max="2026" placeholder="2026"></label>
+      <label><span data-i18n="gacha.group"></span><select id="gg"></select></label>
+      <label><span data-i18n="gacha.yearFrom"></span><input id="gy0" type="number" min="2024" max="2026" placeholder="2024"></label>
+      <label><span data-i18n="gacha.yearTo"></span><input id="gy1" type="number" min="2024" max="2026" placeholder="2026"></label>
     </div>
-    <label class="chip" style="display:inline-flex;gap:8px;align-items:center;cursor:pointer">
-      <input id="gh" type="checkbox" style="accent-color:var(--pink)"> 隱藏復刻（略過重複橫幅）
-    </label>
+    <label class="toggle"><input id="gh" type="checkbox"> <span data-i18n="gacha.hideRevival"></span></label>
     <div class="hint" id="gfilterInfo">-</div>
   </section>
 
-  <div class="hint">
-    選擇存檔後按「ゲーム起動」：伺服器會以該存檔的名字、寶石、等級與任意 JSON 覆寫回傳帳號資料。<br>
-    遊戲只在登入時（<code>POST /api/user/top</code>）拉一次個人資料，所以 dashboard 的修改要按「今すぐ反映（再起動）」或「ゲーム起動」才會出現在遊戲內（約 20 秒）。<br>
-    珠寶商店的商品直接來自錄製的 <code>/api/payments/list</code>，本頁以 ¥0 記帳（沙盒用，不經過 Google Play）。<br>
-    遊戲內商店的日圓價格按鈕仍會走 Google Play Billing，離線時會出現「エラーが発生しました(-2)」，請用本頁的 ¥0 購入。
-  </div>
+  <!-- 7. 說明 -->
+  <section id="help" class="panel help" aria-labelledby="helpTitle">
+    <div class="bar"><h2 id="helpTitle" data-i18n="help.title"></h2></div>
+    <ul>
+      <li data-i18n-html="help.launch"></li>
+      <li data-i18n-html="help.reload"></li>
+      <li data-i18n-html="help.transfer"></li>
+      <li data-i18n-html="help.shop"></li>
+      <li data-i18n-html="help.ingame"></li>
+    </ul>
+  </section>
 </main>
-<div id="toast" class="toast"></div>
+<div id="toast" class="toast" role="status"></div>
+
+<!-- UI text. Both languages must have the same keys (server/test_dashboard_i18n.py).
+     "server" rows [zh-TW, ja-JP, ...original wording] translate API error messages;
+     "serverPatterns" do the same for messages that carry a value. -->
+<script type="application/json" id="i18n">
+{
+"zh-TW": {
+  "page.title": "フェスバ+ 本機管理面板",
+  "page.sub": "本機保存伺服器管理面板",
+  "lang.label": "語言",
+  "tag.active": "Main 目前存檔：{name}",
+  "tag.pending": " ・ 尚未套用",
+  "nav.account": "目前帳號",
+  "nav.saves": "存檔",
+  "nav.devices": "裝置",
+  "nav.rank": "英雄排位",
+  "nav.shop": "寶石商店",
+  "nav.gacha": "扭蛋篩選",
+  "nav.help": "說明",
+  "account.title": "目前帳號",
+  "account.small": "Main 正在使用的存檔",
+  "account.launch": "▶ 啟動遊戲",
+  "account.meta": "userId {id}",
+  "dirty.text": "變更尚未套用到遊戲。遊戲只在登入時（<code>POST /api/user/top</code>）讀取個人資料，重新啟動後才會反映。",
+  "dirty.apply": "立即套用（重新啟動）",
+  "jewel.free": "免費寶石",
+  "jewel.paid": "付費寶石",
+  "quick.label": "快速發放",
+  "quick.free1000": "+1000 免費",
+  "quick.paid1000": "+1000 付費",
+  "quick.free10000": "+10000 免費",
+  "stat.heroes": "英雄",
+  "stat.skins": "造型",
+  "stat.accessories": "飾品",
+  "stat.styleCards": "風格卡",
+  "stat.badges": "徽章",
+  "stat.extraSkills": "EX 技能",
+  "stat.emotes": "表情",
+  "stat.emblems": "稱號",
+  "stat.ugcMaterials": "創作素材",
+  "stat.tickets": "扭蛋券",
+  "transfer.main": "Main（目前存檔）",
+  "transfer.label": "引繼碼：",
+  "transfer.code": "號碼 <b>{number}</b> 密碼 <b>{password}</b>",
+  "transfer.none": "未發行",
+  "transfer.linked": "・已連結裝置 {count}",
+  "transfer.lastLogin": "（最後登入 {time}）",
+  "transfer.legacy": "・舊式登入 ID（建議用引繼碼更新）",
+  "transfer.issue": "發行",
+  "transfer.reissue": "重新發行",
+  "transfer.revoke": "取消",
+  "transfer.confirm": "要發行引繼碼嗎？\n輸入此碼的裝置將可遊玩這個存檔，原本的裝置將無法再登入。",
+  "transfer.issued": "已發行引繼碼",
+  "transfer.revoked": "已取消引繼碼",
+  "transfer.issueFailed": "發行失敗：{error}",
+  "transfer.revokeFailed": "取消失敗：{error}",
+  "saves.title": "存檔",
+  "saves.small": "Main 與各裝置的玩家資料",
+  "saves.new": "＋ 新增空白存檔",
+  "saves.newPrompt": "新存檔名稱",
+  "saves.newDefault": "存檔 {n}",
+  "saves.created": "已建立新存檔",
+  "slot.meta": "ID: {id} ・ {created} ・ 購買 {count} 筆",
+  "slot.name": "玩家名稱",
+  "slot.free": "免費",
+  "slot.paid": "付費",
+  "slot.episodes": "劇情全開",
+  "slot.launch": "以此存檔啟動",
+  "slot.select": "設為 Main 存檔",
+  "slot.edit": "編輯",
+  "slot.delete": "刪除",
+  "slot.deleteConfirm": "要刪除存檔「{label}」嗎？此操作無法復原。",
+  "slot.selected": "Main 已改用存檔：{label}",
+  "slot.saved": "已儲存",
+  "slot.saveFailed": "儲存失敗",
+  "slot.jsonError": "JSON 錯誤：{error}",
+  "edit.label": "存檔名稱",
+  "edit.name": "玩家名稱",
+  "edit.free": "免費寶石",
+  "edit.paid": "付費寶石",
+  "edit.level": "玩家等級",
+  "edit.exp": "EXP",
+  "edit.json": "JSON 覆寫（深層合併到 userPersistentData）",
+  "edit.save": "儲存",
+  "episodes.on": "已開啟劇情全開。重新進入遊戲的劇情頁即可更新。",
+  "episodes.off": "已關閉劇情全開。重新進入遊戲的劇情頁即可更新。",
+  "episodes.failed": "劇情設定儲存失敗",
+  "presets.title": "從預設建立存檔",
+  "preset.collection": "圖鑑全開",
+  "preset.collection.desc": "解鎖本機主資料中的可玩英雄、造型與配色、飾品、風格卡、徽章、EX 技能、表情、稱號與創作素材。",
+  "preset.max-level": "滿等測試帳號",
+  "preset.max-level.desc": "同時解鎖圖鑑、提升等級至上限，並將所有英雄設為 Legend。",
+  "preset.fresh": "新帳號",
+  "preset.fresh.desc": "略過教學的新玩家：只有 14 位開服英雄（Lv1、制服造型），等級 1、無寶石與道具，劇情不預先解鎖。",
+  "preset.create": "建立",
+  "preset.hint": "建立後可在上方存檔列表選擇，重新登入遊戲即可套用。",
+  "preset.webview": "請在電腦上的本機管理面板建立預設存檔，再從上方選擇。",
+  "preset.creating": "正在建立「{name}」…",
+  "preset.created": "已建立「{label}」。可從上方存檔列表選擇或啟動。",
+  "preset.failed": "建立失敗",
+  "preset.offline": "無法連線至本機管理面板",
+  "devices.title": "裝置",
+  "devices.small": "ADB 連線與存檔綁定",
+  "devices.refresh": "重新偵測",
+  "devices.hint": "Guest 必須綁定一個與 Main 不同的存檔，區網房間服務才能啟動。已登入的裝置依登入 token 決定存檔；要把存檔移到其他裝置，請在存檔卡片發行引繼碼。",
+  "device.status.device": "ADB 已連線",
+  "device.status.offline": "ADB 未連線",
+  "device.status.unauthorized": "ADB 待授權",
+  "device.status.unknown": "ADB 狀態未知",
+  "device.main": "由本面板控制 · {label}",
+  "device.noSave": "未選擇存檔",
+  "device.label": "裝置名稱",
+  "device.save": "玩家存檔",
+  "device.unbound": "未綁定",
+  "device.bind": "儲存綁定",
+  "device.conflict": "Main 目前也選了這個存檔，請為其中一台改選其他存檔。",
+  "device.detecting": "正在偵測裝置…",
+  "device.loadFailed": "無法讀取裝置",
+  "device.saved": "已儲存裝置綁定",
+  "device.saveFailed": "無法儲存綁定",
+  "rank.title": "英雄排位",
+  "rank.slot": "編輯存檔",
+  "rank.hero": "英雄",
+  "rank.current": "目前 RP",
+  "rank.best": "歷史最高 RP",
+  "rank.legend": "Legend 段位",
+  "rank.save": "儲存排位",
+  "rank.allLegend": "全部設為 Legend",
+  "rank.overall": "總合 Rank {level} ・ {point} RP",
+  "rank.allLegendTitle": "每位英雄 {point} RP，總合 Rank 達上限",
+  "rank.status": "目前段位 {rank}。總合 RP 是各英雄歷史最高 RP 的總和。",
+  "rank.none": "此存檔尚未解鎖英雄。",
+  "rank.loading": "讀取排位中…",
+  "rank.loadFailed": "無法讀取排位",
+  "rank.saved": "已儲存排位。",
+  "rank.savedAll": "已將所有持有英雄設為 Legend。",
+  "rank.applyActive": "重新登入遊戲後套用。",
+  "rank.applyOther": "將此存檔設為 Main 並登入遊戲後套用。",
+  "rank.saveFailed": "排位儲存失敗",
+  "shop.title": "寶石商店",
+  "shop.small": "本機 ¥0 購買",
+  "shop.meta": "還原官方商品清單 ・ 購買紀錄依存檔分開",
+  "shop.limited": "限定",
+  "shop.normal": "一般",
+  "shop.amount": "◆ {paid} 付費",
+  "shop.bonus": " + {free} 免費",
+  "shop.buy": "購買",
+  "shop.empty": "找不到商店資料。",
+  "shop.bought": "已購買：{name}（¥0）",
+  "shop.buyFailed": "購買失敗：{error}",
+  "history.title": "購買紀錄（Main 目前存檔）",
+  "history.row": "+{paid} 付費 / +{free} 免費 ・ ¥0",
+  "history.empty": "尚無購買紀錄。",
+  "grant.done": "已發放 {n} 寶石",
+  "grant.failed": "發放失敗",
+  "launch.done": "已啟動遊戲（套用變更）",
+  "launch.applying": "正在重新啟動以套用變更…請稍候約 20 秒",
+  "launch.failed": "啟動失敗：{error}",
+  "gacha.title": "扭蛋篩選",
+  "gacha.small": "決定遊戲扭蛋一覽要顯示哪些卡池",
+  "gacha.apply": "套用",
+  "gacha.query": "搜尋（名稱・說明）",
+  "gacha.query.ph": "初音未來 / 白貓 / 復刻",
+  "gacha.group": "系列",
+  "gacha.all": "全部",
+  "gacha.yearFrom": "開始年份",
+  "gacha.yearTo": "結束年份",
+  "gacha.hideRevival": "隱藏復刻（略過重複的卡池）",
+  "gacha.info": "顯示 {shown} / {total} 個卡池。",
+  "gacha.fallback": "（條件命中 0 個，已自動顯示全部，避免遊戲卡住）",
+  "gacha.when": "回到首頁再進入扭蛋頁即可看到變更，不必重新啟動。",
+  "gacha.loadFailed": "無法讀取扭蛋篩選：{error}",
+  "gacha.applied": "已套用：{shown} / {total} 個卡池",
+  "gacha.appliedFallback": "（命中 0 個，自動顯示全部）",
+  "gacha.applyFailed": "套用失敗：{error}",
+  "group.monst": "怪物彈珠",
+  "group.shiro": "白貓",
+  "group.nyanco": "貓咪大戰爭",
+  "group.miku": "初音未來",
+  "group.aot": "進擊的巨人",
+  "group.rezero": "Re:從零開始",
+  "group.tokyo": "東京復仇者",
+  "group.toaru": "科學超電磁砲",
+  "group.tensura": "轉生史萊姆",
+  "group.original": "原創（非合作）",
+  "help.title": "說明",
+  "help.launch": "按「▶ 啟動遊戲」或存檔卡片的「以此存檔啟動」：伺服器會以 Main 存檔的名稱、寶石、等級與 JSON 覆寫回傳帳號資料。",
+  "help.reload": "遊戲只在登入時（<code>POST /api/user/top</code>）讀取一次個人資料，因此面板上的修改要重新啟動遊戲才會出現（約 20 秒）。",
+  "help.transfer": "要在其他裝置使用某個存檔：在存檔卡片發行引繼碼，再到該裝置標題畫面右下「≡ → データ連携 → 引継ぎコードで連携」輸入號碼與密碼。代碼只能用一次。",
+  "help.shop": "寶石商店的商品來自錄製的 <code>/api/payments/list</code>，本頁以 ¥0 記帳，不經過 Google Play。",
+  "help.ingame": "遊戲內商店：Main 經由電腦端購買掛鉤（需要 frida，見 README），Guest RE 由內建的離線計費處理，購買都記在該裝置的存檔。",
+  "common.unknownError": "未知錯誤"
+},
+"ja-JP": {
+  "page.title": "フェスバ+ ローカル管理画面",
+  "page.sub": "ローカル保存サーバー管理画面",
+  "lang.label": "言語",
+  "tag.active": "Main 選択中：{name}",
+  "tag.pending": " ・ 未反映",
+  "nav.account": "アカウント",
+  "nav.saves": "セーブデータ",
+  "nav.devices": "端末",
+  "nav.rank": "ヒーローランク",
+  "nav.shop": "ジュエルショップ",
+  "nav.gacha": "ガチャ絞り込み",
+  "nav.help": "ヘルプ",
+  "account.title": "アカウント",
+  "account.small": "Main で使用中のセーブ",
+  "account.launch": "▶ ゲーム起動",
+  "account.meta": "userId {id}",
+  "dirty.text": "変更はまだゲームに反映されていません。ゲームはログイン時（<code>POST /api/user/top</code>）にしかプロフィールを取得しないため、再起動で反映されます。",
+  "dirty.apply": "今すぐ反映（再起動）",
+  "jewel.free": "無償ジュエル",
+  "jewel.paid": "有償ジュエル",
+  "quick.label": "クイック付与",
+  "quick.free1000": "+1000 無償",
+  "quick.paid1000": "+1000 有償",
+  "quick.free10000": "+10000 無償",
+  "stat.heroes": "ヒーロー",
+  "stat.skins": "スキン",
+  "stat.accessories": "アクセサリー",
+  "stat.styleCards": "スタイルカード",
+  "stat.badges": "バッジ",
+  "stat.extraSkills": "EXスキル",
+  "stat.emotes": "エモート",
+  "stat.emblems": "称号",
+  "stat.ugcMaterials": "クリエイト素材",
+  "stat.tickets": "ガチャチケット",
+  "transfer.main": "Main（選択中のセーブ）",
+  "transfer.label": "引き継ぎコード：",
+  "transfer.code": "番号 <b>{number}</b> パスワード <b>{password}</b>",
+  "transfer.none": "未発行",
+  "transfer.linked": "・連携端末 {count}",
+  "transfer.lastLogin": "（最終 {time}）",
+  "transfer.legacy": "・旧式ログインID（引き継ぎで更新推奨）",
+  "transfer.issue": "発行",
+  "transfer.reissue": "再発行",
+  "transfer.revoke": "取消",
+  "transfer.confirm": "引き継ぎコードを発行しますか？\n入力した端末でこのセーブを遊べるようになり、今までの端末はログインできなくなります。",
+  "transfer.issued": "引き継ぎコードを発行しました",
+  "transfer.revoked": "引き継ぎコードを取り消しました",
+  "transfer.issueFailed": "発行失敗：{error}",
+  "transfer.revokeFailed": "取消失敗：{error}",
+  "saves.title": "セーブデータ",
+  "saves.small": "Main と各端末のプレイヤーデータ",
+  "saves.new": "＋ 新規セーブ",
+  "saves.newPrompt": "新規セーブの名前",
+  "saves.newDefault": "セーブ {n}",
+  "saves.created": "新規セーブを作成しました",
+  "slot.meta": "ID: {id} ・ {created} ・ 購入 {count} 件",
+  "slot.name": "プレイヤー名",
+  "slot.free": "無償",
+  "slot.paid": "有償",
+  "slot.episodes": "ストーリー全開放",
+  "slot.launch": "このセーブで起動",
+  "slot.select": "Main のセーブにする",
+  "slot.edit": "編集",
+  "slot.delete": "削除",
+  "slot.deleteConfirm": "セーブ「{label}」を削除しますか？元に戻せません。",
+  "slot.selected": "Main のセーブを変更しました：{label}",
+  "slot.saved": "保存しました",
+  "slot.saveFailed": "保存失敗",
+  "slot.jsonError": "JSON エラー：{error}",
+  "edit.label": "スロット名",
+  "edit.name": "表示名",
+  "edit.free": "無償ジュエル",
+  "edit.paid": "有償ジュエル",
+  "edit.level": "プレイヤーLv",
+  "edit.exp": "EXP",
+  "edit.json": "JSON 上書き（userPersistentData に深いマージ）",
+  "edit.save": "保存",
+  "episodes.on": "ストーリー全開放をオンにしました。ゲームのストーリー画面を開き直すと更新されます。",
+  "episodes.off": "ストーリー全開放をオフにしました。ゲームのストーリー画面を開き直すと更新されます。",
+  "episodes.failed": "ストーリー設定の保存に失敗しました",
+  "presets.title": "プリセットからセーブを作成",
+  "preset.collection": "図鑑コンプリート",
+  "preset.collection.desc": "ローカルのマスターデータにあるプレイアブルヒーロー、スキンとカラー、アクセサリー、スタイルカード、バッジ、EXスキル、エモート、称号、クリエイト素材をすべて解放します。",
+  "preset.max-level": "最大レベル検証用",
+  "preset.max-level.desc": "図鑑コンプリートに加え、レベルを上限まで上げ、全ヒーローを Legend にします。",
+  "preset.fresh": "新規アカウント",
+  "preset.fresh.desc": "チュートリアル済みの新規プレイヤー：初期ヒーロー 14 人（Lv1・制服スキン）のみ、レベル 1、ジュエル・アイテムなし、ストーリーは未解放。",
+  "preset.create": "作成",
+  "preset.hint": "作成後、上のセーブ一覧から選び、ゲームに再ログインすると反映されます。",
+  "preset.webview": "プリセットは PC のローカル管理画面で作成し、上の一覧から選んでください。",
+  "preset.creating": "「{name}」を作成中…",
+  "preset.created": "「{label}」を作成しました。上のセーブ一覧から選択または起動できます。",
+  "preset.failed": "作成に失敗しました",
+  "preset.offline": "ローカル管理画面に接続できません",
+  "devices.title": "端末",
+  "devices.small": "ADB 接続とセーブの割り当て",
+  "devices.refresh": "再検出",
+  "devices.hint": "LAN ルームサービスを起動するには、Guest に Main とは別のセーブを割り当てる必要があります。ログイン済みの端末はログイントークンでセーブが決まります。別の端末へ移すには、セーブカードで引き継ぎコードを発行してください。",
+  "device.status.device": "ADB 接続中",
+  "device.status.offline": "ADB 未接続",
+  "device.status.unauthorized": "ADB 承認待ち",
+  "device.status.unknown": "ADB 状態不明",
+  "device.main": "この画面で操作 · {label}",
+  "device.noSave": "セーブ未選択",
+  "device.label": "端末名",
+  "device.save": "プレイヤーのセーブ",
+  "device.unbound": "未割り当て",
+  "device.bind": "割り当てを保存",
+  "device.conflict": "Main も同じセーブを選択しています。どちらかを別のセーブに変更してください。",
+  "device.detecting": "端末を検出中…",
+  "device.loadFailed": "端末を読み込めません",
+  "device.saved": "端末の割り当てを保存しました",
+  "device.saveFailed": "割り当てを保存できません",
+  "rank.title": "ヒーローランク",
+  "rank.slot": "対象セーブ",
+  "rank.hero": "ヒーロー",
+  "rank.current": "現在の RP",
+  "rank.best": "最高 RP",
+  "rank.legend": "Legend ランク",
+  "rank.save": "ランクを保存",
+  "rank.allLegend": "全員 Legend にする",
+  "rank.overall": "総合ランク {level} ・ {point} RP",
+  "rank.allLegendTitle": "各ヒーロー {point} RP、総合ランクが上限になります",
+  "rank.status": "現在のランク {rank}。総合 RP は各ヒーローの最高 RP の合計です。",
+  "rank.none": "このセーブにはヒーローがいません。",
+  "rank.loading": "ランクを読み込み中…",
+  "rank.loadFailed": "ランクを読み込めません",
+  "rank.saved": "ランクを保存しました。",
+  "rank.savedAll": "所持ヒーローを全員 Legend にしました。",
+  "rank.applyActive": "ゲームに再ログインすると反映されます。",
+  "rank.applyOther": "このセーブを Main にしてログインすると反映されます。",
+  "rank.saveFailed": "ランクの保存に失敗しました",
+  "shop.title": "ジュエルショップ",
+  "shop.small": "ローカル ¥0 購入",
+  "shop.meta": "元の販売リストを復元 ・ 購入履歴はセーブごと",
+  "shop.limited": "限定",
+  "shop.normal": "通常",
+  "shop.amount": "◆ {paid} 有償",
+  "shop.bonus": " + {free} 無償",
+  "shop.buy": "購入",
+  "shop.empty": "ショップデータが見つかりません。",
+  "shop.bought": "購入しました：{name}（¥0）",
+  "shop.buyFailed": "購入失敗：{error}",
+  "history.title": "購入履歴（Main 選択中のセーブ）",
+  "history.row": "+{paid} 有償 / +{free} 無償 ・ ¥0",
+  "history.empty": "まだ購入はありません。",
+  "grant.done": "{n} ジュエルを付与しました",
+  "grant.failed": "付与失敗",
+  "launch.done": "ゲームを起動しました（変更を反映）",
+  "launch.applying": "再起動して反映しています…約 20 秒お待ちください",
+  "launch.failed": "起動失敗：{error}",
+  "gacha.title": "ガチャ絞り込み",
+  "gacha.small": "ゲームのガチャ一覧に表示するガチャを選ぶ",
+  "gacha.apply": "適用",
+  "gacha.query": "検索（名前・説明）",
+  "gacha.query.ph": "初音ミク / 白猫 / 復刻",
+  "gacha.group": "シリーズ",
+  "gacha.all": "すべて",
+  "gacha.yearFrom": "開始年",
+  "gacha.yearTo": "終了年",
+  "gacha.hideRevival": "復刻を非表示（重複するガチャを省く）",
+  "gacha.info": "{shown} / {total} 件を表示。",
+  "gacha.fallback": "（一致 0 件のため、ゲームが止まらないよう全件表示しています）",
+  "gacha.when": "ホームに戻ってガチャを開き直すと反映されます。再起動は不要です。",
+  "gacha.loadFailed": "ガチャ絞り込みを読み込めません：{error}",
+  "gacha.applied": "適用しました：{shown} / {total} 件",
+  "gacha.appliedFallback": "（一致 0 件のため全件表示）",
+  "gacha.applyFailed": "適用失敗：{error}",
+  "group.monst": "モンスターストライク",
+  "group.shiro": "白猫プロジェクト",
+  "group.nyanco": "にゃんこ大戦争",
+  "group.miku": "初音ミク",
+  "group.aot": "進撃の巨人",
+  "group.rezero": "Re:ゼロから始める異世界生活",
+  "group.tokyo": "東京リベンジャーズ",
+  "group.toaru": "とある科学の超電磁砲",
+  "group.tensura": "転生したらスライムだった件",
+  "group.original": "オリジナル（コラボ以外）",
+  "help.title": "ヘルプ",
+  "help.launch": "「▶ ゲーム起動」またはセーブカードの「このセーブで起動」を押すと、サーバーは Main のセーブの名前・ジュエル・レベル・JSON 上書きでアカウントデータを返します。",
+  "help.reload": "ゲームはログイン時（<code>POST /api/user/top</code>）に一度だけプロフィールを取得するため、この画面での変更はゲームの再起動後に反映されます（約 20 秒）。",
+  "help.transfer": "別の端末でセーブを遊ぶには、セーブカードで引き継ぎコードを発行し、その端末のタイトル画面右下「≡ → データ連携 → 引継ぎコードで連携」で番号とパスワードを入力します。コードは一度だけ使えます。",
+  "help.shop": "ジュエルショップの商品は記録済みの <code>/api/payments/list</code> から復元したもので、この画面では ¥0 で記帳します（Google Play は使いません）。",
+  "help.ingame": "ゲーム内ショップ：Main は PC 側の購入フック（frida が必要、README 参照）、Guest RE は内蔵のオフライン課金で処理され、どちらもその端末のセーブに記録されます。",
+  "common.unknownError": "不明なエラー"
+},
+"server": [
+  ["找不到此存檔", "セーブが見つかりません"],
+  ["找不到這個存檔", "セーブが見つかりません"],
+  ["目前無法讀取英雄排位資料", "ヒーローランクのデータを読み込めません"],
+  ["此存檔尚未解鎖英雄", "このセーブにはヒーローがいません"],
+  ["請輸入整數 RP", "RP は整数で入力してください"],
+  ["此存檔尚未解鎖該英雄", "このセーブではそのヒーローが解放されていません"],
+  ["RP 必須為非負整數，最高 RP 須大於或等於目前 RP", "RP は 0 以上の整数で、最高 RP は現在の RP 以上にしてください"],
+  ["總合 RP 超出遊戲可儲存的範圍", "総合 RP がゲームで保存できる範囲を超えています"],
+  ["存檔已不存在", "セーブはもう存在しません", "save slot no longer exists"],
+  ["引繼碼的指定無效", "引き継ぎコードの指定が無効です"],
+  ["請選擇有效的帳號預設", "有効なプリセットを選んでください"],
+  ["本機主資料或帳號樣板無法載入", "ローカルのマスターデータまたはアカウントテンプレートを読み込めません"],
+  ["劇情全開設定無效", "ストーリー全開放の設定が無効です"],
+  ["JSON 覆寫必須是物件", "JSON 上書きはオブジェクトにしてください", "extra must be a JSON object"],
+  ["數量無效", "数量が無効です", "bad amount"],
+  ["找不到此商品", "商品が見つかりません", "unknown product"],
+  ["請求內容必須是 JSON 物件", "リクエストは JSON オブジェクトにしてください"],
+  ["請從本機 Dashboard 操作", "この PC のローカル管理画面から操作してください"],
+  ["請從本機 Dashboard 管理裝置", "端末はこの PC のローカル管理画面で管理してください"],
+  ["請從本機 Dashboard 建立預設", "プリセットはこの PC のローカル管理画面で作成してください"],
+  ["變更請用 POST（application/json）", "変更は POST（application/json）で送信してください"],
+  ["無法讀取已儲存的裝置資料", "保存済みの端末データを読み込めません"],
+  ["無法存取已儲存的裝置資料", "保存済みの端末データにアクセスできません"],
+  ["裝置資料格式錯誤", "端末データの形式が正しくありません"],
+  ["裝置名稱須為 1 至 60 個字", "端末名は 1〜60 文字にしてください"],
+  ["Main 使用 Dashboard 的目前存檔", "Main は管理画面で選択中のセーブを使います"],
+  ["找不到選擇的存檔", "選択したセーブが見つかりません"],
+  ["請選擇與 Main 不同的存檔", "Main とは別のセーブを選んでください"],
+  ["請先連接此裝置至 ADB", "先にこの端末を ADB に接続してください"],
+  ["此存檔已綁定至另一台裝置", "このセーブは別の端末に割り当て済みです"],
+  ["無法讀取 ADB 裝置。已儲存的綁定仍可管理。", "ADB 端末を読み込めません。保存済みの割り当ては引き続き管理できます。"]
+],
+"serverPatterns": [
+  ["^Legend 目前 RP 須至少為 (\\d+)$", "Legend 目前 RP 須至少為 $1", "Legend の現在 RP は $1 以上が必要です"],
+  ["^請求內容不是有效的 JSON：(.*)$", "請求內容不是有效的 JSON：$1", "リクエストが有効な JSON ではありません：$1"],
+  ["^adb (.*) 失敗（(.*)）：(.*)$", "adb $1 失敗（$2）：$3", "adb $1 失敗（$2）：$3"]
+]
+}
+</script>
 <script>
-let state={active:null,activeLabel:'',slots:[],account:{},shop:[],purchases:[],dirty:false};
+const I18N=JSON.parse(document.getElementById('i18n').textContent);
+const LANGS=['zh-TW','ja-JP'];
+const LANG_KEY='festibattle.dashboard.lang';
+function pickLang(){
+  try{const saved=localStorage.getItem(LANG_KEY);if(LANGS.includes(saved))return saved;}catch(e){}
+  const wanted=(navigator.languages||[navigator.language||'']).map(l=>String(l).toLowerCase());
+  for(const l of wanted){if(l.startsWith('ja'))return 'ja-JP';if(l.startsWith('zh'))return 'zh-TW';}
+  return 'zh-TW';
+}
+let lang=pickLang();
+/* t(key,{name}) fills {name} placeholders; values are inserted as given, so
+   escape anything that will end up in innerHTML before passing it in. */
+function t(key,vars){
+  const s=I18N[lang][key]??I18N['zh-TW'][key]??key;
+  return vars?s.replace(/\{(\w+)\}/g,(m,k)=>k in vars?String(vars[k]):m):s;
+}
+/* Server messages are written in one language; show them in the page's. */
+function srv(message){
+  if(message==null||message==='')return t('common.unknownError');
+  const m=String(message), col=lang==='ja-JP'?1:0;
+  for(const pair of I18N.server)if(pair.includes(m))return pair[col];
+  for(const [re,zh,ja] of I18N.serverPatterns){
+    const r=new RegExp(re);
+    if(r.test(m))return m.replace(r,col?ja:zh);
+  }
+  return m;
+}
+function applyStaticText(){
+  document.documentElement.lang=lang;
+  document.title=t('page.title');
+  q('#langSel').value=lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{el.innerHTML=t(el.dataset.i18nHtml);});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh);});
+}
+function setLang(next){
+  lang=LANGS.includes(next)?next:'zh-TW';
+  try{localStorage.setItem(LANG_KEY,lang);}catch(e){}
+  applyStaticText();
+  if(state.slots)render();
+  if(lastDevices)renderDevices(lastDevices.devices,lastDevices.adbError);
+  if(rankData)renderRank(rankData,q('#rankHero').value);
+  if(lastFilter)renderFilter(lastFilter,false);
+  q('#presetStatus').textContent=t('preset.hint');
+}
+
+let state={active:null,activeLabel:'',slots:null,account:{},shop:[],purchases:[],dirty:false};
+let lastDevices=null, lastFilter=null;
 /* When served inside the game WebView the page lives under /web/contact,
    so its JSON endpoints are namespaced under /web/savedata. */
 const BASE=location.pathname.startsWith('/web/')?'/web/savedata':'';
-const PRESET_LABELS={collection:'圖鑑全開','max-level':'滿等測試帳號',fresh:'新帳號'};
-const q=s=>document.querySelector(s);
-function toast(m,err){const t=q('#toast');t.textContent=m;t.classList.toggle('err',!!err);
-t.classList.add('show');clearTimeout(toast._h);toast._h=setTimeout(()=>t.classList.remove('show'),2400);}
+const PRESETS=['collection','max-level','fresh'];
+function q(s){return document.querySelector(s);}
+function toast(m,err){const el=q('#toast');el.textContent=m;el.classList.toggle('err',!!err);
+el.classList.add('show');clearTimeout(toast._h);toast._h=setTimeout(()=>el.classList.remove('show'),2600);}
 /* The in-game WebView re-issues requests as GET without a body, so there every
    action travels as query parameters; the game server rejects cross-site ones. */
 async function api(path,params){
@@ -302,152 +806,215 @@ async function api(path,params){
   const r=await fetch(BASE+path+(qs?'?'+qs:''),{cache:'no-store'});
   return await r.json();
 }
-function esc(s){return (s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function esc(s){return (s??'').toString().replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function fmt(n){return n==null||n===''?'-':Number(n).toLocaleString('ja-JP');}
+function slotLabel(id){return (state.slots||[]).find(s=>s.id===id)?.label||id;}
+
+/* ---------- 目前帳號 ---------- */
 function renderAccount(){
   const a=state.account||{};
   q('#accAvatar').textContent=(a.name||'?').toString().slice(0,1).toUpperCase();
   q('#accName').textContent=a.name||'-';
-  q('#accMeta').textContent='userId '+(a.userId||'-');
+  q('#accMeta').textContent=t('account.meta',{id:a.userId||'-'});
   q('#accFree').textContent=fmt(a.free);
   q('#accPaid').textContent=fmt(a.paid);
-  q('#slotTag').textContent='ACTIVE: '+(state.activeLabel||state.active||'-')+(state.dirty?' ・ 未反映':'');
+  q('#slotTag').textContent=t('tag.active',{name:state.activeLabel||state.active||'-'})+(state.dirty?t('tag.pending'):'');
   q('#dirtyBar').classList.toggle('show',!!state.dirty);
   q('#accStats').innerHTML=[
     ['Lv',a.level],
     ['EXP',a.exp==null?null:(a.nextLevelExp==null?'MAX':fmt(a.exp)+' / '+fmt(a.nextLevelExp))],
-    ['英雄',a.charas],['造型',a.skins],['飾品',a.accessories],['風格卡',a.styleCards],
-    ['徽章',a.badges],['EX 技能',a.extraSkills],['表情',a.emotes],['稱號',a.emblems],
-    ['創作素材',a.ugcMaterials],['ガチャ券',a.tickets]
-  ].map(([k,v])=>'<span class="chip">'+k+' <b>'+esc(v??'-')+'</b></span>').join('');
+    [t('stat.heroes'),a.charas],[t('stat.skins'),a.skins],[t('stat.accessories'),a.accessories],
+    [t('stat.styleCards'),a.styleCards],[t('stat.badges'),a.badges],[t('stat.extraSkills'),a.extraSkills],
+    [t('stat.emotes'),a.emotes],[t('stat.emblems'),a.emblems],[t('stat.ugcMaterials'),a.ugcMaterials],
+    [t('stat.tickets'),a.tickets]
+  ].map(([k,v])=>'<span class="chip">'+esc(k)+' <b>'+esc(v??'-')+'</b></span>').join('');
 }
-function renderShop(){
-  q('#shop').innerHTML=(state.shop||[]).map(p=>{
-    const bonus=p.bonusJewelAmount?` + ${p.bonusJewelAmount} 無償`:'';
-    return `<div class="prod">
-      <div class="prodTop"><b>${esc(p.productName)}</b>
-        <span class="tag">${p.layoutType===2?'限定':'通常'}</span></div>
-      <div class="amount">◆ ${fmt(p.jewelAmount)} 有償${bonus}</div>
-      <div class="note">${esc(p.note||'')}</div>
-      <div class="priceRow"><s>¥${fmt(p.price)}</s><b>¥0</b>
-        <button class="buy sm" style="margin-left:auto" onclick="buy('${p.productId}')">購入</button></div>
-    </div>`;
-  }).join('')||'<div class="empty">ショップデータが見つかりません。</div>';
+async function grant(free,paid){
+  const r=await api('/api/grant',{free,paid});
+  toast(r.ok?t('grant.done',{n:fmt(free+paid)}):t('grant.failed')+(r.error?'：'+srv(r.error):''),!r.ok);refresh();
 }
-function renderHistory(){
-  const ps=(state.purchases||[]).slice().reverse().slice(0,40);
-  q('#history').innerHTML=ps.length?ps.map(p=>`<div class="hrow">
-      <span class="t">${esc((p.ts||'').replace('T',' '))}</span>
-      <span class="p">${esc(p.productName||p.productId)}</span>
-      <span class="a">+${fmt(p.paid)} 有償 / +${fmt(p.free)} 無償 ・ ¥0</span>
-    </div>`).join(''):'<div class="empty">まだ購入はありません。</div>';
+async function launch(id){
+  if(id)await api('/api/select',{id});
+  const r=await api('/api/launch',{});
+  toast(r.ok?t('launch.done'):t('launch.failed',{error:srv(r.error)}),!r.ok);
+  setTimeout(refresh,1200);
 }
+async function applyNow(){
+  const r=await api('/api/launch',{});
+  toast(r.ok?t('launch.applying'):t('launch.failed',{error:srv(r.error)}),!r.ok);
+  setTimeout(refresh,1500);
+}
+
+/* ---------- 引き継ぎコード ----------
+   Entered on a device's title screen (≡ > データ連携 > 引継ぎコードで連携)
+   to play this save there.  Single use; the save leaves the device it was on. */
+function transferInner(id){
+  const info=(state.transfer||{})[id]||{};
+  const code=info.code?t('transfer.code',{number:esc(info.code.number),password:esc(info.code.password)}):esc(t('transfer.none'));
+  const linked=info.devices?esc(t('transfer.linked',{count:info.devices})+(info.lastLogin?t('transfer.lastLogin',{time:info.lastLogin}):'')):'';
+  const legacy=info.legacy?'<span class="warn">'+esc(t('transfer.legacy'))+'</span>':'';
+  return `<span>${esc(t('transfer.label'))}${code}${linked}${legacy}</span>
+    <button class="ghost sm" onclick="issueCode('${esc(id)}')">${esc(t(info.code?'transfer.reissue':'transfer.issue'))}</button>
+    ${info.code?`<button class="ghost sm" onclick="revokeCode('${esc(id)}')">${esc(t('transfer.revoke'))}</button>`:''}`;
+}
+function renderMainTransfer(){
+  q('#mainTransfer').innerHTML='<span>'+esc(t('transfer.main'))+'</span>'+transferInner(state.mainAccount||'@main');
+}
+async function issueCode(id){
+  if(!confirm(t('transfer.confirm')))return;
+  const r=await api('/api/transfer-code',{id,action:'issue'});
+  toast(r.ok?t('transfer.issued'):t('transfer.issueFailed',{error:srv(r.error)}),!r.ok);refresh();
+}
+async function revokeCode(id){
+  const r=await api('/api/transfer-code',{id,action:'revoke'});
+  toast(r.ok?t('transfer.revoked'):t('transfer.revokeFailed',{error:srv(r.error)}),!r.ok);refresh();
+}
+
+/* ---------- 存檔 ---------- */
 function renderSlots(){
   const box=q('#slots');box.innerHTML='';
   for(const s of state.slots){
     const o=s.overrides||{};
+    const maxLevel=s.preset==='max-level';
     const el=document.createElement('div');
     el.className='slot'+(s.id===state.active?' active':'');
     el.innerHTML=`
       <h3>${esc(s.label)}</h3>
-      <div class="meta">ID: ${esc(s.id)} ・ ${esc(s.created)} ・ 購入 ${(s.purchases||[]).length} 件</div>
+      <div class="meta">${esc(t('slot.meta',{id:s.id,created:s.created,count:(s.purchases||[]).length}))}</div>
       <div class="stats">
-        <span class="chip">名義 <b>${esc(o.name||'-')}</b></span>
-        <span class="chip">無償 <b>${esc(o.freeJewel??'-')}</b></span>
-        <span class="chip">有償 <b>${esc(o.paidJewel??'-')}</b></span>
-        <span class="chip">Lv <b>${esc(s.preset==='max-level'?'MAX':(o.level??'-'))}</b></span>
-        ${PRESET_LABELS[s.preset]?'<span class="chip">'+esc(PRESET_LABELS[s.preset])+'</span>':''}
+        <span class="chip">${esc(t('slot.name'))} <b>${esc(o.name||'-')}</b></span>
+        <span class="chip">${esc(t('slot.free'))} <b>${esc(o.freeJewel??'-')}</b></span>
+        <span class="chip">${esc(t('slot.paid'))} <b>${esc(o.paidJewel??'-')}</b></span>
+        <span class="chip">Lv <b>${esc(maxLevel?'MAX':(o.level??'-'))}</b></span>
+        ${PRESETS.includes(s.preset)?'<span class="chip">'+esc(t('preset.'+s.preset))+'</span>':''}
         ${o.extra?'<span class="chip">JSON <b>✓</b></span>':''}
       </div>
-      ${transferRow(s.id)}
-      <label class="episode-toggle"><input type="checkbox" ${s.unlockEpisodes?'checked':''}
-        onchange="setEpisodeUnlock('${s.id}',this)"> 劇情全開</label>
+      <div class="transfer">${transferInner(s.id)}</div>
+      <label class="toggle"><input type="checkbox" ${s.unlockEpisodes?'checked':''}
+        onchange="setEpisodeUnlock('${esc(s.id)}',this)"> ${esc(t('slot.episodes'))}</label>
       <div class="actions">
-        <button class="gold sm" onclick="launch('${s.id}')">ゲーム起動</button>
-        <button class="ghost sm" onclick="selectSlot('${s.id}')">選択</button>
-        <button class="ghost sm" onclick="toggleEdit('${s.id}')">編集</button>
-        ${s.id==='noah'?'':`<button class="danger sm" onclick="delSlot('${s.id}')">削除</button>`}
+        <button class="gold sm" onclick="launch('${esc(s.id)}')">${esc(t('slot.launch'))}</button>
+        ${s.id===state.active?'':`<button class="ghost sm" onclick="selectSlot('${esc(s.id)}')">${esc(t('slot.select'))}</button>`}
+        <button class="ghost sm" onclick="toggleEdit('${esc(s.id)}')">${esc(t('slot.edit'))}</button>
+        ${s.id==='noah'?'':`<button class="danger sm" onclick="delSlot('${esc(s.id)}')">${esc(t('slot.delete'))}</button>`}
       </div>
-      <div class="edit" id="edit-${s.id}">
-        <div class="row"><label>スロット名<input id="lb-${s.id}" value="${esc(s.label)}"></label></div>
-        <div class="row"><label>表示名<input id="n-${s.id}" value="${esc(o.name||'')}"></label></div>
+      <div class="edit" id="edit-${esc(s.id)}">
+        <div class="row"><label>${esc(t('edit.label'))}<input id="lb-${esc(s.id)}" value="${esc(s.label)}"></label></div>
+        <div class="row"><label>${esc(t('edit.name'))}<input id="n-${esc(s.id)}" value="${esc(o.name||'')}"></label></div>
         <div class="row">
-          <label>無償宝石<input id="f-${s.id}" type="number" value="${esc(o.freeJewel??'')}"></label>
-          <label>有償宝石<input id="p-${s.id}" type="number" value="${esc(o.paidJewel??'')}"></label>
+          <label>${esc(t('edit.free'))}<input id="f-${esc(s.id)}" type="number" value="${esc(o.freeJewel??'')}"></label>
+          <label>${esc(t('edit.paid'))}<input id="p-${esc(s.id)}" type="number" value="${esc(o.paidJewel??'')}"></label>
         </div>
         <div class="row">
-          <label>プレイヤーLv<input id="l-${s.id}" type="number" value="${esc(s.preset==='max-level'?'500':(o.level??''))}" ${s.preset==='max-level'?'disabled':''}></label>
-          <label>EXP<input id="e-${s.id}" type="number" value="${esc(o.exp??'')}" ${s.preset==='max-level'?'disabled':''}></label>
+          <label>${esc(t('edit.level'))}<input id="l-${esc(s.id)}" type="number" value="${esc(maxLevel?'500':(o.level??''))}" ${maxLevel?'disabled':''}></label>
+          <label>${esc(t('edit.exp'))}<input id="e-${esc(s.id)}" type="number" value="${esc(o.exp??'')}" ${maxLevel?'disabled':''}></label>
         </div>
-        <div class="row"><label>JSON 覆寫（userPersistentData に深いマージ）<textarea id="x-${s.id}" spellcheck="false">${esc(JSON.stringify(o.extra||{},null,2))}</textarea></label></div>
-        <div class="actions"><button class="primary sm" onclick="saveSlot('${s.id}')">保存</button></div>
+        <div class="row"><label>${esc(t('edit.json'))}<textarea id="x-${esc(s.id)}" spellcheck="false">${esc(JSON.stringify(o.extra||{},null,2))}</textarea></label></div>
+        <div class="actions"><button class="primary sm" onclick="saveSlot('${esc(s.id)}')">${esc(t('edit.save'))}</button></div>
       </div>`;
     box.appendChild(el);
   }
 }
-function render(){renderAccount();renderShop();renderHistory();renderSlots();renderRankSlots();renderMainTransfer();}
-// 引き継ぎコード: entered on a device's title screen (≡ > データ連携 >
-// 引継ぎコードで連携) to play this save there.  Single use; the save leaves the
-// device it was on before.
-function transferRow(id){
-  const t=(state.transfer||{})[id]||{};
-  const code=t.code?`番号 <b>${esc(t.code.number)}</b> パスワード <b>${esc(t.code.password)}</b>`:'未発行';
-  const linked=t.devices?`・連携端末 ${t.devices}${t.lastLogin?'（最終 '+esc(t.lastLogin)+'）':''}`:'';
-  const legacy=t.legacy?'<span class="warn">・旧式ログインID（引き継ぎで更新推奨）</span>':'';
-  return `<div class="transfer">引き継ぎコード：${code}${linked}${legacy}
-    <button class="ghost sm" onclick="issueCode('${esc(id)}')">${t.code?'再発行':'発行'}</button>
-    ${t.code?`<button class="ghost sm" onclick="revokeCode('${esc(id)}')">取消</button>`:''}</div>`;
+function toggleEdit(id){q('#edit-'+CSS.escape(id)).classList.toggle('open');}
+async function setEpisodeUnlock(id,input){
+  const enabled=input.checked;
+  input.disabled=true;
+  try{
+    const result=await api('/api/episode-unlock',{id,enabled:enabled?'1':'0'});
+    if(!result.ok)throw new Error(srv(result.error)||t('episodes.failed'));
+    const slot=state.slots.find(s=>s.id===id);
+    if(slot)slot.unlockEpisodes=result.unlockEpisodes;
+    toast(t(enabled?'episodes.on':'episodes.off'));
+  }catch(error){
+    input.checked=!enabled;
+    toast(error.message||t('episodes.failed'),true);
+  }finally{
+    input.disabled=false;
+  }
 }
-function renderMainTransfer(){
-  const box=q('#mainTransfer');
-  if(!box)return;
-  box.innerHTML='Main（選択中のセーブ）'+transferRow(state.mainAccount||'@main').replace('<div class="transfer">','<span>').replace(/<\/div>$/,'</span>');
+async function selectSlot(id){
+  const r=await api('/api/select',{id});
+  toast(r.ok?t('slot.selected',{label:slotLabel(id)}):srv(r.error),!r.ok);refresh();
 }
-async function issueCode(id){
-  if(!confirm('引き継ぎコードを発行しますか？\n入力した端末でこのセーブを遊べるようになり、今までの端末はログインできなくなります。'))return;
-  const r=await api('/api/transfer-code',{id,action:'issue'});
-  toast(r.ok?'引き継ぎコードを発行しました':'発行失敗：'+(r.error||''),!r.ok);refresh();
+async function createSlot(){
+  const label=prompt(t('saves.newPrompt'),t('saves.newDefault',{n:state.slots.length+1}));
+  if(label===null)return;
+  await api('/api/create',{label});toast(t('saves.created'));refresh();
 }
-async function revokeCode(id){
-  const r=await api('/api/transfer-code',{id,action:'revoke'});
-  toast(r.ok?'引き継ぎコードを取り消しました':'取消失敗：'+(r.error||''),!r.ok);refresh();
+async function delSlot(id){
+  if(!confirm(t('slot.deleteConfirm',{label:slotLabel(id)})))return;
+  await api('/api/delete',{id});refresh();
 }
-async function refresh(){
-  state=await api('/api/state');
-  render();
-  if(!BASE) await loadDevices();
+async function saveSlot(id){
+  const s=state.slots.find(x=>x.id===id);if(!s)return;
+  const field=p=>q('#'+p+'-'+CSS.escape(id));
+  const extra=field('x').value.trim();
+  if(extra){try{JSON.parse(extra);}catch(e){toast(t('slot.jsonError',{error:e.message}),true);return;}}
+  const body={id,label:field('lb').value||s.label,
+    name:field('n').value,freeJewel:field('f').value,
+    paidJewel:field('p').value,
+    extra};
+  if(s.preset!=='max-level'){
+    body.level=field('l').value;
+    body.exp=field('e').value;
+  }
+  const r=await api('/api/update',body);
+  toast(r.ok?t('slot.saved'):t('slot.saveFailed')+(r.error?'：'+srv(r.error):''),!r.ok);refresh();
+}
+async function createPreset(preset){
+  const buttons=Array.from(document.querySelectorAll('[data-preset]'));
+  const status=q('#presetStatus');
+  buttons.forEach(button=>button.disabled=true);
+  status.textContent=t('preset.creating',{name:t('preset.'+preset)});
+  try{
+    const response=await fetch('/api/create-preset',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({preset})
+    });
+    const result=await response.json();
+    if(!response.ok||!result.ok)throw new Error(result.error?srv(result.error):t('preset.failed'));
+    status.textContent=t('preset.created',{label:result.slot.label});
+    await refresh();
+  }catch(error){
+    status.textContent=error.message||t('preset.offline');
+  }finally{
+    buttons.forEach(button=>button.disabled=false);
+  }
 }
 
-const DEVICE_STATUS={device:'ADB 已連線',offline:'ADB 未連線',unauthorized:'ADB 待授權',unknown:'ADB 狀態未知'};
-function renderDevices(devices){
+/* ---------- 裝置 ---------- */
+function renderDevices(devices,adbError){
+  lastDevices={devices,adbError};
+  q('#deviceStatus').textContent=adbError?srv(adbError):'';
   const box=q('#deviceCards');
   box.replaceChildren();
+  const slots=state.slots||[];
   const assigned=new Map(devices.filter(device=>!device.main&&device.slotId)
     .map(device=>[device.slotId,device.serial]));
   const mainSlot=devices.find(device=>device.main)?.slotId;
   for(const device of devices){
-    const slot=state.slots.find(entry=>entry.id===device.slotId);
+    const slot=slots.find(entry=>entry.id===device.slotId);
     const card=document.createElement('article');
     card.className='device-card';
-    const status=DEVICE_STATUS[device.status]||'ADB 狀態未知';
+    const status=t('device.status.'+(['device','offline','unauthorized'].includes(device.status)?device.status:'unknown'));
     card.innerHTML=`<h3>${esc(device.label)}</h3>
       <div class="meta">${esc(device.serial)}</div>
       <span class="chip ${device.status==='device'?'online':''}">${esc(status)}</span>`;
     if(device.main){
       const save=document.createElement('p');
       save.className='hint';
-      save.textContent='Dashboard 管理裝置 · '+(slot?.label||'未選擇存檔');
+      save.textContent=t('device.main',{label:slot?.label||t('device.noSave')});
       card.append(save);
     }else{
       const form=document.createElement('form');
-      const options=state.slots.map(entry=>{
+      const options=slots.map(entry=>{
         const unavailable=entry.id===mainSlot||(assigned.has(entry.id)&&assigned.get(entry.id)!==device.serial);
         return `<option value="${esc(entry.id)}" ${entry.id===device.slotId?'selected':''}
           ${unavailable&&entry.id!==device.slotId?'disabled':''}>${esc(entry.label)}</option>`;
       }).join('');
-      form.innerHTML=`<div class="row"><label>裝置名稱<input name="label" maxlength="60" required value="${esc(device.label)}"></label></div>
-        <div class="row"><label>玩家存檔<select name="slotId"><option value="">未綁定</option>${options}</select></label></div>
-        <button class="primary sm" type="submit">儲存綁定</button>`;
+      form.innerHTML=`<div class="row"><label>${esc(t('device.label'))}<input name="label" maxlength="60" required value="${esc(device.label)}"></label></div>
+        <div class="row"><label>${esc(t('device.save'))}<select name="slotId"><option value="">${esc(t('device.unbound'))}</option>${options}</select></label></div>
+        <button class="primary sm" type="submit">${esc(t('device.bind'))}</button>`;
       form.addEventListener('submit',event=>{
         event.preventDefault();
         saveDevice(device.serial,form);
@@ -456,32 +1023,29 @@ function renderDevices(devices){
       if(device.slotId&&device.slotId===mainSlot){
         const conflict=document.createElement('p');
         conflict.className='hint conflict';
-        conflict.textContent='Main 目前也選了這個存檔。請為其中一台改選其他存檔。';
+        conflict.textContent=t('device.conflict');
         card.append(conflict);
       }
     }
     box.append(card);
   }
 }
-
 async function loadDevices(){
-  const panel=q('#devicePanel');
   const button=q('#deviceRefresh');
-  panel.hidden=false;
+  q('#devices').hidden=false;
+  q('#navDevices').hidden=false;
   button.disabled=true;
-  q('#deviceStatus').textContent='正在偵測裝置…';
+  q('#deviceStatus').textContent=t('device.detecting');
   try{
     const result=await api('/api/devices');
-    if(!result.ok)throw new Error(result.error||'無法讀取裝置');
-    renderDevices(result.devices);
-    q('#deviceStatus').textContent=result.adbError;
+    if(!result.ok)throw new Error(result.error?srv(result.error):t('device.loadFailed'));
+    renderDevices(result.devices,result.adbError);
   }catch(error){
-    q('#deviceStatus').textContent=error.message||'無法讀取裝置';
+    q('#deviceStatus').textContent=error.message||t('device.loadFailed');
   }finally{
     button.disabled=false;
   }
 }
-
 async function saveDevice(serial,form){
   const button=form.querySelector('button');
   const fields=new FormData(form);
@@ -490,16 +1054,17 @@ async function saveDevice(serial,form){
     const response=await fetch('/api/devices',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({serial,label:fields.get('label'),slotId:fields.get('slotId')})});
     const result=await response.json();
-    if(!response.ok||!result.ok)throw new Error(result.error||'無法儲存綁定');
-    renderDevices(result.devices);
-    q('#deviceStatus').textContent=result.adbError;
-    toast('已儲存裝置綁定');
+    if(!response.ok||!result.ok)throw new Error(result.error?srv(result.error):t('device.saveFailed'));
+    renderDevices(result.devices,result.adbError);
+    toast(t('device.saved'));
   }catch(error){
-    toast(error.message||'無法儲存綁定',true);
+    toast(error.message||t('device.saveFailed'),true);
   }finally{
     button.disabled=false;
   }
 }
+
+/* ---------- 英雄排位 ---------- */
 let rankData=null;
 let rankRequest=0;
 function renderRankSlots(){
@@ -512,13 +1077,13 @@ function renderRankSlots(){
 function renderRank(data,heroId){
   rankData=data;
   const heroes=q('#rankHero');
-  heroes.innerHTML=data.heroes.map(h=>`<option value="${h.id}">${esc(h.name)}</option>`).join('');
+  heroes.innerHTML=data.heroes.map(h=>`<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('');
   if(data.heroes.some(h=>String(h.id)===heroId))heroes.value=heroId;
   const overall=q('#rankOverall');
-  overall.textContent='總合 Rank '+data.overall.level+' ・ '+fmt(data.overall.point)+' RP';
+  overall.textContent=t('rank.overall',{level:data.overall.level,point:fmt(data.overall.point)});
   overall.hidden=false;
   q('#rankEditor').disabled=!data.heroes.length;
-  q('#rankAllLegend').title='每位英雄 '+fmt(data.fullLegendPoint)+' RP，總合 Rank 達上限';
+  q('#rankAllLegend').title=t('rank.allLegendTitle',{point:fmt(data.fullLegendPoint)});
   renderRankHero();
 }
 function renderRankHero(){
@@ -526,21 +1091,21 @@ function renderRankHero(){
   q('#rankCurrent').value=hero?.current??'';
   q('#rankBest').value=hero?.best??'';
   q('#rankLegend').checked=!!hero?.legend;
-  q('#rankStatus').textContent=hero?'目前段位 '+hero.rank+'。總合 RP 由各英雄的歷史最高 RP 加總。':'此存檔尚未解鎖英雄。';
+  q('#rankStatus').textContent=hero?t('rank.status',{rank:hero.rank}):t('rank.none');
 }
 async function loadRank(){
   const request=++rankRequest;
   rankData=null;
   q('#rankEditor').disabled=true;
   q('#rankOverall').hidden=true;
-  q('#rankStatus').textContent='讀取排位中…';
+  q('#rankStatus').textContent=t('rank.loading');
   try{
     const data=await api('/api/rank',{id:q('#rankSlot').value});
     if(request!==rankRequest)return;
-    if(!data.ok)throw new Error(data.error);
+    if(!data.ok)throw new Error(srv(data.error));
     renderRank(data);
   }catch(error){
-    if(request===rankRequest)q('#rankStatus').textContent=error.message||'無法讀取排位';
+    if(request===rankRequest)q('#rankStatus').textContent=error.message||t('rank.loadFailed');
   }
 }
 q('#rankSlot').addEventListener('change',loadRank);
@@ -565,14 +1130,13 @@ async function saveRank(params){
   slot.disabled=editor.disabled=true;
   try{
     const data=await api('/api/rank',{id,...params});
-    if(!data.ok)throw new Error(data.error);
+    if(!data.ok)throw new Error(srv(data.error));
     state.dirty=data.dirty;
     renderAccount();
     renderRank(data,heroId);
-    const message=params.allLegend?'已將所有持有英雄設為 Legend。':'已儲存排位。';
-    toast(message+(id===state.active?'重新登入遊戲後套用。':'選取此存檔再登入遊戲即可套用。'));
+    toast(t(params.allLegend?'rank.savedAll':'rank.saved')+t(id===state.active?'rank.applyActive':'rank.applyOther'));
   }catch(error){
-    toast(error.message||'排位儲存失敗',true);
+    toast(error.message||t('rank.saveFailed'),true);
   }finally{
     slot.disabled=editor.disabled=false;
   }
@@ -583,101 +1147,60 @@ q('#rankForm').addEventListener('submit',event=>{
     best:q('#rankBest').value,legend:q('#rankLegend').checked?'1':'0'});
 });
 q('#rankAllLegend').addEventListener('click',()=>saveRank({allLegend:'1'}));
-function toggleEdit(id){q('#edit-'+id).classList.toggle('open');}
-async function setEpisodeUnlock(id,input){
-  const enabled=input.checked;
-  input.disabled=true;
-  try{
-    const result=await api('/api/episode-unlock',{id,enabled:enabled?'1':'0'});
-    if(!result.ok)throw new Error(result.error||'劇情設定儲存失敗');
-    const slot=state.slots.find(s=>s.id===id);
-    if(slot)slot.unlockEpisodes=result.unlockEpisodes;
-    toast((enabled?'已開啟':'已關閉')+'劇情全開。重新進入遊戲的劇情頁即可更新。');
-  }catch(error){
-    input.checked=!enabled;
-    toast(error.message||'劇情設定儲存失敗',true);
-  }finally{
-    input.disabled=false;
-  }
+
+/* ---------- 寶石商店 ---------- */
+function renderShop(){
+  q('#shopList').innerHTML=(state.shop||[]).map(p=>{
+    const bonus=p.bonusJewelAmount?t('shop.bonus',{free:fmt(p.bonusJewelAmount)}):'';
+    return `<div class="prod">
+      <div class="prodTop"><b>${esc(p.productName)}</b>
+        <span class="tag">${esc(t(p.layoutType===2?'shop.limited':'shop.normal'))}</span></div>
+      <div class="amount">${esc(t('shop.amount',{paid:fmt(p.jewelAmount)})+bonus)}</div>
+      <div class="note">${esc(p.note||'')}</div>
+      <div class="priceRow"><s>¥${fmt(p.price)}</s><b>¥0</b>
+        <button class="buy sm" style="margin-left:auto" onclick="buy('${esc(p.productId)}')">${esc(t('shop.buy'))}</button></div>
+    </div>`;
+  }).join('')||`<div class="empty">${esc(t('shop.empty'))}</div>`;
 }
-async function selectSlot(id){await api('/api/select',{id});toast('已選擇存檔：'+id);refresh();}
-async function createSlot(){
-  const label=prompt('新規セーブの名前','セーブ '+(state.slots.length+1));
-  if(label===null)return;
-  await api('/api/create',{label});toast('已建立新存檔');refresh();
-}
-async function createPreset(preset){
-  const buttons=Array.from(document.querySelectorAll('[data-preset]'));
-  const status=q('#presetStatus');
-  buttons.forEach(button=>button.disabled=true);
-  status.textContent='正在建立'+PRESET_LABELS[preset]+'…';
-  try{
-    const response=await fetch('/api/create-preset',{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({preset})
-    });
-    const result=await response.json();
-    if(!response.ok||!result.ok)throw new Error(result.error||'建立失敗');
-    status.textContent='已建立「'+result.slot.label+'」。請從存檔列表選擇或啟動。';
-    await refresh();
-  }catch(error){
-    status.textContent=error.message||'無法連線至本機 Dashboard';
-  }finally{
-    buttons.forEach(button=>button.disabled=false);
-  }
-}
-async function delSlot(id){if(!confirm('削除しますか？ '+id))return;await api('/api/delete',{id});refresh();}
-async function grant(free,paid){
-  const r=await api('/api/grant',{free,paid});
-  toast(r.ok?'已付与 '+fmt(free+paid)+' ジュエル':'付与失敗',!r.ok);refresh();
+function renderHistory(){
+  const ps=(state.purchases||[]).slice().reverse().slice(0,40);
+  q('#history').innerHTML=ps.length?ps.map(p=>`<div class="hrow">
+      <span class="t">${esc((p.ts||'').replace('T',' '))}</span>
+      <span class="p">${esc(p.productName||p.productId)}</span>
+      <span class="a">${esc(t('history.row',{paid:fmt(p.paid),free:fmt(p.free)}))}</span>
+    </div>`).join(''):`<div class="empty">${esc(t('history.empty'))}</div>`;
 }
 async function buy(pid){
   const p=(state.shop||[]).find(x=>x.productId===pid)||{};
   const r=await api('/api/buy',{productId:pid});
-  if(r.ok)toast('購入しました：'+(p.productName||pid)+'（¥0）');
-  else toast('購入失敗：'+(r.error||''),true);
+  if(r.ok)toast(t('shop.bought',{name:p.productName||pid}));
+  else toast(t('shop.buyFailed',{error:srv(r.error)}),true);
   refresh();
 }
-async function saveSlot(id){
-  const s=state.slots.find(x=>x.id===id);if(!s)return;
-  const extra=q('#x-'+id).value.trim();
-  if(extra){try{JSON.parse(extra);}catch(e){toast('JSON エラー：'+e.message,true);return;}}
-  const body={id,label:q('#lb-'+id).value||s.label,
-    name:q('#n-'+id).value,freeJewel:q('#f-'+id).value,
-    paidJewel:q('#p-'+id).value,
-    extra};
-  if(s.preset!=='max-level'){
-    body.level=q('#l-'+id).value;
-    body.exp=q('#e-'+id).value;
+
+/* ---------- 扭蛋篩選 ---------- */
+function groupLabel(g){const key='group.'+g.key;const s=t(key);return s===key?g.label:s;}
+function renderFilter(r,fillInputs){
+  lastFilter=r;
+  const c=r.config||{};
+  const sel=q('#gg');
+  const current=fillInputs?(c.group||''):sel.value;
+  sel.innerHTML='<option value="">'+esc(t('gacha.all'))+'</option>'+
+    r.groups.map(g=>'<option value="'+esc(g.key)+'">'+esc(groupLabel(g))+'</option>').join('');
+  sel.value=current;
+  if(fillInputs){
+    q('#gq').value=c.query||'';
+    q('#gh').checked=!!c.hide_revival;
+    q('#gy0').value=c.year_from||'';
+    q('#gy1').value=c.year_to||'';
   }
-  const r=await api('/api/update',body);
-  toast(r.ok?'已儲存':'保存失敗',!r.ok);refresh();
-}
-async function launch(id){
-  if(id)await api('/api/select',{id});
-  const r=await api('/api/launch',{});
-  toast(r.ok?'ゲームを起動しました（変更を反映）':'起動失敗：'+(r.error||''),!r.ok);
-  setTimeout(refresh,1200);
-}
-async function applyNow(){
-  const r=await api('/api/launch',{});
-  toast(r.ok?'再起動して反映しています…約20秒お待ちください':'起動失敗：'+(r.error||''),!r.ok);
-  setTimeout(refresh,1500);
+  q('#gfilterInfo').textContent=t('gacha.info',{shown:r.shown,total:r.total})+
+    (r.fallback?t('gacha.fallback'):'')+t('gacha.when');
 }
 async function refreshFilter(){
   const r=await api('/api/gacha_filter');
-  if(!r.ok){q('#gfilterInfo').textContent='無法讀取扭蛋篩選：'+(r.error||'');return;}
-  const c=r.config||{};
-  q('#gq').value=c.query||'';
-  q('#gh').checked=!!c.hide_revival;
-  q('#gy0').value=c.year_from||'';
-  q('#gy1').value=c.year_to||'';
-  const sel=q('#gg');
-  if(!sel.options.length){
-    sel.innerHTML='<option value="">すべて</option>'+r.groups.map(g=>'<option value="'+esc(g.key)+'">'+esc(g.label)+'</option>').join('');
-  }
-  sel.value=c.group||'';
-  q('#gfilterInfo').textContent='顯示 '+r.shown+' / '+r.total+' 件。'+(r.fallback?'（條件命中 0 件，已自動顯示全部避免遊戲卡死）':'')+'變更需重新啟動遊戲（或按「今すぐ反映」）才會反映在扭蛋一覽。';
+  if(!r.ok){q('#gfilterInfo').textContent=t('gacha.loadFailed',{error:srv(r.error)});return;}
+  renderFilter(r,true);
 }
 async function applyFilter(){
   const r=await api('/api/gacha_filter',{
@@ -687,9 +1210,21 @@ async function applyFilter(){
     year_from:q('#gy0').value,
     year_to:q('#gy1').value
   });
-  toast(r.ok?'已套用：'+r.shown+' / '+r.total+' 件'+(r.fallback?'（0 件命中、自動顯示全部）':'')+'（回ホーム再進ガチャ即生效，免重啟）':'套用失敗：'+(r.error||''),!r.ok);
+  toast(r.ok?t('gacha.applied',{shown:r.shown,total:r.total})+(r.fallback?t('gacha.appliedFallback'):''):
+    t('gacha.applyFailed',{error:srv(r.error)}),!r.ok);
   refreshFilter();
 }
+
+/* ---------- 啟動 ---------- */
+function render(){renderAccount();renderSlots();renderMainTransfer();renderRankSlots();renderShop();renderHistory();}
+async function refresh(){
+  state=await api('/api/state');
+  render();
+  if(!BASE) await loadDevices();
+}
+q('#langSel').addEventListener('change',event=>setLang(event.target.value));
+applyStaticText();
+q('#presetStatus').textContent=t('preset.hint');
 if(BASE){
   q('#presets').hidden=true;
   q('#presetStatus').hidden=true;
