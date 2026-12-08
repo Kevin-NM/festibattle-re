@@ -283,17 +283,24 @@ def _dos_time(info):
 
 # --------------------------------------------------------------------- main
 
-def patch_split(source, donor=DONOR, weight=WEIGHT, log=print):
-    data = Path(source).read_bytes()
-    archive = zipfile.ZipFile(io.BytesIO(data))
+def font_replacements(archive, donor=DONOR, weight=WEIGHT, log=print):
+    """New contents of the two patched entries of an open split archive."""
+    donor = Path(donor)
+    if not donor.is_file():
+        raise FileNotFoundError(f"donor font not found: {donor}")
     serialized = archive.read(FONT_FILE)
     log(f"Rodin font: {len(font_bytes(serialized)):,} bytes; merging {donor.name} at weight {weight}")
     merged, added = merge_font(font_bytes(serialized), donor, weight)
     log(f"Added {len(added):,} characters; font is now {len(merged):,} bytes")
-    replacements = {
+    return {
         FONT_FILE: replace_font(serialized, merged),
         FALLBACK_FILE: enable_multi_atlas(archive.read(FALLBACK_FILE)),
     }
+
+
+def patch_split(source, donor=DONOR, weight=WEIGHT, log=print):
+    data = Path(source).read_bytes()
+    replacements = font_replacements(zipfile.ZipFile(io.BytesIO(data)), donor, weight, log)
     result = rebuild_zip(data, replacements)
     verify(result, data, replacements)
     return result

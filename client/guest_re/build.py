@@ -8,6 +8,7 @@ import re
 import ssl
 import struct
 import subprocess
+import sys
 import tempfile
 from zipfile import ZipFile
 
@@ -15,8 +16,12 @@ from elftools.elf.elffile import ELFFile
 
 from asset_splits import SPLIT_INDEX, build_asset_splits
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import patch_zh_font  # noqa: E402
+
 
 SOURCE = Path(__file__).resolve().parent
+UNITY_DATA_SPLIT = "split_UnityDataAssetPack.apk"
 NATIVE_PATCHES = {
     "lib/arm64-v8a/libil2cpp.so": (
         "86afc9a549890f99a14187783f75b5ec069760af15eac16837a8821be777db17", 0xFF152A0, 2320
@@ -844,9 +849,16 @@ def replace_dtls_anchor(metadata, public_ca):
     return metadata[:DTLS_TRUST_OFFSET] + public_ca * 2 + metadata[end:]
 
 
+def zh_font_replacements(split, donor):
+    """Entries of the Unity data split that add Traditional Chinese glyphs."""
+    with ZipFile(split) as archive:
+        return patch_zh_font.font_replacements(archive, donor)
+
+
 def repack(apk, unsigned, dex, scratch, web_ca, asset_index, prizm_pin=None, dtls_ca=None,
-           npc_button=False):
+           npc_button=False, replacements=None):
     is_base = apk.name == "base.apk"
+    replacements = replacements or {}
     with ZipFile(apk) as source, ZipFile(unsigned, "w") as target:
         for entry in source.infolist():
             if entry.filename in {"META-INF/MANIFEST.MF"} or (
@@ -868,6 +880,8 @@ def repack(apk, unsigned, dex, scratch, web_ca, asset_index, prizm_pin=None, dtl
                     skip_account_link_tracking(original)
                     skip_billing_failure_dialogs(original)
                 target.writestr(entry, original.read_bytes())
+            elif entry.filename in replacements:
+                target.writestr(entry, replacements[entry.filename])
             elif entry.filename == DTLS_METADATA:
                 metadata = redirect_billing_helper(source.read(entry))
                 if dtls_ca is not None:
@@ -899,10 +913,14 @@ def main():
                         help="show the NPC and battle settings controls on the private-room screen")
     parser.add_argument("--prizm-cert", type=Path, help="public PEM leaf certificate for the local Prizm service")
     parser.add_argument("--keystore", type=Path, required=True)
+    parser.add_argument("--zh-font-donor", type=Path, default=patch_zh_font.DONOR,
+                        help="Traditional Chinese font whose CJK glyphs are added to the game font")
+    parser.add_argument("--no-zh-font", action="store_true",
+                        help="keep the original Japanese game font (Chinese text may show boxes)")
     parser.add_argument("--assets", type=Path, default=SOURCE.parents[1] / "data" / "assets")
     args = parser.parse_args()
     apks = sorted(args.input_apks.glob("*.apk"))
-    required = {"base.apk", "split_config.arm64_v8a.apk", "split_UnityDataAssetPack.apk"}
+    required = {"base.apk", "split_config.arm64_v8a.apk", UNITY_DATA_SPLIT}
     if not required.issubset(apk.name for apk in apks):
         parser.error("input must include base, arm64, and Unity data APKs")
     if args.output.exists():
@@ -912,6 +930,10 @@ def main():
         parser.error("--web-ca must contain a public PEM certificate")
     prizm_pin = prizm_certificate_pin(args.prizm_cert.read_bytes()) if args.prizm_cert else None
     dtls_ca = args.dtls_ca.read_bytes() if args.dtls_ca else None
+    if not args.no_zh_font and not args.zh_font_donor.is_file():
+        parser.error("--zh-font-donor not found; pass --no-zh-font to keep the original font")
+    font = {} if args.no_zh_font else zh_font_replacements(args.input_apks / UNITY_DATA_SPLIT,
+                                                            args.zh_font_donor)
     with tempfile.TemporaryDirectory(dir=args.output.parent) as temp:
         scratch = Path(temp)
         staged = scratch / "apks"
@@ -926,14 +948,14 @@ def main():
                 "--ks-key-alias", "guest-re", "--v4-signing-enabled", "false", "--out", signed, aligned)
             run("java", "-jar", signer, "verify", signed)
 
-        with ZipFile(args.input_apks / "split_UnityDataAssetPack.apk") as source:
+        with ZipFile(args.input_apks / UNITY_DATA_SPLIT) as source:
             split_manifest = manifest(source.read("AndroidManifest.xml"), False)
         asset_index = build_asset_splits(args.assets, split_manifest, scratch, staged, sign_apk)
         for apk in apks:
             print(f"Building {apk.name}", flush=True)
             unsigned = scratch / "unsigned.apk"
             repack(apk, unsigned, dex, scratch, web_ca, asset_index, prizm_pin, dtls_ca,
-                   args.npc_room_button)
+                   args.npc_room_button, font if apk.name == UNITY_DATA_SPLIT else None)
             sign_apk(unsigned, staged / apk.name)
         staged.rename(args.output)
     print(f"Built Guest RE split APKs in {args.output}")
