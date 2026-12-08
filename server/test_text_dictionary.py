@@ -34,6 +34,18 @@ class DictionaryTest(unittest.TestCase):
         self.assertEqual(self.words.translate("ルシファーで勝利する"), "使用路西法獲勝")
         self.assertEqual(self.words.translate("アーサーとルシファーのカード"), "亞瑟與路西法的卡片")
 
+    def test_names_inside_other_katakana_words_are_not_heroes(self):
+        pattern = td.name_pattern(["エル", "ネコ", "ジン", "ネオ"])
+        for word in ("ジュエル", "ネコムート", "エンジン", "ネオン", "ノエル", "ネコカン"):
+            self.assertEqual(td.template(word, pattern), (word, []))
+        self.assertEqual(td.template("エルで勝利", pattern), ("{chara}で勝利", ["エル"]))
+        self.assertEqual(td.template("ネコ・ジン", pattern), ("{chara}・{chara}", ["ネコ", "ジン"]))
+
+    def test_confirmed_entry_can_still_join_a_name_to_katakana(self):
+        words = td.Dictionary({"{chara}ウェアメダル": "{chara}服裝獎章", "ジュ{chara}": ""}, NAMES)
+        self.assertEqual(words.translate("アーサーウェアメダル"), "亞瑟服裝獎章")
+        self.assertIsNone(td.Dictionary({}, {"エル": "艾爾"}).translate("ジュエル"))
+
     def test_template_needs_the_same_number_of_heroes(self):
         words = td.Dictionary({"{chara}で勝利する": "獲勝"}, NAMES)
         self.assertIsNone(words.translate("ルシファーで勝利する"))

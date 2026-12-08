@@ -31,6 +31,14 @@ import savedata_lib as sd
 import savedata_server as dashboard
 
 
+
+def setUpModule():
+    # Replayed answers are compared with the Japanese originals, whatever
+    # game text language this machine's Main emulator is set to.
+    patcher = patch("game_language.language_for", return_value="ja")
+    patcher.start()
+    unittest.addModuleCleanup(patcher.stop)
+
 class ProfileTest(unittest.TestCase):
     def setUp(self):
         temp = Path(self.enterContext(TemporaryDirectory()))

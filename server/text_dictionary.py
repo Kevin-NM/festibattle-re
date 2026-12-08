@@ -8,7 +8,7 @@ player names and other free text are left alone.
 Many texts differ only in the hero they mention ("ルシファーで…", "アーサーで…").
 Their entry uses the placeholder {chara} instead: when a string has no exact
 entry, every hero name in it is replaced with {chara} and that template is
-looked up; the translated hero names (from the reviewed hero data,
+looked up (first skipping names joined to other katakana, then not); the translated hero names (from the reviewed hero data,
 i18n/<language>/fixed-data/101.json) are then put back in order.
 """
 
@@ -19,6 +19,7 @@ import threading
 
 CHARA = "{chara}"
 HERO_TABLE = "charas"
+KATAKANA = "ァ-ヺー"   # katakana letters and the long-vowel mark ー
 
 _CACHE = {}
 _LOCK = threading.Lock()
@@ -44,11 +45,20 @@ def hero_names(i18n_dir, language):
     return names
 
 
-def name_pattern(names):
-    """Regex matching any of these names, longest first (None for no names)."""
+def name_pattern(names, strict=True):
+    """Regex matching any of these names, longest first (None for no names).
+
+    A strict pattern skips a name joined to more katakana, which is usually
+    part of another word (エル in ジュエル, ネコ in ネコムート, ジン in エンジン);
+    new entries are written with it. The loose pattern also takes those
+    names (ルシファーウェアメダル), for entries a translator already confirmed.
+    """
     if not names:
         return None
-    return re.compile("|".join(map(re.escape, sorted(names, key=len, reverse=True))))
+    alternatives = "|".join(map(re.escape, sorted(names, key=len, reverse=True)))
+    if not strict:
+        return re.compile(alternatives)
+    return re.compile(f"(?<![{KATAKANA}])(?:{alternatives})(?![{KATAKANA}])")
 
 
 def template(text, pattern):
@@ -63,7 +73,7 @@ class Dictionary:
     def __init__(self, entries, names):
         self.entries = entries
         self.names = names
-        self.pattern = name_pattern(names)
+        self.patterns = (name_pattern(names), name_pattern(names, strict=False))
 
     def __bool__(self):
         return bool(self.entries)
@@ -73,19 +83,16 @@ class Dictionary:
         found = self.entries.get(text)
         if found is not None:
             return found
-        shape, heroes = template(text, self.pattern)
-        if not heroes:
-            return None
-        found = self.entries.get(shape)
-        if found is None:
-            return None
-        parts = found.split(CHARA)
-        if len(parts) != len(heroes) + 1:
-            return None
-        result = parts[0]
-        for hero, rest in zip(heroes, parts[1:]):
-            result += self.names.get(hero, hero) + rest
-        return result
+        for pattern in self.patterns:
+            shape, heroes = template(text, pattern)
+            found = self.entries.get(shape) if heroes else None
+            parts = found.split(CHARA) if found is not None else []
+            if len(parts) == len(heroes) + 1:
+                result = parts[0]
+                for hero, rest in zip(heroes, parts[1:]):
+                    result += self.names.get(hero, hero) + rest
+                return result
+        return None
 
     def apply(self, data):
         """Translate every string inside msgpack-like data in place; return the count."""
@@ -147,7 +154,7 @@ def load(i18n_dir, language):
         if not isinstance(data, dict) or not all(
                 isinstance(k, str) and isinstance(v, str) for k, v in data.items()):
             raise DictionaryError(f"dictionary must be {{Japanese: translation}}: {path}")
-        entries.update((k, v) for k, v in data.items() if v.strip() and v != k)
+        entries.update((k, v) for k, v in data.items() if v.strip() and (v != k or CHARA in k))
     result = Dictionary(entries, hero_names(i18n_dir, language))
     with _LOCK:
         _CACHE[key] = (current, result)

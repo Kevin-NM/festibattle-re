@@ -3,6 +3,7 @@
 
     python i18n/dictionary.py export <folder>
     python i18n/dictionary.py import <file.json> ...
+    python i18n/dictionary.py export <folder> --missing --blank <returned folder>
 
 export writes {"<Japanese>": ""} files: fixed.<type>.<table>[.<part>].json for
 the fixed-data tables (all but the reviewed heroes and wears: 101, 102, 109)
@@ -96,15 +97,40 @@ def api_groups():
     return sorted(groups.items())
 
 
-def export(folder, language="zh-TW"):
-    """Write the export files; returns {file name: number of texts}."""
-    pattern = text_dictionary.name_pattern(text_dictionary.hero_names(str(ROOT / "i18n"), language))
+def returned(folders):
+    """(texts returned empty on purpose, texts kept as the Japanese)."""
+    blank, same = set(), set()
+    for folder in folders:
+        for file in Path(folder).glob("*.json"):
+            for k, v in json.loads(file.read_text(encoding="utf-8")).items():
+                if not v.strip():
+                    blank.add(k)
+                elif v == k:
+                    same.add(k)
+    return blank, same
+
+
+def export(folder, language="zh-TW", missing=False, blank=(), same=()):
+    """Write the export files; returns {file name: number of texts}.
+
+    With missing, only texts the current dictionary cannot translate are
+    written, leaving out those in `blank` (left empty on purpose) and `same`
+    (kept as the Japanese by the translator)."""
+    i18n = str(ROOT / "i18n")
+    names = text_dictionary.hero_names(i18n, language)
+    pattern = text_dictionary.name_pattern(names)
+    words = text_dictionary.load(i18n, language) if missing else None
     seen, written = set(), {}
     folder.mkdir(parents=True, exist_ok=True)
     for group, texts in fixed_groups() + api_groups():
         unique = []
         for text in texts:
+            if words is not None and (text in blank or text in same
+                                      or words.translate(text) is not None):
+                continue
             shape, _ = text_dictionary.template(text, pattern)
+            if shape in blank or shape in same:
+                continue
             if shape not in seen:
                 seen.add(shape)
                 unique.append(shape)
@@ -138,6 +164,8 @@ def build(translated):
         if "\r\n" in source and "\r\n" not in text:
             text = text.replace("\n", "\r\n")
         reason = check(source, text)
+        if reason == "untranslated" and text == source and text_dictionary.CHARA in source:
+            reason = None   # the hero names inside still get translated
         if reason == "untranslated":
             continue
         if reason:
@@ -169,9 +197,13 @@ def main():
     parser.add_argument("action", choices=("export", "import"))
     parser.add_argument("paths", nargs="+", type=Path)
     parser.add_argument("--language", default="zh-TW")
+    parser.add_argument("--missing", action="store_true",
+                        help="export only texts the dictionary cannot translate yet")
+    parser.add_argument("--blank", type=Path, action="append", default=[],
+                        help="folder of returned files whose empty entries stay untranslated")
     args = parser.parse_args()
     if args.action == "export":
-        written = export(args.paths[0], args.language)
+        written = export(args.paths[0], args.language, args.missing, *returned(args.blank))
         print(f"{len(written)} files, {sum(written.values())} texts -> {args.paths[0]}")
     else:
         sys.exit(0 if import_files(args.paths, args.language) else 1)

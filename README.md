@@ -70,7 +70,7 @@ UI 文字（`lang_ja/texts/` 下的文字包）另外處理：伺服器依 `i18n
 
 選擇存在 `server/game_language.json`（不進 Git）。譯文放在 `i18n/<語言>/fixed-data/<dataType>.json`，每個欄位同時記錄日文原文；原文改變時該欄位保留日文並在伺服器 log 提示。校對過的角色譯稿（Markdown）可用 `python i18n/import_chara_md.py <譯稿>` 轉成 JSON，服裝譯稿用 `python i18n/import_skin_md.py <譯稿.md 或 .json>`（同一段日文套用同一個譯文，空白的譯文不匯入）。UI 文字用 `python i18n/import_ui_json.py <texts.ui.outgame.json …>`：檔名是文字包路徑（點代替斜線），內容 `{"鍵": "譯文"}`；日文原文從原始文字包讀，佔位符（`{0}` 等）或標籤不一致的條目會被拒絕並列出，其餘照常匯入。`i18n/<語言>/claude_draft.json` 記錄 Claude 自己翻的 UI 鍵與服裝日文：匯入的檔案若列出其中某條卻沒有確認（留空、照抄日文或被拒絕），Claude 的譯文會被刪除改回日文；確認過的就從清單移除。
 
-其餘遊戲資料（技能、能力、飾品、稱號⋯）和伺服器回應裡的文字用整句字典：`i18n/<語言>/dictionary/*.json` 是 `{"日文": "譯文"}`，只翻完全相同的整句（玩家名、留言不受影響）；句中的英雄名以 `{chara}` 代替，顯示時換回已校對的中文名（`server/text_dictionary.py`）。伺服器把它套用到所有翻譯版的 fixed-data 與 msgpack 回應。`python i18n/dictionary.py export <資料夾>` 匯出待譯日文（每句一次），`python i18n/dictionary.py import <檔案…>` 檢查佔位符與標籤後匯入。
+其餘遊戲資料（技能、能力、飾品、稱號⋯）和伺服器回應裡的文字用整句字典：`i18n/<語言>/dictionary/*.json` 是 `{"日文": "譯文"}`，只翻完全相同的整句（玩家名、留言不受影響）；句中的英雄名以 `{chara}` 代替，顯示時換回已校對的中文名（`server/text_dictionary.py`；新條目只認前後沒有接其他片假名的英雄名，避免ジュエル裡的「エル」被當成英雄）。伺服器把它套用到所有翻譯版的 fixed-data 與 msgpack 回應。`python i18n/dictionary.py export <資料夾>` 匯出待譯日文（每句一次），`python i18n/dictionary.py import <檔案…>` 檢查佔位符與標籤後匯入。`export <資料夾> --missing --blank <交回資料夾>` 只匯出目前字典還翻不到的句子（略過譯者刻意留空或保留原文的）。目前字典約 1 萬條（Antigravity 翻譯），另有 64 條待補。
 
 遊戲字型 Rodin 是日文字型，約一成常用繁體字（絕、她、您⋯）會變成方框。`client/patch_zh_font.py` 把 Noto Sans TC（Windows 內建，wght 650）缺的 CJK 字補進 Rodin，原有字形不動，並開啟動態字型的多張圖集，輸出新的 `split_UnityDataAssetPack.apk`；Main 和標題選單修補一樣，在 root 模擬器上覆寫已安裝的 split（先備份原檔）；Guest RE 的 `build.py` 建置時預設就會套用（`--no-zh-font` 可略過）：
 

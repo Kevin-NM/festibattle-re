@@ -35,6 +35,14 @@ import prizm_server
 import savedata_lib as sd
 
 
+
+def setUpModule():
+    # Replayed answers are compared with the Japanese originals, whatever
+    # game text language this machine's Main emulator is set to.
+    patcher = patch("game_language.language_for", return_value="ja")
+    patcher.start()
+    unittest.addModuleCleanup(patcher.stop)
+
 class SharedLanRoomTest(unittest.TestCase):
     def test_both_directions(self):
         with ExitStack() as stack:
