@@ -1,0 +1,6 @@
+{
+ "キャラ": "角色",
+ "★要望/不具合報告シート No.72\n注視機能がオンの時、男性Cool（カルマ/カエサル）のDisagree01で首がカクつく問題で、どうやら": "★需求／異常回報單 No.72\n注視功能開啟時，男性Cool（卡魯瑪／凱撒）在Disagree01時頭部卡頓的問題，似乎",
+ "「Talk_ManCool_Disagree01」では起きず「Talk_Common_Disagree01」の1回目でのみ発生する模様。": "「Talk_ManCool_Disagree01」不會發生，僅在「Talk_Common_Disagree01」第1次時發生。",
+ "向き変更　1,1\nTalk_ManCool_Disagree01": "變更朝向　1,1\nTalk_ManCool_Disagree01"
+}

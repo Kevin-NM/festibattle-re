@@ -1,0 +1,8 @@
+{
+ "ヒーローのタイプ": "英雄類型",
+ "ヒーローは<color=#ff0000>４つのタイプ</color>に分けられ\nそれぞれ特徴が異なります\n<color=#ff0000>特徴に合った動き</color>でチームを勝利に導きましょう！": "英雄分為<color=#ff0000>４種類型</color>，\n各自擁有不同特色。\n請<color=#ff0000>配合類型特色行動</color>，帶領隊伍邁向勝利吧！",
+ "アタッカーは<color=#ff0000>攻撃が得意</color>なタイプです\r\n移動アクションは<color=#ff0000>ローリング</color>！\r\n<color=#ff0000>強力な攻撃</color>で相手をなぎ倒しましょう！": "攻擊手是<color=#ff0000>擅長攻擊</color>的類型。\r\n移動動作為<color=#ff0000>翻滾</color>！\r\n用<color=#ff0000>強力攻擊</color>橫掃對手吧！",
+ "ガーディアンは<color=#ff0000>守りが得意</color>なタイプです\r\n移動アクションは<color=#ff0000>タックル</color>！\r\n<color=#ff0000>圧倒的な耐久</color>で戦いの中心に君臨しましょう！": "守護者是<color=#ff0000>擅長防禦</color>的類型。\r\n移動動作為<color=#ff0000>衝撞</color>！\r\n以<color=#ff0000>壓倒性的耐久力</color>坐鎮戰場核心吧！",
+ "キャスターは<color=#ff0000>支援が得意</color>なタイプです\r\n移動アクションは<color=#ff0000>空中ダッシュ</color>！\r\n味方の<color=#ff0000>ピンチにかけつけ</color>て存在感を示しましょう！": "施法者是<color=#ff0000>擅長支援</color>的類型。\r\n移動動作為<color=#ff0000>空中衝刺</color>！\r\n迅速<color=#ff0000>趕赴陷入危機的隊友身邊</color>展現存在感吧！",
+ "ランナーは<color=#ff0000>スピード自慢</color>なタイプです\r\n移動アクションは<color=#ff0000>長距離ダッシュ</color>！\r\n<color=#ff0000>素早い動き</color>でフィールドを駆けめぐりましょう！": "跑者是<color=#ff0000>以速度自豪</color>的類型。\r\n移動動作為<color=#ff0000>長距離衝刺</color>！\r\n用<color=#ff0000>敏捷的身手</color>馳騁全場吧！"
+}

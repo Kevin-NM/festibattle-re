@@ -1,0 +1,6 @@
+{
+ "チップのレベルアップ": "晶片升級",
+ "この表示のあるチップでは\n<color=red>同じチップ</color>と<color=red>ゴールド</color>を消費することで\n<color=red>レベルアップ</color>が可能です": "帶有此標示的晶片，\n消耗<color=red>相同晶片</color>與<color=red>金幣</color>即可\n進行<color=red>升級</color>。",
+ "チップのレベルを上げると\nアビリティの<color=red>性能がアップ</color>します": "提升晶片等級後，\n能力的<color=red>性能將會提升</color>。",
+ "<color=red>２つ目以降</color>の入手したチップは\nメニュー内にある「<color=red>保管庫</color>」へ送られます\n所持状況が気になった際は確認してみてください": "獲得的<color=red>第２張起</color>相同晶片\n會送往選單內的「<color=red>保管庫</color>」，\n想確認持有狀況時不妨前往查看。"
+}

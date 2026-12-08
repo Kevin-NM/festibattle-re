@@ -1,0 +1,8 @@
+{
+ "ヒーローランクとは": "關於英雄階級",
+ "ヒーローランクは<color=red>ランクポイント（RP）</color>に応じて\nブロンズ、シルバー、ゴールド\nプロ、マスター、レジェンド\nの<color=red>６つ</color>に分けられます": "英雄階級會依<color=red>階級點數（RP）</color>\n分為青銅、白銀、黃金、\n職業、大師、傳奇\n共<color=red>６個階級</color>。",
+ "ランクポイント（RP）は\nランクマッチが開催されている間の\r\n<color=red>試合結果</color>によって変動します": "階級點數（RP）會依\n階級賽舉辦期間的\r\n<color=red>比賽結果</color>產生變動。",
+ "<color=red>ブロンズ</color>から<color=red>ゴールド</color>までは\r\n<color=red>ランクが下がることはありません</color>\r\nまずはRPを積み上げていきましょう！\r": "從<color=red>青銅</color>到<color=red>黃金</color>為止，\r\n<color=red>階級不會下降</color>。\r\n先一步步累積RP吧！\r",
+ "<color=red>プロ以上</color>に到達したヒーローは\n次回以降のランクマッチでは\n<color=red>プロ5からのスタート</color>となります\n毎回到達ランク報酬を狙うチャンスです！\r": "達到<color=red>職業以上</color>的英雄，\n在下次起的階級賽將\n<color=red>從職業5開始起跳</color>，\n每次都有機會挑戰達成階級獎勵！\r",
+ "最上位である<color=red>レジェンド</color>には\r\nマスターの中でも<color=red>ランキング上位だけ</color>が<color=red>昇格</color>します\r\n高みを目指して頑張りましょう！\r": "最高階級<color=red>傳奇</color>，\r\n唯有大師之中<color=red>排行名列前茅者</color>方能<color=red>晉升</color>。\r\n朝著巔峰邁進吧！\r"
+}
