@@ -66,6 +66,17 @@ class LauncherLabelTest(unittest.TestCase):
         self.assertEqual(patched[start + 2 * size:], original[start + 2 * size:])
 
 
+class EdgeToEdgeTest(unittest.TestCase):
+    def test_form_stays_clear_of_the_system_bars(self):
+        # Android 15 draws apps edge to edge; the form must not slide under the bars.
+        java = LAUNCHER.read_text(encoding="utf-8")
+        create = java.split("protected void onCreate(")[1].split("private void connect(")[0]
+        self.assertIn("getActionBar().hide()", create)
+        self.assertIn("setOnApplyWindowInsetsListener", create)
+        self.assertIn("WindowInsets.Type.systemBars()", create)
+        self.assertIn("setContentView(page)", create)
+
+
 class OneApkTest(unittest.TestCase):
     def test_assets_come_before_the_language(self):
         java = LAUNCHER.read_text(encoding="utf-8")

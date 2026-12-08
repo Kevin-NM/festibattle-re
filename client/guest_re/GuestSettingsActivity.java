@@ -3,17 +3,21 @@ package re.fest.guest.setup;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Insets;
+import android.os.Build;
 import android.os.Bundle;
 import android.system.ErrnoException;
 import android.system.Os;
 import android.text.InputType;
 import android.util.Log;
 import android.view.View;
+import android.view.WindowInsets;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import org.json.JSONException;
@@ -59,7 +63,7 @@ public final class GuestSettingsActivity extends Activity {
         int padding = Math.round(24 * getResources().getDisplayMetrics().density);
         form.setPadding(padding, padding, padding, padding);
         TextView title = new TextView(this);
-        title.setText("Guest RE");
+        title.setText(getTitle());
         title.setTextSize(24);
         form.addView(title);
         address = new EditText(this);
@@ -96,7 +100,27 @@ public final class GuestSettingsActivity extends Activity {
         form.addView(start);
         status = new TextView(this);
         form.addView(status);
-        setContentView(form);
+        // Android 15 draws apps edge to edge: drop the action bar (the form has
+        // its own title) and keep the form clear of the system bars, the cutout
+        // and the keyboard; scroll when it does not fit (landscape, small screens).
+        if (getActionBar() != null) {
+            getActionBar().hide();
+        }
+        ScrollView page = new ScrollView(this);
+        page.setFillViewport(true);
+        page.addView(form);
+        page.setOnApplyWindowInsetsListener((view, insets) -> {
+            if (Build.VERSION.SDK_INT >= 30) {
+                Insets bars = insets.getInsets(WindowInsets.Type.systemBars()
+                    | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            } else {
+                view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
+                                insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+            }
+            return insets;
+        });
+        setContentView(page);
     }
 
     private void connect(Button start) {
