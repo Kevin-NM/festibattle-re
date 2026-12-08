@@ -24,6 +24,7 @@ import bootstrap_server as bootstrap
 import device_registry
 import friend_lib
 import gacha_lib
+import game_language
 import guest_prizm
 import network_config as net
 import savedata_lib as sd
@@ -34,6 +35,8 @@ class LanRoutingTest(unittest.TestCase):
         temp = Path(self.enterContext(TemporaryDirectory()))
         self.enterContext(patch.object(sd, "STATE_PATH", str(temp / "slots.json")))
         self.enterContext(patch.object(gacha_lib, "STATE_PATH", str(temp / "gacha.json")))
+        # Main's text language is the user's choice; these tests expect Japanese.
+        self.enterContext(patch.object(game_language, "STATE_PATH", str(temp / "game_language.json")))
         registry = temp / "devices.json"
         self.enterContext(patch.object(device_registry, "REGISTRY_PATH", registry))
         slot = sd.create_slot("Visitor")

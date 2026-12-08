@@ -1,0 +1,78 @@
+{
+ "Party": {
+  "source": "パーティ",
+  "text": "隊伍"
+ },
+ "Friend": {
+  "source": "フレンド",
+  "text": "好友"
+ },
+ "Mission": {
+  "source": "ミッション",
+  "text": "任務"
+ },
+ "Episode": {
+  "source": "エピソード",
+  "text": "劇情"
+ },
+ "Hero": {
+  "source": "ヒーロー",
+  "text": "英雄"
+ },
+ "Character": {
+  "source": "ヒーロー",
+  "text": "英雄"
+ },
+ "Attack": {
+  "source": "攻撃",
+  "text": "攻擊"
+ },
+ "Durable": {
+  "source": "耐久",
+  "text": "耐久"
+ },
+ "Support": {
+  "source": "サポート",
+  "text": "支援"
+ },
+ "Agility": {
+  "source": "速さ",
+  "text": "速度"
+ },
+ "Attacker": {
+  "source": "アタッカー",
+  "text": "攻擊手"
+ },
+ "Guardian": {
+  "source": "ガーディアン",
+  "text": "守護者"
+ },
+ "Healer": {
+  "source": "キャスター",
+  "text": "施法者"
+ },
+ "Runner": {
+  "source": "ランナー",
+  "text": "跑者"
+ },
+ "ReleaseNum": {
+  "source": "解放数",
+  "text": "解放數"
+ },
+ "PerformanceEvaluation": {
+  "source": "ヒーローの特徴",
+  "text": "英雄特色"
+ },
+ "Parameters": {
+  "source": "パラメータ",
+  "text": "參數"
+ },
+ "Custom": {
+  "source": "カスタム",
+  "text": "自訂"
+ },
+ "Assist": {
+  "source": "アシスト",
+  "text": "輔助"
+ }
+}

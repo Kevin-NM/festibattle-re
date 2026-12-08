@@ -35,6 +35,7 @@ import device_registry
 import episode_lib
 import friend_lib
 import game_language
+import ui_text
 import state_store
 import guest_prizm
 import http_util
@@ -196,6 +197,44 @@ def bootstrap_body():
             "SunsetTexts": [],
         })
     return mp_map(d)
+
+
+def _asset_hash():
+    """Manifest for the request's language: translated UI text bundles, if any."""
+    language = game_language.REQUEST_LANGUAGE.get()
+    try:
+        return ui_text.asset_hash(language, MANIFEST_HASH)
+    except (OSError, ValueError) as error:
+        print(f"  [ui-text] {language}: could not build the manifest ({error}); "
+              "serving the original", flush=True)
+        return MANIFEST_HASH
+
+
+def _ui_text_files(language):
+    """(asset hash, cache files) for a language; the original manifest on errors."""
+    try:
+        asset_hash, files = ui_text.cache_files(language, MANIFEST_HASH)
+    except (OSError, ValueError) as error:
+        print(f"  [ui-text] {language}: could not build the manifest ({error}); "
+              "serving the original", flush=True)
+        asset_hash, files = ui_text.cache_files(game_language.ORIGINAL, MANIFEST_HASH)
+    return asset_hash, [{key: entry[key] for key in ("cache", "url", "size", "md5")}
+                        for entry in files]
+
+
+def _localize_provision(body):
+    """Point the provision answer at the manifest for the request's language."""
+    data = msgpack.unpackb(body, raw=False, strict_map_key=False)
+    if not isinstance(data, dict):
+        return body
+    key = "assetHash" if "assetHash" in data else "AssetHash"
+    if data.get(key) != MANIFEST_HASH:
+        return body
+    asset_hash = _asset_hash()
+    if asset_hash == MANIFEST_HASH:
+        return body
+    data[key] = asset_hash
+    return msgpack.packb(data, use_bin_type=True)
 
 
 def provision_body():
@@ -890,6 +929,8 @@ def response_for(path, advertised_host=None):
             body = game_language.localize_check_version(body, language)
         except (OSError, ValueError, msgpack.UnpackException) as error:
             print(f"  ! {language} fixed data unavailable, serving Japanese: {error}", flush=True)
+    if HAVE_MSGPACK and p == "/api/game/provision":
+        body = _localize_provision(body)
     if HAVE_MSGPACK and p in rank_lib.ROUTES:
         data = msgpack.unpackb(body, raw=False, strict_map_key=False)
         if data.get("gradeInfo" if p == rank_lib.HOME_PATH else "userGrade"):
@@ -1366,6 +1407,8 @@ class H(BaseHTTPRequestHandler):
         if not full.startswith(ASSETS_DIR + os.sep):
             return False
         if not os.path.isfile(full):
+            full = ui_text.built_file(rel) or full
+        if not os.path.isfile(full):
             self.send_response(404)
             self.send_header("Content-Length", "0")
             self.end_headers()
@@ -1688,6 +1731,9 @@ class H(BaseHTTPRequestHandler):
             except (OSError, state_store.StateCorruptError) as error:
                 self._route_failed("game language", error)
                 return True
+            # The game reads assets only from its own cache, so the launcher
+            # copies the manifest and translated UI bundles in itself.
+            answer["assetHash"], answer["files"] = _ui_text_files(language)
         who = "main" if local else self.client_address[0]
         print(f"\n[game-language] {method} {who} -> {status} {language!r}", flush=True)
         payload = json.dumps(answer).encode("utf-8")

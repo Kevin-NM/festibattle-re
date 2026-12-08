@@ -61,9 +61,11 @@ MuMu 上的 Main 照舊使用儀表板目前選擇的存檔。登入紀錄與引
 
 ### 遊戲文字語言
 
-日文是原文，磁碟上的資料不會被改。選了繁體中文的客戶端會拿到套用譯文的主資料（fixed-data）；伺服器在 `check-version` 回傳譯文版的雜湊與資料版本，客戶端下次啟動時會重新下載。目前只翻了白貓系 16 名英雄的名字、稱號、介紹與攻略說明，其餘仍是日文；UI 文字包尚未處理。
+日文是原文，磁碟上的資料不會被改。選了繁體中文的客戶端會拿到套用譯文的主資料（fixed-data）；伺服器在 `check-version` 回傳譯文版的雜湊與資料版本，客戶端下次啟動時會重新下載。目前只翻了白貓系 16 名英雄的名字、稱號、介紹與攻略說明，其餘仍是日文。
 
-- **Main**：儀表板「遊戲文字」選單，切換後按「套用」重新啟動遊戲。
+UI 文字（`lang_ja/texts/` 下的文字包）另外處理：伺服器依 `i18n/<語言>/lang/<文字包路徑>.json` 重建有譯文的文字包與資產清單（manifest），輸出到 `data/i18n_assets/<語言>/`（不進 Git），並在 provision 回傳譯文版的 assetHash。客戶端不會從 CDN 下載資產，只讀本機快取 `Android/data/<套件>/files/cache/caches/`，所以文字包要直接放進快取：Main 由儀表板「套用」用 adb（root）複製，Guest RE 在啟動器按「連線」時下載（`/re/game-language` 回傳檔案清單，依 md5 跳過已有的檔案）。目前 UI 譯文只有 `texts/ui/outgame` 的 19 個測試鍵（首頁選單、英雄畫面），是待校對的草稿；`errormessage` 與 APK 內建的標題文字表尚未處理。
+
+- **Main**：儀表板「遊戲文字」選單，切換後按「套用」重新啟動遊戲（同時把該語言的 UI 文字包複製進遊戲快取）。
 - **Guest RE**：啟動器（輸入 IP／埠的畫面）選「遊戲文字」日本語或繁體中文，按「連線」時以 `GET /re/game-language?lang=` 向伺服器登記該裝置 IP 的語言，成功後才啟動遊戲；未登記的裝置是日文。
 
 選擇存在 `server/game_language.json`（不進 Git）。譯文放在 `i18n/<語言>/fixed-data/<dataType>.json`，每個欄位同時記錄日文原文；原文改變時該欄位保留日文並在伺服器 log 提示。校對過的角色譯稿（Markdown）可用 `python i18n/import_chara_md.py <譯稿>` 轉成 JSON。

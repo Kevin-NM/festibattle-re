@@ -16,7 +16,14 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import javax.net.ssl.HttpsURLConnection;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -157,27 +164,59 @@ public final class GuestSettingsActivity extends Activity {
     }
 
     /**
-     * Tells the local server which language this device reads. The server keeps
-     * the choice per LAN address and serves translated game data to it.
-     * Returns null on success, otherwise the message to show.
+     * Tells the local server which language this device reads, then copies the
+     * asset manifest and UI text bundles of that language into the game cache.
+     * The server keeps the choice per LAN address and serves translated game
+     * data to it. Returns null on success, otherwise the message to show.
      */
-    private static String registerLanguage(String gameLanguage) {
+    private String registerLanguage(String gameLanguage) {
+        JSONObject answer;
         try {
             HttpsURLConnection request = GuestWebRoute.openGameApi("/re/game-language?lang=" + gameLanguage);
             try {
                 int code = request.getResponseCode();
-                if (code == 200 || (code == 404 && LANGUAGES[0].equals(gameLanguage))) {
+                if (code == 404 && LANGUAGES[0].equals(gameLanguage)) {
                     return null;  // A server without language support only has Japanese.
                 }
-                Log.w("GuestRE", "Game language request returned HTTP " + code);
-                return code == 404 ? "這台伺服器不支援中文。請更新伺服器，或改選日本語。"
-                                   : "伺服器無法設定遊戲文字語言（HTTP " + code + "）。";
+                if (code != 200) {
+                    Log.w("GuestRE", "Game language request returned HTTP " + code);
+                    return code == 404 ? "這台伺服器不支援中文。請更新伺服器，或改選日本語。"
+                                       : "伺服器無法設定遊戲文字語言（HTTP " + code + "）。";
+                }
+                answer = new JSONObject(readSmall(request.getInputStream()));
             } finally {
                 request.disconnect();
             }
-        } catch (IOException error) {
+        } catch (IOException | JSONException error) {
             Log.w("GuestRE", "Could not set the game language", error);
             return "無法連到本機伺服器。請確認位址、通訊埠，並確認伺服器已啟動。";
+        }
+        File files = getExternalFilesDir(null);
+        if (files == null) {
+            return "無法存取 Guest RE 的儲存空間。";
+        }
+        try {
+            GuestUiText.install(files.toPath().resolve("cache/caches"), answer, percent -> runOnUiThread(() ->
+                status.setText("正在準備遊戲文字… " + percent + "%")));
+            return null;
+        } catch (IOException error) {
+            Log.w("GuestRE", "Could not install the game text files", error);
+            return "無法下載遊戲文字檔案。請確認伺服器已啟動，並保留足夠空間。";
+        }
+    }
+
+    private static String readSmall(InputStream input) throws IOException {
+        try (InputStream body = input) {
+            ByteArrayOutputStream text = new ByteArrayOutputStream();
+            byte[] buffer = new byte[4096];
+            int count;
+            while ((count = body.read(buffer)) != -1) {
+                if (text.size() + count > 1 << 20) {
+                    throw new IOException("The game language answer is too large");
+                }
+                text.write(buffer, 0, count);
+            }
+            return new String(text.toByteArray(), StandardCharsets.UTF_8);
         }
     }
 

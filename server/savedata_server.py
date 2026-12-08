@@ -22,6 +22,7 @@ Run:  python server/savedata_server.py [port]
 """
 import json
 import os
+import shlex
 import subprocess
 import sys
 import time
@@ -40,6 +41,7 @@ import game_language  # noqa: E402
 import http_util  # noqa: E402
 import network_config as net  # noqa: E402
 import rank_lib  # noqa: E402
+import ui_text  # noqa: E402
 
 try:
     import msgpack  # noqa: F401
@@ -294,6 +296,33 @@ def _adb_shell(args, timeout):
     return output
 
 
+def _sync_main_ui_text():
+    """Copy the manifest and UI text bundles of Main's language into its game cache.
+
+    The game reads assets only from its cache, and it deletes the manifest of
+    the language it stopped using, so this runs before every launch.
+    """
+    import gacha_lib
+
+    language = game_language.main_language()
+    _, files = ui_text.cache_files(language, gacha_lib.MANIFEST_HASH)
+
+    def shell(command):
+        # adb joins its arguments with spaces for the device shell.
+        return _adb_shell(["su", "-c", shlex.quote(command)], 60)
+
+    def push(local, remote):
+        result = subprocess.run([ADB, "-s", SERIAL, "push", local, remote],
+                                capture_output=True, text=True, errors="replace", timeout=120,
+                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        if result.returncode != 0:
+            raise RuntimeError(f"adb push 失敗（{SERIAL}）：{result.stderr.strip()}")
+
+    copied = ui_text.sync_device(shell, push, f"/sdcard/Android/data/{PACKAGE}/files/cache/caches", files)
+    if copied:
+        print(f"[savedata] game text {language}: copied {copied}", flush=True)
+
+
 def _set_dirty(flag):
     """Remember whether slots.json changed since the client last logged in.
 
@@ -501,8 +530,9 @@ def api_dispatch(p, params=None):
     if p == "/api/launch":
         try:
             _adb_shell(["am", "force-stop", PACKAGE], 20)
+            _sync_main_ui_text()
             _adb_shell(["am", "start", "-n", ACTIVITY], 30)
-        except (OSError, subprocess.SubprocessError, RuntimeError) as e:
+        except (OSError, subprocess.SubprocessError, RuntimeError, ValueError) as e:
             # Keep the "changes pending" flag: the game never reloaded them.
             return 200, {"ok": False, "error": str(e)}
         _ensure_hook_daemon()

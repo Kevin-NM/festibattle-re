@@ -54,7 +54,8 @@ class GameLanguageHttpTest(unittest.TestCase):
         japanese_version = self.check_version()
         japanese = self.chara_table()
         answer = json.loads(self.get(f"/re/game-language?lang={ZH}"))
-        self.assertEqual(answer, {"ok": True, "lang": ZH})
+        self.assertEqual((answer["ok"], answer["lang"]), (True, ZH))
+        self.assertEqual(answer["files"][0]["cache"], f"__manifests/manifest.abbm.{answer['assetHash']}")
         self.assertEqual(gl.main_language(), ZH)
 
         version = self.check_version()
