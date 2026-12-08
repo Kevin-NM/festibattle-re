@@ -11,6 +11,8 @@
 !/research/
 !/docs/
 !/i18n/
+!/deploy/
+!/.gitattributes
 
 # Local server: source only. Account identity, certificates, logs and
 # dashboard-written state (slots, gacha, devices, match history) stay local.

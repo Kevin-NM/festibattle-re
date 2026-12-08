@@ -112,4 +112,5 @@ python run_tests.py
 - [原生 RE 多人對戰（兩台 MuMu 與原生 DGS）](docs/native-re-multiplayer.md)
 - [區網存取與 DNS](docs/lan-access.md)
 - [Guest RE 客戶端](docs/guest-re-prototype.md)
+- [放在 seedbox 上（沒有 Main、透過 Tailscale）](deploy/seedbox/README.md)
 - [過去的交接與架構紀錄](docs/history/)

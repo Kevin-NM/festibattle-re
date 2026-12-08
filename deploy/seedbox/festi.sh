@@ -1,0 +1,110 @@
+#!/bin/sh
+# Run the Guest-only game server on a Linux host without root (a seedbox),
+# reachable over Tailscale in userspace mode.
+#
+#   deploy/seedbox/festi.sh setup       install the Python packages for this user
+#   deploy/seedbox/festi.sh tailscale   start Tailscale (first time: prints a login link)
+#   deploy/seedbox/festi.sh start       start Tailscale (if installed) and the server
+#   deploy/seedbox/festi.sh stop        stop both
+#   deploy/seedbox/festi.sh status      show what runs, the address and ports for Guest RE
+#
+# Settings: optional file festi.env next to this script (see festi.env.example).
+# Nothing outside this project folder is changed, except Python packages
+# installed with pip --user.
+set -eu
+
+HERE=$(cd "$(dirname "$0")" && pwd)
+ROOT=$(cd "$HERE/../.." && pwd)
+RUN="$ROOT/run"
+TS="$ROOT/tailscale"
+SOCKET="$TS/tailscaled.sock"
+
+HTTPS_PORT=34445          # Japanese; Traditional Chinese uses the next port
+PRIZM_PORT=37888
+ARTWORK_PORT=34480
+PRIZM_CERT=server/certs/prizm_guest.crt
+TS_HOSTNAME=festibattle
+[ -f "$HERE/festi.env" ] && . "$HERE/festi.env"
+
+mkdir -p "$RUN"
+
+running() {
+    [ -f "$RUN/$1.pid" ] && kill -0 "$(cat "$RUN/$1.pid")" 2>/dev/null
+}
+
+stop_one() {
+    if running "$1"; then
+        kill "$(cat "$RUN/$1.pid")" && echo "stopped $1"
+    fi
+    rm -f "$RUN/$1.pid"
+}
+
+tailscale_ip() {
+    [ -x "$TS/tailscale" ] || return 1
+    "$TS/tailscale" --socket="$SOCKET" ip -4 2>/dev/null | head -1
+}
+
+start_tailscaled() {
+    [ -x "$TS/tailscaled" ] || return 0
+    running tailscaled && return 0
+    # Userspace networking needs no root; it relays incoming connections to 127.0.0.1.
+    nohup "$TS/tailscaled" --tun=userspace-networking --state="$TS/tailscaled.state" \
+        --socket="$SOCKET" --port=0 >"$RUN/tailscaled.log" 2>&1 &
+    echo $! >"$RUN/tailscaled.pid"
+    sleep 3
+}
+
+case "${1:-}" in
+setup)
+    python3 -m pip install --user --upgrade msgpack UnityPy
+    python3 -c "import msgpack, UnityPy; print('Python packages ready')"
+    ;;
+tailscale)
+    if [ ! -x "$TS/tailscaled" ]; then
+        echo "Tailscale is not installed in $TS. See deploy/seedbox/README.md." >&2
+        exit 1
+    fi
+    start_tailscaled
+    "$TS/tailscale" --socket="$SOCKET" up --hostname="$TS_HOSTNAME"
+    echo "Tailscale address: $(tailscale_ip)"
+    ;;
+start)
+    start_tailscaled
+    if running server; then
+        echo "server already running"
+        exit 0
+    fi
+    ADDRESS=${GUEST_HOST:-$(tailscale_ip || true)}
+    if [ -z "$ADDRESS" ]; then
+        echo "No Tailscale address yet: run '$0 tailscale' first, or set GUEST_HOST in festi.env." >&2
+        exit 1
+    fi
+    cd "$ROOT"
+    nohup python3 -u lobby/lan_room_server.py --standalone --guest-host "$ADDRESS" --bind-host 127.0.0.1 \
+        --guest-https "$HTTPS_PORT" --guest-prizm "$PRIZM_PORT" --guest-artwork-port "$ARTWORK_PORT" \
+        --guest-prizm-cert "$PRIZM_CERT" >"$RUN/server.log" 2>&1 &
+    echo $! >"$RUN/server.pid"
+    sleep 5
+    if running server; then
+        echo "server started: Guest RE address $ADDRESS, port $HTTPS_PORT"
+    else
+        echo "server stopped right away; last lines of $RUN/server.log:" >&2
+        tail -n 20 "$RUN/server.log" >&2
+        exit 1
+    fi
+    ;;
+stop)
+    stop_one server
+    stop_one tailscaled
+    ;;
+status)
+    for name in tailscaled server; do
+        if running "$name"; then echo "$name: running"; else echo "$name: stopped"; fi
+    done
+    echo "Guest RE address: $(tailscale_ip || echo '?'), port: $HTTPS_PORT"
+    ;;
+*)
+    sed -n '2,13p' "$0"
+    exit 2
+    ;;
+esac
