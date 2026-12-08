@@ -38,6 +38,15 @@ class ImportTest(unittest.TestCase):
     def test_placeholders_must_all_stay(self):
         self.assertEqual(ui.check("{0}を{1}個", "{0}"), "placeholders differ from the original")
 
+    def test_claude_drafts_the_translator_did_not_confirm_are_removed(self):
+        existing = {"Party": {"text": "隊伍"}, "Friend": {"text": "好友"}, "Hero": {"text": "英雄"}}
+        translated = {"Party": "派對", "Friend": "フレンド"}
+        entries = {"Party": {"text": "派對"}}
+        removed, left = ui.drop_claude_drafts(["Party", "Friend", "Hero"], translated, entries, existing)
+        self.assertEqual(removed, ["Friend"])
+        self.assertEqual(left, ["Hero"])
+        self.assertEqual(sorted(existing), ["Hero", "Party"])
+
     def test_file_name_is_the_bundle_path(self):
         self.assertEqual(ui.table_path("x/texts.ui.outgame.json"), "texts/ui/outgame")
 

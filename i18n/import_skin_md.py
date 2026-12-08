@@ -17,6 +17,11 @@ two-line names (multilineName), descriptions, and color names and descriptions
 The draft can also be JSON, {"<group>": {"<Japanese>": "<translation>"}} (the
 groups only help the translator); empty translations are skipped.
 
+i18n/<language>/claude_draft.json lists the texts Claude translated itself.
+When a JSON draft leaves one of them empty, the translator did not agree with
+it and Claude's translation is removed (the game shows the Japanese again);
+when the draft translates it, it is no longer Claude's.
+
     python i18n/import_skin_md.py work/zh_ref/skins_zh.md
     python i18n/import_skin_md.py work/zh_ref/handoff/wear.json
 """
@@ -72,6 +77,29 @@ def read_json_draft(text):
     return found, problems
 
 
+def json_draft_sources(text):
+    """Every Japanese text a JSON draft lists, translated or not."""
+    return {source.replace("\r\n", "\n") for rows in json.loads(text).values() for source in rows}
+
+
+def drop(skins, tokens, sources):
+    """Remove the translations of these Japanese texts; how many fields went."""
+    removed = 0
+    for row_id, fields in list(skins.items()):
+        for path, entry in list(fields.items()):
+            if entry["source"].replace("\r\n", "\n") in sources:
+                del fields[path]
+                removed += 1
+        if not fields:
+            del skins[row_id]
+    gems = {source + GEM_SOURCE for source in sources}
+    for row_id, fields in list(tokens.items()):
+        if fields.get("name", {}).get("source") in gems:
+            del tokens[row_id]
+            removed += 1
+    return removed
+
+
 def _entry(source, translations, problems, where):
     text = translations.get(source.replace("\r\n", "\n"))
     if text is None:
@@ -111,14 +139,20 @@ def _load(data_type, table):
         return msgpack.unpackb(f.read(), raw=False, strict_map_key=False)["fixedDataList"][table]
 
 
-def _merge(language, data_type, data):
-    output = ROOT / "i18n" / language / "fixed-data" / f"{data_type}.json"
-    output.parent.mkdir(parents=True, exist_ok=True)
-    existing = json.loads(output.read_text(encoding="utf-8")) if output.exists() else {}
+def _read(path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def _write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def merge(existing, data):
     for table, rows in data.items():
-        existing.setdefault(table, {}).update(rows)
-    output.write_text(json.dumps(existing, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    return output
+        for row_id, fields in rows.items():
+            existing.setdefault(table, {}).setdefault(row_id, {}).update(fields)
+    return existing
 
 
 def main():
@@ -126,18 +160,32 @@ def main():
     parser.add_argument("draft", type=Path)
     parser.add_argument("--language", default="zh-TW")
     args = parser.parse_args()
-    reader = read_json_draft if args.draft.suffix == ".json" else read_draft
-    translations, problems = reader(args.draft.read_text(encoding="utf-8"))
+    is_json = args.draft.suffix == ".json"
+    text = args.draft.read_text(encoding="utf-8")
+    translations, problems = (read_json_draft if is_json else read_draft)(text)
     skins, tokens, more = build(translations, _load(102, "charaSkins"), _load(109, "charaSkinTokens"))
     for problem in problems + more:
         print(f"! {problem}", file=sys.stderr)
     if problems or more:
         sys.exit(1)
+    base = ROOT / "i18n" / args.language
+    outputs = {t: base / "fixed-data" / f"{t}.json" for t in (102, 109)}
+    existing = {t: _read(outputs[t], {}) for t in outputs}
+    record_path = base / "claude_draft.json"
+    record = _read(record_path, {})
+    if is_json and record.get("wear"):
+        seen = json_draft_sources(text)
+        rejected = {s for s in record["wear"] if s in seen and s not in translations}
+        removed = drop(existing[102].get("charaSkins", {}), existing[109].get("charaSkinTokens", {}), rejected)
+        record["wear"] = [s for s in record["wear"] if s not in seen]
+        _write(record_path, record)
+        print(f"Claude's translation removed for {len(rejected)} texts ({removed} fields); "
+              f"{len(record['wear'])} Claude texts left unreviewed")
     for data_type, data in ((102, skins), (109, tokens)):
-        output = _merge(args.language, data_type, data)
+        _write(outputs[data_type], merge(existing[data_type], data))
         rows = next(iter(data.values()))
         fields = sum(len(entries) for entries in rows.values())
-        print(f"{len(rows)} rows, {fields} fields -> {output.relative_to(ROOT)}")
+        print(f"{len(rows)} rows, {fields} fields -> {outputs[data_type].relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

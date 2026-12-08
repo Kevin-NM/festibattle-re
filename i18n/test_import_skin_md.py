@@ -52,6 +52,25 @@ class BuildTest(unittest.TestCase):
         _, _, problems = skin.build({"<color=red>赤</color>": "紅"}, skins, [])
         self.assertEqual(problems, ["1/name: markup differs from the original"])
 
+class ClaudeDraftTest(unittest.TestCase):
+    def test_json_draft_sources_include_blank_rows(self):
+        self.assertEqual(skin.json_draft_sources(r'{"a": {"赤": "紅", "青": "", "一\r\n二": ""}}'),
+                         {"赤", "青", "一\n二"})
+
+    def test_dropped_texts_leave_skins_and_their_gems(self):
+        skins = {"101": {"name": {"source": "夢見る少年", "text": "x"},
+                         "description": {"source": "一\r\n二", "text": "y"}},
+                 "102": {"name": {"source": "赤", "text": "紅"}}}
+        tokens = {"101": {"name": {"source": "夢見る少年ジェム", "text": "x晶石"}}}
+        self.assertEqual(skin.drop(skins, tokens, {"夢見る少年", "一\n二"}), 3)
+        self.assertEqual(skins, {"102": {"name": {"source": "赤", "text": "紅"}}})
+        self.assertEqual(tokens, {})
+
+    def test_merge_keeps_other_fields_of_a_row(self):
+        existing = {"charaSkins": {"1": {"name": {"text": "a"}, "description": {"text": "b"}}}}
+        skin.merge(existing, {"charaSkins": {"1": {"name": {"text": "c"}}}})
+        self.assertEqual(existing["charaSkins"]["1"], {"name": {"text": "c"}, "description": {"text": "b"}})
+
 
 if __name__ == "__main__":
     unittest.main()

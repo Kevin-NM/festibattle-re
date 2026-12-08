@@ -12,6 +12,11 @@ the placeholders ({0}, {1:#,0}, {loc:2}, ...) or the markup (<color=...>,
 <sprite=...>, ...; <ruby> furigana may be dropped), or when it is empty or
 still the Japanese text. The other entries are imported.
 
+i18n/<language>/claude_draft.json lists the keys Claude translated itself.
+When a returned file has such a key but its entry is not imported (empty,
+still Japanese, or rejected), the translator did not agree with Claude and
+Claude's translation is removed; when it is imported, it is no longer Claude's.
+
     python i18n/import_ui_json.py work/zh_ref/handoff/ui/*.json
 """
 
@@ -83,12 +88,24 @@ def build(translated, originals):
     return entries, problems
 
 
+def drop_claude_drafts(mine, translated, entries, existing):
+    """Remove Claude's translations the returned file did not confirm.
+
+    Returns the removed keys and the Claude keys the file did not cover."""
+    removed = [key for key in mine if key in translated and key not in entries]
+    for key in removed:
+        existing.pop(key, None)
+    return removed, [key for key in mine if key not in translated]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("files", nargs="+", type=Path)
     parser.add_argument("--language", default="zh-TW")
     args = parser.parse_args()
     failed = False
+    record_path = ROOT / "i18n" / args.language / "claude_draft.json"
+    record = json.loads(record_path.read_text(encoding="utf-8")) if record_path.exists() else {}
     for file in args.files:
         path = table_path(file)
         translated = json.loads(file.read_text(encoding="utf-8"))
@@ -99,9 +116,16 @@ def main():
         output = ROOT / "i18n" / args.language / "lang" / f"{path}.json"
         output.parent.mkdir(parents=True, exist_ok=True)
         existing = json.loads(output.read_text(encoding="utf-8")) if output.exists() else {}
+        mine = record.get("lang", {}).get(path)
+        if mine:
+            removed, record["lang"][path] = drop_claude_drafts(mine, translated, entries, existing)
+            if removed:
+                print(f"{path}: Claude's translation removed: {', '.join(removed)}")
         existing.update(entries)
         output.write_text(json.dumps(existing, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"{path}: {len(entries)} imported, {len(problems)} rejected -> {output.relative_to(ROOT)}")
+    if record:
+        record_path.write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     sys.exit(1 if failed else 0)
 
 
