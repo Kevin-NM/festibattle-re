@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-AREAS = ("server", "lobby", "client", "research")
+AREAS = ("server", "lobby", "client", "research", "i18n")
 
 
 def main(argv):

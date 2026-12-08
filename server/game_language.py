@@ -11,8 +11,10 @@ Translations live in i18n/<language>/fixed-data/<dataType>.json:
     {"charas": {"1": {"name": {"source": "<Japanese>", "text": "<translation>"},
                       "profile.description": {...}}}}
 
-The top-level key is the table inside fixedDataList, then the row id, then a
-dotted path to the field. A field is replaced only while it still holds the
+The top-level key is the table inside fixedDataList, then the row id (a row
+without "id" is keyed by its first "...Id" field, e.g. charaSkinId), then a
+dotted path to the field. A path part inside a list picks the element by its
+id, so "colors.10101.name" is the name of the color with id 10101. A field is replaced only while it still holds the
 recorded Japanese source, so a changed original is reported instead of
 silently getting an old translation.
 
@@ -114,12 +116,31 @@ def _mtime(path):
         return None
 
 
+def _row_key(row):
+    if "id" in row:
+        return row["id"]
+    for key, value in row.items():
+        if key.endswith("Id") and isinstance(value, (int, str)):
+            return value
+    return None
+
+
 def _rows_by_id(rows):
     found = {}
     for row in rows:
-        if isinstance(row, dict) and "id" in row:
-            found[str(row["id"])] = row
+        if isinstance(row, dict):
+            key = _row_key(row)
+            if key is not None:
+                found[str(key)] = row
     return found
+
+
+def _child(holder, part):
+    if isinstance(holder, dict):
+        return holder.get(part)
+    if isinstance(holder, list):
+        return _rows_by_id(holder).get(part)
+    return None
 
 
 def _set_field(row, path, source, text):
@@ -127,7 +148,7 @@ def _set_field(row, path, source, text):
     parts = path.split(".")
     holder = row
     for part in parts[:-1]:
-        holder = holder.get(part) if isinstance(holder, dict) else None
+        holder = _child(holder, part)
         if holder is None:
             return "missing"
     if not isinstance(holder, dict) or parts[-1] not in holder:

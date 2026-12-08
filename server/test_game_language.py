@@ -78,6 +78,20 @@ class TranslationTest(LanguageTestCase):
         self.assertEqual(iris["profile"], {"description": "說明\n第二行", "voice": "声"})
         self.assertEqual(noah, chara(2, "ノア"))
 
+    def test_list_elements_and_rows_without_id_are_found_by_their_id_field(self):
+        data = {"fixedDataList": {
+            "charaSkins": [{"id": 101, "name": "服", "colors": [
+                {"id": 10101, "name": "赤"}, {"id": 10102, "name": "青"}]}],
+            "charaSkinTokens": [{"charaSkinId": 101, "name": "服ジェム"}]}}
+        skipped = gl.apply_translations(data, {
+            "charaSkins": {"101": {"colors.10102.name": {"source": "青", "text": "藍"},
+                                   "colors.10199.name": {"source": "緑", "text": "綠"}}},
+            "charaSkinTokens": {"101": {"name": {"source": "服ジェム", "text": "服裝寶石"}}}})
+        tables = data["fixedDataList"]
+        self.assertEqual([c["name"] for c in tables["charaSkins"][0]["colors"]], ["赤", "藍"])
+        self.assertEqual(tables["charaSkinTokens"][0]["name"], "服裝寶石")
+        self.assertEqual(skipped, ["charaSkins/101/colors.10199.name: missing"])
+
     def test_changed_original_keeps_the_japanese_text(self):
         self.translate({"1": {"name": {"source": "旧アイリス", "text": "愛莉絲"}},
                         "9": {"name": {"source": "誰", "text": "誰"}}})
