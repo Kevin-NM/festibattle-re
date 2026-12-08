@@ -121,6 +121,7 @@ class LaunchTest(unittest.TestCase):
         self.enterContext(patch.object(sd, "STATE_PATH", str(temp / "slots.json")))
         self.hook = self.enterContext(patch.object(dashboard, "_ensure_hook_daemon"))
         self.sync = self.enterContext(patch.object(dashboard, "_sync_main_ui_text"))
+        self.split = self.enterContext(patch.object(dashboard, "_sync_main_split"))
         dashboard._set_dirty(True)
 
     def launch(self, *results):
@@ -139,6 +140,7 @@ class LaunchTest(unittest.TestCase):
         self.assertFalse(sd.load_state()["dirty"])
         self.hook.assert_called_once()
         self.sync.assert_called_once()
+        self.split.assert_called_once()
 
     def test_adb_failures_are_reported_and_keep_pending_changes(self):
         for results, shown in (

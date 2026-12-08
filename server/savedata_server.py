@@ -306,21 +306,36 @@ def _sync_main_ui_text():
 
     language = game_language.main_language()
     _, files = ui_text.cache_files(language, gacha_lib.MANIFEST_HASH)
-
-    def shell(command):
-        # adb joins its arguments with spaces for the device shell.
-        return _adb_shell(["su", "-c", shlex.quote(command)], 60)
-
-    def push(local, remote):
-        result = subprocess.run([ADB, "-s", SERIAL, "push", local, remote],
-                                capture_output=True, text=True, errors="replace", timeout=120,
-                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        if result.returncode != 0:
-            raise RuntimeError(f"adb push 失敗（{SERIAL}）：{result.stderr.strip()}")
-
-    copied = ui_text.sync_device(shell, push, f"/sdcard/Android/data/{PACKAGE}/files/cache/caches", files)
+    copied = ui_text.sync_device(_root_shell, _push, f"/sdcard/Android/data/{PACKAGE}/files/cache/caches",
+                                 files)
     if copied:
-        print(f"[savedata] game text {language}: copied {copied}", flush=True)
+        print(f"[savedata] game text {language}: copied {len(copied)} files", flush=True)
+
+
+def _sync_main_split():
+    """Install the asset-pack split with the screen text of Main's language (apk_split)."""
+    import apk_split
+
+    language = game_language.main_language()
+    local = apk_split.local_split(language, log=lambda line: print(f"[savedata] {line}", flush=True))
+    if local is None:
+        return
+    if apk_split.sync(_root_shell, _push, PACKAGE, local):
+        print(f"[savedata] screen text {language}: installed {local.name} "
+              f"({local.parent.name})", flush=True)
+
+
+def _root_shell(command):
+    # adb joins its arguments with spaces for the device shell.
+    return _adb_shell(["su", "-c", shlex.quote(command)], 60)
+
+
+def _push(local, remote):
+    result = subprocess.run([ADB, "-s", SERIAL, "push", local, remote],
+                            capture_output=True, text=True, errors="replace", timeout=300,
+                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if result.returncode != 0:
+        raise RuntimeError(f"adb push 失敗（{SERIAL}）：{result.stderr.strip()}")
 
 
 def _set_dirty(flag):
@@ -530,6 +545,7 @@ def api_dispatch(p, params=None):
     if p == "/api/launch":
         try:
             _adb_shell(["am", "force-stop", PACKAGE], 20)
+            _sync_main_split()
             _sync_main_ui_text()
             _adb_shell(["am", "start", "-n", ACTIVITY], 30)
         except (OSError, subprocess.SubprocessError, RuntimeError, ValueError) as e:

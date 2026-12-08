@@ -82,6 +82,8 @@ UI 文字（`lang_ja/texts/` 下的文字包）另外處理：伺服器依 `i18n
 python client/patch_zh_font.py <已安裝的 split> work/zh_font/split_UnityDataAssetPack.apk
 ```
 
+直接寫在畫面元件裡的文字（選項畫面、關閉按鈕、下方選單⋯）不在文字表，而在同一個 split 的 MonoBehaviour 裡（約 2,200 條）。正式版沒有 type tree，`client/patch_zh_text.py` 直接改物件的原始資料：只換和已校對日文完全相同的字串欄位（4 位元組長度＋UTF-8＋補齊），物件名稱 m_Name 不動，其餘位元組照抄。`export <split> <資料夾>` 匯出待譯文字、`import <檔案…>` 檢查後併入 `i18n/<語言>/apk/builtin.json`、`patch <split> <輸出>` 產生譯文版。split 是整個安裝共用的，所以 Main 的儀表板啟動前依「遊戲文字」語言換 split（`server/apk_split.py`）：日文用 `work/zh_font/` 的字型版，中文用以它為底、自動重建到 `work/zh_text/<語言>/` 的譯文版；兩份都存在裝置的 `/data/local/tmp/festi-split/`，切換只是本機複製（約 2 秒），沒變時只多兩個 adb 指令。Guest RE 的建置尚未套用畫面文字。
+
 ## 目錄
 
 | 目錄 | 內容 | Git |
