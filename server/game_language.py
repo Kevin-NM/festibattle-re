@@ -18,6 +18,10 @@ id, so "colors.10101.name" is the name of the color with id 10101. A field is re
 recorded Japanese source, so a changed original is reported instead of
 silently getting an old translation.
 
+After those fields, every remaining string that matches the whole-text
+dictionary (text_dictionary.py, i18n/<language>/dictionary/) is translated
+too; the same dictionary translates the server's own msgpack responses.
+
 The Main emulator (this PC's loopback) uses the language chosen on the
 Dashboard. A LAN device uses the language its Guest RE launcher registered
 for its address, otherwise Japanese.
@@ -32,6 +36,7 @@ import threading
 import msgpack
 
 import state_store
+import text_dictionary
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -192,6 +197,10 @@ def apply_translations(data, translations):
     return skipped
 
 
+def dictionary(language):
+    return text_dictionary.load(I18N_DIR, language)
+
+
 def localized_fixed_data(data_type, language):
     """Bytes of a translated fixed-data table, or None to serve the original."""
     if language == ORIGINAL:
@@ -199,24 +208,47 @@ def localized_fixed_data(data_type, language):
     translation = _translation_path(language, data_type)
     original = os.path.join(FIXED_DATA_DIR, f"{data_type}.msgpack")
     key = (str(data_type), language)
-    stamp = (_mtime(translation), _mtime(original))
-    if stamp[0] is None or stamp[1] is None:
+    stamp = (_mtime(translation), _mtime(original), text_dictionary.stamp(I18N_DIR, language))
+    if stamp[1] is None:
         return None
     with _CACHE_LOCK:
         cached = _CACHE.get(key)
         if cached and cached[0] == stamp:
             return cached[1]
-    with open(original, "rb") as f:
-        data = msgpack.unpackb(f.read(), raw=False, strict_map_key=False)
-    with open(translation, encoding="utf-8") as f:
-        translations = json.load(f)
-    skipped = apply_translations(data, translations)
-    for line in skipped:
-        print(f"  ! {language} fixed-data {data_type} kept original: {line}", flush=True)
-    body = msgpack.packb(data, use_bin_type=True)
+    words = dictionary(language)
+    body = None
+    if stamp[0] is not None or words:
+        with open(original, "rb") as f:
+            data = msgpack.unpackb(f.read(), raw=False, strict_map_key=False)
+        changed = False
+        if stamp[0] is not None:
+            with open(translation, encoding="utf-8") as f:
+                translations = json.load(f)
+            for line in apply_translations(data, translations):
+                print(f"  ! {language} fixed-data {data_type} kept original: {line}", flush=True)
+            changed = True
+        changed |= words.apply(data) > 0
+        if changed:
+            body = msgpack.packb(data, use_bin_type=True)
     with _CACHE_LOCK:
         _CACHE[key] = (stamp, body)
     return body
+
+
+def localize_response(body, language):
+    """A msgpack API response with its dictionary texts translated."""
+    if language == ORIGINAL or not body:
+        return body
+    words = dictionary(language)
+    if not words:
+        return body
+    try:
+        data = msgpack.unpackb(body, raw=False, strict_map_key=False)
+    except (ValueError, msgpack.UnpackException):
+        return body
+    if not isinstance(data, (dict, list)) or not words.apply(data):
+        return body
+    return msgpack.packb(data, use_bin_type=True)
 
 
 def localize_check_version(body, language):

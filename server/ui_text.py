@@ -33,7 +33,8 @@ ROOT = game_language.ROOT
 ASSETS_DIR = os.path.join(ROOT, "data", "assets")
 BUILD_DIR = os.path.join(ROOT, "data", "i18n_assets")
 LANG_PREFIX = "lang_ja/"
-TEXT_PREFIX = LANG_PREFIX + "texts/"
+ERROR_TABLE = "ErrorMessage"
+ERROR_STAMP = 8
 UNITY_VERSION = "2022.3.57f1"
 
 ABBM_HEADER = struct.Struct("<4sIHH6I")
@@ -67,21 +68,38 @@ def _pack_string(text):
 
 
 def read_table(raw):
-    """(header, name, [(key, value), ...]) of a text table MonoBehaviour."""
+    """(header, name, [(key, value), ...]) of a text table MonoBehaviour.
+
+    Most tables are pairs of strings. The ErrorMessage table instead has an
+    8-byte stamp after its name and (int code, string) entries; its keys are
+    the codes as strings, and the stamp is kept at the end of the header.
+    """
     name, at = _string(raw, MONO_HEADER)
+    header = raw[:MONO_HEADER]
+    if name == ERROR_TABLE:
+        header += raw[at:at + ERROR_STAMP]
+        at += ERROR_STAMP
     count = struct.unpack_from("<i", raw, at)[0]
     at += 4
     pairs = []
     for _ in range(count):
-        key, at = _string(raw, at)
+        if name == ERROR_TABLE:
+            key = str(struct.unpack_from("<i", raw, at)[0])
+            at += 4
+        else:
+            key, at = _string(raw, at)
         value, at = _string(raw, at)
         pairs.append((key, value))
     if at != len(raw):
         raise UiTextError(f"unexpected data after text table {name!r}")
-    return raw[:MONO_HEADER], name, pairs
+    return header, name, pairs
 
 
 def write_table(header, name, pairs):
+    if name == ERROR_TABLE:
+        body = b"".join(struct.pack("<i", int(key)) + _pack_string(value) for key, value in pairs)
+        return (header[:MONO_HEADER] + _pack_string(name) + header[MONO_HEADER:]
+                + struct.pack("<i", len(pairs)) + body)
     body = b"".join(_pack_string(key) + _pack_string(value) for key, value in pairs)
     return header + _pack_string(name) + struct.pack("<i", len(pairs)) + body
 
@@ -184,7 +202,7 @@ def build_manifest(manifest, assets_dir, translations, write):
     pending = dict(translations)
     for offset, path, version in manifest_records(manifest):
         table = pending.pop(path, None)
-        if table is None or not path.startswith(TEXT_PREFIX):
+        if table is None or not path.startswith(LANG_PREFIX):
             continue
         with open(os.path.join(assets_dir, "a", bundle_file(path, version)), "rb") as f:
             bundle, crc, keys = translate_bundle(f.read(), table)

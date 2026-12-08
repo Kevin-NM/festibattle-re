@@ -36,6 +36,16 @@ class TextTableTest(unittest.TestCase):
         self.assertEqual(pairs, [("Party", "パーティ"), ("A", ""), ("Long", "x" * 7)])
         self.assertEqual(ui_text.write_table(header, name, pairs), raw)
 
+    def test_error_message_table_keeps_its_stamp_and_numeric_codes(self):
+        stamp = struct.pack("<q", 1767951634)
+        raw = ui_text.write_table(b"\0" * ui_text.MONO_HEADER + stamp, ui_text.ERROR_TABLE,
+                                  [("101001", "失敗しました"), ("101002", "")])
+        header, name, pairs = ui_text.read_table(raw)
+        self.assertEqual(pairs, [("101001", "失敗しました"), ("101002", "")])
+        self.assertEqual(header[ui_text.MONO_HEADER:], stamp)
+        changed = ui_text.write_table(header, name, [("101001", "失敗"), ("101002", "")])
+        self.assertEqual(ui_text.read_table(changed)[2], [("101001", "失敗"), ("101002", "")])
+
     def test_rejects_trailing_data(self):
         with self.assertRaises(ui_text.UiTextError):
             ui_text.read_table(table("T", [("k", "v")]) + b"\0\0\0\0")

@@ -10,7 +10,7 @@ api.gvg.colopl.jp -> 10.0.2.2 in the device /system/etc/hosts.
 
 Run:  python -I server/bootstrap_server.py [port]
 """
-import sys, ssl, os, datetime, struct, shutil, glob, json, re, traceback
+import sys, ssl, os, datetime, struct, shutil, glob, io, json, re, traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from contextvars import ContextVar
 from ipaddress import IPv4Address
@@ -1312,6 +1312,29 @@ def web_page(p):
             "<p>Festibattle private preservation server.</p></body></html>")
 
 
+def localize_raw_response(raw, language, path):
+    """A buffered HTTP response with its msgpack body run through the
+    language's text dictionary (fixed-data is translated on its own)."""
+    head, separator, body = raw.partition(b"\r\n\r\n")
+    if not separator or not body or "/fixed-data/" in path:
+        return raw
+    lines = head.split(b"\r\n")
+    headers = {line.split(b":", 1)[0].strip().lower(): index
+               for index, line in enumerate(lines[1:], 1) if b":" in line}
+    content_type = lines[headers[b"content-type"]] if b"content-type" in headers else b""
+    if (b"application/msgpack" not in content_type.lower() or b"content-encoding" in headers
+            or b"content-length" not in headers):
+        return raw
+    length = int(lines[headers[b"content-length"]].split(b":", 1)[1])
+    if length != len(body):
+        return raw
+    translated = game_language.localize_response(body, language)
+    if translated is body:
+        return raw
+    lines[headers[b"content-length"]] = b"Content-Length: " + str(len(translated)).encode()
+    return b"\r\n".join(lines) + separator + translated
+
+
 class H(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -1699,11 +1722,23 @@ class H(BaseHTTPRequestHandler):
             print(f"  ! game language unreadable, using Japanese: {error}", flush=True)
             language = game_language.ORIGINAL
         token = game_language.REQUEST_LANGUAGE.set(language)
+        # Another language buffers the response so its texts can be translated.
+        real = self.wfile
+        if language != game_language.ORIGINAL:
+            self.wfile = io.BytesIO()
         try:
             if not self._serve_game_language(method, local):
                 self._dispatch_request(method, local, advertised_host)
         finally:
             game_language.REQUEST_LANGUAGE.reset(token)
+            if self.wfile is not real:
+                raw = self.wfile.getvalue()
+                self.wfile = real
+                try:
+                    raw = localize_raw_response(raw, language, self.path)
+                except Exception as error:  # never lose the answer over a translation
+                    print(f"  ! response translation failed: {error!r}", flush=True)
+                real.write(raw)
 
     def _serve_game_language(self, method, local):
         """GET /re/game-language?lang=<code>: the Guest RE launcher picks the
