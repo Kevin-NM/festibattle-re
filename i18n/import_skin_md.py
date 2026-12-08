@@ -14,7 +14,11 @@ two-line names (multilineName), descriptions, and color names and descriptions
 "charaSkinTokens") are named "<wear>ジェム" and get "<translated wear>" + GEM.
 "<br>" is a line break; markup such as <color=...> must match the original.
 
+The draft can also be JSON, {"<group>": {"<Japanese>": "<translation>"}} (the
+groups only help the translator); empty translations are skipped.
+
     python i18n/import_skin_md.py work/zh_ref/skins_zh.md
+    python i18n/import_skin_md.py work/zh_ref/handoff/wear.json
 """
 
 import argparse
@@ -29,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXED_DATA = ROOT / "data/assets/api/fixed-data/load"
 ROW = re.compile(r"^\| *([^|]*?) *\| *([^|]+?) *\| *([^|]*?) *\|$")
 MARKUP = re.compile(r"</?[a-z]+(?:=[^>]*)?>")
-GEM_SOURCE, GEM = "ジェム", "寶石"
+GEM_SOURCE, GEM = "ジェム", "晶石"
 SKIN_FIELDS = ("name", "multilineName", "description")
 COLOR_FIELDS = ("name", "description")
 
@@ -51,6 +55,20 @@ def read_draft(markdown):
         if source in found and found[source] != text:
             problems.append(f"line {number}: {source!r} is translated twice differently")
         found[source] = text
+    return found, problems
+
+
+def read_json_draft(text):
+    """{Japanese: translation} from {"group": {"Japanese": "translation"}} JSON."""
+    found, problems = {}, []
+    for group, rows in json.loads(text).items():
+        for source, translation in rows.items():
+            if not isinstance(translation, str):
+                problems.append(f"{group}/{source!r}: not a string")
+            elif translation.strip():
+                if source in found and found[source] != translation:
+                    problems.append(f"{group}/{source!r} is translated twice differently")
+                found[source] = translation
     return found, problems
 
 
@@ -108,7 +126,8 @@ def main():
     parser.add_argument("draft", type=Path)
     parser.add_argument("--language", default="zh-TW")
     args = parser.parse_args()
-    translations, problems = read_draft(args.draft.read_text(encoding="utf-8"))
+    reader = read_json_draft if args.draft.suffix == ".json" else read_draft
+    translations, problems = reader(args.draft.read_text(encoding="utf-8"))
     skins, tokens, more = build(translations, _load(102, "charaSkins"), _load(109, "charaSkinTokens"))
     for problem in problems + more:
         print(f"! {problem}", file=sys.stderr)

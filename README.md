@@ -68,7 +68,7 @@ UI 文字（`lang_ja/texts/` 下的文字包）另外處理：伺服器依 `i18n
 - **Main**：儀表板「遊戲文字」選單，切換後按「套用」重新啟動遊戲（同時把該語言的 UI 文字包複製進遊戲快取）。
 - **Guest RE**：啟動器（輸入 IP／埠的畫面）選「遊戲文字」日本語或繁體中文，按「連線」時以 `GET /re/game-language?lang=` 向伺服器登記該裝置 IP 的語言，成功後才啟動遊戲；未登記的裝置是日文。
 
-選擇存在 `server/game_language.json`（不進 Git）。譯文放在 `i18n/<語言>/fixed-data/<dataType>.json`，每個欄位同時記錄日文原文；原文改變時該欄位保留日文並在伺服器 log 提示。校對過的角色譯稿（Markdown）可用 `python i18n/import_chara_md.py <譯稿>` 轉成 JSON，服裝譯稿用 `python i18n/import_skin_md.py <譯稿>`（同一段日文套用同一個譯文，繁中欄空白的列不匯入）。
+選擇存在 `server/game_language.json`（不進 Git）。譯文放在 `i18n/<語言>/fixed-data/<dataType>.json`，每個欄位同時記錄日文原文；原文改變時該欄位保留日文並在伺服器 log 提示。校對過的角色譯稿（Markdown）可用 `python i18n/import_chara_md.py <譯稿>` 轉成 JSON，服裝譯稿用 `python i18n/import_skin_md.py <譯稿.md 或 .json>`（同一段日文套用同一個譯文，空白的譯文不匯入）。UI 文字用 `python i18n/import_ui_json.py <texts.ui.outgame.json …>`：檔名是文字包路徑（點代替斜線），內容 `{"鍵": "譯文"}`；日文原文從原始文字包讀，佔位符（`{0}` 等）或標籤不一致的條目會被拒絕並列出，其餘照常匯入。
 
 遊戲字型 Rodin 是日文字型，約一成常用繁體字（絕、她、您⋯）會變成方框。`client/patch_zh_font.py` 把 Noto Sans TC（Windows 內建，wght 650）缺的 CJK 字補進 Rodin，原有字形不動，並開啟動態字型的多張圖集，輸出新的 `split_UnityDataAssetPack.apk`；Main 和標題選單修補一樣，在 root 模擬器上覆寫已安裝的 split（先備份原檔）；Guest RE 的 `build.py` 建置時預設就會套用（`--no-zh-font` 可略過）：
 

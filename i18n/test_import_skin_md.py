@@ -24,6 +24,14 @@ class DraftTest(unittest.TestCase):
         self.assertEqual(len(problems), 1)
 
 
+class JsonDraftTest(unittest.TestCase):
+    def test_groups_are_flattened_and_blank_rows_skipped(self):
+        found, problems = skin.read_json_draft(
+            '{"共用": {"赤": "紅", "青": ""}, "1 ヒーロー": {"一行目\\n二行目": "第一行\\n第二行"}}')
+        self.assertEqual(problems, [])
+        self.assertEqual(found, {"赤": "紅", "一行目\n二行目": "第一行\n第二行"})
+
+
 class BuildTest(unittest.TestCase):
     def test_every_field_with_a_translated_text_is_filled(self):
         translations, _ = skin.read_draft(DRAFT)
