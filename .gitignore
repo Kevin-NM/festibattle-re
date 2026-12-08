@@ -13,6 +13,8 @@
 !/i18n/
 !/deploy/
 !/.gitattributes
+# Host settings written on the server itself.
+/deploy/seedbox/festi.env
 
 # Local server: source only. Account identity, certificates, logs and
 # dashboard-written state (slots, gacha, devices, match history) stay local.
