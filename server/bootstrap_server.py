@@ -296,8 +296,10 @@ def credential_body(path):
 ACCOUNT_ROUTES = {"/api/user/login", "/api/user/register",
                   "/api/account-auth/auth-migration-number"}
 # What a device that has not logged in yet may call from the LAN.
+# The game fetches master data (shared, no save) without its login token: a new
+# game text language makes it download every table again.
 TITLE_ROUTES = ACCOUNT_ROUTES | {"/api/game/bootstrap", "/api/game/provision",
-                                 "/api/fixed-data/check-version"}
+                                 "/api/fixed-data/check-version", "/api/fixed-data/load"}
 # Main-emulator features that never answer LAN devices.
 LOCAL_ONLY_ROUTES = {"/api/custom-match/local-start", "/api/match/battle-finish",
                      "/api/training/start"}

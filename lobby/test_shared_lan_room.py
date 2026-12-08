@@ -228,6 +228,10 @@ class StandaloneTest(unittest.TestCase):
             self.assertNotEqual(provision[1], gacha_lib.MANIFEST_HASH)
             # Loopback is not the Main emulator: no token, no save.
             self.assertNotEqual(get(ja, "/api/user/top")[0], 200)
+            # Master data is shared: the game loads it without its token.
+            version = msgpack.unpackb(get(zh, "/api/fixed-data/check-version")[1], raw=False)
+            self.assertEqual(get(zh, f"/api/fixed-data/load?dataVersion={version['dataVersion']}"
+                                     "&dataType=101")[0], 200)
             # Every save can log in, the Dashboard's selected one included.
             accounts = lan_room_server.bootstrap.account_lib
             logins = (sorted(accounts.main_login_ids())[0], accounts.legacy_login_id(other))
