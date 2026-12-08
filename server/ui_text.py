@@ -27,6 +27,7 @@ import struct
 import threading
 import zlib
 
+import asset_text
 import game_language
 
 ROOT = game_language.ROOT
@@ -42,7 +43,8 @@ ABBM_RECORD = struct.Struct("<II16sIQII")
 RECORD_VERSION = 8   # offset of the 16-byte version inside a record
 MONO_HEADER = 28     # m_GameObject, m_Enabled, m_Script
 
-CACHE_PATH = re.compile(r"(?:__manifests/manifest\.abbm|lang_ja/[a-z0-9_/]+\.ab)\.[0-9a-f]{32}")
+CACHE_PATH = re.compile(r"(?:__manifests/manifest\.abbm|(?:lang_ja|scenario/data|tutorial/dialogdata"
+                        r"|tutorial/commentatordialogdata)/[a-z0-9_/]+\.ab)\.[0-9a-f]{32}")
 
 _CACHE = {}
 _MD5 = {}
@@ -170,20 +172,27 @@ def bundle_file(path, version):
 
 
 def _translation_files(language):
-    base = os.path.join(game_language.I18N_DIR, language, "lang")
+    """{logical bundle path: translation file}: lang/ tables and assets/ maps."""
     found = {}
-    for folder, _, files in os.walk(base):
-        for file in files:
-            if file.endswith(".json"):
-                full = os.path.join(folder, file)
-                relative = os.path.relpath(full, base).replace(os.sep, "/")
-                found[LANG_PREFIX + relative[:-len(".json")] + ".ab"] = full
+    for folder_name, prefix in (("lang", LANG_PREFIX), ("assets", "")):
+        base = os.path.join(game_language.I18N_DIR, language, folder_name)
+        for folder, _, files in os.walk(base):
+            for file in files:
+                if file.endswith(".json"):
+                    full = os.path.join(folder, file)
+                    relative = os.path.relpath(full, base).replace(os.sep, "/")
+                    found[prefix + relative[:-len(".json")] + ".ab"] = full
     return found
 
 
-def _load_translations(path):
+def _load_translations(path, bundle=LANG_PREFIX):
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
+    if asset_text.handles(bundle):
+        if not isinstance(data, dict) or not all(
+                isinstance(key, str) and isinstance(value, str) for key, value in data.items()):
+            raise UiTextError(f"asset translation must be {{Japanese: translation}}: {path}")
+        return data
     if not isinstance(data, dict) or not all(
             isinstance(entry, dict) and isinstance(entry.get("source"), str)
             and isinstance(entry.get("text"), str) for entry in data.values()):
@@ -194,18 +203,27 @@ def _load_translations(path):
 def build_manifest(manifest, assets_dir, translations, write):
     """Manifest bytes with translated text bundles; write(path, data) stores bundles.
 
-    translations maps a logical bundle path (lang_ja/texts/...) to its
-    {key: {"source", "text"}} table. Returns (manifest bytes, stale keys).
+    translations maps a logical bundle path to its translations: a
+    {key: {"source", "text"}} table for lang_ja/texts/..., a {Japanese:
+    translation} map for story and tutorial bundles (see asset_text).
+    Returns (manifest bytes, stale keys).
     """
     patched = bytearray(manifest)
     stale = {}
     pending = dict(translations)
     for offset, path, version in manifest_records(manifest):
-        table = pending.pop(path, None)
-        if table is None or not path.startswith(LANG_PREFIX):
+        if path not in pending:
             continue
+        if not (path.startswith(LANG_PREFIX) or asset_text.handles(path)):
+            continue
+        table = pending.pop(path)
         with open(os.path.join(assets_dir, "a", bundle_file(path, version)), "rb") as f:
-            bundle, crc, keys = translate_bundle(f.read(), table)
+            data = f.read()
+        if path.startswith(LANG_PREFIX):
+            bundle, crc, keys = translate_bundle(data, table)
+        else:
+            bundle, crc, _ = asset_text.translate(data, path, table)
+            keys = []
         if keys:
             stale[path] = keys
         new_version = hashlib.md5(bundle).digest()
@@ -245,7 +263,7 @@ def asset_hash(language, base_hash):
         with open(manifest_path, "rb") as f:
             manifest = f.read()
         out = os.path.join(BUILD_DIR, language, "a")
-        translations = {path: _load_translations(full) for path, full in files.items()}
+        translations = {path: _load_translations(full, path) for path, full in files.items()}
         built = []
 
         def write(name, data):
@@ -315,15 +333,25 @@ def sync_device(shell, push, cache_root, files):
     that were copied.
     """
     copied = []
-    owner = shell(f"stat -c %u:%g '{cache_root}'").strip()
-    if not re.fullmatch(r"\d+:\d+", owner):
-        raise UiTextError(f"game cache not found: {cache_root}")
     for entry in files:
         if not CACHE_PATH.fullmatch(entry["cache"]):
             raise UiTextError(f"bad cache path: {entry['cache']}")
+    owner = shell(f"stat -c %u:%g '{cache_root}'").strip()
+    if not re.fullmatch(r"\d+:\d+", owner):
+        raise UiTextError(f"game cache not found: {cache_root}")
+    # One short device command for every checksum: each adb shell costs ~0.1 s,
+    # and a command listing every path is too long for `su -c`.
+    folders = " ".join(sorted({f"'{os.path.dirname(entry['cache'])}'" for entry in files}))
+    current = {}
+    if files:
+        listing = shell(f"cd '{cache_root}' && find {folders} -maxdepth 1 -type f "
+                        f"-exec md5sum {{}} + 2>/dev/null; true")
+        for line in listing.splitlines():
+            digest, _, path = line.partition("  ")
+            current[path.strip()] = digest
+    for entry in files:
         target = f"{cache_root}/{entry['cache']}"
-        current = shell(f"md5sum '{target}' 2>/dev/null || true").split(" ", 1)[0]
-        if current == entry["md5"]:
+        if current.get(entry["cache"]) == entry["md5"]:
             continue
         staging = "/data/local/tmp/festi-ui-text.part"
         push(entry["local"], staging)

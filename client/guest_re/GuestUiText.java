@@ -23,7 +23,8 @@ import javax.net.ssl.HttpsURLConnection;
  */
 final class GuestUiText {
     private static final Pattern CACHE_PATH = Pattern.compile(
-        "(?:__manifests/manifest\\.abbm|lang_ja/[a-z0-9_/]+\\.ab)\\.[0-9a-f]{32}");
+        "(?:__manifests/manifest\\.abbm|(?:lang_ja|scenario/data|tutorial/dialogdata"
+            + "|tutorial/commentatordialogdata)/[a-z0-9_/]+\\.ab)\\.[0-9a-f]{32}");
     private static final Pattern URL_PATH = Pattern.compile("/assets/a/[A-Za-z0-9_/.-]+");
     private static final Pattern MD5 = Pattern.compile("[0-9a-f]{32}");
     private static final long MAX_FILE_BYTES = 64L << 20;

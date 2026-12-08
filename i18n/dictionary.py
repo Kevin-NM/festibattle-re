@@ -6,7 +6,8 @@
     python i18n/dictionary.py export <folder> --missing --blank <returned folder>
 
 export writes {"<Japanese>": ""} files: fixed.<type>.<table>[.<part>].json for
-the fixed-data tables (all but the reviewed heroes and wears: 101, 102, 109)
+the fixed-data tables (for the reviewed heroes and wears, 101, 102 and 109,
+only what their own translations leave in Japanese)
 and api.<route>.json for texts in the recorded server responses (player names,
 comments and stream titles are left out). Every text is listed once. Hero
 names inside a text are replaced by {chara} (see server/text_dictionary.py),
@@ -29,6 +30,7 @@ import msgpack
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "server"))
 sys.path.insert(0, str(ROOT / "i18n"))
+import game_language  # noqa: E402
 import text_dictionary  # noqa: E402
 from import_ui_json import check  # noqa: E402
 
@@ -36,12 +38,15 @@ FIXED_DATA = ROOT / "data/assets/api/fixed-data/load"
 CAPTURES = ROOT / "data/capture/raw"
 REVIEWED = {101, 102, 109}
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-鿿]")
+KANA = re.compile(r"[ぁ-ゖァ-ヺ]")
 PART_SIZE = 15000           # characters per exported file
 # Free text written by players, never translated.
 PLAYER_KEYS = {"userName", "comment", "slotName", "welcomeAutoComment"}
 PLAYER_PARTS = {"rankingUsers", "broadcaster", "partyMembers", "userGeneratedImages",
                 "userGeneratedImage", "popularContents", "newContents", "contents"}
 PLAYER_PATHS = {("user", "name"), ("players", "name"), ("live", "title")}
+# Real people's names (voice actors), kept as written.
+KEPT_KEYS = {"characterVoice"}
 
 
 def strings(data, path=()):
@@ -65,14 +70,23 @@ def _unpack(path):
     return msgpack.unpackb(path.read_bytes(), raw=False, strict_map_key=False)
 
 
-def fixed_groups():
-    """[(group name, [texts])] for the fixed-data tables, in file order."""
+def fixed_groups(language="zh-TW"):
+    """[(group name, [texts])] for the fixed-data tables, in file order.
+
+    The reviewed tables (heroes, wears) have their own per-field
+    translations; only what those leave in Japanese is listed for them."""
     groups = []
     for file in sorted(FIXED_DATA.glob("*.msgpack"), key=lambda f: int(f.stem)):
-        if int(file.stem) in REVIEWED:
-            continue
-        for table, rows in _unpack(file)["fixedDataList"].items():
-            texts = [text for _, text in strings(rows)]
+        data = _unpack(file)
+        reviewed_table = int(file.stem) in REVIEWED
+        if reviewed_table:
+            reviewed = ROOT / "i18n" / language / "fixed-data" / f"{file.stem}.json"
+            if reviewed.exists():
+                game_language.apply_translations(data, json.loads(reviewed.read_text(encoding="utf-8")))
+        for table, rows in data["fixedDataList"].items():
+            texts = [text for path, text in strings(rows) if not (path and path[-1] in KEPT_KEYS)
+                     # translated Chinese has kanji but no kana
+                     and not (reviewed_table and not KANA.search(text))]
             if texts:
                 groups.append((f"fixed.{file.stem}.{table}", texts))
     return groups
@@ -94,6 +108,14 @@ def api_groups():
         texts = [text for path, text in strings(data) if not is_player_text(path)]
         if texts:
             groups.setdefault(f"api.{_route(file)}", []).extend(texts)
+    # Episode lists the server fills in itself (titles such as プロローグ).
+    import episode_lib
+    import gacha_lib
+    chapters, scenarios, _ = episode_lib.catalogue(str(CAPTURES), str(ROOT / "data" / "assets"),
+                                                   gacha_lib.MANIFEST_HASH)
+    texts = [text for _, text in strings([chapters, scenarios])]
+    if texts:
+        groups.setdefault("api.api_episode_scenario-list", []).extend(texts)
     return sorted(groups.items())
 
 
@@ -122,7 +144,7 @@ def export(folder, language="zh-TW", missing=False, blank=(), same=()):
     words = text_dictionary.load(i18n, language) if missing else None
     seen, written = set(), {}
     folder.mkdir(parents=True, exist_ok=True)
-    for group, texts in fixed_groups() + api_groups():
+    for group, texts in fixed_groups(language) + api_groups():
         unique = []
         for text in texts:
             if words is not None and (text in blank or text in same

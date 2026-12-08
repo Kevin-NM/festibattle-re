@@ -104,11 +104,12 @@ class SyncDeviceTest(unittest.TestCase):
             commands.append(command)
             if command.startswith("stat"):
                 return "10055:1078\n"
+            if command.startswith("cd '/cache' && find '__manifests' 'lang_ja/texts/ui' -maxdepth 1 -type f"):
+                return "".join(f"{entry['cache'].rsplit('.', 1)[1]}  {entry['cache']}\n"
+                               for entry in files if entry["cache"].endswith(good))
             if command.startswith("md5sum"):
                 target = command.split("'")[1]
-                if target.endswith(good) or target in copied:
-                    return f"{target.rsplit('.', 1)[1]}  {target}\n"
-                return ""
+                return f"{target.rsplit('.', 1)[1]}  {target}\n" if target in copied else ""
             copied.add(command.split("'")[-4])  # ... && mv '<target>.part' '<target>'; rm ...
             return ""
 
@@ -116,6 +117,8 @@ class SyncDeviceTest(unittest.TestCase):
         self.assertEqual(result, [files[1]["cache"]])
         self.assertEqual(pushed, ["b"])
         self.assertTrue(any("chown 10055:1078" in command for command in commands))
+        # One checksum listing for all files, then one check of the copy.
+        self.assertEqual(sum("md5sum" in command for command in commands), 2)
 
     def test_rejects_paths_outside_the_cache(self):
         with self.assertRaises(ui_text.UiTextError):
@@ -155,6 +158,8 @@ class RealBundleTest(unittest.TestCase):
         root = os.path.join(ui_text.game_language.I18N_DIR)
         for language in os.listdir(root):
             for logical, full in ui_text._translation_files(language).items():
+                if ui_text.asset_text.handles(logical):
+                    continue   # checked in test_asset_text
                 with self.subTest(file=full):
                     table_data = ui_text._load_translations(full)
                     import glob
