@@ -77,6 +77,19 @@ class EdgeToEdgeTest(unittest.TestCase):
         self.assertIn("setContentView(page)", create)
 
 
+class TailscaleAddressTest(unittest.TestCase):
+    def test_launcher_and_native_redirect_accept_the_same_ranges(self):
+        # The launcher accepted 100.64.0.0/10 while the game's native redirect
+        # refused it, so every game request failed on a Tailscale address.
+        java = LAUNCHER.read_text(encoding="utf-8")
+        native = (ROOT / "client" / "guest_re" / "guest_network.c").read_text(encoding="utf-8")
+        self.assertIn("octets[0] == 100 && octets[1] >= 64 && octets[1] <= 127", java)
+        self.assertIn("address[0] == 100 && 64 <= address[1] && address[1] <= 127", native)
+        for first in ("10", "172", "192"):
+            self.assertIn(f"octets[0] == {first}", java)
+            self.assertIn(f"address[0] == {first}", native)
+
+
 class OneApkTest(unittest.TestCase):
     def test_assets_come_before_the_language(self):
         java = LAUNCHER.read_text(encoding="utf-8")
