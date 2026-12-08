@@ -27,12 +27,18 @@ import savedata_server as dashboard
 
 
 
+_JAPANESE = patch("game_language.language_for", return_value="ja")
+
+
 def setUpModule():
     # Replayed answers are compared with the Japanese originals, whatever
     # game text language this machine's Main emulator is set to.
-    patcher = patch("game_language.language_for", return_value="ja")
-    patcher.start()
-    unittest.addModuleCleanup(patcher.stop)
+    _JAPANESE.start()
+
+
+def tearDownModule():
+    # pytest does not run unittest module cleanups.
+    _JAPANESE.stop()
 
 class EpisodeTest(unittest.TestCase):
     def setUp(self):
