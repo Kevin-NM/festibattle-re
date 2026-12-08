@@ -38,6 +38,17 @@ public final class GuestSettingsActivity extends Activity {
     private RadioGroup language;
     private TextView status;
     private SharedPreferences preferences;
+    /** HTTPS port of the chosen language; a standalone server has one per language. */
+    private volatile int languagePort;
+
+    /** Launcher text in Japanese, then Traditional Chinese. */
+    private static String both(String japanese, String chinese) {
+        return japanese + "\n" + chinese;
+    }
+
+    private static String label(String japanese, String chinese) {
+        return japanese + "（" + chinese + "）";
+    }
 
     @Override
     protected void onCreate(Bundle state) {
@@ -54,17 +65,17 @@ public final class GuestSettingsActivity extends Activity {
         address = new EditText(this);
         address.setSingleLine();
         address.setInputType(InputType.TYPE_CLASS_PHONE);
-        address.setHint("本機伺服器 IPv4 位址");
+        address.setHint(label("サーバーの IPv4 アドレス", "伺服器 IPv4 位址"));
         address.setText(preferences.getString("address", ""));
         form.addView(address);
         port = new EditText(this);
         port.setSingleLine();
         port.setInputType(InputType.TYPE_CLASS_NUMBER);
-        port.setHint("HTTPS 通訊埠");
+        port.setHint(label("HTTPS ポート", "HTTPS 通訊埠"));
         port.setText(preferences.getString("port", "443"));
         form.addView(port);
         TextView languageLabel = new TextView(this);
-        languageLabel.setText("遊戲文字");
+        languageLabel.setText(label("ゲームの言語", "遊戲文字"));
         form.addView(languageLabel);
         language = new RadioGroup(this);
         language.setOrientation(LinearLayout.HORIZONTAL);
@@ -80,7 +91,7 @@ public final class GuestSettingsActivity extends Activity {
         }
         form.addView(language);
         Button start = new Button(this);
-        start.setText("連線");
+        start.setText(label("接続", "連線"));
         start.setOnClickListener(view -> connect(start));
         form.addView(start);
         status = new TextView(this);
@@ -98,22 +109,24 @@ public final class GuestSettingsActivity extends Activity {
             String portText = Integer.toString(serverPort);
             String gameLanguage = selectedLanguage();
             start.setEnabled(false);
-            status.setText("正在準備安裝包內的資產…");
+            status.setText(both("アセットを準備しています…", "正在準備安裝包內的資產…"));
             ASSET_IMPORT.execute(() -> {
                 try {
                     GuestAssets.prepare(this, percent -> runOnUiThread(() ->
-                        status.setText("正在準備安裝包內的資產… " + percent + "%")));
+                        status.setText(both("アセットを準備しています… ", "正在準備安裝包內的資產… ") + percent + "%")));
                     runOnUiThread(() -> launchGame(start, ipv4, serverPort, portText, gameLanguage));
                 } catch (IOException error) {
                     Log.e("GuestRE", "Could not prepare installed assets", error);
                     runOnUiThread(() -> {
-                        status.setText("無法準備本機資產。請確認已安裝完整 APK 組，並保留足夠空間。");
+                        status.setText(both("アセットを準備できませんでした。APK 一式がすべてインストールされ、空き容量が十分か確認してください。",
+                            "無法準備本機資產。請確認已安裝完整 APK 組，並保留足夠空間。"));
                         start.setEnabled(true);
                     });
                 }
             });
         } catch (IllegalArgumentException invalid) {
-            status.setText("請輸入區網 IPv4 位址和有效的 HTTPS 通訊埠。");
+            status.setText(both("サーバーの IPv4 アドレスと正しい HTTPS ポートを入力してください。",
+                                "請輸入伺服器的 IPv4 位址和有效的 HTTPS 通訊埠。"));
         }
     }
 
@@ -133,9 +146,9 @@ public final class GuestSettingsActivity extends Activity {
                 if (isFinishing() || isDestroyed()) {
                     return;
                 }
-                status.setText("正在設定遊戲文字語言…");
+                status.setText(both("ゲームの言語を設定しています…", "正在設定遊戲文字語言…"));
                 ASSET_IMPORT.execute(() -> {
-                    String failure = registerLanguage(gameLanguage);
+                    String failure = registerLanguage(gameLanguage, serverPort);
                     runOnUiThread(() -> {
                         if (isFinishing() || isDestroyed()) {
                             return;
@@ -145,31 +158,53 @@ public final class GuestSettingsActivity extends Activity {
                             start.setEnabled(true);
                             return;
                         }
-                        preferences.edit().putString("address", ipv4).putString("port", portText)
-                            .putString("language", gameLanguage).apply();
-                        GuestNpcRoomButton.install(getApplication());
-                        Intent game = new Intent().setClassName(this, "jp.colopl.app.activity.StartActivity");
-                        startActivity(game);
-                        finish();
+                        int gamePort = languagePort;
+                        if (gamePort == serverPort) {
+                            startGame(ipv4, portText, gameLanguage);
+                            return;
+                        }
+                        // A standalone server answers each language on its own port.
+                        try {
+                            Os.setenv("FESTI_GUEST_PORT", Integer.toString(gamePort), true);
+                            GuestWebRoute.configure(ipv4, gamePort, getMainExecutor(),
+                                () -> startGame(ipv4, portText, gameLanguage));
+                        } catch (ErrnoException | IOException error) {
+                            start.setEnabled(true);
+                            status.setText(both("サーバーのアドレスを設定できませんでした。", "無法設定伺服器位址。"));
+                        }
                     });
                 });
             });
         } catch (ErrnoException error) {
             start.setEnabled(true);
-            status.setText("無法設定本機伺服器位址。");
+            status.setText(both("サーバーのアドレスを設定できませんでした。", "無法設定伺服器位址。"));
         } catch (IOException error) {
             start.setEnabled(true);
-            status.setText("無法設定遊戲內網頁的本機連線。");
+            status.setText(both("ゲーム内ページの接続を設定できませんでした。", "無法設定遊戲內網頁的連線。"));
         }
     }
 
+    private void startGame(String ipv4, String portText, String gameLanguage) {
+        if (isFinishing() || isDestroyed()) {
+            return;
+        }
+        preferences.edit().putString("address", ipv4).putString("port", portText)
+            .putString("language", gameLanguage).apply();
+        GuestNpcRoomButton.install(getApplication());
+        Intent game = new Intent().setClassName(this, "jp.colopl.app.activity.StartActivity");
+        startActivity(game);
+        finish();
+    }
+
     /**
-     * Tells the local server which language this device reads, then copies the
+     * Tells the server which language this device reads, then copies the
      * asset manifest and UI text bundles of that language into the game cache.
-     * The server keeps the choice per LAN address and serves translated game
-     * data to it. Returns null on success, otherwise the message to show.
+     * A LAN server keeps the choice per address; a standalone server names the
+     * HTTPS port of that language instead (languagePort). Returns null on
+     * success, otherwise the message to show.
      */
-    private String registerLanguage(String gameLanguage) {
+    private String registerLanguage(String gameLanguage, int serverPort) {
+        languagePort = serverPort;
         JSONObject answer;
         try {
             HttpsURLConnection request = GuestWebRoute.openGameApi("/re/game-language?lang=" + gameLanguage);
@@ -180,28 +215,38 @@ public final class GuestSettingsActivity extends Activity {
                 }
                 if (code != 200) {
                     Log.w("GuestRE", "Game language request returned HTTP " + code);
-                    return code == 404 ? "這台伺服器不支援中文。請更新伺服器，或改選日本語。"
-                                       : "伺服器無法設定遊戲文字語言（HTTP " + code + "）。";
+                    return code == 404
+                        ? both("このサーバーは中国語に対応していません。サーバーを更新するか、日本語を選んでください。",
+                               "這台伺服器不支援中文。請更新伺服器，或改選日本語。")
+                        : both("サーバーでゲームの言語を設定できませんでした（HTTP " + code + "）。",
+                               "伺服器無法設定遊戲文字語言（HTTP " + code + "）。");
                 }
                 answer = new JSONObject(readSmall(request.getInputStream()));
+                int named = answer.optInt("port", serverPort);
+                if (named < 1 || named > 65535) {
+                    throw new JSONException("bad port " + named);
+                }
+                languagePort = named;
             } finally {
                 request.disconnect();
             }
         } catch (IOException | JSONException error) {
             Log.w("GuestRE", "Could not set the game language", error);
-            return "無法連到本機伺服器。請確認位址、通訊埠，並確認伺服器已啟動。";
+            return both("サーバーに接続できません。アドレスとポート、サーバーが起動しているか確認してください。",
+                        "無法連到伺服器。請確認位址、通訊埠，並確認伺服器已啟動。");
         }
         File files = getExternalFilesDir(null);
         if (files == null) {
-            return "無法存取 Guest RE 的儲存空間。";
+            return both("Guest RE のストレージにアクセスできません。", "無法存取 Guest RE 的儲存空間。");
         }
         try {
             GuestUiText.install(files.toPath().resolve("cache/caches"), answer, percent -> runOnUiThread(() ->
-                status.setText("正在準備遊戲文字… " + percent + "%")));
+                status.setText(both("ゲームのテキストを準備しています… ", "正在準備遊戲文字… ") + percent + "%")));
             return null;
         } catch (IOException error) {
             Log.w("GuestRE", "Could not install the game text files", error);
-            return "無法下載遊戲文字檔案。請確認伺服器已啟動，並保留足夠空間。";
+            return both("ゲームのテキストをダウンロードできませんでした。サーバーの起動と空き容量を確認してください。",
+                        "無法下載遊戲文字檔案。請確認伺服器已啟動，並保留足夠空間。");
         }
     }
 
@@ -235,9 +280,11 @@ public final class GuestSettingsActivity extends Activity {
                 throw new IllegalArgumentException();
             }
         }
+        // Private LAN ranges, and 100.64.0.0/10 for a server on a Tailscale network.
         if (!(octets[0] == 10
             || (octets[0] == 172 && octets[1] >= 16 && octets[1] <= 31)
-            || (octets[0] == 192 && octets[1] == 168))) {
+            || (octets[0] == 192 && octets[1] == 168)
+            || (octets[0] == 100 && octets[1] >= 64 && octets[1] <= 127))) {
             throw new IllegalArgumentException();
         }
         return octets[0] + "." + octets[1] + "." + octets[2] + "." + octets[3];

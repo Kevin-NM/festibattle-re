@@ -29,7 +29,18 @@ class LauncherLanguageTest(unittest.TestCase):
     def test_game_starts_only_after_the_language_is_set(self):
         java = LAUNCHER.read_text(encoding="utf-8")
         ready = java.split("GuestWebRoute.configure(")[1]
-        self.assertLess(ready.index("registerLanguage(gameLanguage)"), ready.index("startActivity(game)"))
+        self.assertLess(ready.index("registerLanguage(gameLanguage"), ready.index("startGame("))
+        # The game itself starts only in startGame, after the language answer.
+        self.assertEqual(java.count("startActivity(game)"), 1)
+        self.assertIn("startActivity(game)", java.split("private void startGame(")[1].split("\n    }")[0])
+
+    def test_switches_to_the_port_of_the_language(self):
+        java = LAUNCHER.read_text(encoding="utf-8")
+        self.assertIn('answer.optInt("port", serverPort)', java)
+        switch = java.split("int gamePort = languagePort;")[1]
+        # Another port: the game and its web pages move there before it starts.
+        self.assertLess(switch.index('Os.setenv("FESTI_GUEST_PORT"'), switch.index("() -> startGame("))
+        self.assertIn("GuestWebRoute.configure(ipv4, gamePort", switch)
 
 
 class RepackReplacementTest(unittest.TestCase):

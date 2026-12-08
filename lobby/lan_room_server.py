@@ -23,6 +23,7 @@ import bootstrap_server as bootstrap
 import custom_battle
 import device_registry
 import gacha_lib
+import game_language
 import local_settings
 import network_config as net
 import profile_lib
@@ -240,7 +241,9 @@ class ArtworkHTTP(BoundListener, ThreadingHTTPServer):
         super().__init__(address, ArtworkRequest)
 
     def verify_request(self, request, client_address):
-        return client_address[0] == self.peer
+        # No peer: a standalone server, reachable only through a private
+        # network (Tailscale), serves every client that logged in.
+        return self.peer is None or client_address[0] == self.peer
 
 
 def shared_room_running(port):
@@ -290,6 +293,52 @@ def listeners(stack, args):
     return services
 
 
+def language_ports(base):
+    """{game language: HTTPS port} of a standalone server: Japanese on base, then +1 each
+    (0: let the system pick each port)."""
+    return {language: base + number if base else 0
+            for number, language in enumerate(game_language.LANGUAGES)}
+
+
+def standalone_listeners(stack, args):
+    """Guest RE only, without the Main emulator: for a host such as a seedbox.
+
+    Every client is a device that logs in (no PC loopback, no ADB binding), so
+    the game text language cannot follow the client's address: each language
+    has its own HTTPS port, and the launcher switches to the port that
+    /re/game-language names.  --guest-host is the address the phones use (the
+    Tailscale address); --bind-host the address to listen on.
+    """
+    bootstrap.MAIN_DEVICE = False
+    net.LAN_HOST = args.guest_host
+    net.LAN_PEERS = {}
+    bind = args.bind_host or args.guest_host
+    rule, *_ = custom_battle.available_room_rules()
+    lobby = Lobby(rule)
+    https = tls_context(bootstrap.CERT, bootstrap.KEY)
+    prizm_tls = tls_context(args.guest_prizm_cert, args.guest_prizm_key)
+    room_tcp = stack.enter_context(RoomTCP((bind, args.guest_prizm), prizm_tls, lobby, "Prizm"))
+    endpoints = (f"{args.guest_host}:{room_tcp.server_address[1]}", f"{args.guest_host}:{net.PRIZM_UDP_PORT}")
+    ports = language_ports(args.guest_https)
+    origin = None
+    services = []
+    if args.guest_artwork_port is not None:
+        artwork = stack.enter_context(ArtworkHTTP((bind, args.guest_artwork_port), None))
+        origin = f"http://{args.guest_host}:{artwork.server_address[1]}/prd"
+        services.append(artwork)
+    apis = []
+    for language, port in ports.items():
+        api = stack.enter_context(RoomHTTPS((bind, port), GuestAPI, https, lobby, endpoints,
+                                            f"HTTPS ({language})"))
+        api.game_language = language
+        api.artwork_origin = origin
+        apis.append(api)
+    bound = {api.game_language: api.server_address[1] for api in apis}
+    for api in apis:
+        api.language_ports = bound
+    return (*apis, room_tcp, *services)
+
+
 def use_state_snapshot(directory):
     directory.mkdir(parents=True, exist_ok=True)
     for source in (Path(sd.STATE_PATH), Path(gacha_lib.STATE_PATH), device_registry.REGISTRY_PATH):
@@ -317,20 +366,28 @@ def main():
     parser.add_argument("--guest-prizm", type=int, default=17888)
     parser.add_argument("--guest-artwork-port", type=int, help="Serve native Guest artwork on this local HTTP port")
     parser.add_argument("--state", type=Path, help="Use a local copy of Dashboard saves and device bindings")
+    parser.add_argument("--standalone", action="store_true",
+                        help="Guest RE only, no Main emulator; one HTTPS port per game language "
+                             "from --guest-https")
+    parser.add_argument("--bind-host", type=lambda value: str(IPv4Address(value)),
+                        help="With --standalone: listen on this address (default --guest-host)")
     args = parser.parse_args()
     if args.check_running:
         return 0 if shared_room_running(args.main_https) else 1
     if args.guest_host is None or args.guest_prizm_cert is None:
         parser.error("--guest-host and --guest-prizm-cert are required to start the lobby")
+    if args.bind_host and not args.standalone:
+        parser.error("--bind-host needs --standalone")
     if args.state:
         use_state_snapshot(args.state.resolve())
-    saves = sd.load_state()
-    guest = device_registry.bound_slot(args.guest_serial, saves["slots"])
-    if guest is None or guest["id"] == sd.get_active_slot(saves)["id"]:
-        parser.error("Guest must be bound to a separate Dashboard save")
+    if not args.standalone:
+        saves = sd.load_state()
+        guest = device_registry.bound_slot(args.guest_serial, saves["slots"])
+        if guest is None or guest["id"] == sd.get_active_slot(saves)["id"]:
+            parser.error("Guest must be bound to a separate Dashboard save")
     with ExitStack() as stack:
         try:
-            main_api, *others = listeners(stack, args)
+            main_api, *others = (standalone_listeners if args.standalone else listeners)(stack, args)
         except OSError as exc:
             parser.exit(1, f"Cannot start the shared lobby: {exc}\n")
         for listener in (main_api, *others):

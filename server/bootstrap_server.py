@@ -307,8 +307,16 @@ LOCAL_ONLY_ROUTES = {"/api/custom-match/local-start", "/api/match/battle-finish"
 LAN_CLIENT = ContextVar("lan_client", default=False)
 
 
+# False on a server without the Main emulator (lan_room_server.py --standalone,
+# e.g. a remote host): no request counts as the PC's own loopback, and no save
+# is "open on Main".
+MAIN_DEVICE = True
+
+
 def main_save_id():
     """The save selected for the Main emulator (ignores this request's save)."""
+    if not MAIN_DEVICE:
+        return None
     token = sd.REQUEST_SLOT.set(None)
     try:
         return sd.get_active_slot()["id"]
@@ -1712,13 +1720,20 @@ class H(BaseHTTPRequestHandler):
 
     def _handle(self, method):
         destination = self.connection.getsockname()[0]
-        local = destination != net.LAN_HOST and IPv4Address(destination).is_loopback
+        local = (MAIN_DEVICE and destination != net.LAN_HOST
+                 and IPv4Address(destination).is_loopback)
         self._dispatch(method, local, net.MUMU_HOST if local else net.LAN_HOST)
 
     def _dispatch(self, method, local, advertised_host):
-        """Answer one request in the game text language of its client."""
+        """Answer one request in the game text language of its client.
+
+        A listener with a fixed game_language (one HTTPS port per language,
+        lan_room_server.py --standalone) decides it; otherwise the language
+        registered for the client's address does.
+        """
         try:
-            language = game_language.language_for(local, self.client_address[0])
+            language = (getattr(self.server, "game_language", None)
+                        or game_language.language_for(local, self.client_address[0]))
         except (OSError, state_store.StateCorruptError) as error:
             print(f"  ! game language unreadable, using Japanese: {error}", flush=True)
             language = game_language.ORIGINAL
@@ -1759,8 +1774,12 @@ class H(BaseHTTPRequestHandler):
             status, answer = 400, {"ok": False, "error": "unknown language",
                                    "languages": list(game_language.LANGUAGES)}
         else:
+            ports = getattr(self.server, "language_ports", None)
             try:
-                if local:
+                if ports:
+                    # One port per language: the launcher switches to it.
+                    answer["port"] = ports[language]
+                elif local:
                     game_language.set_main_language(language)
                 else:
                     game_language.set_peer_language(self.client_address[0], language)

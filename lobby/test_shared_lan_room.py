@@ -178,3 +178,60 @@ class SharedLanRoomTest(unittest.TestCase):
                 self.assertEqual(host.notification(PLAYER_LEFT)[1][1][1], joiner_id)
                 self.assertEqual(host.command(LEAVE, {}), {1: 0})
                 self.assertEqual(api(join_http, "POST", LOOKUP, {"code": code}, join_auth)[:2], (200, {}))
+
+
+class StandaloneTest(unittest.TestCase):
+    """--standalone: Guest RE only, one HTTPS port per game language, no Main."""
+
+    def test_language_ports_and_no_main(self):
+        with ExitStack() as stack:
+            state = Path(stack.enter_context(TemporaryDirectory()))
+            stack.enter_context(patch.object(sd, "STATE_PATH", str(state / "slots.json")))
+            stack.enter_context(patch.object(gacha_lib, "STATE_PATH", str(state / "gacha_state.json")))
+            stack.enter_context(patch.object(device_registry, "REGISTRY_PATH", state / "devices.json"))
+            stack.enter_context(patch.object(net, "LAN_HOST", None))
+            stack.enter_context(patch.object(net, "LAN_PEERS", {}))
+            stack.enter_context(patch.object(lan_room_server.bootstrap, "MAIN_DEVICE", True))
+            stack.enter_context(redirect_stdout(StringIO()))
+            other = sd.create_slot("Phone")
+            args = SimpleNamespace(
+                guest_host="127.0.0.1", bind_host="127.0.0.1",
+                guest_prizm_cert=prizm_server.CERT, guest_prizm_key=prizm_server.KEY,
+                guest_https=0, guest_prizm=0, guest_artwork_port=None,
+            )
+            listeners = lan_room_server.standalone_listeners(stack, args)
+            self.assertFalse(lan_room_server.bootstrap.MAIN_DEVICE)
+            ja, zh, *_ = [stack.enter_context(serving(listener)) for listener in listeners]
+            context = ssl.create_default_context()
+            context.load_verify_locations(Path(prizm_server.CERT).parent / "apica.crt")
+            context.check_hostname = False
+
+            def get(port, path, body=None, auth=None):
+                connection = HTTPSConnection("127.0.0.1", port, timeout=10, context=context)
+                try:
+                    connection.request("GET" if body is None else "POST", path,
+                                       None if body is None else msgpack.packb(body),
+                                       {"Authorization": auth} if auth else {})
+                    response = connection.getresponse()
+                    return response.status, response.read(), response.getheader("Authorization")
+                finally:
+                    connection.close()
+
+            # The launcher learns the port of each language.
+            for port in (ja, zh):
+                status, raw, _ = get(port, "/re/game-language?lang=zh-TW")
+                self.assertEqual((status, json.loads(raw)["port"]), (200, zh))
+            self.assertEqual(json.loads(get(zh, "/re/game-language?lang=ja")[1])["port"], ja)
+            provision = [msgpack.unpackb(get(port, "/api/game/provision")[1], raw=False)["assetHash"]
+                         for port in (ja, zh)]
+            self.assertEqual(provision[0], gacha_lib.MANIFEST_HASH)
+            self.assertNotEqual(provision[1], gacha_lib.MANIFEST_HASH)
+            # Loopback is not the Main emulator: no token, no save.
+            self.assertNotEqual(get(ja, "/api/user/top")[0], 200)
+            # Every save can log in, the Dashboard's selected one included.
+            accounts = lan_room_server.bootstrap.account_lib
+            logins = (sorted(accounts.main_login_ids())[0], accounts.legacy_login_id(other))
+            for login in logins:
+                status, _, auth = get(ja, "/api/user/login", {"loginId": login})
+                self.assertEqual(status, 200, login)
+                self.assertTrue(auth)

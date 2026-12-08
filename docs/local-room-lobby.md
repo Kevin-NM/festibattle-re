@@ -16,6 +16,19 @@ python lobby/lan_room_server.py --guest-host 192.168.1.114 --guest-prizm-cert se
 
 用 `--main-https`、`--main-prizm`、`--guest-https`、`--guest-prizm` 選擇隔離埠。用 `--state work/guest-re/isolated-lan-lobby` 在獨立目錄保留存檔與 Dashboard 綁定副本。Guest 的來源 IP 和伺服器位址不同時，用 `--guest-peer` 指定來源 IP。
 
+### 沒有 Main 的伺服器（--standalone）
+
+放在遠端主機（例如 seedbox）時只服務 Guest RE：
+
+```powershell
+python lobby/lan_room_server.py --standalone --guest-host <手機連線用的位址> --bind-host 127.0.0.1 --guest-https 34445 --guest-prizm 37888 --guest-artwork-port 34480 --guest-prizm-cert server/certs/prizm_guest.crt
+```
+
+- 不開 Main 的入口、不需要 ADB 綁定；本機迴路來的連線也當成 Guest，存檔只看登入身分（loginId／token），Dashboard 目前選的存檔也能從 Guest 登入（用封存帳號的 loginId）。
+- 經 Tailscale 免權限模式轉進來的連線都來自 `127.0.0.1`，無法依位址分語言，所以每種遊戲文字語言有自己的 HTTPS 埠：日本語用 `--guest-https`，繁體中文用下一個埠。Guest 啟動器呼叫 `/re/game-language` 時，伺服器回傳該語言的 `port`，啟動器改用那個埠啟動遊戲與遊戲內網頁。
+- `--guest-host` 是手機連線用的位址（寫進房間服務的連線資訊與頭像網址），`--bind-host` 是實際監聽的位址。
+- 不能打對戰：原生 DGS 需要 Android 環境。
+
 ## 自動驗證
 
 HTTPS 與 Prizm TLS 整合測試使用暫存存檔及臨時埠，逐一驗證 Main 開房及 Guest 開房。TCP 測試預設經 Windows 回送介面直連。加上 MuMu 參數時，測試資料由兩台模擬器的 `toybox nc` 經 `10.0.2.2` 送出。

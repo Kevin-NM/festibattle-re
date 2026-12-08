@@ -33,7 +33,9 @@ Guest RE 不經過 Google Play 計費（模擬器與重簽 APK 都會回報「In
 - `client/guest_re/stubs/` 只用來編譯，不會打包。
 - Unity 第一次啟動時，會把 `global-metadata.dat` 複製到外部儲存的 `files/il2cpp/`，之後只要 `unity.ver` 的 build GUID 沒變就沿用舊檔。所以啟動器在「連線」時，若 APK 更新時間晚於 `unity.ver`，會刪掉 `unity.ver`，讓 Unity 重新複製。
 
-自訂房測試可加上 `--prizm-cert <Prizm 伺服器公開憑證.pem>`。Guest RE 的原生 Prizm 會比對該憑證的 SHA‑256 指紋。Prizm 服務要提供與打包時相同的葉憑證，並在憑證的主體替代名稱中包含服務回傳的 TCP 位址。更換測試憑證時，需重建 Guest RE 的 ARM64 分割 APK。
+自訂房測試可加上 `--prizm-cert <Prizm 伺服器公開憑證.pem>`。Guest RE 的原生 Prizm 會比對該憑證的 SHA‑256 指紋。Prizm 服務要提供與打包時相同的葉憑證，並在憑證的主體替代名稱中包含服務回傳的 TCP 位址。更換測試憑證時，需重建 Guest RE 的 ARM64 分割 APK。`python server/make_prizm_cert.py <輸出.crt> <位址…>` 以本機 API CA 簽發房間服務憑證，可同時列出多個位址（例如區網位址和 Tailscale 位址），一份 Guest 就能連這些伺服器；效期到 CA 到期為止。舊的 `server/certs/prizm_lan.crt` 只到 2026-12-29。
+
+啟動器的文字是日文與繁體中文並列。伺服器位址接受區網私有位址和 Tailscale 的 `100.64.0.0/10`。
 
 ## 在區網測試
 
