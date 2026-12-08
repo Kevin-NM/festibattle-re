@@ -98,27 +98,50 @@ class SyncDeviceTest(unittest.TestCase):
         good, stale = "a" * 32, "b" * 32
         files = [{"cache": f"__manifests/manifest.abbm.{good}", "md5": good, "local": "m"},
                  {"cache": f"lang_ja/texts/ui/outgame.ab.{stale}", "md5": stale, "local": "b"}]
-        commands, pushed, copied = [], [], set()
+        commands, pushed, staged, on_device = [], [], [], {good}
 
         def shell(command):
             commands.append(command)
             if command.startswith("stat"):
                 return "10055:1078\n"
-            if command.startswith("cd '/cache' && find '__manifests' 'lang_ja/texts/ui' -maxdepth 1 -type f"):
-                return "".join(f"{entry['cache'].rsplit('.', 1)[1]}  {entry['cache']}\n"
-                               for entry in files if entry["cache"].endswith(good))
-            if command.startswith("md5sum"):
-                target = command.split("'")[1]
-                return f"{target.rsplit('.', 1)[1]}  {target}\n" if target in copied else ""
-            copied.add(command.split("'")[-4])  # ... && mv '<target>.part' '<target>'; rm ...
+            if command.startswith("cd '/cache' && find "):
+                return "".join(f"{entry['md5']}  {entry['cache']}\n"
+                               for entry in files if entry["md5"] in on_device)
+            if command.startswith(f"cd '{ui_text.DEVICE_STAGING}'"):
+                self.assertIn("chown 10055:1078", command)
+                on_device.update(path.rsplit(".", 1)[1] for path in staged)
             return ""
 
-        result = ui_text.sync_device(shell, lambda local, remote: pushed.append(local), "/cache", files)
+        def push(local, remote):
+            pushed.append(remote)
+            for folder, _, names in os.walk(local):
+                for name in names:
+                    full = os.path.join(folder, name)
+                    staged.append(os.path.relpath(full, local).replace(os.sep, "/"))
+                    with open(full, encoding="utf-8") as f:
+                        self.assertEqual(f.read(), "bundle b")
+
+        with tempfile.TemporaryDirectory() as folder:
+            for entry, text in zip(files, ("manifest", "bundle b")):
+                entry["local"] = os.path.join(folder, entry["local"])
+                with open(entry["local"], "w", encoding="utf-8") as f:
+                    f.write(text)
+            result = ui_text.sync_device(shell, push, "/cache", files)
         self.assertEqual(result, [files[1]["cache"]])
-        self.assertEqual(pushed, ["b"])
-        self.assertTrue(any("chown 10055:1078" in command for command in commands))
-        # One checksum listing for all files, then one check of the copy.
-        self.assertEqual(sum("md5sum" in command for command in commands), 2)
+        self.assertEqual(pushed, [ui_text.DEVICE_STAGING])
+        self.assertEqual(staged, [files[1]["cache"]])
+        # A fixed number of device calls however many files change.
+        self.assertEqual(len(commands), 5)
+        self.assertEqual(ui_text.sync_device(shell, push, "/cache", files), [])
+
+    def test_reports_a_failed_copy(self):
+        entry = {"cache": "lang_ja/texts/ui/outgame.ab." + "b" * 32, "md5": "b" * 32}
+        with tempfile.TemporaryDirectory() as folder:
+            entry["local"] = os.path.join(folder, "b")
+            open(entry["local"], "wb").close()
+            with self.assertRaises(ui_text.UiTextError):
+                ui_text.sync_device(lambda command: "1:1" if command.startswith("stat") else "",
+                                    lambda *_: None, "/cache", [entry])
 
     def test_rejects_paths_outside_the_cache(self):
         with self.assertRaises(ui_text.UiTextError):

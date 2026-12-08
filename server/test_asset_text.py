@@ -70,6 +70,30 @@ class RealBundleTest(unittest.TestCase):
         self.assertEqual(tree["Title"], "推進戰鬥通行證吧")
         self.assertEqual(tree["m_Name"], "tutorial_battlepass1_dialog")
 
+    def test_crc_matches_the_manifest(self):
+        # Dialogs with images keep a .resS file; the CRC covers both files.
+        import gacha_lib
+        manifest_path = os.path.join(ui_text.ASSETS_DIR, "a", "__manifests",
+                                     f"manifest_{gacha_lib.MANIFEST_HASH}.abbm")
+        with open(manifest_path, "rb") as f:
+            manifest = f.read()
+        wanted = {"tutorial/dialogdata/tutorial_battlepass1_dialog.ab",
+                  "tutorial/dialogdata/tutorial_sideways_dialog.ab"}
+        for offset, path, _ in ui_text.manifest_records(manifest):
+            if path not in wanted:
+                continue
+            wanted.discard(path)
+            with self.subTest(path=path):
+                _, crc, _ = struct.unpack_from("<16sIQ", manifest, offset + ui_text.RECORD_VERSION)
+                original = ui_text._unity().load(_bundle(path[:-3]))
+                self.assertEqual(asset_text.bundle_crc(original), crc)
+                # The images survive translation unchanged.
+                bundle, _, _ = asset_text.translate(_bundle(path[:-3]), path, {})
+                resources = lambda b: {k: bytes(f.bytes) for k, f in b.file.files.items()
+                                       if k.endswith(".resS")}
+                self.assertEqual(resources(ui_text._unity().load(bundle)), resources(original))
+        self.assertFalse(wanted)
+
     def test_stored_translations_match_the_bundles(self):
         root = ui_text.game_language.I18N_DIR
         for language in os.listdir(root):

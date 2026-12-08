@@ -23,7 +23,9 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import struct
+import tempfile
 import threading
 import zlib
 
@@ -332,36 +334,53 @@ def sync_device(shell, push, cache_root, files):
     push(local, remote) copies a file to the device. Returns the cache paths
     that were copied.
     """
-    copied = []
     for entry in files:
         if not CACHE_PATH.fullmatch(entry["cache"]):
             raise UiTextError(f"bad cache path: {entry['cache']}")
     owner = shell(f"stat -c %u:%g '{cache_root}'").strip()
     if not re.fullmatch(r"\d+:\d+", owner):
         raise UiTextError(f"game cache not found: {cache_root}")
-    # One short device command for every checksum: each adb shell costs ~0.1 s,
-    # and a command listing every path is too long for `su -c`.
+    # Each adb call costs ~0.1 s and stories add hundreds of files, so the whole
+    # sync is a fixed handful of calls: list checksums, push one folder, copy it
+    # into the cache, list checksums again.
+    current = _device_md5(shell, cache_root, files)
+    changed = [entry for entry in files if current.get(entry["cache"]) != entry["md5"]]
+    if not changed:
+        return []
+    with tempfile.TemporaryDirectory() as local:
+        for entry in changed:
+            target = os.path.join(local, *entry["cache"].split("/"))
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            shutil.copyfile(entry["local"], target)
+        shell(f"rm -rf '{DEVICE_STAGING}'")
+        push(local, DEVICE_STAGING)
+    shell(f"cd '{DEVICE_STAGING}' && find . -type f | while read -r f; do "
+          f"t='{cache_root}'/\"${{f#./}}\"; mkdir -p \"${{t%/*}}\" && cp \"$f\" \"$t.part\" "
+          f"&& chown {owner} \"$t.part\" && chmod 660 \"$t.part\" && mv \"$t.part\" \"$t\"; "
+          f"done; cd / && rm -rf '{DEVICE_STAGING}'")
+    after = _device_md5(shell, cache_root, changed)
+    failed = [entry["cache"] for entry in changed if after.get(entry["cache"]) != entry["md5"]]
+    if failed:
+        raise UiTextError(f"copy to the device failed: {failed[:5]} ({len(failed)} files)")
+    return [entry["cache"] for entry in changed]
+
+
+DEVICE_STAGING = "/data/local/tmp/festi-ui-text"
+
+
+def _device_md5(shell, cache_root, files):
+    """{cache path: md5} of the files in the folders of files, in one device command.
+
+    A command naming every path is too long for `su -c`, so this lists folders.
+    """
     folders = " ".join(sorted({f"'{os.path.dirname(entry['cache'])}'" for entry in files}))
+    listing = shell(f"cd '{cache_root}' && find {folders} -maxdepth 1 -type f "
+                    f"-exec md5sum {{}} + 2>/dev/null; true")
     current = {}
-    if files:
-        listing = shell(f"cd '{cache_root}' && find {folders} -maxdepth 1 -type f "
-                        f"-exec md5sum {{}} + 2>/dev/null; true")
-        for line in listing.splitlines():
-            digest, _, path = line.partition("  ")
-            current[path.strip()] = digest
-    for entry in files:
-        target = f"{cache_root}/{entry['cache']}"
-        if current.get(entry["cache"]) == entry["md5"]:
-            continue
-        staging = "/data/local/tmp/festi-ui-text.part"
-        push(entry["local"], staging)
-        shell(f"mkdir -p '{os.path.dirname(target)}' && cp '{staging}' '{target}.part' "
-              f"&& chown {owner} '{target}.part' && chmod 660 '{target}.part' "
-              f"&& mv '{target}.part' '{target}'; rm -f '{staging}'")
-        if shell(f"md5sum '{target}'").split(" ", 1)[0] != entry["md5"]:
-            raise UiTextError(f"copy to the device failed: {entry['cache']}")
-        copied.append(entry["cache"])
-    return copied
+    for line in listing.splitlines():
+        digest, _, path = line.partition("  ")
+        current[path.strip()] = digest
+    return current
 
 
 def built_file(relative):

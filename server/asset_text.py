@@ -143,5 +143,16 @@ def translate(data, path, mapping):
     actual = _script_bytes(check.read()) if path.startswith(SCENARIO_PREFIX) else check.read_typetree()
     if actual != expected:
         raise AssetTextError(f"{path}: translated bundle did not round-trip")
-    (serialized,) = loaded.file.files.values()
-    return result, zlib.crc32(serialized.reader.bytes), count
+    return result, bundle_crc(loaded), count
+
+
+def bundle_crc(bundle):
+    """Manifest CRC of a loaded bundle.
+
+    It covers every file of the bundle in order: the serialized file and, for
+    dialogs with images, its .resS resource file.
+    """
+    crc = 0
+    for part in bundle.file.files.values():
+        crc = zlib.crc32(part.reader.bytes if hasattr(part, "reader") else bytes(part.bytes), crc)
+    return crc
