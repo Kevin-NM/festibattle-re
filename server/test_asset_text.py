@@ -33,6 +33,9 @@ class ScenarioTableTest(unittest.TestCase):
     def test_handles_only_story_and_tutorial_bundles(self):
         self.assertTrue(asset_text.handles("scenario/data/001.ab"))
         self.assertTrue(asset_text.handles("tutorial/dialogdata/tutorial_hero_dialog.ab"))
+        self.assertTrue(asset_text.handles("result/screen_root.ab"))
+        self.assertTrue(asset_text.handles("ui/battleevent/battle_event_information_ui_001.ab"))
+        self.assertFalse(asset_text.handles("ui/home/x.ab"))
         self.assertFalse(asset_text.handles("scenario/images/001.ab"))
         self.assertFalse(asset_text.handles("lang_ja/texts/ui/outgame.ab"))
 
@@ -69,6 +72,22 @@ class RealBundleTest(unittest.TestCase):
         tree = obj.read_typetree()
         self.assertEqual(tree["Title"], "推進戰鬥通行證吧")
         self.assertEqual(tree["m_Name"], "tutorial_battlepass1_dialog")
+
+    def test_prefab_bundle(self):
+        path = "result/screen_root.ab"
+        data = _bundle(path[:-3])
+        texts = asset_text.texts(data, path)
+        self.assertIn("これ以上は降格しません", texts)
+        bundle, _, count = asset_text.translate(data, path, {"これ以上は降格しません": "不會再繼續降級"})
+        self.assertGreaterEqual(count, 1)
+        after = asset_text.texts(bundle, path)
+        self.assertIn("不會再繼續降級", after)
+        self.assertNotIn("これ以上は降格しません", after)
+        # Every other object of the prefab is byte for byte the same.
+        unity = ui_text._unity()
+        before = {o.path_id: o.get_raw_data() for o in unity.load(data).objects}
+        changed = {o.path_id for o in unity.load(bundle).objects if o.get_raw_data() != before[o.path_id]}
+        self.assertEqual(len(changed), count)
 
     def test_crc_matches_the_manifest(self):
         # Dialogs with images keep a .resS file; the CRC covers both files.

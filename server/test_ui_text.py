@@ -148,6 +148,15 @@ class SyncDeviceTest(unittest.TestCase):
             ui_text.sync_device(lambda command: "1:1", lambda *_: None, "/cache",
                                 [{"cache": "../../etc/hosts.ab." + "a" * 32, "md5": "", "local": ""}])
 
+    def test_cache_path_rule(self):
+        version = "." + "a" * 32
+        for good in ("result/screen_root.ab", "ui/battleevent/battle_event_information_ui_001.ab",
+                     "tutorial/dialogdata/tutorial_item_weargemfragment _dialog.ab"):
+            self.assertTrue(ui_text.CACHE_PATH.fullmatch(good + version), good)
+        for bad in ("tutorial/dialogdata/x'y.ab", "tutorial/dialogdata/ x.ab", "tutorial/dialogdata/x  y.ab",
+                    "result/../../x.ab", "character/x.ab"):
+            self.assertFalse(ui_text.CACHE_PATH.fullmatch(bad + version), bad)
+
 
 @local_data.needs_local_data
 class RealBundleTest(unittest.TestCase):

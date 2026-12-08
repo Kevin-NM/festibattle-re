@@ -16,7 +16,7 @@ from contextvars import ContextVar
 from ipaddress import IPv4Address
 from sqlite3 import Error as DatabaseError
 from threading import Lock
-from urllib.parse import parse_qsl
+from urllib.parse import parse_qsl, unquote
 from uuid import NAMESPACE_URL, uuid5
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1418,7 +1418,8 @@ class H(BaseHTTPRequestHandler):
             tag = "local"
         else:
             return False
-        rel = rel.replace("\\", "/")
+        # Percent-decoded: a few bundle names have spaces (ui_text quotes its URLs).
+        rel = unquote(rel).replace("\\", "/")
         # Gacha showcase demo videos (a/video/gacha/skin|extraskill/*) are the
         # cabinets' black-area stage animation and must be served normally.
         # A previous 404 backstop here was a misdiagnosis of the "third

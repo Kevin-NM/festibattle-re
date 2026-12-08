@@ -27,6 +27,7 @@ import shutil
 import struct
 import tempfile
 import threading
+import urllib.parse
 import zlib
 
 import asset_text
@@ -45,8 +46,10 @@ ABBM_RECORD = struct.Struct("<II16sIQII")
 RECORD_VERSION = 8   # offset of the 16-byte version inside a record
 MONO_HEADER = 28     # m_GameObject, m_Enabled, m_Script
 
+# One tutorial bundle has a space in its name ("..._weargemfragment _dialog.ab").
 CACHE_PATH = re.compile(r"(?:__manifests/manifest\.abbm|(?:lang_ja|scenario/data|tutorial/dialogdata"
-                        r"|tutorial/commentatordialogdata)/[a-z0-9_/]+\.ab)\.[0-9a-f]{32}")
+                        r"|tutorial/commentatordialogdata|result|ui/battleevent)"
+                        r"/[a-z0-9_/]+(?: [a-z0-9_/]+)*\.ab)\.[0-9a-f]{32}")
 
 _CACHE = {}
 _MD5 = {}
@@ -322,7 +325,7 @@ def cache_files(language, base_hash):
     files = []
     for name in names:
         full = os.path.join(root, "a", name)
-        files.append({"cache": cache_name(name), "url": f"/assets/a/{name}",
+        files.append({"cache": cache_name(name), "url": "/assets/a/" + urllib.parse.quote(name),
                       "size": os.path.getsize(full), "md5": _md5(full), "local": full})
     return current, files
 

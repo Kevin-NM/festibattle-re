@@ -9,6 +9,8 @@ Two kinds of bundle carry text outside the lang_ja/ tables:
 - tutorial/dialogdata/*.ab and tutorial/commentatordialogdata/*.ab: one
   MonoBehaviour (title, pages of messages, commentator name) read through its
   type tree.
+- result/*.ab and ui/battleevent/*.ab: screen prefabs whose labels are
+  typed into TextMesh Pro components; only their m_text fields change.
 
 Translations are plain {Japanese: translation} maps per bundle in
 i18n/<language>/assets/<bundle path without .ab>.json. A string is replaced
@@ -21,7 +23,8 @@ import zlib
 
 SCENARIO_PREFIX = "scenario/data/"
 DIALOG_PREFIXES = ("tutorial/dialogdata/", "tutorial/commentatordialogdata/")
-PREFIXES = (SCENARIO_PREFIX,) + DIALOG_PREFIXES
+PREFAB_PREFIXES = ("result/", "ui/battleevent/")
+PREFIXES = (SCENARIO_PREFIX,) + DIALOG_PREFIXES + PREFAB_PREFIXES
 
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-鿿]")
 
@@ -102,8 +105,22 @@ def _script_bytes(text_asset):
     return script.encode("utf-8", "surrogateescape") if isinstance(script, str) else script
 
 
+def _labels(bundle):
+    """[(object, type tree)] of the text components of a prefab bundle."""
+    found = []
+    for obj in bundle.objects:
+        if obj.type.name == "MonoBehaviour":
+            tree = obj.read_typetree()
+            if isinstance(tree.get("m_text"), str):
+                found.append((obj, tree))
+    return found
+
+
 def texts(data, path):
     """Japanese strings of a bundle, in order, without repeats."""
+    if path.startswith(PREFAB_PREFIXES):
+        found = [tree["m_text"] for _, tree in _labels(_unity().load(data))]
+        return [text for text in dict.fromkeys(found) if JAPANESE.search(text)]
     obj = _text_object(_unity().load(data), path)
     found = []
     if path.startswith(SCENARIO_PREFIX):
@@ -117,7 +134,6 @@ def translate(data, path, mapping):
     """(bundle bytes, CRC of its serialized file, strings replaced)."""
     unity = _unity()
     bundle = unity.load(data)
-    obj = _text_object(bundle, path)
     count = 0
 
     def swap(text):
@@ -128,19 +144,32 @@ def translate(data, path, mapping):
             return new
         return text
 
-    if path.startswith(SCENARIO_PREFIX):
-        asset = obj.read()
+    if path.startswith(PREFAB_PREFIXES):
+        expected = {}
+        for obj, tree in _labels(bundle):
+            new = swap(tree["m_text"])
+            if new != tree["m_text"]:
+                tree["m_text"] = new
+                obj.save_typetree(tree)
+            expected[obj.path_id] = tree
+    elif path.startswith(SCENARIO_PREFIX):
+        asset = _text_object(bundle, path).read()
         strings, rest = read_scenario(_script_bytes(asset))
         expected = write_scenario([swap(text) for text in strings], rest)
         asset.m_Script = expected.decode("utf-8", "surrogateescape")
         asset.save()
     else:
+        obj = _text_object(bundle, path)
         expected = _strings(obj.read_typetree(), swap)
         obj.save_typetree(expected)
     result = bundle.file.save(packer="lz4")
     loaded = unity.load(result)
-    check = _text_object(loaded, path)
-    actual = _script_bytes(check.read()) if path.startswith(SCENARIO_PREFIX) else check.read_typetree()
+    if path.startswith(PREFAB_PREFIXES):
+        actual = {obj.path_id: tree for obj, tree in _labels(loaded)}
+    elif path.startswith(SCENARIO_PREFIX):
+        actual = _script_bytes(_text_object(loaded, path).read())
+    else:
+        actual = _text_object(loaded, path).read_typetree()
     if actual != expected:
         raise AssetTextError(f"{path}: translated bundle did not round-trip")
     return result, bundle_crc(loaded), count
