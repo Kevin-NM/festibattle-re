@@ -1,0 +1,678 @@
+{
+ "CaptainSetting_01": {
+  "source": "まず、<color=#ff0000>お名前</color>を教えてください",
+  "text": "首先，請告訴我您的<color=#ff0000>名字</color>"
+ },
+ "CaptainSetting_02": {
+  "source": "入力完了、と\n素敵なお名前ですね",
+  "text": "輸入完成～\n真是個好聽的名字呢"
+ },
+ "CaptainSetting_03": {
+  "source": "次は<color=#ff0000>身体情報</color>の登録です",
+  "text": "接下來要登錄<color=#ff0000>身體資料</color>"
+ },
+ "CaptainSetting_04": {
+  "source": "だいじょうぶ、緊張しないで\nスキャンを開始します",
+  "text": "別緊張，放輕鬆喔\n現在開始進行掃描"
+ },
+ "CaptainSetting_05": {
+  "source": "登録作業は以上となります\nおつかれ様でした",
+  "text": "登錄作業到這裡就完成了\n辛苦您了"
+ },
+ "FirstGacha_01": {
+  "source": "それでは、フェスティバトルへの\n参加準備をお手伝いします",
+  "text": "那麼，接下來就由我協助您\n準備參加祭典對決吧"
+ },
+ "FirstGacha_02": {
+  "source": "こういう準備ってなんだか\nわくわくしますよね♪",
+  "text": "做這種準備總讓人\n感到好興奮呢♪"
+ },
+ "FirstGacha_03": {
+  "source": "まずは<color=#ff0000>ガチャの画面</color>に移動しましょう",
+  "text": "首先，我們先移動到<color=#ff0000>轉蛋畫面</color>吧"
+ },
+ "FirstGacha_04": {
+  "source": "こちらで最新の<color=#ff0000>ウェア</color>と<color=#ff0000>アクセサリー</color>\nそして<color=#ff0000>強化アイテム</color>が受け取れます",
+  "text": "在這裡可以獲得最新的<color=#ff0000>服裝</color>與<color=#ff0000>飾品</color>，\n還有<color=#ff0000>強化道具</color>喔"
+ },
+ "FirstGacha_05": {
+  "source": "『<color=#ff0000>１０回まわす</color>』をタップしてください！",
+  "text": "請點選「<color=#ff0000>抽10次</color>」！"
+ },
+ "FirstGacha_06": {
+  "source": "わあ、素敵なウェアとアクセサリー！",
+  "text": "哇啊，好棒的服裝和飾品！"
+ },
+ "FirstGacha_07": {
+  "source": "これはさっそく<color=#ff0000>装備</color>するしか\nありませんね♪",
+  "text": "這下非得馬上<color=#ff0000>裝備</color>起來不可呢♪"
+ },
+ "CharaCustom_01": {
+  "source": "ここは<color=#ff0000>ヒーロー選択画面</color>です",
+  "text": "這裡是<color=#ff0000>英雄選擇畫面</color>"
+ },
+ "CharaCustom_02": {
+  "source": "現在<color=#ff0000>使用可能なヒーロー</color>は\n赤髪さんおひとりですね",
+  "text": "目前<color=#ff0000>可使用的英雄</color>\n只有紅髮先生一位呢"
+ },
+ "CharaCustom_03": {
+  "source": "選択したヒーローは\nいろんな<color=#ff0000>カスタム</color>ができるんですよ",
+  "text": "選中的英雄\n可以進行各式各樣的<color=#ff0000>自訂</color>喔"
+ },
+ "CharaCustom_04": {
+  "source": "こちらの<color=#ff0000>カスタム画面</color>では、\nウェア変更やアクセサリーの装備など\n様々なカスタマイズが可能です！",
+  "text": "在這個<color=#ff0000>自訂畫面</color>裡，\n可以更換服裝或裝備飾品等，\n進行各種自訂搭配！"
+ },
+ "CharaCustom_04_1": {
+  "source": "ガチャで引いたアイテムを使って、\n赤髪さんをカスタマイズしてみましょう！",
+  "text": "用剛剛轉蛋抽到的道具，\n來幫紅髮先生自訂造型吧！"
+ },
+ "CharaCustom_05": {
+  "source": "わあ、カッコいい！\nオシャレって楽しいですね！",
+  "text": "哇啊，好帥氣！\n打扮造型真開心呢！"
+ },
+ "CharaCustom_06": {
+  "source": "でも、試合で勝つためには\n<color=#ff0000>能力も強化</color>しないと",
+  "text": "不過，為了在對戰中獲勝，\n也得<color=#ff0000>強化能力</color>才行"
+ },
+ "CharaCustom_07": {
+  "source": "次は<color=#ff0000>ウェポンチップ</color>を装備して\nみてください",
+  "text": "接下來請試著裝備\n<color=#ff0000>武器晶片</color>看看"
+ },
+ "CharaCustom_08": {
+  "source": "ウェポンチップは\nヒーローに<color=#ff0000>様々な能力</color>を与えてくれる\nスゴい技術なんです",
+  "text": "武器晶片是能賦予英雄\n<color=#ff0000>各種能力</color>的\n超厲害技術喔"
+ },
+ "CharaCustom_08_1": {
+  "source": "チップはガチャだけでなく\nフェスティバトルの試合をしても\n入手できることがありますよ",
+  "text": "晶片不只能透過轉蛋獲得，\n參加祭典對決的對戰時\n有時也能入手喔"
+ },
+ "CharaCustom_09": {
+  "source": "4つまで装備できるのですが\nヒーローの<color=#ff0000>タイプと一致</color>している\n必要があります",
+  "text": "最多可以裝備4個，\n但必須與英雄的<color=#ff0000>類型一致</color>\n才能裝備"
+ },
+ "CharaCustom_10": {
+  "source": "赤髪さんは『<color=#ff0000>アタッカー</color>』なので\nチップもアタッカータイプを\n選びましょう",
+  "text": "紅髮先生是「<color=#ff0000>攻擊手</color>」，\n所以晶片也選擇攻擊手類型的吧"
+ },
+ "CharaCustom_11": {
+  "source": "今回は『<color=#ff0000>おすすめ</color>』で\n一気に装備しちゃいましょう！",
+  "text": "這次就用「<color=#ff0000>推薦</color>」\n一口氣裝備起來吧！"
+ },
+ "CharaCustom_12": {
+  "source": "はい、バッチリです！\nアタッカーに最適な能力が\nセットされましたね",
+  "text": "好，完美！\n已經設定好最適合攻擊手的能力了呢"
+ },
+ "CharaCustom_13": {
+  "source": "能力を確認したいときは\nこちらの<color=#ff0000>インフォメーションマーク</color>から\nいつでも見ることができますよ",
+  "text": "想確認能力時，\n隨時都能從這裡的<color=#ff0000>資訊圖示</color>\n進行查看喔"
+ },
+ "CharaCustom_14": {
+  "source": "ふむふむ……\nこれなら試合で活躍すること\nまちがいなしです！",
+  "text": "嗯嗯……\n這樣一來在對戰中一定能\n大顯身手！"
+ },
+ "CharaCustom_20": {
+  "source": "最後にヒーロースタイルを変更してみましょう！",
+  "text": "最後來試著變更英雄風格吧！"
+ },
+ "CharaCustom_21": {
+  "source": "ヒーロースタイルは、ヒーローが\n個性として持っている能力です。",
+  "text": "英雄風格，是英雄作為自身個性所持有的能力。"
+ },
+ "CharaCustom_22": {
+  "source": "今は、このような能力をバトルで\n発揮します。さっそく変えてみましょう。",
+  "text": "目前在對戰中會發揮這樣的能力。\n馬上來換看看吧。"
+ },
+ "CharaCustom_23": {
+  "source": "これで新しい個性に変更されました。",
+  "text": "這樣就換成新的個性了。"
+ },
+ "CharaCustom_24": {
+  "source": "ヒーローのスタイルは、新しい\nウェアを入手するとアンロックされますよ。\n自分好みのスタイルを見つけてみてください。",
+  "text": "只要獲得新的服裝，就能解鎖英雄的風格喔。\n請找找看自己喜歡的風格吧。"
+ },
+ "CharaCustom_25": {
+  "source": "カスタマイズの説明は以上です\nそろそろ戻りますね",
+  "text": "自訂的說明就到這裡\n差不多該回去了呢"
+ },
+ "CharaCustom_26": {
+  "source": "<color=#ff0000>フェスティバトルの試合</color>に\n参加できるようになりました！",
+  "text": "現在已經可以參加\n<color=#ff0000>祭典對決的對戰</color>囉！"
+ },
+ "CharaCustom_27": {
+  "source": "いよいよ初めての試合！\nワクワクしますね♪",
+  "text": "終於要迎接第一場對戰！\n好令人期待呢♪"
+ },
+ "CharaCustom_28": {
+  "source": "もう少し練習したい場合は\nひとりで遊べる「<color=#ff0000>ヒーローチャレンジ</color>」も\nありますよ",
+  "text": "如果想再多練習一下，\n也有可以單人遊玩的「<color=#ff0000>英雄挑戰</color>」喔"
+ },
+ "CharaCustom_29": {
+  "source": "フェスティバトルには、\n様々なルールが用意されています",
+  "text": "祭典對決中準備了\n各式各樣的規則"
+ },
+ "CharaCustom_30": {
+  "source": "まずは試合ルールの説明です\n準備ができたら「<color=#ff0000>バトル</color>」ボタンを\n押してください！",
+  "text": "先來為您說明對戰規則，\n準備好後請按下「<color=#ff0000>對戰</color>」按鈕！"
+ },
+ "CharaCustom_31": {
+  "source": "今回行う試合は\n「チームサバイバル」です！\nこれからルールの説明をしますね",
+  "text": "這次要進行的對戰是\n「團隊生存戰」！\n接下來為您說明規則喔"
+ },
+ "CharaCustom_32": {
+  "source": "こちらのボタンをタップしてください",
+  "text": "請輕觸這個按鈕"
+ },
+ "BattlePass_0": {
+  "source": "おかえりなさい！\n初めてとは思えないすごい試合でした！",
+  "text": "歡迎回來！\n完全看不出是初戰，真是場精彩的對戰！"
+ },
+ "BattlePass_1": {
+  "source": "あ、キャプテン\n<color=#ff0000>バトルパスポイント</color>を入手されたようですね",
+  "text": "啊，隊長\n您好像獲得<color=#ff0000>戰鬥通行證點數</color>了呢"
+ },
+ "BattlePass_2": {
+  "source": "こちらをタップしてみてください",
+  "text": "請試著輕觸這裡"
+ },
+ "BattlePass_3": {
+  "source": "それではここで\n<color=#ff0000>バトルパス</color>についてご説明します",
+  "text": "那麼就在這裡為您說明\n<color=#ff0000>戰鬥通行證</color>"
+ },
+ "BattlePass_4": {
+  "source": "バトルパスではフェスティバトルを通して\nさまざまな<color=#ff0000>アイテムを獲得</color>できます",
+  "text": "在戰鬥通行證中，只要遊玩祭典對決\n就能獲得各式各樣的<color=#ff0000>道具</color>"
+ },
+ "BattlePass_5": {
+  "source": "次はここを見てください",
+  "text": "接下來請看這裡"
+ },
+ "BattlePass_5_1": {
+  "source": "ここまでバトルパスを\n進めることができれば、なんと！",
+  "text": "只要將戰鬥通行證\n推進到這裡，竟然！"
+ },
+ "BattlePass_5_2": {
+  "source": "<color=#ff0000>ユニフォームウェアが確定</color>で排出される\nガチャチケットをもらえます！",
+  "text": "就能獲得<color=#ff0000>必出制式運動服</color>的\n轉蛋券喔！"
+ },
+ "BattlePass_6": {
+  "source": "このガチャチケットは毎月もらえるので\n新しいヒーローを解放するチャンスですよ！",
+  "text": "這張轉蛋券每個月都能領取，\n正是解鎖新英雄的好機會喔！"
+ },
+ "BattlePass_10": {
+  "source": "では、戻りますね",
+  "text": "那麼，我們回去吧"
+ },
+ "BattlePass_7": {
+  "source": "そして、ここだけの\n<color=#ff0000>とっておき情報</color>なのですが——",
+  "text": "而且，告訴您一個只有這裡才知道的\n<color=#ff0000>獨家情報</color>——"
+ },
+ "BattlePass_8": {
+  "source": "他のキャプテンの試合を<color=#ff0000>視聴する</color>だけでも\n<color=#ff0000>バトルパスポイント</color>や<color=#ff0000>ヒーローの経験値</color>\nが溜まるんですよ♪",
+  "text": "就算只是<color=#ff0000>觀看</color>其他隊長的對戰，\n也能累積<color=#ff0000>戰鬥通行證點數</color>和<color=#ff0000>英雄經驗值</color>喔♪"
+ },
+ "BattlePass_9": {
+  "source": "視聴だけでも楽しめる\nそれがフェスティバトルです！",
+  "text": "光用看的也能樂在其中\n這就是祭典對決！"
+ },
+ "BattlePass_11": {
+  "source": "試合を視聴したいときは、こちらの\n<color=#ff0000>フェスCh</color>を押してみてくださいね！",
+  "text": "想觀看對戰時，\n請試著按下這裡的<color=#ff0000>祭典Ch</color>喔！"
+ },
+ "SecondGacha_1": {
+  "source": "お疲れ様です！\nこれでひと通りのご説明は\n終了となります",
+  "text": "辛苦了！\n到此為止，基本的說明\n就全部結束囉"
+ },
+ "SecondGacha_9": {
+  "source": "おつかれ様、キャプテン",
+  "text": "辛苦了，隊長"
+ },
+ "SecondGacha_2": {
+  "source": "ここまでがんばったキャプテンに\n私たちからプレゼントがあります♪",
+  "text": "我們準備了禮物，要送給\n努力到現在的隊長♪"
+ },
+ "SecondGacha_2_1": {
+  "source": "おまちかねの——",
+  "text": "讓您久等了——"
+ },
+ "SecondGacha_2_2": {
+  "source": "<color=#ff0000>１０回ガチャ</color>の時間でーす！",
+  "text": "現在是<color=#ff0000>10連轉蛋</color>時間囉！"
+ },
+ "SecondGacha_2_3": {
+  "source": "やったニャー！",
+  "text": "太棒啦喵！"
+ },
+ "SecondGacha_3": {
+  "source": "<color=#ff0000>ガチャ画面</color>に移動しましょう！",
+  "text": "我們快移動到<color=#ff0000>轉蛋畫面</color>吧！"
+ },
+ "SecondGacha_4": {
+  "source": "ではキャプテン回しちゃってください！",
+  "text": "那麼隊長，請盡情抽下去吧！"
+ },
+ "SecondGacha_5": {
+  "source": "わあ、すごーい！\n素晴らしい運の持ち主ですね、キャプテン",
+  "text": "哇啊，好厲害！\n隊長真是太好運了呢"
+ },
+ "SecondGacha_6": {
+  "source": "それではヒーローの皆さんと\nフェスティバトルを思う存分\n楽しんでください！",
+  "text": "那麼，請與各位英雄一起\n盡情享受\n祭典對決吧！"
+ },
+ "SecondGacha_10": {
+  "source": "つまり——\nここからが本番ってワケさ！",
+  "text": "也就是說——\n從現在開始才是重頭戲呢！"
+ },
+ "SecondGacha_7": {
+  "source": "まずは<color=#ff0000>ユニフォームウェアの入手</color>を目指して\n試合に参加したり視聴しながら\n<color=#ff0000>バトルパス</color>を進めていきましょう",
+  "text": "首先以<color=#ff0000>獲得制式運動服</color>為目標，\n一邊參加對戰或觀看直播，\n一邊推進<color=#ff0000>戰鬥通行證</color>吧"
+ },
+ "SecondGacha_7_1": {
+  "source": "また、試合をしていくうちに\n<color=#ff0000>キャプテンのレベル</color>も上がります",
+  "text": "此外，隨著不斷進行對戰，\n<color=#ff0000>隊長的等級</color>也會跟著提升"
+ },
+ "SecondGacha_7_2": {
+  "source": "キャプテンレベルが上がると\n<color=#ff0000>新しいルールや機能が解放</color>されるんです",
+  "text": "隊長等級提升後，\n就能<color=#ff0000>解鎖新的規則與功能</color>喔"
+ },
+ "SecondGacha_7_3": {
+  "source": "それではまたお声がけしますね！",
+  "text": "那麼之後有機會再向您搭話喔！"
+ },
+ "SecondGacha_8": {
+  "source": "じゃ、まったねー！",
+  "text": "那，掰掰囉！"
+ },
+ "Profile_1": {
+  "source": "ここは<color=red>プロフィール画面</color>です！\n他のキャプテンに公開する情報と\nバトルの履歴などが確認出来ます",
+  "text": "這裡是<color=red>個人檔案畫面</color>！\n可以確認向其他隊長公開的資訊，\n以及對戰紀錄等內容"
+ },
+ "Profile_2": {
+  "source": "ここからユーザープロフィールの画像を\n変更することができますよ",
+  "text": "從這裡可以變更\n使用者個人檔案的圖片喔"
+ },
+ "Casual_Match_1": {
+  "source": "キャプテンレベルが上がりました\r\nおめでとうございます！\n<color=red>新しいルール</color>が遊べるようになりましたよ！",
+  "text": "隊長等級提升了\r\n恭喜您！\n現在可以遊玩<color=red>新規則</color>囉！"
+ },
+ "Casual_Match_2": {
+  "source": "<color=red>ルール選択ボタン</color>を押してみてください！",
+  "text": "請試著按下<color=red>規則選擇按鈕</color>！"
+ },
+ "Casual_Match_3": {
+  "source": "遊べるルールが増えました！\nルールを確認してぜひ遊んでみてください！",
+  "text": "可遊玩的規則增加了！\n請確認規則並盡情遊玩吧！"
+ },
+ "Graded_Match_1": {
+  "source": "キャプテンレベルが上がりました\nおめでとうございます！\n<color=red>ランク機能</color>が解放されました！",
+  "text": "隊長等級提升了\n恭喜您！\n已解鎖<color=red>階級功能</color>！"
+ },
+ "Graded_Match_2": {
+  "source": "ここは<color=red>ヒーローランク画面</color>です\nヒーローのランクに関する\n情報を確認できますよ",
+  "text": "這裡是<color=red>英雄階級畫面</color>\n可以確認英雄階級的\n相關資訊喔"
+ },
+ "Graded_Match_3": {
+  "source": "ここで、現在使用している\n<color=red>ヒーローのランク</color>と<color=red>ランクポイント</color>\nが確認できます",
+  "text": "在這裡可以確認目前使用中的\n<color=red>英雄階級</color>與<color=red>階級點數</color>"
+ },
+ "Graded_Match_4": {
+  "source": "今後は<color=red>バトル後のリザルト</color>でも\nランクポイントが\n確認できるようになります！",
+  "text": "今後在<color=red>對戰後的結算畫面</color>中，\n也能確認階級點數囉！"
+ },
+ "Graded_Match_5": {
+  "source": "ヒーロー全員の<color=red>現在のランク</color>を\n確認する場合は\nこちらをタップしてみてください",
+  "text": "想確認全體英雄\n<color=red>目前的階級</color>時，\n請試著輕觸這裡"
+ },
+ "Graded_Match_6": {
+  "source": "ヒーローごとの<color=red>ランキング</color>や\nランク<color=red>昇格時の報酬</color>が見たい場合は\nこちらから確認してくださいね！",
+  "text": "想查看各英雄的<color=red>排行榜</color>\n或階級<color=red>晉升時的獎勵</color>時，\n請從這裡確認喔！"
+ },
+ "Graded_Match_7": {
+  "source": "ヒーローランク画面\nについては以上です！",
+  "text": "英雄階級畫面的說明\n就到這裡！"
+ },
+ "Graded_Match_8": {
+  "source": "次は「<color=red>総合ランク</color>」を\n確認してみましょう！",
+  "text": "接下來試著確認看看\n「<color=red>綜合階級</color>」吧！"
+ },
+ "Graded_Match_9": {
+  "source": "ここは「<color=red>総合ランクポイント</color>」を\n確認する場所です！",
+  "text": "這裡是確認\n「<color=red>綜合階級點數</color>」的地方！"
+ },
+ "Graded_Match_10": {
+  "source": "総合ランクポイントは\n<color=red>ヒーロー全員</color>の\n<color=red>ランクポイント</color>を<color=red>合計</color>したものです",
+  "text": "綜合階級點數是\n<color=red>全體英雄</color>的\n<color=red>階級點數</color><color=red>總和</color>"
+ },
+ "Graded_Match_11": {
+  "source": "総合ランクポイントが増えると\n「<color=red>総合ランク</color>」が上がり\n<color=red>報酬をゲット</color>できます！",
+  "text": "綜合階級點數增加後，\n「<color=red>綜合階級</color>」就會提升，\n還能<color=red>獲得獎勵</color>！"
+ },
+ "Graded_Match_12": {
+  "source": "各ヒーローのランクポイントには\nこれまで<color=red>最も高かったポイント</color>が\n記録されます",
+  "text": "每位英雄的階級點數\n都會記錄至今為止的<color=red>最高點數</color>"
+ },
+ "Graded_Match_13": {
+  "source": "つまり<color=red>総合ランクポイント</color>は\n一度上げてしまえば\n<color=red>下がることはありません</color>！",
+  "text": "也就是說，<color=red>綜合階級點數</color>\n一旦提升過後，\n就<color=red>絕對不會下降</color>！"
+ },
+ "Graded_Match_14": {
+  "source": "総合ランクにもランキングがあります！\n腕に自信のある人は\nランキング上位を目指しましょう！",
+  "text": "綜合階級也有排行榜喔！\n對自己實力有信心的人，\n就以排行榜上位為目標邁進吧！"
+ },
+ "Graded_Match_15": {
+  "source": "総合ランクの説明は以上です\nでは、もどりましょう！",
+  "text": "綜合階級的說明就到這裡\n那麼，我們回去吧！"
+ },
+ "Graded_Match_16": {
+  "source": "お疲れ様でした！",
+  "text": "辛苦了！"
+ },
+ "Graded_Match_17": {
+  "source": "そして、<color=red>ランクマッチのルール</color>も\n解放されましたよ！",
+  "text": "而且，<color=red>階級賽的規則</color>\n也已經解鎖囉！"
+ },
+ "Graded_Match_18": {
+  "source": "ちなみに<color=red>ランクマッチ開催期間外</color>は\n全てのルールで<color=red>ランクポイントの変動が\nありません</color>のでご注意ください",
+  "text": "順帶一提，在<color=red>非階級賽舉辦期間</color>，\n所有規則都<color=red>不會有階級點數的變動</color>，\n請多加留意喔"
+ },
+ "Graded_Match_19": {
+  "source": "ランクに関する説明は以上です！\nこれからも楽しんで\nキャプテンライフを謳歌してくださいね！",
+  "text": "關於階級的說明就到這裡！\n今後也請盡情享受\n愉快的隊長生活吧！"
+ },
+ "Party_1": {
+  "source": "ここは<color=red>パーティ画面</color>です！\nフレンドを誘って\n一緒に遊ぶことができますよ♪",
+  "text": "這裡是<color=red>隊伍畫面</color>！\n可以邀請好友\n一起組隊遊玩喔♪"
+ },
+ "New_HeroType_1": {
+  "source": "新しいヒーローが仲間になりましたね！\n<color=red>ヒーローのタイプ</color>について\n少しだけお話させてください！",
+  "text": "有新的英雄加入夥伴了呢！\n關於<color=red>英雄類型</color>，\n請讓我稍微說明一下！"
+ },
+ "New_HeroType_2": {
+  "source": "ここのアイコンに注目です\n<color=red>ヒーローごとに違い</color>ますね！",
+  "text": "請看這裡的圖示\n<color=red>每位英雄都不太一樣</color>呢！"
+ },
+ "New_HeroType_3": {
+  "source": "このアイコンは\n<color=red>ヒーローのタイプ</color>を表しています",
+  "text": "這個圖示代表著\n<color=red>英雄的類型</color>"
+ },
+ "New_HeroType_4": {
+  "source": "ヒーローのタイプによって\n<color=red>得意なことがそれぞれ違う</color>んですよ♪",
+  "text": "依照英雄類型不同，\n各自<color=red>擅長的事情也不同</color>喔♪"
+ },
+ "New_HeroType_5": {
+  "source": "さまざまなヒーローを使いこなして\n最高のキャプテンを目指しましょう♪\nご説明は以上です！",
+  "text": "熟練駕馭各種英雄，\n朝著最強隊長邁進吧♪\n說明就到這裡！"
+ },
+ "Live_Streaming_1": {
+  "source": "ここは<color=red>配信メニュー画面</color>です！\n配信の準備をしたり、配信で入手できる\n報酬の確認などができます！",
+  "text": "這裡是<color=red>直播選單畫面</color>！\n可以在此進行直播準備，\n或確認透過直播可獲得的獎勵！"
+ },
+ "Live_Streaming_2": {
+  "source": "配信を始めたいときは\n配信タイトル・カテゴリ・サムネイル\nを設定して...",
+  "text": "想開始直播時，\n請先設定直播標題、分類與縮圖..."
+ },
+ "Live_Streaming_3": {
+  "source": "準備ができたらここから<color=red>配信スタート</color>！\n<color=red>顔出しなし</color>で<color=red>配信</color>ができちゃいます！",
+  "text": "準備完成後就從這裡<color=red>開始直播</color>！\n<color=red>不用露臉</color>就能輕鬆<color=red>開播</color>喔！"
+ },
+ "Live_Streaming_4": {
+  "source": "配信スコアに応じた\n<color=red>報酬の確認</color>はこちらから！",
+  "text": "依直播分數獲得的\n<color=red>獎勵確認</color>請點這裡！"
+ },
+ "Live_Streaming_5": {
+  "source": "人気の<color=red>配信者ランキング</color>は\nこちらから確認ができますよ！",
+  "text": "熱門的<color=red>直播主排行榜</color>\n可以從這裡查看喔！"
+ },
+ "Live_Streaming_6": {
+  "source": "配信に\n慣れている人も\n慣れていない人も...",
+  "text": "不論是習慣直播的人，\n還是不習慣直播的人..."
+ },
+ "Live_Streaming_7": {
+  "source": "配信を始める前には\nまず「<color=red>配信のコツ</color>」を\n読んでみてくださいね",
+  "text": "在開始直播前，\n請先閱讀一下\n「<color=red>直播秘訣</color>」喔"
+ },
+ "Live_Streaming_8": {
+  "source": "配信のマナーとポイントをおさえて\n視聴者さんと楽しく交流しましょう♪",
+  "text": "掌握直播禮儀與要點，\n開心地和觀眾們互動吧♪"
+ },
+ "Live_Watch_1": {
+  "source": "ここは<color=red>フェスCh</color>です！\n他のキャプテンの<color=red>配信を視聴</color>\nすることができます",
+  "text": "這裡是<color=red>祭典Ch</color>！\n可以<color=red>觀看其他隊長的直播</color>喔"
+ },
+ "Live_Watch_2": {
+  "source": "試合を視聴すると試合結果に応じて\n<color=red>ヒーローEXP</color>や<color=red>バトルパスポイント</color>\nがもらえますよ！",
+  "text": "觀看對戰後，會依對戰結果\n獲得<color=red>英雄EXP</color>或<color=red>戰鬥通行證點數</color>喔！"
+ },
+ "Live_Watch_3": {
+  "source": "ここで人気の配信や\nお気に入りキャプテンの配信など\n<color=red>カテゴリを切り替える</color>ことができます！",
+  "text": "在這裡可以切換熱門直播\n或關注隊長的直播等\n<color=red>各種分類</color>！"
+ },
+ "Live_Watch_4": {
+  "source": "下のタブでは\n現在<color=red>配信中のヒーロー</color>を\n指定して表示できます",
+  "text": "在下方的分頁中，\n還可以指定顯示目前<color=red>直播中的英雄</color>"
+ },
+ "Live_Watch_5": {
+  "source": "ご説明は以上です！\nそれでは視聴を楽しんでくださいね！",
+  "text": "說明就到這裡！\n請好好享受觀看直播的樂趣吧！"
+ },
+ "Badge_LevelUp_1": {
+  "source": "おや？\nレベルアップできる\nウェポンチップがあるみたいですね♪",
+  "text": "哎呀？\n似乎有可以升級的\n武器晶片呢♪"
+ },
+ "SubStyle_1": {
+  "source": "<color=red>サブスタイル</color>が\n解放されていますね！",
+  "text": "<color=red>副風格</color>\n已經解鎖了呢！"
+ },
+ "SubStyle_2": {
+  "source": "サブスタイルは\n<color=red>使用中のヒーロー以外</color>の\n<color=red>スタイルも装備</color>できます",
+  "text": "副風格也可以裝備\n<color=red>目前使用英雄以外</color>\n的<color=red>風格</color>喔"
+ },
+ "SubStyle_3": {
+  "source": "サブスタイルの効果は\n<color=red>特定のドロースキル</color>に対して\n発揮されます",
+  "text": "副風格的效果\n會針對<color=red>特定的抽取技能</color>\n發揮作用"
+ },
+ "SubStyle_4": {
+  "source": "よく使うドロースキルの効果をあげれば\n試合が有利に進むかも...！",
+  "text": "提升常用抽取技能的效果，\n說不定能讓對戰更佔優勢...！"
+ },
+ "SubStyle_5": {
+  "source": "<color=red>スタイル強化</color>をすることで\n効果対象となる<color=red>ドロースキルを増やす</color>\nこともできますよ",
+  "text": "進行<color=red>風格強化</color>後，\n還能<color=red>增加效果對象的抽取技能</color>喔"
+ },
+ "SubStyle_6": {
+  "source": "ご説明は以上です！",
+  "text": "說明就到這裡！"
+ },
+ "AssistUnit_1": {
+  "source": "ここは<color=red>アシストユニット編成画面</color>です！\n試合で使用するアシストユニットを\n入れ替えることができます",
+  "text": "這裡是<color=red>輔助單位編組畫面</color>！\n可以在此替換\n對戰中使用的輔助單位"
+ },
+ "Rule_Select_1OLD": {
+  "source": "試合の前にヒーローの使い方\nを練習したい場合はこちらで\n練習することができますよ",
+  "text": "如果在對戰前想先練習\n英雄的操作方式，\n可以在這裡練習喔"
+ },
+ "Rule_Select_2OLD": {
+  "source": "それでは戻りましょう",
+  "text": "那麼我們回去吧"
+ },
+ "Rule_Select_3OLD": {
+  "source": "ルールに関する説明は以上です！\n初めての試合、頑張ってください！",
+  "text": "規則的說明就到這裡！\n第一場對戰請加油！"
+ },
+ "Rule_Select_1": {
+  "source": "<color=#ff0000>フェスティバトルの試合</color>に\n参加できるようになりました！",
+  "text": "已經可以參加\n<color=#ff0000>祭典對決的對戰</color>囉！"
+ },
+ "Rule_Select_2": {
+  "source": "いよいよ初めての試合！\nワクワクしますね♪",
+  "text": "終於要迎接第一場對戰！\n好令人期待呢♪"
+ },
+ "Rule_Select_3": {
+  "source": "フェスティバトルには、\n様々なルールが用意されています",
+  "text": "祭典對決中準備了\n各式各樣的規則"
+ },
+ "Rule_Select_4": {
+  "source": "これからルールをご説明します\nこちらのボタンを押してください",
+  "text": "接下來為您說明規則\n請按下這個按鈕"
+ },
+ "Rule_Select_5": {
+  "source": "こちらのボタンを押してください",
+  "text": "請按下這個按鈕"
+ },
+ "Rule_Select_6": {
+  "source": "<color=#ff0000>ひとり</color>で練習したり遊びたい場合は\nここから選択できますよ！",
+  "text": "想<color=#ff0000>單人</color>練習或遊玩時，\n可以從這裡選擇喔！"
+ },
+ "Rule_Select_7": {
+  "source": "それでは戻りましょう",
+  "text": "那麼我們回去吧"
+ },
+ "Rule_Select_8": {
+  "source": "ご説明は以上です\n初めての試合、頑張ってください！",
+  "text": "說明就到這裡\n第一場對戰請加油！"
+ },
+ "Rule_Select_9": {
+  "source": "お待ちくださいマリオン\n私のことをお忘れでは？",
+  "text": "請等一下，瑪莉恩\n是不是把我給忘了？"
+ },
+ "Rule_Select_10": {
+  "source": "あ、すみません...<color=#ff0000>MAO</color>さん\n紹介を忘れていました！",
+  "text": "啊、不好意思...<color=#ff0000>MAO</color>小姐\n忘記介紹您了！"
+ },
+ "Rule_Select_11": {
+  "source": "私は「MAO」\n正式名称「マルチプル・アドミニストレート\nオーガナイゼーション」",
+  "text": "我是「MAO」\n正式名稱為「多重管理統合機構」"
+ },
+ "Rule_Select_12": {
+  "source": "反逆のバトルエンタテイメントである\nフェスティバトルの<color=#ff0000>運営統括システム</color>です",
+  "text": "是反叛戰鬥娛樂節目\n祭典對決的<color=#ff0000>營運統籌系統</color>"
+ },
+ "Rule_Select_13": {
+  "source": "それでは試合をお楽しみください\nフェスティバトルスタート！",
+  "text": "那麼請盡情享受對戰吧\n祭典對決開始！"
+ },
+ "Rule_Select_14": {
+  "source": "あぁ!　私が言いたかったのに...！",
+  "text": "啊啊！明明是我原本想說的台詞...！"
+ },
+ "Rule_Select_15": {
+  "source": "ルールの確認はできましたか？",
+  "text": "確認好規則了嗎？"
+ },
+ "Style_Card_1": {
+  "source": "ここは\n<color=red>ヒーロースタイル画面</color>です！",
+  "text": "這裡是\n<color=red>英雄風格畫面</color>！"
+ },
+ "Style_Card_2": {
+  "source": "ヒーロースタイルは\n<color=red>ヒーローが持つ特徴的な能力</color>のことです",
+  "text": "英雄風格是指\n<color=red>英雄所擁有的特徵性能力</color>"
+ },
+ "Style_Card_3": {
+  "source": "今はこちらの能力が発動していますよ！",
+  "text": "目前正發動著這個能力喔！"
+ },
+ "Style_Card_4": {
+  "source": "強化内容はメインとサブで２種類あり\nそれぞれ装備できる数も異なります",
+  "text": "強化內容分為主要與輔助兩種，\n各自可裝備的數量也不同"
+ },
+ "Style_Card_5": {
+  "source": "<color=red>バトルウェアの入手時</color>に\nその<color=red>ウェアに紐づいたスタイル</color>\nが解放されます",
+  "text": "<color=red>獲得戰鬥服裝時</color>，\n與該<color=red>服裝連動的風格</color>\n就會解鎖"
+ },
+ "Style_Card_6": {
+  "source": "ここから\r\n所持しているスタイルと\r\n切り替えることができます",
+  "text": "從這裡可以切換成\r\n目前已持有的風格\r\n"
+ },
+ "Style_Card_7": {
+  "source": "<color=red>重複したヒーロースタイル</color>や\n「<color=red>スタイルジェム</color>」を使って\n<color=red>強化</color>もできますよ",
+  "text": "也能使用<color=red>重複的英雄風格</color>\n或「<color=red>風格晶石</color>」\n來進行<color=red>強化</color>喔"
+ },
+ "Style_Card_8": {
+  "source": "ウェアとヒーロースタイルを\nどんどん手に入れて\nあなただけのスタイルを編み出しましょう！",
+  "text": "多多收集服裝與英雄風格，\n創造出專屬於您的風格吧！"
+ },
+ "Item_SkillCube_1": {
+  "source": "やりました！\n<color=red>スキルキューブ</color>を入手しましたね！",
+  "text": "太棒了！\n獲得<color=red>技能方塊</color>了呢！"
+ },
+ "Item_SkillCube_2": {
+  "source": "スキルキューブは\n<color=red>ヒーローのスキルを強化</color>できる\nレアなアイテムです！",
+  "text": "技能方塊是可以\n<color=red>強化英雄技能</color>的\n稀有道具！"
+ },
+ "Item_ColorCloth_1": {
+  "source": "わあ\n<color=red>カラークロス</color>の入手\nおめでとうございます！",
+  "text": "哇啊\n恭喜獲得\n<color=red>配色布料</color>！"
+ },
+ "Item_ColorCloth_2": {
+  "source": "カラークロスは\n<color=red>ウェアの新色</color>を楽しめる\n素敵なアイテムです！",
+  "text": "配色布料是能讓您\n享受<color=red>服裝新配色</color>的\n超棒道具！"
+ },
+ "Item_ExpStone_1": {
+  "source": "あっ\n<color=red>EXPストーン</color>を入手しましたね",
+  "text": "啊\n獲得<color=red>EXP石</color>了呢"
+ },
+ "Item_ExpStone_2": {
+  "source": "EXPストーンは試合に出なくても\n<color=red>ヒーローのレベル</color>を上げられる\n便利なアイテムです！",
+  "text": "EXP石是不用上場對戰，\n也能提升<color=red>英雄等級</color>的\n便利道具！"
+ },
+ "Item_AppealCoin_1": {
+  "source": "あっ\n<color=red>アピールコイン</color>を手に入れましたね！",
+  "text": "啊\n拿到<color=red>魅力硬幣</color>了呢！"
+ },
+ "Item_AppealCoin_2": {
+  "source": "アピールコインは<color=red>ヒーローのエモート</color>や\n<color=red>プロフカードのデコ</color>などを\n新たに入手できますよ！",
+  "text": "使用魅力硬幣就能獲得\n<color=red>英雄的表情動作</color>或\n<color=red>個人名片裝飾</color>等道具喔！"
+ },
+ "heroChallenge_1": {
+  "source": "ハロー、キャプテン\n<color=red>『ヒーローチャレンジ』</color>へようこそ！",
+  "text": "哈囉，隊長\n歡迎來到<color=red>「英雄挑戰」</color>！"
+ },
+ "heroChallenge_2": {
+  "source": "ここはいろんなヒーローと\n模擬戦ができるシミュレーションルーム",
+  "text": "這裡是可以和各種英雄進行\n模擬戰的模擬訓練室"
+ },
+ "heroChallenge_3": {
+  "source": "ねえ、キャプテン",
+  "text": "對了，隊長"
+ },
+ "heroChallenge_4": {
+  "source": "キャプテンは試合中こう思ったことは\nないかな？",
+  "text": "隊長在對戰中有沒有\n這樣想過呢？"
+ },
+ "heroChallenge_5": {
+  "source": "『このヒーロー強すぎ！』\n『どう倒せばいいかわからない！』",
+  "text": "「這個英雄太強了吧！」\n「完全不知道該怎麼打倒他！」"
+ },
+ "heroChallenge_6": {
+  "source": "もしかすると——",
+  "text": "甚至有時候——"
+ },
+ "heroChallenge_7": {
+  "source": "『自分がなにされてるかわかんな〜い！』\nなんて感じることも？",
+  "text": "是不是會覺得\n「完全搞不懂自己被做了什麼～！」呢？"
+ },
+ "heroChallenge_8": {
+  "source": "でも、安心して！",
+  "text": "不過，請放心！"
+ },
+ "heroChallenge_9": {
+  "source": "この『ヒーローチャレンジ』は\nそんなキャプテンのためにあるんだよ",
+  "text": "這個「英雄挑戰」\n就是為了這樣的隊長而存在的喔"
+ },
+ "heroChallenge_10": {
+  "source": "ここでは特定のヒーローと\n何度でも繰り返し戦うことができるの",
+  "text": "在這裡可以和特定的英雄\n重複對戰任意次數"
+ },
+ "heroChallenge_11": {
+  "source": "相手の動きをしっかり学べば\n『わかんな〜い』を解消できるはず！",
+  "text": "只要好好摸透對手的招式，\n「搞不懂～！」的煩惱一定就能迎刃而解！"
+ },
+ "heroChallenge_12": {
+  "source": "私といっしょにワンランク上の\nキャプテンを目指そうね♪",
+  "text": "和我一起朝著更進階的\n隊長邁進吧♪"
+ },
+ "heroChallenge_13": {
+  "source": "それじゃあ——\nチャレンジスタート！",
+  "text": "那麼——\n挑戰開始！"
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "PeriodText": {
+  "source": "受け取り期間：yyyy/MM/dd HH:mmまで",
+  "text": "領取期間：至yyyy/MM/dd HH:mm止"
+ },
+ "EventTopText": {
+  "source": "yy/MM/dd HH:mmまでにレンタルヒーローのランクを上げて\n好きなウェアをGETしよう！",
+  "text": "在yy/MM/dd HH:mm前提升租借英雄的階級，\nGET喜歡的服裝吧！"
+ },
+ "EventTopText_OnlyReceive": {
+  "source": "レンタルヒーロー挑戦期間終了！\n期間中に条件を満たしたウェアをGETしよう！",
+  "text": "租借英雄挑戰期間結束！\nGET期間內達成條件的服裝吧！"
+ },
+ "CanAllReceiveRewardButtonText": {
+  "source": "受け取る！",
+  "text": "領取！"
+ },
+ "ButtonExplanationText": {
+  "source": "ウェアを選択しよう！",
+  "text": "選擇服裝吧！"
+ },
+ "SelectedSkinMaxLvConfirmDialogText": {
+  "source": "{0}の\n{1}スタイルは\nLv{2}です。\nこれ以上スタイルレベルは上げられません。\n受け取りに進みますか？",
+  "text": "{0}的\n{1}風格\n已達Lv{2}。\n無法再提升風格等級。\n仍要繼續領取嗎？"
+ },
+ "CanSetStricterSlotConfirmDialogText": {
+  "source": "{0}は\n{1}ですが\n{2}の枠で受け取りますか？",
+  "text": "雖然{0}是\n{1}，\n仍要使用{2}的名額領取嗎？"
+ },
+ "ReceiveRewardConfirmDialogText": {
+  "source": "以下のウェアを受け取りますか？",
+  "text": "確定要領取以下服裝嗎？"
+ }
+}

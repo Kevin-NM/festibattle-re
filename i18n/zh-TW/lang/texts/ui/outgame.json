@@ -27,10 +27,6 @@
   "source": "攻撃",
   "text": "攻擊"
  },
- "Durable": {
-  "source": "耐久",
-  "text": "耐久"
- },
  "Support": {
   "source": "サポート",
   "text": "支援"
@@ -57,7 +53,7 @@
  },
  "ReleaseNum": {
   "source": "解放数",
-  "text": "解放數"
+  "text": "解鎖數"
  },
  "PerformanceEvaluation": {
   "source": "ヒーローの特徴",
@@ -65,7 +61,7 @@
  },
  "Parameters": {
   "source": "パラメータ",
-  "text": "參數"
+  "text": "能力值"
  },
  "Custom": {
   "source": "カスタム",
@@ -74,5 +70,2445 @@
  "Assist": {
   "source": "アシスト",
   "text": "輔助"
+ },
+ "Quest": {
+  "source": "クエスト",
+  "text": "委託"
+ },
+ "Profile": {
+  "source": "プロフィール",
+  "text": "個人檔案"
+ },
+ "Captain": {
+  "source": "キャプテン",
+  "text": "隊長"
+ },
+ "Defence": {
+  "source": "防御",
+  "text": "防禦"
+ },
+ "CutRate": {
+  "source": "カット率",
+  "text": "減傷率"
+ },
+ "HP": {
+  "source": "体力",
+  "text": "HP"
+ },
+ "Ability": {
+  "source": "アビリティ",
+  "text": "能力"
+ },
+ "Skill": {
+  "source": "スキル",
+  "text": "技能"
+ },
+ "Status": {
+  "source": "ステータス",
+  "text": "能力數值"
+ },
+ "NotRelease": {
+  "source": "未解放",
+  "text": "未解鎖"
+ },
+ "CharaInfo": {
+  "source": "ヒーロー情報",
+  "text": "英雄資訊"
+ },
+ "CharaCallGroup": {
+  "source": "ヒーロー\nセット呼出",
+  "text": "呼叫\n英雄編組"
+ },
+ "CharaRegisterGroup": {
+  "source": "ヒーロー\nセット登録",
+  "text": "登錄\n英雄編組"
+ },
+ "CharaCallGroupTitle": {
+  "source": "ヒーローセット呼出",
+  "text": "呼叫英雄編組"
+ },
+ "CharaRegisterGroupTitle": {
+  "source": "ヒーローセット登録",
+  "text": "登錄英雄編組"
+ },
+ "CharaCallGroup_Select": {
+  "source": "呼び出すセットを選んでください",
+  "text": "請選擇要呼叫的編組"
+ },
+ "CharaCallGroup_NoSet": {
+  "source": "登録されているセットがありません。",
+  "text": "尚未登錄任何編組。"
+ },
+ "CharaCallGroup_Confirm": {
+  "source": "{0}を呼び出しますか？",
+  "text": "確定要呼叫{0}嗎？"
+ },
+ "CharaRegisterGroup_Select": {
+  "source": "登録先を選んでください",
+  "text": "請選擇要登錄的位置"
+ },
+ "CharaRegisterGroup_New": {
+  "source": "Set{0}に新規登録しますか？",
+  "text": "確定要新增登錄至Set{0}嗎？"
+ },
+ "CharaRegisterGroup_Overwrite": {
+  "source": "Set{0}を上書きしますか？",
+  "text": "確定要覆蓋Set{0}嗎？"
+ },
+ "Sort": {
+  "source": "ソート",
+  "text": "排序"
+ },
+ "Info": {
+  "source": "情報",
+  "text": "資訊"
+ },
+ "Info_2": {
+  "source": "情 報",
+  "text": "資 訊"
+ },
+ "Use": {
+  "source": "使う",
+  "text": "使用"
+ },
+ "Use_2": {
+  "source": "使 う",
+  "text": "使 用"
+ },
+ "DoSet": {
+  "source": "設定する",
+  "text": "設定"
+ },
+ "UnlockCondition": {
+  "source": "解放条件",
+  "text": "解鎖條件"
+ },
+ "CharaCh": {
+  "source": "ヒーローCh",
+  "text": "英雄Ch"
+ },
+ "Quit": {
+  "source": "やめる",
+  "text": "取消"
+ },
+ "Close": {
+  "source": "とじる",
+  "text": "關閉"
+ },
+ "ConfirmCallMySet": {
+  "source": "呼び出すセットを選んでください",
+  "text": "請選擇要呼叫的編組"
+ },
+ "InfoCallMySet": {
+  "source": "登録されているセットがありません",
+  "text": "尚未登錄任何編組"
+ },
+ "Remove": {
+  "source": "はずす",
+  "text": "卸下"
+ },
+ "AdventureDice": {
+  "source": "イベントページ(未実装)",
+  "text": "活動頁面(未實裝)"
+ },
+ "AdventureDiceMessage": {
+  "source": "ゲームで入手したイベントptで\nさまざまな報酬がもらえます",
+  "text": "可使用在遊戲中獲得的活動pt\n領取各種獎勵"
+ },
+ "StarBox": {
+  "source": "スターボックス(未実装)",
+  "text": "星之寶箱(未實裝)"
+ },
+ "StarBoxMessage": {
+  "source": "「ヒーローカード」を入手できる宝箱です",
+  "text": "可獲得「英雄卡片」的寶箱"
+ },
+ "ViewingPoint": {
+  "source": "視聴ポイント(未実装)",
+  "text": "觀看點數(未實裝)"
+ },
+ "ViewingPointMessage": {
+  "source": "視聴すると貰えるポイントです",
+  "text": "觀看直播即可獲得的點數"
+ },
+ "TrophyPoint": {
+  "source": "トロフィーポイント(未実装)",
+  "text": "獎盃點數(未實裝)"
+ },
+ "TrophyPointMessage": {
+  "source": "フェス(ランクマッチ)をプレイすると\n貰えるポイントです",
+  "text": "遊玩祭典(階級賽)即可\n獲得的點數"
+ },
+ "UnionInvitation": {
+  "source": "ユニオン招待(未実装)",
+  "text": "聯盟邀請(未實裝)"
+ },
+ "UnionInvitationMessage": {
+  "source": "フレンドの中からユニオンを組む\nプレイヤーを招待します",
+  "text": "從好友中邀請玩家\n一同組成聯盟"
+ },
+ "HomeCustom": {
+  "source": "ホーム画面カスタム(未実装)",
+  "text": "主畫面自訂(未實裝)"
+ },
+ "HomeCustomMessage": {
+  "source": "ホーム画面の背景やBGMを\n変更することができます",
+  "text": "可變更主畫面的背景或BGM"
+ },
+ "PresentBox": {
+  "source": "プレゼントボックス",
+  "text": "禮物箱"
+ },
+ "PresentBoxMessage": {
+  "source": "プレゼント(配布アイテム)を\n受け取ることができます",
+  "text": "可領取禮物(發送道具)"
+ },
+ "OnAir": {
+  "source": "配信ボタン(未実装)",
+  "text": "直播按鈕(未實裝)"
+ },
+ "OnAirMessage": {
+  "source": "ゲームプレイの配信を開始します",
+  "text": "開始進行遊戲直播"
+ },
+ "Mileage": {
+  "source": "バトルパス",
+  "text": "戰鬥通行證"
+ },
+ "MileageMessage": {
+  "source": "バトルでポイントを貯めると、\nジュエルなどの報酬がもらえます",
+  "text": "在對戰中累積點數，\n即可獲得寶石等獎勵"
+ },
+ "Battle": {
+  "source": "GVGバトル(コード改修中)",
+  "text": "GVG對戰(程式修改中)"
+ },
+ "BattleMessage": {
+  "source": "メインとなる6vs6のチーム戦です",
+  "text": "主打的6vs6團隊對戰"
+ },
+ "Festival": {
+  "source": "フェス(未実装)",
+  "text": "祭典(未實裝)"
+ },
+ "FestivalMessage": {
+  "source": "他プレイヤーと競うランクマッチ戦です",
+  "text": "與其他玩家競爭的階級賽"
+ },
+ "ProfileDialog": {
+  "source": "プロフィール(未実装)",
+  "text": "個人檔案(未實裝)"
+ },
+ "ProfileDialogMessage": {
+  "source": "ユーザーのプロフィールや戦績を表示します",
+  "text": "顯示使用者的個人檔案與戰績"
+ },
+ "FriendsDialog": {
+  "source": "フレンド(未実装)",
+  "text": "好友(未實裝)"
+ },
+ "FriendsDialogMessage": {
+  "source": "フレンドやフォローの管理ができます",
+  "text": "可管理好友與關注名單"
+ },
+ "TV": {
+  "source": "白猫チャンネル(未実装)",
+  "text": "白貓頻道(未實裝)"
+ },
+ "TVMessage": {
+  "source": "現在配信中のゲームプレイを\n視聴することができます",
+  "text": "可觀看目前正在直播中的\n遊戲畫面"
+ },
+ "Shop": {
+  "source": "ショップ(未実装)",
+  "text": "商店(未實裝)"
+ },
+ "ShopMessage": {
+  "source": "ジュエルを購入できるほか、\nガチャを引くことができます",
+  "text": "除了可以購買寶石之外，\n還能進行轉蛋"
+ },
+ "Menu": {
+  "source": "メニュー(未実装)",
+  "text": "選單(未實裝)"
+ },
+ "MenuMessage": {
+  "source": "ゲームに関する各種設定を行います",
+  "text": "進行遊戲的各項設定"
+ },
+ "CharaInfoDialog": {
+  "source": "ヒーロー情報(未実装)",
+  "text": "英雄資訊(未實裝)"
+ },
+ "CharaInfoDialogMessage": {
+  "source": "ヒーローのパラメータ、スキルなどを\n確認できます",
+  "text": "可查看英雄的能力值與技能等資訊"
+ },
+ "AsistDeck": {
+  "source": "アシスト編成(未実装)",
+  "text": "輔助編組(未實裝)"
+ },
+ "AsistDeckMessage": {
+  "source": "バトルで使用するアシストデッキを\n編成できます",
+  "text": "可編組對戰中使用的輔助牌組"
+ },
+ "SortDialog": {
+  "source": "ソート(未実装)",
+  "text": "排序(未實裝)"
+ },
+ "SortDialogMessage": {
+  "source": "ヒーロー一覧の並び替えを行います",
+  "text": "重新排列英雄一覽"
+ },
+ "Skin": {
+  "source": "ウェア<space=-7>・<space=-7>アクセ",
+  "text": "服裝<space=-7>・<space=-7>飾品"
+ },
+ "SkinMessage": {
+  "source": "ヒーローに衣装や装飾品を装着して、\n見た目を変更できます",
+  "text": "幫英雄換上服裝或配戴飾品，\n改變外觀造型"
+ },
+ "EmotionEdit": {
+  "source": "エモート編集(未実装)",
+  "text": "表情動作編輯(未實裝)"
+ },
+ "EmotionEditMessage": {
+  "source": "ヒーローがゲーム中に行う\nエモートを設定できます",
+  "text": "可設定英雄在遊戲中\n使用的表情動作"
+ },
+ "Cost": {
+  "source": "コスト",
+  "text": "費用"
+ },
+ "TriggerCondition": {
+  "source": "発動条件",
+  "text": "發動條件"
+ },
+ "RecommendedSet": {
+  "source": "おすすめ\n装備",
+  "text": "推薦\n裝備"
+ },
+ "ChangeBefore": {
+  "source": "変更前",
+  "text": "變更前"
+ },
+ "ChangeAfter": {
+  "source": "変更後",
+  "text": "變更後"
+ },
+ "PleaseSelect": {
+  "source": "選択してください",
+  "text": "請選擇"
+ },
+ "PleaseSelectBadge": {
+  "source": "ウェポンチップを選択してください",
+  "text": "請選擇武器晶片"
+ },
+ "NotEquip": {
+  "source": "装備されていません",
+  "text": "尚未裝備"
+ },
+ "DoEquip": {
+  "source": "装備する",
+  "text": "裝備"
+ },
+ "CostOverMessage": {
+  "source": "コストオーバーしています",
+  "text": "已超出費用上限"
+ },
+ "Power": {
+  "source": "パワー",
+  "text": "戰力"
+ },
+ "All": {
+  "source": "全て",
+  "text": "全部"
+ },
+ "DoGet": {
+  "source": "入手する",
+  "text": "領取"
+ },
+ "Emote": {
+  "source": "エモート",
+  "text": "表情動作"
+ },
+ "FixedChat": {
+  "source": "定型チャット",
+  "text": "快捷訊息"
+ },
+ "Chat": {
+  "source": "チャット",
+  "text": "聊天"
+ },
+ "DontGet": {
+  "source": "未入手です",
+  "text": "尚未獲得"
+ },
+ "ColorSelect": {
+  "source": "カラー選択",
+  "text": "選擇配色"
+ },
+ "SkinSelect": {
+  "source": "ウェア選択",
+  "text": "選擇服裝"
+ },
+ "GoGacha": {
+  "source": "ガチャへ",
+  "text": "前往轉蛋"
+ },
+ "SkinChange": {
+  "source": "バトルウェア",
+  "text": "戰鬥服裝"
+ },
+ "FashionableParts": {
+  "source": "アクセサリー",
+  "text": "飾品"
+ },
+ "NoSkinMessage": {
+  "source": "ガチャで入手可能",
+  "text": "可於轉蛋獲得"
+ },
+ "NoColorMessage": {
+  "source": "ガチャで入手可能",
+  "text": "可於轉蛋獲得"
+ },
+ "DoGetUnlock": {
+  "source": "入手で解放",
+  "text": "獲得後解鎖"
+ },
+ "Details": {
+  "source": "詳 細",
+  "text": "詳 情"
+ },
+ "SkinProficiency": {
+  "source": "カラー熟練度",
+  "text": "配色熟練度"
+ },
+ "SkinColorFirstItem": {
+  "source": "1周目報酬",
+  "text": "第1輪獎勵"
+ },
+ "SkinColorSecondItem": {
+  "source": "2周目～ 報酬",
+  "text": "第2輪～ 獎勵"
+ },
+ "SkinColorLoopNumber": {
+  "source": "現在:{0}周目",
+  "text": "目前:第{0}輪"
+ },
+ "SkinColorDescribe": {
+  "source": "カラー熟練度は、バトルをすることで\n上がっていきます。\nカラー熟練度が一定になると、報酬を入手できます。",
+  "text": "進行對戰即可提升\n配色熟練度。\n配色熟練度達到一定程度後，便可獲得獎勵。"
+ },
+ "NotGet": {
+  "source": "未入手",
+  "text": "未獲得"
+ },
+ "Get": {
+  "source": "入手",
+  "text": "獲得"
+ },
+ "SkinModel": {
+  "source": "{0}モデル",
+  "text": "{0}模型"
+ },
+ "PurchaseConfirmationMessage": {
+  "source": "{0}を<color=#ff366a>{1}個</color>消費して\n{2}を入手します。\n本当によろしいですか？",
+  "text": "確定要消耗<color=#ff366a>{1}個</color>{0}\n獲得{2}嗎？"
+ },
+ "ShortageMessage_Red": {
+  "source": "<color=#ff366a>{0}が不足しています。</color>",
+  "text": "<color=#ff366a>{0}不足。</color>"
+ },
+ "ReleasedMessage": {
+  "source": "{0}を解放しました。",
+  "text": "已解鎖{0}。"
+ },
+ "Possession": {
+  "source": "所持",
+  "text": "持有"
+ },
+ "NonPossession": {
+  "source": "未所持",
+  "text": "未持有"
+ },
+ "NotEnoughNeedItemCount": {
+  "source": "<color=#ff366a>{0}が不足しています。</color>\nジュエル購入画面に移動しますか？",
+  "text": "<color=#ff366a>{0}不足。</color>\n要前往寶石購買畫面嗎？"
+ },
+ "EventEnd": {
+  "source": "イベント終了まで",
+  "text": "距離活動結束"
+ },
+ "Day": {
+  "source": "日",
+  "text": "天"
+ },
+ "AllReceive": {
+  "source": "一括受け取り",
+  "text": "一併領取"
+ },
+ "Regular_1": {
+  "source": "レギ",
+  "text": "一"
+ },
+ "Regular_2": {
+  "source": "ュ",
+  "text": "般"
+ },
+ "Regular_3": {
+  "source": "ラ",
+  "text": "通"
+ },
+ "Regular_4": {
+  "source": "ー",
+  "text": "行"
+ },
+ "Regular_5": {
+  "source": "パス",
+  "text": "證"
+ },
+ "Golden_1": {
+  "source": "ゴ",
+  "text": "黃"
+ },
+ "Golden_2": {
+  "source": "ルデンパス",
+  "text": "金通行證"
+ },
+ "CannotChangeChatMsg": {
+  "source": "このチャットは変更できません",
+  "text": "此訊息無法變更"
+ },
+ "Present": {
+  "source": "プレゼント",
+  "text": "禮物"
+ },
+ "PresentHistory": {
+  "source": "受け取り履歴",
+  "text": "領取紀錄"
+ },
+ "AcceptancePeriod": {
+  "source": "受取期限",
+  "text": "領取期限"
+ },
+ "AcceptanceDay": {
+  "source": "受取日時",
+  "text": "領取時間"
+ },
+ "DontHaveBadge": {
+  "source": "装備できるウェポンチップがありません",
+  "text": "沒有可裝備的武器晶片"
+ },
+ "BadgeSelectWindow": {
+  "source": "ウェポンチップ選択画面",
+  "text": "武器晶片選擇畫面"
+ },
+ "RemoveEquipBadge": {
+  "source": "装備を外します",
+  "text": "將卸下裝備"
+ },
+ "Size": {
+  "source": "サイズ",
+  "text": "尺寸"
+ },
+ "Type": {
+  "source": "タイプ",
+  "text": "類型"
+ },
+ "AssistCallRegister": {
+  "source": "アシスト\n登録＆呼出",
+  "text": "輔助\n登錄＆呼叫"
+ },
+ "AssistUnitSize": {
+  "source": "ユニットの設置サイズ",
+  "text": "單位設置尺寸"
+ },
+ "Rank_Kanji": {
+  "source": "位",
+  "text": "名"
+ },
+ "FriendsRanking": {
+  "source": "繋がりランキング",
+  "text": "羈絆排行榜"
+ },
+ "RewardSchedule": {
+  "source": "報酬スケジュール",
+  "text": "獎勵排程"
+ },
+ "EventStory": {
+  "source": "イベントストーリー",
+  "text": "活動故事"
+ },
+ "EventMission": {
+  "source": "イベントミッション",
+  "text": "活動任務"
+ },
+ "AddReward": {
+  "source": "報酬追加まであと",
+  "text": "距離追加獎勵還有"
+ },
+ "AllReleased": {
+  "source": "全て解放済み",
+  "text": "已全部解鎖"
+ },
+ "InitialRelease": {
+  "source": "初期解放",
+  "text": "初始解鎖"
+ },
+ "RewardScheduleDescribe": {
+  "source": "1シーズン、全4回に分けて\n報酬が解放されます",
+  "text": "每賽季將分為4次\n依序解鎖獎勵"
+ },
+ "Released": {
+  "source": "解放済み",
+  "text": "已解鎖"
+ },
+ "Release": {
+  "source": "解放",
+  "text": "解鎖"
+ },
+ "Week": {
+  "source": "週目",
+  "text": "週"
+ },
+ "SendComment": {
+  "source": "コメント送信",
+  "text": "傳送留言"
+ },
+ "PostingOrder": {
+  "source": "投稿順",
+  "text": "依發布順序"
+ },
+ "NiceOrder": {
+  "source": "いいね順",
+  "text": "依讚數順序"
+ },
+ "UIOFF": {
+  "source": "表示OFF",
+  "text": "隱藏UI"
+ },
+ "Growth": {
+  "source": "育 成",
+  "text": "培 養"
+ },
+ "Equipment": {
+  "source": "装 備",
+  "text": "裝 備"
+ },
+ "Person": {
+  "source": "つぶやき",
+  "text": "隨筆"
+ },
+ "LoveRoom": {
+  "source": "愛でルーム",
+  "text": "鑑賞室"
+ },
+ "BaseValue": {
+  "source": "基本値",
+  "text": "基礎值"
+ },
+ "Badge": {
+  "source": "チップ",
+  "text": "晶片"
+ },
+ "TotalValue": {
+  "source": "総合値",
+  "text": "總計值"
+ },
+ "CompleteMatching": {
+  "source": "準備完了！",
+  "text": "準備完成！"
+ },
+ "MatchingLoadingMsg": {
+  "source": "マップを構築中...",
+  "text": "建構地圖中..."
+ },
+ "ActionSkill": {
+  "source": "アクションスキル",
+  "text": "主動技能"
+ },
+ "UltimateSkill": {
+  "source": "アルティメットスキル",
+  "text": "終極技能"
+ },
+ "AutoSkill": {
+  "source": "オートスキル",
+  "text": "自動技能"
+ },
+ "Top": {
+  "source": "トップ",
+  "text": "首頁"
+ },
+ "Style": {
+  "source": "スタイル",
+  "text": "風格"
+ },
+ "RankRewardList": {
+  "source": "ランク報酬一覧",
+  "text": "階級獎勵一覽"
+ },
+ "GetRewardMessage": {
+  "source": "受取可能な報酬があります",
+  "text": "有可領取的獎勵"
+ },
+ "ShortRangeFighter": {
+  "source": "近距離ファイター",
+  "text": "近距離鬥士"
+ },
+ "ShortRangeEnhancer": {
+  "source": "近距離エンハンサー",
+  "text": "近距離強化者"
+ },
+ "ShortRangeTrickster": {
+  "source": "近距離トリックスター",
+  "text": "近距離詭術師"
+ },
+ "LongRangeFighter": {
+  "source": "遠距離ファイター",
+  "text": "遠距離鬥士"
+ },
+ "LongRangeEnhancer": {
+  "source": "遠距離エンハンサー",
+  "text": "遠距離強化者"
+ },
+ "LongRangeTrickster": {
+  "source": "遠距離トリックスター",
+  "text": "遠距離詭術師"
+ },
+ "PerformanceIntroduction": {
+  "source": "ステータス",
+  "text": "能力數值"
+ },
+ "GrowthIntroduction": {
+  "source": "育 成",
+  "text": "培 養"
+ },
+ "EquipmentIntroduction": {
+  "source": "装 備",
+  "text": "裝 備"
+ },
+ "FixedFormat": {
+  "source": "定型文",
+  "text": "快捷訊息"
+ },
+ "SkinName": {
+  "source": "ウェア「{0}」",
+  "text": "服裝「{0}」"
+ },
+ "CharaName": {
+  "source": "ヒーロー「{0}」",
+  "text": "英雄「{0}」"
+ },
+ "WaitOtherMember": {
+  "source": "他のメンバーを待っています",
+  "text": "正在等待其他成員"
+ },
+ "ShortRangeFighter_2Line": {
+  "source": "近距離\nファイター",
+  "text": "近距離\n鬥士"
+ },
+ "ShortRangeEnhancer_2Line": {
+  "source": "近距離\nエンハンサー",
+  "text": "近距離\n強化者"
+ },
+ "ShortRangeTrickster_2Line": {
+  "source": "近距離\nトリックスター",
+  "text": "近距離\n詭術師"
+ },
+ "LongRangeFighter_2Line": {
+  "source": "遠距離\nファイター",
+  "text": "遠距離\n鬥士"
+ },
+ "LongRangeEnhancer_2Line": {
+  "source": "遠距離\nエンハンサー",
+  "text": "遠距離\n強化者"
+ },
+ "LongRangeTrickster_2Line": {
+  "source": "遠距離\nトリックスター",
+  "text": "遠距離\n詭術師"
+ },
+ "BattlePassBoost": {
+  "source": "ブースト中！",
+  "text": "加成中！"
+ },
+ "BattlePassConfirm": {
+  "source": "パスを進めますか？",
+  "text": "要推進通行證嗎？"
+ },
+ "BattlePassConfirmDetail": {
+  "source": "ショップでバトルポイントを\n購入することができます",
+  "text": "可在商店購買\n戰鬥通行證點數"
+ },
+ "GoShop": {
+  "source": "ショップへ",
+  "text": "前往商店"
+ },
+ "GoAheadBattlePass": {
+  "source": "パスを進める",
+  "text": "推進通行證"
+ },
+ "ItemReceiveMessage": {
+  "source": "報酬を受け取りました",
+  "text": "已領取獎勵"
+ },
+ "ItemSendToPresentBox": {
+  "source": "報酬をプレゼントBOXに送りました",
+  "text": "已將獎勵發送至禮物箱"
+ },
+ "BattleStyleCard": {
+  "source": "ヒーロースタイル",
+  "text": "英雄風格"
+ },
+ "BattleStyleLv": {
+  "source": "ヒーロースタイルLv",
+  "text": "英雄風格Lv"
+ },
+ "LessThanOneMinute": {
+  "source": "1分未満",
+  "text": "未滿1分鐘"
+ },
+ "Remaining": {
+  "source": "あと{0}",
+  "text": "剩餘{0}"
+ },
+ "PresentBoxEmpty": {
+  "source": "受け取れるプレゼントがありません",
+  "text": "沒有可領取的禮物"
+ },
+ "TeamA": {
+  "source": "チームA",
+  "text": "隊伍A"
+ },
+ "TeamB": {
+  "source": "チームB",
+  "text": "隊伍B"
+ },
+ "VcEnterRoomSuccessConfirm": {
+  "source": "入室に成功しました\n他メンバーがいるとボイスチャットが可能です",
+  "text": "已成功進入房間\n有其他成員時即可使用語音聊天"
+ },
+ "Mic": {
+  "source": "自分のマイク感度",
+  "text": "自己的麥克風靈敏度"
+ },
+ "AllMute": {
+  "source": "一括ミュート",
+  "text": "一併靜音"
+ },
+ "InitializeVc": {
+  "source": "ボイスチャットを開始しますか？",
+  "text": "確定要開始語音聊天嗎？"
+ },
+ "InitializingVc": {
+  "source": "ボイスチャットを開始しています",
+  "text": "正在開啟語音聊天"
+ },
+ "FailedToInitializeVc": {
+  "source": "ボイスチャット開始に失敗しました",
+  "text": "開啟語音聊天失敗"
+ },
+ "ConfirmToFinalizeVc": {
+  "source": "ボイスチャットを終了しますか？",
+  "text": "確定要結束語音聊天嗎？"
+ },
+ "FinalizingVc": {
+  "source": "ボイスチャットを終了しています",
+  "text": "正在結束語音聊天"
+ },
+ "FailedToFinalizeVc": {
+  "source": "ボイスチャット終了に失敗しました",
+  "text": "結束語音聊天失敗"
+ },
+ "DoneFinalizeVc": {
+  "source": "ボイスチャットを終了しました",
+  "text": "已結束語音聊天"
+ },
+ "SelectVcRoom": {
+  "source": "どのボイスルームに入りますか？",
+  "text": "要進入哪個語音房間？"
+ },
+ "LeaveVcRoom": {
+  "source": "退室する",
+  "text": "離開房間"
+ },
+ "VeryPopular": {
+  "source": "大人気",
+  "text": "超人氣"
+ },
+ "Soaring": {
+  "source": "急上昇",
+  "text": "急速竄升"
+ },
+ "GiftPt": {
+  "source": "あなたのギフトPt",
+  "text": "你的禮物Pt"
+ },
+ "PresentHistoryEmpty": {
+  "source": "受け取ったプレゼントがありません",
+  "text": "沒有領取過的禮物"
+ },
+ "PossessionLimit": {
+  "source": "所持上限",
+  "text": "持有上限"
+ },
+ "OverflowPresent": {
+  "source": "所持上限のため、受け取れなかったアイテムがあります",
+  "text": "因已達持有上限，部分道具無法領取"
+ },
+ "CannotReceivePresent": {
+  "source": "所持上限のため、アイテムを受け取れませんでした",
+  "text": "因已達持有上限，無法領取道具"
+ },
+ "LiveWatcherEnterBody": {
+  "source": "が入室しました",
+  "text": "進入了直播"
+ },
+ "ConnectingToGameServer": {
+  "source": "ゲームサーバー接続中...",
+  "text": "正在連線至遊戲伺服器..."
+ },
+ "MatchingTeamPlayer": {
+  "source": "チームを組んでいます...",
+  "text": "正在組建隊伍..."
+ },
+ "FormedTeam": {
+  "source": "チームが結成されました",
+  "text": "隊伍已組成"
+ },
+ "MatchingRivalTeam": {
+  "source": "対戦チームを探しています...",
+  "text": "正在尋找對戰隊伍..."
+ },
+ "LvUp": {
+  "source": "Lvアップ",
+  "text": "Lv提升"
+ },
+ "CharacterLv": {
+  "source": "ヒーローLv",
+  "text": "英雄Lv"
+ },
+ "CharacterLvUp": {
+  "source": "ヒーローLvアップ",
+  "text": "英雄Lv提升"
+ },
+ "SkillRank": {
+  "source": "スキルグレード",
+  "text": "技能等級"
+ },
+ "SkillRankUp": {
+  "source": "スキルグレードアップ",
+  "text": "技能等級提升"
+ },
+ "CaptainLv": {
+  "source": "キャプテンレベル",
+  "text": "隊長等級"
+ },
+ "Effect": {
+  "source": "効果",
+  "text": "效果"
+ },
+ "BadgeLv": {
+  "source": "ウェポンチップ",
+  "text": "武器晶片"
+ },
+ "RequiredAmountPerBadgeExp": {
+  "source": "※ウェポンチップLvEXPを１つ獲得するために\nウェポンチップチケット<color=#ff366a>×{0}</color>が必要です。",
+  "text": "※每獲得1點武器晶片LvEXP，\n需要武器晶片券<color=#ff366a>×{0}</color>。"
+ },
+ "AboutBadgeLvUp": {
+  "source": "ウェポンチップLvについて",
+  "text": "關於武器晶片Lv"
+ },
+ "AboutExtraSkillLvUp": {
+  "source": "EXスキルチップLvについて",
+  "text": "關於EX技能晶片Lv"
+ },
+ "AboutBadgeLvUpDesc_1": {
+  "source": "同じウェポンチップを一定枚数入手すると、\nコインを消費してウェポンチップの\nLvを上げることができます。",
+  "text": "獲得一定數量相同的武器晶片後，\n即可消耗金幣提升\n武器晶片的Lv。"
+ },
+ "AboutBadgeLvUpDesc_2": {
+  "source": "Lvに応じて、\n以下のアビリティ効果が発動します。",
+  "text": "依據Lv高低，\n將會發動以下能力效果。"
+ },
+ "AboutExtraSkillLvUpDesc_1": {
+  "source": "同じEXスキルチップを一定枚数入手すると、\nコインを消費してEXスキルチップの\nLvを上げることができます。",
+  "text": "獲得一定數量相同的EX技能晶片後，\n即可消耗金幣提升\nEX技能晶片的Lv。"
+ },
+ "BadgeLvUpConfirmationMessage": {
+  "source": "{0}を<color=#ff366a>{1}</color>\nゴールドを<color=#ff366a>{2}</color>\n消費して\nLvアップしますか？",
+  "text": "確定要消耗\n{0}<color=#ff366a>{1}</color>\n金幣<color=#ff366a>{2}</color>\n來提升Lv嗎？"
+ },
+ "BadgeAbilityHelp": {
+  "source": "※同じ効果のアビリティが同時に複数発動する場合は、\n効果値は一定値まで重複します。\n詳しくはヘルプをご覧ください。",
+  "text": "※若同時發動多個相同效果的能力，\n效果值可疊加至特定上限。\n詳情請參閱說明。"
+ },
+ "BadgeListMsg_SelectChip": {
+  "source": "装備するウェポンチップを選択してください",
+  "text": "請選擇要裝備的武器晶片"
+ },
+ "ExtraSkillListMsg_SelectChip": {
+  "source": "装備するEXスキルチップを選択してください",
+  "text": "請選擇要裝備的EX技能晶片"
+ },
+ "BadgeListMsg_SelectSlot": {
+  "source": "装備する枠を選択してください",
+  "text": "請選擇要裝備的欄位"
+ },
+ "BadgeListMsg_ReplaceChip": {
+  "source": "入れ替えるウェポンチップを選択してください",
+  "text": "請選擇要替換的武器晶片"
+ },
+ "WeaponChipLvUpConfirm": {
+  "source": "ウェポンチップLvアップ確認",
+  "text": "武器晶片Lv提升確認"
+ },
+ "ExtraSkillChipLvUpConfirm": {
+  "source": "EXスキルチップLvアップ確認",
+  "text": "EX技能晶片Lv提升確認"
+ },
+ "EquippedBattleStyleCard": {
+  "source": "装備中のヒーロースタイル",
+  "text": "已裝備的英雄風格"
+ },
+ "EquippedBattleStyleCard_Short": {
+  "source": "装備中のスタイル",
+  "text": "已裝備的風格"
+ },
+ "AboutBattleStyleCardLv": {
+  "source": "スタイル強化について",
+  "text": "關於風格強化"
+ },
+ "AboutBattleStyleCardLvDesc": {
+  "source": "スタイルは以下の方法で強化できます。\n・<color=#ff366a>固有のウェアジェム</color>を消費して強化\n・<color=#ff366a>同じバトルウェア</color>を消費して強化\n・<color=#ff366a>スタイルジェム</color>を消費して強化\n\nLvに応じて、以下の効果が発動します。",
+  "text": "可透過以下方式強化風格：\n・消耗<color=#ff366a>專用服裝晶石</color>強化\n・消耗<color=#ff366a>相同的戰鬥服裝</color>強化\n・消耗<color=#ff366a>風格晶石</color>強化\n\n依據Lv高低，將會發動以下效果。"
+ },
+ "RenameDeckDialogTitle": {
+  "source": "セット名変更",
+  "text": "變更編組名稱"
+ },
+ "RenameDeckDialogMessage": {
+  "source": "セット名を入力してください。",
+  "text": "請輸入編組名稱。"
+ },
+ "RenameDeckDialogAnnotation": {
+  "source": "※最大10文字まで入力できます。",
+  "text": "※最多可輸入10個字。"
+ },
+ "RenameDeckEmptyMessage": {
+  "source": "セット名が空です。",
+  "text": "編組名稱不可為空白。"
+ },
+ "BondPt": {
+  "source": "絆Pt",
+  "text": "羈絆Pt"
+ },
+ "BondRanking": {
+  "source": "絆ランキング",
+  "text": "羈絆排行榜"
+ },
+ "ItemCount": {
+  "source": "{0}を<color=#ff366a>{1}</color>",
+  "text": "{0}<color=#ff366a>{1}</color>"
+ },
+ "ConsumptionMessage": {
+  "source": "消費して\n{0}を入手しますか？",
+  "text": "確定要消耗並\n獲得{0}嗎？"
+ },
+ "ConsumptionMessage2": {
+  "source": "消費して\n{0}を獲得しますか？",
+  "text": "確定要消耗並\n取得{0}嗎？"
+ },
+ "AboutSkillRank": {
+  "source": "スキルグレードについて",
+  "text": "關於技能等級"
+ },
+ "AboutSkillRankDesc": {
+  "source": "ヒーローランク到達報酬などで入手できる\nスキルキューブを消費して、\nスキルグレードを上げることが出来ます。\n\nスキルグレードに応じて、以下の効果が発動します。",
+  "text": "可消耗於英雄階級達成獎勵等途徑獲得的\n技能方塊，\n來提升技能等級。\n\n依據技能等級，將會發動以下效果。"
+ },
+ "AboutCharacterLv": {
+  "source": "ヒーローレベル詳細",
+  "text": "英雄等級詳情"
+ },
+ "AboutCharacterLvDesc_1": {
+  "source": "バトルや視聴をすることでヒーローEXPが溜まり、\n一定値になるとレベルが上がります。",
+  "text": "透過對戰或觀看直播可累積英雄EXP，\n達到一定數值即可提升等級。"
+ },
+ "AboutCharacterLvDesc_2": {
+  "source": "レベルに応じて、\r\n以下の効果が発動したり、報酬を入手できます。",
+  "text": "依據等級高低，\r\n將會發動以下效果或獲得獎勵。"
+ },
+ "AboutBondPt": {
+  "source": "絆ポイントについて",
+  "text": "關於羈絆點數"
+ },
+ "AboutBondPtDesc": {
+  "source": "レベルMAX時にバトルでヒーローEXPを獲得した場合、そのヒーローの絆ポイントを得ることが出来ます。\n視聴やヒーローEXPルーンでは\n獲得することはできません。\n\n各ヒーローごとに獲得した絆ポイントは、\n絆ランキングに反映されます。\n※ランキング報酬はありません。",
+  "text": "英雄達到等級MAX後，在對戰中獲得英雄EXP時，便可取得該英雄的羈絆點數。\n透過觀看直播或使用英雄EXP符文\n無法獲得羈絆點數。\n\n各英雄獲得的羈絆點數，\n會反映於羈絆排行榜中。\n※沒有排行榜獎勵。"
+ },
+ "Voice": {
+  "source": "ボイス",
+  "text": "語音"
+ },
+ "Equiped": {
+  "source": "装備中の",
+  "text": "裝備中的"
+ },
+ "LvMaxMessage": {
+  "source": "レベルMAXのため、\nEXPルーンは使用できません",
+  "text": "因已達等級MAX，\n無法使用EXP符文"
+ },
+ "SkillMaxMessage": {
+  "source": "スキルグレードMAXのため、\nスキルキューブは使用できません",
+  "text": "因已達技能等級MAX，\n無法使用技能方塊"
+ },
+ "BadgeList": {
+  "source": "ウェポンチップ一覧",
+  "text": "武器晶片一覽"
+ },
+ "EventPass": {
+  "source": "バトルパス",
+  "text": "戰鬥通行證"
+ },
+ "EventQuest": {
+  "source": "イベントクエスト",
+  "text": "活動委託"
+ },
+ "Hour": {
+  "source": "時間",
+  "text": "小時"
+ },
+ "Upgraded": {
+  "source": "が強化されました",
+  "text": "已強化"
+ },
+ "EventRoadExtraStepDescription": {
+  "source": "パスを完了すると、\n{0}ptごとに\n{1}を\n獲得します",
+  "text": "完成通行證後，\n每累積{0}pt\n即可獲得\n{1}"
+ },
+ "EventRoadRewardReceivable": {
+  "source": "受取可",
+  "text": "可領取"
+ },
+ "EventRoadRemainCount": {
+  "source": "残り{0}回",
+  "text": "剩餘{0}次"
+ },
+ "EventRoadPremiumPassUseDescription": {
+  "source": "プレミアムパスを購入しました\r\n使用しますか？",
+  "text": "已購買高級通行證\r\n要立即使用嗎？"
+ },
+ "EventRoadPremiumPassUseNotes": {
+  "source": "※プレミアムパスは使用するまで効果を受けることができません\r\n※「やめる」を選択した場合、所持している状態になります\r\n※期限まで使用しなかった場合、期限切れのタイミングで自動的に使用されます",
+  "text": "※高級通行證在使用前不會發揮效果\r\n※若選擇「取消」，道具將保留於持有狀態\r\n※若在期限內未使用，到期時將會自動使用"
+ },
+ "EventRoadPassUseLimit": {
+  "source": "{0}まで",
+  "text": "至{0}止"
+ },
+ "EventRoadPassPurchase": {
+  "source": "購入する",
+  "text": "購買"
+ },
+ "EventRoadPassUse": {
+  "source": "使用する",
+  "text": "使用"
+ },
+ "NotShowWindowMessage": {
+  "source": "今後このウィンドウを出さない",
+  "text": "之後不再顯示此視窗"
+ },
+ "EventRoadPassNotPuchased": {
+  "source": "未所持",
+  "text": "未持有"
+ },
+ "LiveCantWatchOnAir": {
+  "source": "配信中に他の配信を視聴することはできません",
+  "text": "直播期間無法觀看其他直播"
+ },
+ "EventRoadLockedItemDescription": {
+  "source": "プレミアムパスを使って\n報酬をアンロックしましょう！",
+  "text": "使用高級通行證來\n解鎖獎勵吧！"
+ },
+ "MatchMode_Graded": {
+  "source": "ランク",
+  "text": "階級"
+ },
+ "MatchMode_Casual": {
+  "source": "ゆる",
+  "text": "休閒"
+ },
+ "EventRoadNoReceivable": {
+  "source": "受け取れる報酬がありません",
+  "text": "沒有可領取的獎勵"
+ },
+ "EventQuestLockedDescription": {
+  "source": "チャプター解放までしばらくお待ちください",
+  "text": "請耐心等候章節解鎖"
+ },
+ "EventQuestCompleteReward": {
+  "source": "完了する",
+  "text": "完成"
+ },
+ "EventQuestOpenQuest": {
+  "source": "受注する",
+  "text": "接取"
+ },
+ "EventQuestCanOpen": {
+  "source": "クエスト受注可能！",
+  "text": "可接取委託！"
+ },
+ "EventQuestUnlockCondition": {
+  "source": "クリアで解放されます",
+  "text": "通關後即可解鎖"
+ },
+ "Story": {
+  "source": "ストーリー",
+  "text": "故事"
+ },
+ "ReadStory": {
+  "source": "読 む",
+  "text": "閱 讀"
+ },
+ "EventQuestReleaseChapterEffect": {
+  "source": "チャプター解放",
+  "text": "章節解鎖"
+ },
+ "EventQuestOpenQuestEffect": {
+  "source": "クエスト受注！",
+  "text": "接取委託！"
+ },
+ "EventQuestReceivedReward": {
+  "source": "報酬を受け取りました",
+  "text": "已領取獎勵"
+ },
+ "BattlePassPoint": {
+  "source": "バトルパスポイント",
+  "text": "戰鬥通行證點數"
+ },
+ "BattlePassPointRewardDescription": {
+  "source": "バトルパスpt×{0}",
+  "text": "戰鬥通行證pt×{0}"
+ },
+ "NewEventQuest": {
+  "source": "クエスト更新",
+  "text": "委託更新"
+ },
+ "MatchRuleUpdated": {
+  "source": "ルール・ステージが切り替わりました\n再度、試合のルールを確認してください",
+  "text": "規則・場地已切換\n請再次確認對戰規則"
+ },
+ "MatchRuleSelectedDefault": {
+  "source": "ルール・ステージが切り替わりました\n再度、試合のルールを選択してください",
+  "text": "規則・場地已切換\n請再次選擇對戰規則"
+ },
+ "EventQuestToastMissionSuffix": {
+  "source": "…計{0}件",
+  "text": "…共{0}項"
+ },
+ "EventQuestToastCanOpen": {
+  "source": "受注可能なクエストがあります",
+  "text": "有可接取的委託"
+ },
+ "EventQuestToastCanReceive": {
+  "source": "報酬を受け取り可能なクエストがあります",
+  "text": "有可領取獎勵的委託"
+ },
+ "LevelUp": {
+  "source": "Lvアップ",
+  "text": "Lv提升"
+ },
+ "DoLevelUp": {
+  "source": "Lvアップする",
+  "text": "提升Lv"
+ },
+ "Replacement": {
+  "source": "入れ替え",
+  "text": "替換"
+ },
+ "UnEquippable": {
+  "source": "装備不可",
+  "text": "無法裝備"
+ },
+ "NotEquipped": {
+  "source": "未装備",
+  "text": "未裝備"
+ },
+ "ReleaseColorMessage": {
+  "source": "{0}で解放できます！",
+  "text": "可使用{0}解鎖！"
+ },
+ "ShortageColorMessage": {
+  "source": "{0}が不足しています",
+  "text": "{0}不足"
+ },
+ "NotReleaseColor": {
+  "source": "未解放カラー",
+  "text": "未解鎖配色"
+ },
+ "NotReleaseColorMessage": {
+  "source": "解放アイテムが不足しています",
+  "text": "解鎖道具不足"
+ },
+ "ColorNotEditMessage": {
+  "source": "※装備はできません",
+  "text": "※無法裝備"
+ },
+ "AccessoryColorNotReleaseDescription": {
+  "source": "※同じアクセサリーを消費して解放できます",
+  "text": "※可消耗相同飾品來解鎖"
+ },
+ "ColorReleaseConfirmMessage": {
+  "source": "{0}を<color=#ff366a>{1}枚</color>消費して\n{2}の\nカラーを解放します。\nよろしいですか？",
+  "text": "確定要消耗<color=#ff366a>{1}個</color>{0}\n解鎖{2}的\n配色嗎？"
+ },
+ "AccessorySelect": {
+  "source": "アクセ選択",
+  "text": "選擇飾品"
+ },
+ "DoRelease": {
+  "source": "解放する",
+  "text": "解鎖"
+ },
+ "RankFormat": {
+  "source": "{0}位",
+  "text": "第{0}名"
+ },
+ "CharaExclusive": {
+  "source": "ヒーロー\n専用",
+  "text": "英雄\n專用"
+ },
+ "LackMessage": {
+  "source": "不足しています",
+  "text": "不足"
+ },
+ "Appeal": {
+  "source": "アピール",
+  "text": "展示"
+ },
+ "NotMatchType": {
+  "source": "タイプ不一致",
+  "text": "類型不符"
+ },
+ "LiveStartSetting_Caption": {
+  "source": "配信準備",
+  "text": "直播準備"
+ },
+ "LiveStartSetting_Title": {
+  "source": "配信タイトル",
+  "text": "直播標題"
+ },
+ "LiveStartSetting_Category": {
+  "source": "配信カテゴリ",
+  "text": "直播分類"
+ },
+ "LiveStartSetting_Thumbnail": {
+  "source": "配信サムネイル",
+  "text": "直播縮圖"
+ },
+ "LiveStartSetting_Start": {
+  "source": "配信開始",
+  "text": "開始直播"
+ },
+ "LevelUpAvailable": {
+  "source": "LvUP可能",
+  "text": "可提升Lv"
+ },
+ "LevelUpAvailable_HasNoEnoughCoin": {
+  "source": "LvUP可能枚数所持",
+  "text": "持有可提升Lv數量"
+ },
+ "LiveCategory_Battle": {
+  "source": "バトル",
+  "text": "對戰"
+ },
+ "LiveCategory_Talk": {
+  "source": "雑談",
+  "text": "閒聊"
+ },
+ "LiveCategory_Gacha": {
+  "source": "ガチャ",
+  "text": "轉蛋"
+ },
+ "LiveCategory_Official": {
+  "source": "公式配信",
+  "text": "官方直播"
+ },
+ "HEROSTYLE_Name": {
+  "source": "{0}<size=50><space=10>スタイ<space=-6>ル",
+  "text": "{0}<size=50><space=10>風<space=-6>格"
+ },
+ "HEROSTYLESelect": {
+  "source": "ヒーロースタイル選択",
+  "text": "選擇英雄風格"
+ },
+ "EventRoadUniformNotice": {
+  "source": "<size=26><color=#ff366a>最新ヒーローとコラボウェアは\n内容に含まれません</size></color>",
+  "text": "<size=26><color=#ff366a>最新英雄與合作服裝\n不包含在內容中</size></color>"
+ },
+ "EventNoticeAddUniform": {
+  "source": "バトルパスから「{0}」の\nユニフォームウェアが\n出てくるようになりました",
+  "text": "現在起可從戰鬥通行證中\n獲得「{0}」的\n制式運動服了"
+ },
+ "Armor": {
+  "source": "最大アーマー",
+  "text": "最大護甲"
+ },
+ "DoGetRelease": {
+  "source": "{0}入手で解放",
+  "text": "獲得{0}即可解鎖"
+ },
+ "DontShowAgain": {
+  "source": "今後このメッセージを表示しない",
+  "text": "之後不再顯示此訊息"
+ },
+ "SkillDetail": {
+  "source": "スキル詳細",
+  "text": "技能詳情"
+ },
+ "UniformGachaDialogLottery": {
+  "source": "ユニフォームウェアを抽選します",
+  "text": "即將抽選制式運動服"
+ },
+ "UniformGachaDialogAsterisk": {
+  "source": "※最新のヒーローとコラボヒーローは含まれません。",
+  "text": "※不包含最新英雄與合作英雄。"
+ },
+ "Performance_Default": {
+  "source": "初期性能",
+  "text": "初始性能"
+ },
+ "Performance_Max": {
+  "source": "最大育成時性能",
+  "text": "最大養成性能"
+ },
+ "Performance_Current": {
+  "source": "現レベルの性能",
+  "text": "目前等級性能"
+ },
+ "NotReleaseSkin": {
+  "source": "未解放ウェア",
+  "text": "未解鎖服裝"
+ },
+ "GradeUP": {
+  "source": "グレードアップ",
+  "text": "提升等級"
+ },
+ "NoEquipment": {
+  "source": "何も装備していません",
+  "text": "尚未裝備任何物品"
+ },
+ "GetExclusiveAccessory": {
+  "source": "入手済みの専用アクセサリー",
+  "text": "已獲得的專用飾品"
+ },
+ "GetExclusiveAccessory_Head": {
+  "source": "入手済みの専用［頭］アクセサリー",
+  "text": "已獲得的專用［頭部］飾品"
+ },
+ "GetExclusiveAccessory_Back": {
+  "source": "入手済みの専用［背中］アクセサリー",
+  "text": "已獲得的專用［背部］飾品"
+ },
+ "GetExclusiveAccessory_Weapon": {
+  "source": "入手済みの専用［武器］アクセサリー",
+  "text": "已獲得的專用［武器］飾品"
+ },
+ "GetExclusiveAccessory_2": {
+  "source": "入手済みの\n専用アクセサリー",
+  "text": "已獲得的\n專用飾品"
+ },
+ "CharacterLvUpConfirm": {
+  "source": "ヒーローLvアップ確認",
+  "text": "英雄Lv提升確認"
+ },
+ "SkillRankUpConfirm": {
+  "source": "スキルグレードアップ確認",
+  "text": "技能等級提升確認"
+ },
+ "DoGradeUP": {
+  "source": "グレードアップする",
+  "text": "提升等級"
+ },
+ "SelectEmoteFromAbove": {
+  "source": "変更したいエモートを<color=#00c0ff>上のエモート</color>から選んでください",
+  "text": "請從<color=#00c0ff>上方的表情動作</color>選擇要變更的項目"
+ },
+ "SelectEmoteFromBelow": {
+  "source": "変更したいエモートを<color=#00c0ff>下のリスト</color>から選んでください",
+  "text": "請從<color=#00c0ff>下方的清單</color>選擇要變更的項目"
+ },
+ "TapScreenToBack": {
+  "source": "画面タップで戻る",
+  "text": "輕觸畫面返回"
+ },
+ "AofB": {
+  "source": "{0}の\n{1}",
+  "text": "{0}的\n{1}"
+ },
+ "StorehouseConvertTitle": {
+  "source": "変換完了",
+  "text": "轉換完成"
+ },
+ "StorehouseConvertMessage": {
+  "source": "虹色メダルを受け取りました。",
+  "text": "已領取彩虹獎章。"
+ },
+ "StorehouseDeleteMessage": {
+  "source": "アイテムを削除しました。",
+  "text": "已刪除道具。"
+ },
+ "Delete": {
+  "source": "削 除",
+  "text": "刪 除"
+ },
+ "Convert": {
+  "source": "変 換",
+  "text": "轉 換"
+ },
+ "SelectAll": {
+  "source": "全て選択",
+  "text": "全選"
+ },
+ "UnselectAll": {
+  "source": "全選択解除",
+  "text": "取消全選"
+ },
+ "StorehouseConvertConfirm": {
+  "source": "アイテムを虹色メダルに変換します。\n変換したアイテムは元に戻せません。",
+  "text": "確定要將道具轉換為彩虹獎章嗎？\n轉換後的道具將無法復原。"
+ },
+ "StorehouseDeleteConfirm": {
+  "source": "選択したアイテムを削除します。",
+  "text": "確定要刪除所選道具。"
+ },
+ "StorehouseDeleteAlertNote": {
+  "source": "<color=#ff366a>※削除により入手できるアイテムはありません。\n　また、削除したアイテムは元に戻りません。</color>",
+  "text": "<color=#ff366a>※刪除道具無法獲得任何物品。\n　且刪除後的道具無法復原。</color>"
+ },
+ "StorehouseConvertConfirmTitle": {
+  "source": "変換確認",
+  "text": "轉換確認"
+ },
+ "StorehouseDeleteConfirmTitle": {
+  "source": "削除確認",
+  "text": "刪除確認"
+ },
+ "Accessory_Short": {
+  "source": "アクセ",
+  "text": "飾品"
+ },
+ "Skin_Short": {
+  "source": "ウェア",
+  "text": "服裝"
+ },
+ "StorehouseDeleteConfirmCheckBox": {
+  "source": "アイテムを削除する",
+  "text": "刪除道具"
+ },
+ "DeleteComplete": {
+  "source": "削除完了",
+  "text": "刪除完成"
+ },
+ "ExchangeEndAt": {
+  "source": "交換期限",
+  "text": "兌換期限"
+ },
+ "ExchangeRemain": {
+  "source": "交換回数",
+  "text": "兌換次數"
+ },
+ "Exchange": {
+  "source": "交 換",
+  "text": "兌 換"
+ },
+ "DoExchange": {
+  "source": "交換する",
+  "text": "兌換"
+ },
+ "ResetAt": {
+  "source": "リセットまで {0}",
+  "text": "距離重置 {0}"
+ },
+ "EndAt": {
+  "source": "終了まで {0}",
+  "text": "距離結束 {0}"
+ },
+ "ExchangeConfirm": {
+  "source": "選択したアイテムを交換しますか？",
+  "text": "確定要兌換所選道具嗎？"
+ },
+ "RemainPrefix": {
+  "source": "あと",
+  "text": "剩餘"
+ },
+ "PossessionCount": {
+  "source": "現在の所持数",
+  "text": "目前持有數"
+ },
+ "ExpiredNotificationBadge": {
+  "source": "終了間近！",
+  "text": "即將結束！"
+ },
+ "CountSuffix": {
+  "source": "回",
+  "text": "次"
+ },
+ "ExchangeConfirmTitle": {
+  "source": "交換確認",
+  "text": "兌換確認"
+ },
+ "ExchangeComplete": {
+  "source": "交換が完了しました。",
+  "text": "兌換完成。"
+ },
+ "ExchangeMessage": {
+  "source": "{0}消費して\n{1}を交換しますか？",
+  "text": "確定要消耗{0}\n兌換{1}嗎？"
+ },
+ "ExchangeMessageMultiCost": {
+  "source": "{0}を<color=#ff366a>{1}個</color>",
+  "text": "<color=#ff366a>{1}個</color>{0}"
+ },
+ "AboutBondRanking": {
+  "source": "絆ランキングについて",
+  "text": "關於羈絆排行榜"
+ },
+ "AboutBondRankingDesc": {
+  "source": "ヒーローレベルMAX後に、バトルリザルトで\n蓄積される<color=#ff366a>絆pt</color>が高いプレイヤー順に表示されます。\n\n絆ランキングは各ヒーローごとに存在します。\n※ランキング報酬はありません。",
+  "text": "英雄達到等級MAX後，將依對戰結算時\n累積的<color=#ff366a>羈絆pt</color>由高至低顯示玩家排行。\n\n每位英雄皆有各自的羈絆排行榜。\n※沒有排行榜獎勵。"
+ },
+ "TermFormat": {
+  "source": "開催期間 : {0}〜{1}",
+  "text": "舉辦期間 : {0}～{1}"
+ },
+ "LoginItemReceive": {
+  "source": "{0}を受け取りました",
+  "text": "已領取{0}"
+ },
+ "News_Title": {
+  "source": "お知らせ",
+  "text": "公告"
+ },
+ "News_Hold": {
+  "source": "開 催",
+  "text": "舉 辦"
+ },
+ "TermFormat_Aggregation": {
+  "source": "集計期間 : {0}〜{1}",
+  "text": "統計期間 : {0}～{1}"
+ },
+ "AtTimeFormat": {
+  "source": "{0}時点",
+  "text": "截至{0}"
+ },
+ "Acceptance_BattlePass": {
+  "source": "バトルパスptを受け取りました。",
+  "text": "已領取戰鬥通行證pt。"
+ },
+ "GoBack": {
+  "source": "前 へ",
+  "text": "上 頁"
+ },
+ "GoNext": {
+  "source": "次 へ",
+  "text": "下 頁"
+ },
+ "RandomBadgeDetails": {
+  "source": "ランダムウェポンチップ詳細",
+  "text": "隨機武器晶片詳情"
+ },
+ "BadgeDetails": {
+  "source": "ウェポンチップ詳細",
+  "text": "武器晶片詳情"
+ },
+ "ExtraSkillDetails": {
+  "source": "EXスキルチップ詳細",
+  "text": "EX技能晶片詳情"
+ },
+ "SkinProficiencyDetails": {
+  "source": "カラー熟練度詳細",
+  "text": "配色熟練度詳情"
+ },
+ "SkillRankUpDetails": {
+  "source": "スキルグレード詳細",
+  "text": "技能等級詳情"
+ },
+ "Selecting": {
+  "source": "選択中",
+  "text": "選擇中"
+ },
+ "RemoveAchievementMessage": {
+  "source": "「なし」を選択した場合は\n称号の表示が空欄になります",
+  "text": "選擇「無」時，\n稱號欄位將會顯示為空白"
+ },
+ "UnSelected": {
+  "source": "未選択",
+  "text": "未選擇"
+ },
+ "Steady": {
+  "source": "定 常",
+  "text": "常 駐"
+ },
+ "Event": {
+  "source": "イベント",
+  "text": "活動"
+ },
+ "Change": {
+  "source": "変 更",
+  "text": "變 更"
+ },
+ "AccessoryReleaseColorMessage": {
+  "source": "あと<color=#ff366a>{0}色</color>解放できます！",
+  "text": "還可以解鎖<color=#ff366a>{0}種配色</color>！"
+ },
+ "Releasable": {
+  "source": "解放可能",
+  "text": "可解鎖"
+ },
+ "ReleaseAllColors": {
+  "source": "全色解放",
+  "text": "全部解鎖"
+ },
+ "StorehouseStyleMessage": {
+  "source": "スタイルのLvUPに使用できるアイテムが含まれています。",
+  "text": "包含可用於提升風格Lv的道具。"
+ },
+ "StorehouseWeaponChipMessage": {
+  "source": "チップのLvUPに使用できるアイテムが含まれています。",
+  "text": "包含可用於提升晶片Lv的道具。"
+ },
+ "StorehouseAccessoryColorMessage": {
+  "source": "アクセサリーのカラー解放に使用できるアイテムが含まれています。",
+  "text": "包含可用於解鎖飾品配色的道具。"
+ },
+ "StorehouseChangeConfirmCheckBox": {
+  "source": "アイテムを変換する",
+  "text": "轉換道具"
+ },
+ "StyleLvUp": {
+  "source": "ヒーロースタイルLvアップ",
+  "text": "英雄風格Lv提升"
+ },
+ "MainStyle": {
+  "source": "メインスタイル",
+  "text": "主風格"
+ },
+ "MainPerformMain": {
+  "source": "メインスタイル効果",
+  "text": "主風格效果"
+ },
+ "SubPerformaSub": {
+  "source": "サブスタイル効果",
+  "text": "副風格效果"
+ },
+ "RequiredNumber": {
+  "source": "必要：{0}",
+  "text": "需要：{0}"
+ },
+ "LvLockMessage": {
+  "source": "Lv{0}で\n解放",
+  "text": "Lv{0}\n解鎖"
+ },
+ "StyleLvUpConfirm": {
+  "source": "ヒーロースタイルLvアップ確認",
+  "text": "英雄風格Lv提升確認"
+ },
+ "DrawSkillDetails": {
+  "source": "ドロースキル詳細",
+  "text": "抽取技能詳情"
+ },
+ "StyleReinforcement": {
+  "source": "スタイル強化",
+  "text": "風格強化"
+ },
+ "StyleLvMaxMessage": {
+  "source": "レベルMAXのため、\n強化できません。",
+  "text": "因已達等級MAX，\n無法強化。"
+ },
+ "MainStyleSelect": {
+  "source": "メインスタイル選択",
+  "text": "選擇主風格"
+ },
+ "SubStyleSelect": {
+  "source": "サブスタイル選択",
+  "text": "選擇副風格"
+ },
+ "SubStyle_NoSet": {
+  "source": "サブスタイルを装備していないため\n効果がありません。",
+  "text": "因未裝備副風格，\n目前沒有效果。"
+ },
+ "ThisSet_Overwrite": {
+  "source": "このセットに上書き",
+  "text": "覆蓋此編組"
+ },
+ "ThisSet_Call": {
+  "source": "このセットを呼出し",
+  "text": "呼叫此編組"
+ },
+ "Set_Call_RegisterSelectMessage": {
+  "source": "登録／呼出したいセットを選んでください",
+  "text": "請選擇要登錄／呼叫的編組"
+ },
+ "CharaSet": {
+  "source": "ヒーローセット",
+  "text": "英雄編組"
+ },
+ "Set_Call_Register": {
+  "source": "登録／呼出",
+  "text": "登錄／呼叫"
+ },
+ "DownloadConfirm": {
+  "source": "ダウンロード確認",
+  "text": "下載確認"
+ },
+ "DownloadConfirmMessage": {
+  "source": "ゲームをプレイするための\n最新データをダウンロードします。\n\nWi-Fi環境でのダウンロードをおすすめします。\n\n\nファイルサイズ\n{0}GB",
+  "text": "即將下載遊玩遊戲所需的\n最新資料。\n\n建議在Wi-Fi環境下進行下載。\n\n\n檔案大小\n{0}GB"
+ },
+ "DownloadConfirmMessage_1": {
+  "source": "ゲーム開始データ<color=#ff366a>{0}MB</color>を\nダウンロードします。\nよろしいですか？",
+  "text": "即將下載遊戲開始資料<color=#ff366a>{0}MB</color>。\n確定嗎？"
+ },
+ "DownloadConfirmMessage_2": {
+  "source": "ゲームに必要なデータ<color=#ff366a>{0}MB</color>を\nダウンロードします。\nよろしいですか？",
+  "text": "即將下載遊戲所需資料<color=#ff366a>{0}MB</color>。\n確定嗎？"
+ },
+ "BatchDownload": {
+  "source": "一括ダウンロードする",
+  "text": "一併下載"
+ },
+ "DownloadConfirmMessage_3": {
+  "source": "ゲームに必要なデータ<color=#ff366a>{0}MB</color>を全てダウンロードします。",
+  "text": "即將下載所有遊戲所需的資料<color=#ff366a>{0}MB</color>。"
+ },
+ "DownloadConfirmMessage_4": {
+  "source": "※Wi-Fi環境でのダウンロードを推奨します。",
+  "text": "※建議在Wi-Fi環境下進行下載。"
+ },
+ "AbilityLimit": {
+  "source": "効果が上限に達しています",
+  "text": "效果已達上限"
+ },
+ "SkillEnhanceDesc_DamageUpRate": {
+  "source": "ダメージアップ",
+  "text": "傷害提升"
+ },
+ "SkillEnhanceDesc_CoreHitDamageUpRate": {
+  "source": "コアダメージアップ",
+  "text": "核心傷害提升"
+ },
+ "SkillEnhanceDesc_HealHpValue": {
+  "source": "HP回復量アップ",
+  "text": "HP回復量提升"
+ },
+ "SkillEnhanceDesc_RestoreShieldValue": {
+  "source": "シールド回復量アップ",
+  "text": "護盾回復量提升"
+ },
+ "SkillEnhanceDesc_CoolTimeSpeedUpRate": {
+  "source": "クールタイム短縮",
+  "text": "冷卻時間縮短"
+ },
+ "AccessoryColorReleaseConfirmMessage": {
+  "source": "保管庫の{0}を<color=#ff366a>{1}個</color>消費して\nカラーを解放します。\nよろしいですか？",
+  "text": "確定要消耗保管庫內的<color=#ff366a>{1}個</color>{0}\n來解鎖配色嗎？"
+ },
+ "Sort_Rank": {
+  "source": "ランク",
+  "text": "階級"
+ },
+ "LvUpConfirmationMessage": {
+  "source": "消費して\nLvアップしますか？",
+  "text": "確定要消耗並\n提升Lv嗎？"
+ },
+ "ReleaseColors": {
+  "source": "色解放",
+  "text": "解鎖配色"
+ },
+ "ConsumeJewelConfirmMessage": {
+  "source": "{0}<color=#ff366a>{1}個</color>消費して\n{2}を入手します。\n本当によろしいですか？",
+  "text": "確定要消耗<color=#ff366a>{1}個</color>{0}\n獲得{2}嗎？"
+ },
+ "EventRoadConfirmMessage_Attention": {
+  "source": "※プレゼントボックス内にて受け取り期限を確認してください。\n一部のアイテムは、パスの終了時にパス内で\n受け取れなくなりますのでご注意ください。",
+  "text": "※請在禮物箱內確認領取期限。\n請注意，部分道具在通行證結束時\n將無法於通行證內領取。"
+ },
+ "EventRoadConfirmMessage_Paid": {
+  "source": "※有償ジュエルから先に消費されます。",
+  "text": "※將優先消耗付費寶石。"
+ },
+ "MainStyleEquipableHero": {
+  "source": "メインスタイル装備可能ヒーロー",
+  "text": "可裝備主風格的英雄"
+ },
+ "RequiredFor": {
+  "source": "に必要",
+  "text": "所需"
+ },
+ "None": {
+  "source": "なし",
+  "text": "無"
+ },
+ "EquipmentEmblem": {
+  "source": "選択中の称号に変更しました。",
+  "text": "已變更為所選的稱號。"
+ },
+ "consumption": {
+  "source": "消費",
+  "text": "消耗"
+ },
+ "PaidJewel": {
+  "source": "有償ジュエル",
+  "text": "付費寶石"
+ },
+ "Jewel": {
+  "source": "ジュエル",
+  "text": "寶石"
+ },
+ "PremiumPass": {
+  "source": "プレミアムパス",
+  "text": "高級通行證"
+ },
+ "ExpStoneGaugeExplanation": {
+  "source": "ゲージが満タンになるとEXPストーンを入手できます。\nEXPストーンポイントは視聴や、ヒーローLvが\nMAXのヒーローを使用したバトルで溜まります。",
+  "text": "能量條集滿後即可獲得EXP石。\nEXP石點數可透過觀看直播，或使用\n英雄Lv已達MAX的英雄進行對戰來累積。"
+ },
+ "ExpGauge": {
+  "source": "EXPストーンポイント",
+  "text": "EXP石點數"
+ },
+ "ExpirationDate": {
+  "source": "有効期限",
+  "text": "有效期限"
+ },
+ "ReceiveExpiredItemMessage": {
+  "source": "期限切れのため、アイテムを受け取れませんでした",
+  "text": "因已超過期限，無法領取道具"
+ },
+ "ReceiveContainsExpiredItemMessage": {
+  "source": "期限切れのため、受け取れなかったアイテムがあります",
+  "text": "因部分項目已超過期限，有未能領取的道具"
+ },
+ "ItemDetail_Ugc": {
+  "source": "※プロフィール編集画面から使用できます。",
+  "text": "※可從個人檔案編輯畫面使用。"
+ },
+ "ItemDetail_Emblem": {
+  "source": "※称号編成画面から使用できます。",
+  "text": "※可從稱號編組畫面使用。"
+ },
+ "UserLiveNotification": {
+  "source": "{0}が配信を開始！\n{1}",
+  "text": "{0}開始直播了！\n{1}"
+ },
+ "Matching_LiveQualityMessage": {
+  "source": "配信中は、バトルの品質が配信専用設定に切り替わります",
+  "text": "直播期間，對戰畫質將切換為直播專用設定"
+ },
+ "SubStyleSlotUnlockConditionMessage": {
+  "source": "下記の条件を満たすと装備枠が解放されます",
+  "text": "達成以下條件即可解鎖裝備欄位"
+ },
+ "RenderIntervalMessage": {
+  "source": "<align=\"center\">端末の発熱を検知しました\n<align=\"center\">一時的にフレームレートを調整し\n<align=\"center\">端末の負荷を軽減します\n\n<align=\"left\"><size=80%>※発熱が収まるとフレームレートは\n自動で元に戻ります\n\n※自動調整のON/OFFは\nオプションから変更できます",
+  "text": "<align=\"center\">偵測到裝置發熱\n<align=\"center\">將暫時調整幀率\n<align=\"center\">以減輕裝置負擔\n\n<align=\"left\"><size=80%>※待裝置降溫後，幀率將會\n自動恢復原狀\n\n※自動調整的ON/OFF\n可於選項中變更"
+ },
+ "HeatThermalSettingOFFConfirm": {
+  "source": "負荷が高いため、端末が熱くなり\n動作が不安定になる可能性があります。\n\n本当に自動調整をOFFにしますか？",
+  "text": "由於系統負擔較高，裝置可能會發熱\n並導致運作不穩定。\n\n確定要關閉自動調整嗎？"
+ },
+ "HeatThermalMessage": {
+  "source": "端末の発熱を検知しました。\n一時的にフレームレートを調整し\n端末の負荷を軽減します。",
+  "text": "偵測到裝置發熱。\n將暫時調整幀率\n以減輕裝置負擔。"
+ },
+ "HeatThermalMessageSupplement": {
+  "source": "※発熱が収まるとフレームレートは自動で元に戻ります。\n※自動調整のON/OFFはオプションから変更できます。",
+  "text": "※待裝置降溫後，幀率將會自動恢復原狀。\n※自動調整的ON/OFF可於選項中變更。"
+ },
+ "EquippedMainStyle": {
+  "source": "装備中のメインスタイル効果",
+  "text": "已裝備的主風格效果"
+ },
+ "CharaRankUnlockConditionMessage": {
+  "source": "下記の条件を満たすとランク機能が解放されます",
+  "text": "達成以下條件即可解鎖階級功能"
+ },
+ "RewardReceiveWithTitle": {
+  "source": "{0}報酬を受け取りました",
+  "text": "已領取{0}獎勵"
+ },
+ "ConsumeJewelConfirmMessageVariant": {
+  "source": "{0}<color=#ff366a>{1}個</color>消費して\n{2}を{3}入手します。\n本当によろしいですか？",
+  "text": "確定要消耗<color=#ff366a>{1}個</color>{0}\n獲得{3}份{2}嗎？"
+ },
+ "CongratulationsOnGettingTheReward": {
+  "source": "報酬獲得おめでとう！",
+  "text": "恭喜獲得獎勵！"
+ },
+ "Achievement_Reward": {
+  "source": "称 号",
+  "text": "稱 號"
+ },
+ "ProfileMaterial_Reward": {
+  "source": "プロフ素材",
+  "text": "名片素材"
+ },
+ "FavoritedNotification": {
+  "source": "{0}に\nお気に入りに登録されました",
+  "text": "已被{0}\n加入關注"
+ },
+ "FriendRequestNotification": {
+  "source": "{0}から\nフレンド申請が届いています",
+  "text": "收到來自{0}的\n好友申請"
+ },
+ "EquipableHero": {
+  "source": "装備可能なヒーロー",
+  "text": "可裝備的英雄"
+ },
+ "AvailableHero": {
+  "source": "使用可能なヒーロー",
+  "text": "可使用的英雄"
+ },
+ "EquipablCommonAccessory": {
+  "source": "装備可能な\n共通アクセサリー",
+  "text": "可裝備的\n共通飾品"
+ },
+ "EquipablCommonAccessory_2": {
+  "source": "装備可能な共通アクセサリー",
+  "text": "可裝備的共通飾品"
+ },
+ "EquipablCommonAccessory_Message1": {
+  "source": "このヒーローは\nすべての共通アクセサリーを装備できます。",
+  "text": "此英雄可裝備\n所有共通飾品。"
+ },
+ "EquipablCommonAccessory_Message2": {
+  "source": "このヒーローは\n以下の共通アクセサリーを装備できません。",
+  "text": "此英雄無法裝備\n以下共通飾品。"
+ },
+ "EquipablCommonAccessory_Message3": {
+  "source": "詳細はガチャ詳細画面などで\n各アクセサリー詳細をご確認ください。",
+  "text": "詳情請至轉蛋詳情畫面等處\n確認各飾品的詳細說明。"
+ },
+ "EquipablCommonAccessory_Message4": {
+  "source": "このヒーローは\n共通アクセサリーを装備できません。",
+  "text": "此英雄無法裝備\n共通飾品。"
+ },
+ "EquipablCommonAccessory_Head": {
+  "source": "・一部の頭装備",
+  "text": "・部分頭部裝備"
+ },
+ "EquipablCommonAccessory_Back": {
+  "source": "・一部の背中装備",
+  "text": "・部分背部裝備"
+ },
+ "EquipablCommonAccessory_Head_All": {
+  "source": "・すべての頭装備",
+  "text": "・所有頭部裝備"
+ },
+ "EquipablCommonAccessory_Back_All": {
+  "source": "・すべての背中装備",
+  "text": "・所有背部裝備"
+ },
+ "AccessoryList_Empty": {
+  "source": "装備できるアクセサリーを所持していません",
+  "text": "未持有可裝備的飾品"
+ },
+ "IllustrationStory": {
+  "source": "イラスト\nストーリー",
+  "text": "插畫\n故事"
+ },
+ "Exclusive": {
+  "source": "専用",
+  "text": "專用"
+ },
+ "ResourceDescription_CharaAccessory_Common": {
+  "source": "ヒーローを着飾れる\n※複数入手でカラー解放可能",
+  "text": "可用於裝扮英雄\n※獲得多個即可解鎖配色"
+ },
+ "ResourceDescription_CharaAccessory_Exclusive": {
+  "source": "特定のヒーローを着飾れる\n※複数入手でカラー解放可能",
+  "text": "可用於裝扮特定英雄\n※獲得多個即可解鎖配色"
+ },
+ "MannersPointFluctuationTitle": {
+  "source": "マナーポイント変動",
+  "text": "禮儀分數變動"
+ },
+ "LackOfMannersPointsTitle": {
+  "source": "マナーポイント不足",
+  "text": "禮儀分數不足"
+ },
+ "MatchingLimitedTitle": {
+  "source": "マッチング制限中",
+  "text": "配對限制中"
+ },
+ "MannersPointFluctuationDiscription": {
+  "source": "不適切な行為が確認されたため\nマナーポイントが変動しました。",
+  "text": "因確認到不當行為，\n禮儀分數已發生變動。"
+ },
+ "LackOfMannersPointsDiscription": {
+  "source": "マナーポイントが不足しているため、\nこのルールでは試合に参加できません。\n\nマナーポイントは\n他のルールで試合を完了したり\n別の日にログインすることで回復します。",
+  "text": "由於禮儀分數不足，\n無法參加此規則的對戰。\n\n禮儀分數可透過\n完成其他規則的對戰，\n或於隔天登入遊戲來恢復。"
+ },
+ "MatchingLimitedDiscription": {
+  "source": "マナーポイントのペナルティにより\nマッチングが制限されています。\n\n{0}\nにマッチングが可能になります。",
+  "text": "因禮儀分數懲罰，\n目前配對受到限制。\n\n將於\n{0}\n解除配對限制。"
+ },
+ "MannersPointFluctuationLimitedDiscription": {
+  "source": "マナーポイントが低下しているため、\n以下のペナルティが発生します。\n",
+  "text": "由於禮儀分數降低，\n將受到以下懲罰。\n"
+ },
+ "MannersPointLoginRestricted": {
+  "source": "マナーポイントの減少により\nログイン制限が発生しました。\n（{0}まで）\n\nタイトル画面に戻ります。",
+  "text": "因禮儀分數降低，\n已觸發登入限制。\n（至{0}止）\n\n即將返回標題畫面。"
+ },
+ "ExpiryItemTimeFormat": {
+  "source": "HH:mmまで",
+  "text": "至HH:mm止"
+ },
+ "MannersPointFluctuationDecreaseAdminOperation": {
+  "source": "{0}頃　運営チームによる操作  <color=#FF366A>(-{1})</color>",
+  "text": "{0}左右　營運團隊處理  <color=#FF366A>(-{1})</color>"
+ },
+ "MannersPointFluctuationDecreaseDisconnect": {
+  "source": "{0}頃　試合の途中退出 <color=#FF366A>(-{1})</color>",
+  "text": "{0}左右　對戰中途退出 <color=#FF366A>(-{1})</color>"
+ },
+ "MannerPointRestrictionLogin": {
+  "source": "一定時間、ゲームにログインできません({0}まで)",
+  "text": "一定時間內無法登入遊戲(至{0}止)"
+ },
+ "MannerPointRestrictionMatching": {
+  "source": "一定時間、全バトルに参加できません({0}まで)",
+  "text": "一定時間內無法參加所有對戰(至{0}止)"
+ },
+ "MannerPointRestrictionRandomMatch": {
+  "source": "常にバトルにソロ参加できません",
+  "text": "一律無法單人參加對戰"
+ },
+ "MannerPointRestrictionGradedMatch": {
+  "source": "常にランクマッチに参加できません",
+  "text": "一律無法參加階級賽"
+ },
+ "MannerPointRestrictionRatingDecrease": {
+  "source": "途中退出時、RPが減少するようになります",
+  "text": "中途退出時將會扣除RP"
+ },
+ "ManagementMessage": {
+  "source": "運営からのメッセージがあります。",
+  "text": "收到來自營運團隊的訊息。"
+ },
+ "StorehouseUniformMessage": {
+  "source": "ユニフォームガチャから排出されなくなったユニフォームを破棄、\n変換しようとしています",
+  "text": "您即將捨棄或轉換\n已不再於制式運動服轉蛋登場的運動服"
+ },
+ "LiveWatchRestartWatchTitle": {
+  "source": "おつかれさまでした！",
+  "text": "辛苦了！"
+ },
+ "LiveWatchRestartWatchDescriptionFormat": {
+  "source": "{0}の配信に戻りますか？",
+  "text": "要返回{0}的直播嗎？"
+ },
+ "LiveWatchShowResultAnnounce": {
+  "source": "視聴が終了したため、\n視聴リザルトを表示します。",
+  "text": "由於觀看已結束，\n即將顯示觀看結算。"
+ },
+ "LiveResultOpenMessageTitle": {
+  "source": "配信終了",
+  "text": "直播結束"
+ },
+ "LiveResultOpenMessageDescription": {
+  "source": "配信が終了したため、配信リザルトを表示します。",
+  "text": "由於直播已結束，即將顯示直播結算。"
+ },
+ "LiveWatchResultOpenMessageTitle": {
+  "source": "視聴終了",
+  "text": "觀看結束"
+ },
+ "LiveWatchResultOpenMessageDescription": {
+  "source": "視聴が終了したため、視聴リザルトを表示します。",
+  "text": "由於觀看已結束，即將顯示觀看結算。"
+ },
+ "LiveTips": {
+  "source": "配信のコツ",
+  "text": "直播秘訣"
+ },
+ "SkillMovieMessage": {
+  "source": "※動画は最大グレード時のものです",
+  "text": "※影片為最高技能等級時的表現"
+ },
+ "PossessionCount_2": {
+  "source": "所持数",
+  "text": "持有數"
+ },
+ "PossessionWearGem": {
+  "source": "所持ウェアジェム",
+  "text": "持有服裝晶石"
+ },
+ "WearGemMessage_1": {
+  "source": "ウェアジェム交換所\nで解放可能",
+  "text": "可於服裝晶石兌換所\n解鎖"
+ },
+ "WearGemMessage_2": {
+  "source": "交換所で\n解放可能",
+  "text": "可於兌換所\n解鎖"
+ },
+ "WearGemMessage_3": {
+  "source": "現在ウェアジェムは\n入手できません",
+  "text": "目前無法取得\n服裝晶石"
+ },
+ "FesLink_AccountLink_Note": {
+  "source": "フェスLinkの利用にはアプリ内での\n「データ連携」が必要です。",
+  "text": "使用祭典Link需先於應用程式內\n進行「資料連動」。"
+ },
+ "FesLink_AccountLink_LinkButton": {
+  "source": "データ連携",
+  "text": "資料連動"
+ },
+ "BoostItemUseTitle": {
+  "source": "ブーストアイテムの使用",
+  "text": "使用加成道具"
+ },
+ "BoostItemTimesText": {
+  "source": "倍ブースト",
+  "text": "倍加成"
+ },
+ "UpdateFailed": {
+  "source": "更新に失敗しました。",
+  "text": "更新失敗。"
+ },
+ "WearGemMessage_4": {
+  "source": "ウェアジェム交換所\nで交換可能",
+  "text": "可於服裝晶石兌換所\n兌換"
+ },
+ "CountMatch": {
+  "source": "試合",
+  "text": "場對戰"
+ },
+ "WearGemDialogMessage": {
+  "source": "一定数集めると、\n交換所でウェアと交換できます。",
+  "text": "收集滿一定數量後，\n即可於兌換所兌換服裝。"
+ },
+ "WearGem": {
+  "source": "ウェアジェム",
+  "text": "服裝晶石"
+ },
+ "NoExpired": {
+  "source": "期限なし",
+  "text": "無期限"
+ },
+ "CharaSkinExchangeLimitaion": {
+  "source": "※ウェアは1度に10着まで交換可能です",
+  "text": "※一次最多可兌換10套服裝"
+ },
+ "MemoryAlart": {
+  "source": "端末のメモリが不足しています",
+  "text": "裝置記憶體不足"
+ },
+ "MemoryAlartMessage": {
+  "source": "アプリがクラッシュする可能性があります。\n空き容量を増やすために\n<color=#ff366a>ゲームの再起動</color>をおすすめします。",
+  "text": "應用程式可能會發生閃退。\n為了釋放可用空間，\n建議<color=#ff366a>重新啟動遊戲</color>。"
+ },
+ "CharismaHero": {
+  "source": "カリスマヒーロー",
+  "text": "魅力英雄"
+ },
+ "CharismaHero_Message": {
+  "source": "カリスマヒーローとは、一定期間カリスマ効果が\n発動して、通常よりパワーアップするヒーローです。\n期間が終了すると、カリスマ効果はなくなります。",
+  "text": "魅力英雄是指在特定期間內發動魅力效果，\n能力比平時更強的英雄。\n期間結束後，魅力效果就會消失。"
+ },
+ "SimpleTermFormat": {
+  "source": "{0}〜{1}",
+  "text": "{0}～{1}"
+ },
+ "Charisma": {
+  "source": "カリスマ",
+  "text": "魅力"
+ },
+ "EquipablCommonAccessory_Message5": {
+  "source": "このヒーローは\n一部の共通アクセサリーのみ装備できます",
+  "text": "此英雄僅可裝備\n部分共通飾品"
+ },
+ "SellByDateRemaining": {
+  "source": "販売期限：あと{0}",
+  "text": "販售期限：剩餘{0}"
+ },
+ "SeasonMedal": {
+  "source": "シーズンメダル",
+  "text": "賽季獎章"
+ },
+ "AcquisitionLimitReached": {
+  "source": "獲得上限に達しました",
+  "text": "已達獲得上限"
+ },
+ "SeasonMedalAquireInfoFormat": {
+  "source": "本日獲得：{0:#,0}/{1:#,0}　今週獲得：{2:#,0}/{3:#,0}",
+  "text": "今日獲得：{0:#,0}/{1:#,0}　本週獲得：{2:#,0}/{3:#,0}"
+ },
+ "StockCount": {
+  "source": "残り{0}回",
+  "text": "剩餘{0}次"
+ },
+ "BadgeLvUpConfirmationMessage_CostResource": {
+  "source": "{0}を<color=#ff366a>{1}</color>",
+  "text": "{0}<color=#ff366a>{1}</color>"
+ },
+ "BadgeLvUpConfirmationMessage_Description": {
+  "source": "消費して\nLvアップしますか？",
+  "text": "確定要消耗並\n提升Lv嗎？"
+ },
+ "RandomRewardBoxReceive": {
+  "source": "{0}\nを入手しました。",
+  "text": "獲得了\n{0}。"
+ },
+ "RandomRewardBox": {
+  "source": "フェスロット",
+  "text": "祭典寶盒"
+ },
+ "RandomRewardBox_HomeHelp": {
+  "source": "バトルをした回数に応じて\nホーム画面で「フェスロット」を開封します\n\nフェスロット開封時は\nレア度が上がるほど豪華報酬をGETできます！\n\n更新まで：<color=#ff366a>{0}</color>",
+  "text": "依進行對戰的次數，\n可在主畫面開啟「祭典寶盒」\n\n開啟祭典寶盒時，\n稀有度越高，就能GET越豪華的獎勵！\n\n距離更新：<color=#ff366a>{0}</color>"
+ },
+ "GradeRandomRewardBox": {
+  "source": "ランクロット",
+  "text": "階級寶盒"
+ },
+ "RandomRewardBox_HomeHelp_Title": {
+  "source": "バトルでフェスロットをGET！",
+  "text": "參加對戰GET祭典寶盒！"
+ },
+ "SpecialRandomRewardBox": {
+  "source": "スペシャルロット",
+  "text": "特別寶盒"
+ },
+ "SoloBattleRoyaleCantPlayOnParty": {
+  "source": "ソロ専用のルールです",
+  "text": "此為單人專用規則"
+ },
+ "GachaDailyLimitedFreeFormat": {
+  "source": "1日{0}回無料！",
+  "text": "每日免費{0}次！"
+ },
+ "LuminousCloth": {
+  "source": "ルミナスクロス",
+  "text": "流光布料"
+ },
+ "StorehouseLuminousClothMessage": {
+  "source": "ルミナスカラー解放に使用できるアイテムが含まれています。",
+  "text": "包含可用於解鎖流光配色的道具。"
+ },
+ "StorehouseLuminousClothConvertWarning": {
+  "source": "未解放のルミナスカラー解放に使用できるアイテムが含まれています。本当に変換しますか？",
+  "text": "包含可用於解鎖未解鎖流光配色的道具。確定要轉換嗎？"
+ },
+ "StorehouseLuminousClothDeleteWarning": {
+  "source": "未解放のルミナスカラー解放に使用できるアイテムが含まれています。本当に削除しますか？",
+  "text": "包含可用於解鎖未解鎖流光配色的道具。確定要刪除嗎？"
+ },
+ "CantOpenCustomMatchProfile": {
+  "source": "現在はプロフィールを確認できません。",
+  "text": "目前無法查看個人檔案。"
+ },
+ "AcceptedRegistrationInvite": {
+  "source": "招待を受け取りました。\n\n特別なログインボーナスとプレゼントボックスから報酬を受け取ろう！",
+  "text": "已接受邀請。\n\n快領取特別登入獎勵並前往禮物箱領獎吧！"
+ },
+ "AcceptedRegistrationInviteTitle": {
+  "source": "招待成立",
+  "text": "邀請成立"
+ },
+ "CopyToClipboard": {
+  "source": "{0}\nをクリップボードにコピーしました。",
+  "text": "已將{0}\n複製到剪貼簿。"
+ },
+ "SavePicture": {
+  "source": "画像を保存しました",
+  "text": "已儲存圖片"
+ },
+ "NoticeRentalHeroLevelup": {
+  "source": "レンタルヒーローのためレベルは固定です",
+  "text": "因屬於租借英雄，等級為固定"
+ },
+ "NoticeRentalStyleCardLevelup": {
+  "source": "レンタルスタイルのためレベルは固定です",
+  "text": "因屬於租借風格，等級為固定"
+ },
+ "JewelRandomRewardBox": {
+  "source": "ジュエルロット",
+  "text": "寶石寶盒"
+ },
+ "GemRandomRewardBox": {
+  "source": "ジェムロット",
+  "text": "晶石寶盒"
+ },
+ "NoticeRentalBadgeLevelup": {
+  "source": "レンタルチップのためレベルは固定です",
+  "text": "因屬於租借晶片，等級為固定"
+ },
+ "TrialCharaAmount": {
+  "source": "貸出数",
+  "text": "出借數"
+ },
+ "Weapon": {
+  "source": "ウェポン",
+  "text": "武器"
+ },
+ "ExtraSkill": {
+  "source": "EXスキル",
+  "text": "EX技能"
+ },
+ "TrialHero": {
+  "source": "レンタルヒーロー",
+  "text": "租借英雄"
+ },
+ "Performance_Default_ShortDesc": {
+  "source": "初期",
+  "text": "初始"
+ },
+ "Detail": {
+  "source": "詳細",
+  "text": "詳情"
+ },
+ "ConfirmUnsavedChanges": {
+  "source": "変更が確定していません。\n変更を反映しますか？",
+  "text": "變更尚未確定。\n要套用變更嗎？"
+ },
+ "FilterOn": {
+  "source": "絞り込み中",
+  "text": "篩選中"
+ },
+ "FilterOff": {
+  "source": "絞り込み",
+  "text": "篩選"
+ },
+ "NoHitSubStyle": {
+  "source": "該当するサブスタイルを所持していません",
+  "text": "未持有符合條件的副風格"
+ },
+ "DrawSkillFilter_Title": {
+  "source": "ドロースキル絞り込み",
+  "text": "篩選抽取技能"
+ },
+ "DrawSkillSelect_Title": {
+  "source": "強化するドロースキル",
+  "text": "選擇要強化的抽取技能"
+ },
+ "RecommendedSubStyles": {
+  "source": "サブスタイル\nおすすめ装備",
+  "text": "副風格\n推薦裝備"
+ },
+ "ComebackMissionDialog_Title": {
+  "source": "カムバックミッション登場！",
+  "text": "回歸任務登場！"
+ },
+ "ComebackMissionDialog_Message": {
+  "source": "毎日ミッションをクリアして\n豪華報酬をGETしよう！",
+  "text": "每天完成任務\nGET豪華獎勵吧！"
+ },
+ "ItemAccessoryColorReleaseConfirmMessage": {
+  "source": "{0}を<color=#ff366a>{1}個</color>消費して\nカラーを解放します。\nよろしいですか？",
+  "text": "確定要消耗<color=#ff366a>{1}個</color>{0}\n解鎖配色嗎？"
  }
 }

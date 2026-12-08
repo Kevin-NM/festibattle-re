@@ -1,0 +1,42 @@
+{
+ "RuneHunt": {
+  "source": "クリスタルハンター",
+  "text": "水晶獵人"
+ },
+ "TerritorySuppression": {
+  "source": "アンテナハック",
+  "text": "天線駭入"
+ },
+ "BattleRoyale": {
+  "source": "チームサバイバル",
+  "text": "團隊生存戰"
+ },
+ "TankEscort": {
+  "source": "キャノンエスコート",
+  "text": "加農砲護送"
+ },
+ "SoloBattleRoyale": {
+  "source": "ラストヒーロー",
+  "text": "最終英雄"
+ },
+ "RuneHuntDescription": {
+  "source": "出現するクリスタルを12個あつめて30秒守りぬけ！\nクリスタルは奪うこともできる。",
+  "text": "收集場上出現的12顆水晶並守住30秒！\n也能從對手身上搶奪水晶。"
+ },
+ "TerritorySuppressionDescription": {
+  "source": "アンテナを2つ以上制圧するとカウント開始！\n一定時間守りきったチームの勝利！",
+  "text": "占領2座以上天線即開始倒數！\n守住天線撐過指定時間的隊伍獲勝！"
+ },
+ "BattleRoyaleDescription": {
+  "source": "パワーアップアイテムを集めつつ最後まで生き残れ！\n試合後半は復活できなくなるので注意！",
+  "text": "一邊收集強化道具一邊生存到最後！\n請注意，對戰後半將無法復活！"
+ },
+ "TankEscortDescription": {
+  "source": "キャノンを相手の拠点まで護衛しよう！\n進行を妨害するゲートは協力して開放せよ！",
+  "text": "將加農砲護送至敵方據點吧！\n妨礙前進的閘門就大家合作開啟！"
+ },
+ "SoloBattleRoyaleDescription": {
+  "source": "パワーアップアイテムを集めつつ最後まで生き残れ！\n1度倒されると復活できないので注意！",
+  "text": "一邊收集強化道具一邊生存到最後！\n請注意，只要被擊倒1次就無法復活！"
+ }
+}

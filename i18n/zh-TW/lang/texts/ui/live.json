@@ -1,0 +1,446 @@
+{
+ "Live": {
+  "source": "配信",
+  "text": "直播"
+ },
+ "FinalizeLiveTitle": {
+  "source": "配信終了確認",
+  "text": "結束直播確認"
+ },
+ "FinalizeLive": {
+  "source": "配信を終了しますか？\n\n<color=#ff366a>60分以内に配信を再開すると、\nボルテージの値が引き継がれます。</color>",
+  "text": "確定要結束直播嗎？\n\n<color=#ff366a>若在60分鐘內重新開始直播，\n將會繼承目前的熱度數值。</color>"
+ },
+ "FinalizingLive": {
+  "source": "配信を終了中です。",
+  "text": "正在結束直播。"
+ },
+ "DoneLiveTitle": {
+  "source": "配信終了",
+  "text": "直播結束"
+ },
+ "DoneLive": {
+  "source": "配信を終了しました。",
+  "text": "已結束直播。"
+ },
+ "StreamingErrorTitle": {
+  "source": "配信エラーが発生しました",
+  "text": "發生直播錯誤"
+ },
+ "StreamingErrorMessage": {
+  "source": "配信中にエラーが発生したため、\n配信を終了しました。",
+  "text": "直播期間發生錯誤，\n已結束直播。"
+ },
+ "Voltage": {
+  "source": "現在のボルテージ",
+  "text": "目前熱度"
+ },
+ "Streamer": {
+  "source": "配信者",
+  "text": "直播主"
+ },
+ "OpeningVoteStart": {
+  "source": "視聴者が「{0}」を投票中…",
+  "text": "觀眾正在為「{0}」投票中…"
+ },
+ "OpeningVoteResultChoices": {
+  "source": "「{0}」は{1}%",
+  "text": "「{0}」占{1}%"
+ },
+ "GiftVoltageTitle": {
+  "source": "貰ったギフトポイント",
+  "text": "收到的禮物點數"
+ },
+ "Yell": {
+  "source": "エール",
+  "text": "應援"
+ },
+ "Gift": {
+  "source": "ギフト",
+  "text": "禮物"
+ },
+ "LiveEndNotification": {
+  "source": "配信が終了したため、これ以上の通知はありません。お疲れ様でした！",
+  "text": "直播已結束，不會再收到後續通知。辛苦了！"
+ },
+ "NewFollower": {
+  "source": "にお気に入りされました",
+  "text": "關注了你"
+ },
+ "Setting_Caption": {
+  "source": "配信準備",
+  "text": "直播準備"
+ },
+ "Setting_Title": {
+  "source": "配信タイトル",
+  "text": "直播標題"
+ },
+ "Setting_TitlePlaceHolder": {
+  "source": "配信タイトルを入力",
+  "text": "輸入直播標題"
+ },
+ "Setting_Category": {
+  "source": "配信カテゴリ選択",
+  "text": "選擇直播分類"
+ },
+ "Setting_AutoComment": {
+  "source": "視聴者入室時の自動コメント",
+  "text": "觀眾進入時的自動留言"
+ },
+ "Setting_AutoCommentPlaceHolder": {
+  "source": "視聴者入室時コメントを入力",
+  "text": "輸入觀眾進入時的歡迎留言"
+ },
+ "Setting_Thumbnail": {
+  "source": "配信サムネイル設定",
+  "text": "直播縮圖設定"
+ },
+ "Setting_Start": {
+  "source": "配信開始",
+  "text": "開始直播"
+ },
+ "Option_Caption": {
+  "source": "配信オプション",
+  "text": "直播選項"
+ },
+ "Option_Notice_Enter": {
+  "source": "視聴者入室通知",
+  "text": "觀眾進入通知"
+ },
+ "Option_Notice_Comment": {
+  "source": "コメント通知",
+  "text": "留言通知"
+ },
+ "Option_Notice_Gift": {
+  "source": "ギフトスタンプ通知",
+  "text": "禮物貼圖通知"
+ },
+ "Option_Notice_Follow": {
+  "source": "お気に入り通知",
+  "text": "關注通知"
+ },
+ "Option_Notice_Description": {
+  "source": "配信中に通知される内容をカスタマイズできます。",
+  "text": "可自訂直播期間要顯示的通知內容。"
+ },
+ "Option_Party_Title": {
+  "source": "パーティ設定",
+  "text": "隊伍設定"
+ },
+ "Option_Party_Permission": {
+  "source": "視聴者のパーティ参加",
+  "text": "觀眾參加隊伍"
+ },
+ "Option_Party_DefaultVC": {
+  "source": "パーティメンバーの音声の初期状態",
+  "text": "隊伍成員的語音預設狀態"
+ },
+ "Option_Comment_Title": {
+  "source": "コメント設定",
+  "text": "留言設定"
+ },
+ "Option_Comment_Volume": {
+  "source": "コメントの音声読み上げ",
+  "text": "留言語音朗讀"
+ },
+ "Permission": {
+  "source": "許可する",
+  "text": "允許"
+ },
+ "Denied": {
+  "source": "許可しない",
+  "text": "不允許"
+ },
+ "Change": {
+  "source": "変更",
+  "text": "變更"
+ },
+ "Option_Save": {
+  "source": "設定する",
+  "text": "設定"
+ },
+ "LiveMenuTitle": {
+  "source": "配信メニュー",
+  "text": "直播選單"
+ },
+ "FinishLive": {
+  "source": "配信終了",
+  "text": "結束直播"
+ },
+ "Chat": {
+  "source": "チャット",
+  "text": "聊天室"
+ },
+ "CurrentInfo": {
+  "source": "現在の配信情報",
+  "text": "目前直播資訊"
+ },
+ "LiveCategory": {
+  "source": "配信カテゴリ",
+  "text": "直播分類"
+ },
+ "Uptime": {
+  "source": "配信時間",
+  "text": "直播時間"
+ },
+ "AudienceCount": {
+  "source": "累計視聴者数",
+  "text": "累計觀眾人數"
+ },
+ "Gifters": {
+  "source": "ギフトをくれた視聴者",
+  "text": "送禮的觀眾"
+ },
+ "ShowMaxGifterFormat": {
+  "source": "上位{0}人を表示します",
+  "text": "顯示前{0}名"
+ },
+ "SendComment": {
+  "source": "コメント送信",
+  "text": "傳送留言"
+ },
+ "FinishLiveConfirm": {
+  "source": "ライブ配信を終了しますか？",
+  "text": "確定要結束直播嗎？"
+ },
+ "FinishLiveDecide": {
+  "source": "終了する",
+  "text": "結束"
+ },
+ "GifterDescription": {
+  "source": "ギフトスタンプを贈ってくれた視聴者が表示されます",
+  "text": "此處會顯示曾贈送禮物貼圖的觀眾"
+ },
+ "MikeDescription_On": {
+  "source": "あなたの声が視聴者に聞こえます",
+  "text": "觀眾聽得到你的聲音"
+ },
+ "MikeDescription_Off": {
+  "source": "あなたの声が視聴者に聞こえません",
+  "text": "觀眾聽不到你的聲音"
+ },
+ "SoundVolume": {
+  "source": "視聴者に聞こえる\nゲーム音量",
+  "text": "觀眾聽到的\n遊戲音量"
+ },
+ "LockedDisconnectEarphone": {
+  "source": "イヤホンモード時に変更できます",
+  "text": "使用耳機模式時即可變更"
+ },
+ "MikeCaption_On": {
+  "source": "配信マイクON",
+  "text": "直播麥克風ON"
+ },
+ "MikeCaption_Off": {
+  "source": "配信マイクOFF",
+  "text": "直播麥克風OFF"
+ },
+ "RemainTimeTitleFormat": {
+  "source": "配信終了まであと{0}分",
+  "text": "距離直播結束還有{0}分鐘"
+ },
+ "RemainTimeDescriptionFormat": {
+  "source": "配信時間が{0}時間になると、配信は自動で終了します。",
+  "text": "直播時間滿{0}小時後，系統將自動結束直播。"
+ },
+ "LiveFinishedDescription_TimeLimit": {
+  "source": "配信限度時間に達したため、\n配信が終了しました。",
+  "text": "已達直播時間上限，\n直播已結束。"
+ },
+ "LiveFinished": {
+  "source": "配信終了しました",
+  "text": "直播已結束"
+ },
+ "LiveStartFailedTitle": {
+  "source": "配信を開始できません",
+  "text": "無法開始直播"
+ },
+ "LiveStartFailed": {
+  "source": "配信を開始できませんでした",
+  "text": "無法開始直播"
+ },
+ "LiveRestartFailed": {
+  "source": "配信を再開できませんでした",
+  "text": "無法重新開始直播"
+ },
+ "LiveAborted": {
+  "source": "配信がタイムアウトしたため、\n配信を終了します。",
+  "text": "因直播連線逾時，\n即將結束直播。"
+ },
+ "LiveFinishedDescription_InGame": {
+  "source": "ホーム画面に戻ると\n配信リザルトを表示します。",
+  "text": "返回主畫面後，\n將顯示直播結算結果。"
+ },
+ "Alert_LiveFinish": {
+  "source": "配信終了アラート",
+  "text": "結束直播提醒"
+ },
+ "NoInputAlertMessage": {
+  "source": "一定時間操作がないため、\n配信を終了します。",
+  "text": "因一段時間內未進行操作，\n即將結束直播。"
+ },
+ "NoInputFinishedMessage": {
+  "source": "一定時間操作がないため、\n配信を終了しました。",
+  "text": "因一段時間內未進行操作，\n已結束直播。"
+ },
+ "NoInputCountDownFormat": {
+  "source": "配信終了まで あと {0}",
+  "text": "距離直播結束 還有 {0}"
+ },
+ "LiveContinue": {
+  "source": "配信を続ける",
+  "text": "繼續直播"
+ },
+ "LiveInfo": {
+  "source": "配信情報",
+  "text": "直播資訊"
+ },
+ "GiftCount": {
+  "source": "ギフト",
+  "text": "禮物"
+ },
+ "YellCount": {
+  "source": "エール",
+  "text": "應援"
+ },
+ "LiveScore": {
+  "source": "獲得配信スコア",
+  "text": "獲得直播分數"
+ },
+ "LiveScoreBonus": {
+  "source": "視聴ボーナス",
+  "text": "觀看加成"
+ },
+ "TotalGiftPoint": {
+  "source": "累計ギフトポイント",
+  "text": "累計禮物點數"
+ },
+ "LiveRewardCompleteDescription": {
+  "source": "全ての配信スコア報酬を獲得しました",
+  "text": "已獲得所有直播分數獎勵"
+ },
+ "LiveRewardList": {
+  "source": "獲得配信スコア到達報酬",
+  "text": "獲得直播分數達標獎勵"
+ },
+ "LiveRewardProgress": {
+  "source": "配信スコア 報酬獲得状況",
+  "text": "直播分數 獎勵獲得狀況"
+ },
+ "LiveRewardCurrentScore": {
+  "source": "現在の累計配信スコア",
+  "text": "目前累計直播分數"
+ },
+ "LiveMenuTab_Setup": {
+  "source": "配信準備",
+  "text": "直播準備"
+ },
+ "LiveMenuTab_Chat": {
+  "source": "チャット",
+  "text": "聊天室"
+ },
+ "LiveMenuTab_LiveInfo": {
+  "source": "配信情報",
+  "text": "直播資訊"
+ },
+ "LiveMenuTab_Reward": {
+  "source": "配信報酬",
+  "text": "直播獎勵"
+ },
+ "LiveMenuTab_Ranking": {
+  "source": "ランキング",
+  "text": "排行榜"
+ },
+ "NotAllowedToStream_Title": {
+  "source": "配信機能を利用できません",
+  "text": "無法使用直播功能"
+ },
+ "NotAllowedToStream_Description": {
+  "source": "ご利用中のデバイスは非対応のため配信機能をご利用いただけません。",
+  "text": "您目前使用的裝置不支援此功能，因此無法進行直播。"
+ },
+ "NotAllowedToStream_Attention": {
+  "source": "ご利用中のデバイスでは配信できません。",
+  "text": "您目前使用的裝置無法進行直播。"
+ },
+ "StreamingGuidline": {
+  "source": "配信ガイドライン",
+  "text": "直播規範"
+ },
+ "LiveStreamingAlart_Notes": {
+  "source": "配信を始める前に！",
+  "text": "開始直播之前！"
+ },
+ "LiveStreamingAlart_Privacy": {
+  "source": "大切なプライバシー情報を\n配信に映さないために ",
+  "text": "為了避免重要的個人隱私資訊\n出現在直播畫面中 "
+ },
+ "ClickHereForDetails": {
+  "source": "詳しくはこちら",
+  "text": "詳情請見此處"
+ },
+ "DeliveryGuidelines": {
+  "source": "配信ガイドライン",
+  "text": "直播規範"
+ },
+ "LiveStreamingAlart_Privacy_iPhone": {
+  "source": "iPhoneで配信中は、他アプリの通知も含めて、\n<color=#ff366a>スマホ画面内に表示されるものは\nすべて収録される可能性があります。</color>\n\n個人情報を守るために、必ず以下の設定を行って、\n配信中は通知が表示されないようにしましょう！",
+  "text": "使用iPhone直播期間，包含其他App的通知在內，\n<color=#ff366a>所有顯示在手機畫面上的內容\n都有可能被錄製進去。</color>\n\n為了保護個人資訊，請務必完成以下設定，\n避免直播期間跳出通知！"
+ },
+ "LiveStreamingAlart_Privacy_Android": {
+  "source": "Androidで配信中は、他アプリの通知も含めて、\n<color=#ff366a>スマホ画面内に表示されるものは\nすべて収録される可能性があります。</color>\n\n個人情報を守るために、必ず以下の設定を行って、\n配信中は通知が表示されないようにしましょう！",
+  "text": "使用Android直播期間，包含其他App的通知在內，\n<color=#ff366a>所有顯示在手機畫面上的內容\n都有可能被錄製進去。</color>\n\n為了保護個人資訊，請務必完成以下設定，\n避免直播期間跳出通知！"
+ },
+ "LiveStreamingNativeBroadcast": {
+  "source": "次の画面で「画面とマイクを収録」を押すと、\n配信を開始します。\n声を配信するために、<color=#ff366a>マイク機能も\n許可してください。</color>",
+  "text": "在下一個畫面按下「錄製畫面與麥克風」後，\n就會開始直播。\n為了將聲音播送出去，<color=#ff366a>也請允許使用\n麥克風功能。</color>"
+ },
+ "LiveStreaming_DontShowAgain": {
+  "source": "今後表示しない",
+  "text": "今後不再顯示"
+ },
+ "LiveStreamingAlart_Notes_01": {
+  "source": "他アプリの通知も含めて、\nスマホ画面内に表示されるものはすべて配信されます。\n<color=#ff366a>パスワードや個人情報を表示しないように\nご注意ください。</color>",
+  "text": "包含其他App的通知在內，\n手機畫面上顯示的所有內容都會被直播出去。\n<color=#ff366a>請特別注意，切勿讓密碼或個人資訊\n顯示在畫面上。</color>"
+ },
+ "LiveStreamingAlart_Notes_02": {
+  "source": "・サイレントモードなどを有効にして、通知が出ないようにしておきましょう。",
+  "text": "・請開啟勿擾或靜音模式等功能，避免跳出通知。"
+ },
+ "LiveStreamingAlart_Notes_03": {
+  "source": "・周囲の環境音がマイクに入ることがあります。個人情報\nや他者の著作物が配信されないよう、注意しましょう。",
+  "text": "・周圍的環境音可能會被麥克風收錄進去。請多加留意，\n避免將個人資訊或他人的著作物直播出去。"
+ },
+ "LiveStreamingAlart_Notes_04": {
+  "source": "・誹謗中傷は禁止します。",
+  "text": "・禁止任何誹謗中傷的言行。"
+ },
+ "LiveStreamingAlart_Notes_05": {
+  "source": "・その他、禁止事項等の詳細は配信ガイドラインをご覧ください。",
+  "text": "・其他禁止事項等詳細內容，請參閱直播規範。"
+ },
+ "WatcherEntered": {
+  "source": "が入室しました",
+  "text": "進入了直播室"
+ },
+ "LiveStreamingAlart_Notes_06": {
+  "source": "・配信中に同時に外部プラットフォームへの配信を行なった場合又はスマホの画面録画機能を使った場合、正しく配信できない場合があります。",
+  "text": "・直播期間若同時在其他外部平台進行直播，或使用手機的螢幕錄影功能，可能會導致無法正常直播。"
+ },
+ "LiveStreamingAlart_Notes_07": {
+  "source": "・1回の配信は最大6時間まで可能です。",
+  "text": "・單次直播最長可達6小時。"
+ },
+ "SummaryTermAlmostOver_Description": {
+  "source": "<b>{0}に\n配信スコア報酬が切り替わります</b>\n\n配信スコア報酬切替後に配信終了した場合、\n配信スコアは<color=#ff366a>全て切替後の配信スコア報酬のもの</color>\nとして集計されます。",
+  "text": "<b>直播分數獎勵將於\n{0}切換</b>\n\n若在直播分數獎勵切換後才結束直播，\n本次直播分數將<color=#ff366a>全數計入切換後的直播分數獎勵</color>\n進行結算。"
+ },
+ "Admin": {
+  "source": "運 営",
+  "text": "營 運"
+ },
+ "NotAllowedToStream_AttentionPC": {
+  "source": "PC版では配信することができません。",
+  "text": "PC版無法進行直播。"
+ }
+}

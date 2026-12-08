@@ -1,0 +1,370 @@
+{
+ "UGCSelectTitle": {
+  "source": "プロフカード選択",
+  "text": "選擇個人名片"
+ },
+ "UGCMakeEdit": {
+  "source": "プロフカードを編集する",
+  "text": "編輯個人名片"
+ },
+ "UGCEditMessage": {
+  "source": "編集したいプロフカードを選んでください",
+  "text": "請選擇要編輯的個人名片"
+ },
+ "UGCNonsetting": {
+  "source": "プロフカードを設定していません",
+  "text": "尚未設定個人名片"
+ },
+ "UGCSettingProfile": {
+  "source": "プロフィール設定中",
+  "text": "個人檔案設定中"
+ },
+ "UGCDefaultName": {
+  "source": "新規プロフカード{0}",
+  "text": "新個人名片{0}"
+ },
+ "UGCSaveCount": {
+  "source": "保存数",
+  "text": "儲存數"
+ },
+ "UGCEdit": {
+  "source": "編 集",
+  "text": "編 輯"
+ },
+ "UGCSettingLive": {
+  "source": "配信画面設定中",
+  "text": "直播畫面設定中"
+ },
+ "UGCDeleteConfirm": {
+  "source": "{0}を削除しますか？",
+  "text": "確定要刪除{0}嗎？"
+ },
+ "ProfileCardEdit_Save": {
+  "source": "保 存",
+  "text": "儲 存"
+ },
+ "ProfileCardEdit_Foreground": {
+  "source": "最前面",
+  "text": "最上層"
+ },
+ "ProfileCardEdit_Front": {
+  "source": "前面",
+  "text": "上一層"
+ },
+ "ProfileCardEdit_Back": {
+  "source": "背面",
+  "text": "下一層"
+ },
+ "ProfileCardEdit_Backmost": {
+  "source": "最背面",
+  "text": "最下層"
+ },
+ "ProfileCardEdit_SetCount": {
+  "source": "セット可能素材数",
+  "text": "可配置素材數"
+ },
+ "ProfileCardEdit_BG_Common": {
+  "source": "汎 用",
+  "text": "通 用"
+ },
+ "ProfileCardEdit_BG_Story": {
+  "source": "エピソード",
+  "text": "劇情"
+ },
+ "ProfileCardEdit_2D": {
+  "source": "イラスト",
+  "text": "插畫"
+ },
+ "ProfileCardEdit_2D_Icon": {
+  "source": "ヒーロー",
+  "text": "英雄"
+ },
+ "ProfileCardEdit_2D_IIllust": {
+  "source": "チップ",
+  "text": "晶片"
+ },
+ "ProfileCardEdit_3D": {
+  "source": "3Dモデル",
+  "text": "3D模型"
+ },
+ "ProfileCardEdit_3D_Chara": {
+  "source": "キャラ",
+  "text": "角色"
+ },
+ "ProfileCardEdit_3D_Lightup": {
+  "source": "照 明",
+  "text": "燈 光"
+ },
+ "ProfileCardEdit_3D_HowTo": {
+  "source": "3Dキャラ操作方法",
+  "text": "3D角色操作方式"
+ },
+ "ProfileCardEdit_3D_None": {
+  "source": "なし",
+  "text": "無"
+ },
+ "ProfileCardEdit_3D_Custom": {
+  "source": "カスタム",
+  "text": "自訂"
+ },
+ "ProfileCardEdit_Text_Input": {
+  "source": "入力文字",
+  "text": "輸入文字"
+ },
+ "ProfileCardEdit_Text_Default": {
+  "source": "文字を入力してください",
+  "text": "請輸入文字"
+ },
+ "ProfileCardEdit_Text_Font": {
+  "source": "フォント",
+  "text": "字型"
+ },
+ "ProfileCardEdit_Text_Alignment": {
+  "source": "表 示",
+  "text": "顯 示"
+ },
+ "ProfileCardEdit_Text_Spacing": {
+  "source": "行間サイズ",
+  "text": "行距大小"
+ },
+ "ProfileCardEdit_Text_Size": {
+  "source": "文字サイズ",
+  "text": "文字大小"
+ },
+ "ProfileCardEdit_Text_Outline": {
+  "source": "ふちサイズ",
+  "text": "描邊大小"
+ },
+ "ProfileCardEdit_Text_Color": {
+  "source": "文字カラー",
+  "text": "文字顏色"
+ },
+ "ProfileCardEdit_Text_OutlineColor": {
+  "source": "ふちカラー",
+  "text": "描邊顏色"
+ },
+ "ProfileCardEdit_Sticker": {
+  "source": "シール",
+  "text": "貼紙"
+ },
+ "ProfileCardEdit_Sticker_Deco": {
+  "source": "デ コ",
+  "text": "裝 飾"
+ },
+ "ProfileCardEdit_Sticker_Badge": {
+  "source": "スタンプ",
+  "text": "貼圖"
+ },
+ "ProfileCardEdit_Frame": {
+  "source": "フレーム",
+  "text": "邊框"
+ },
+ "ProfileCardEdit_3D_CustomMode": {
+  "source": "3Dカスタムモード",
+  "text": "3D自訂模式"
+ },
+ "ProfileCardEdit_3D_CameraLook": {
+  "source": "カメラ目線",
+  "text": "看鏡頭"
+ },
+ "ProfileCardEdit_3D_CameraTilt": {
+  "source": "カメラ傾き",
+  "text": "鏡頭傾斜"
+ },
+ "ProfileCardEdit_3D_Reset": {
+  "source": "カメラ\nリセット",
+  "text": "重設\n鏡頭"
+ },
+ "ProfileCardEdit_3D_OutlineThick": {
+  "source": "アウトライン太さ",
+  "text": "輪廓線粗細"
+ },
+ "ProfileCardEdit_3D_ColorChange": {
+  "source": "カラー変更",
+  "text": "變更配色"
+ },
+ "ProfileCardEdit_3D_SkinChange": {
+  "source": "スキンチェンジ",
+  "text": "變更造型"
+ },
+ "ProfileCardEdit_3D_Accesory": {
+  "source": "オシャレパーツ",
+  "text": "造型配件"
+ },
+ "ProfileCardEdit_3D_Skin": {
+  "source": "ウェア<space=-7>・<space=-7>アクセ",
+  "text": "服裝<space=-7>・<space=-7>飾品"
+ },
+ "ProfileCardEdit_3D_Pause": {
+  "source": "ポーズ",
+  "text": "姿勢"
+ },
+ "ProfileCardEdit_3D_Outline": {
+  "source": "アウトライン",
+  "text": "輪廓線"
+ },
+ "ProfileCardEdit_SaveMessage": {
+  "source": "保存しました",
+  "text": "已儲存"
+ },
+ "ProfileCardEdit_NonsaveBackMessage": {
+  "source": "プロフカードが保存されていません。\n保存して戻りますか？",
+  "text": "個人名片尚未儲存。\n要儲存並返回嗎？"
+ },
+ "ProfileCardEdit_SaveBack": {
+  "source": "保存して戻る",
+  "text": "儲存並返回"
+ },
+ "ProfileCardEdit_NonsaveBack": {
+  "source": "保存しないで戻る",
+  "text": "不儲存並返回"
+ },
+ "ProfileCardEdit_3D_HowToMessage": {
+  "source": "キャラ選択時に表示される\nカスタムボタンをタップすると、\n<color=#ff366a>カスタムモード</color>で編集操作ができます",
+  "text": "點擊選擇角色時顯示的\n自訂按鈕，即可進入\n<color=#ff366a>自訂模式</color>進行編輯操作"
+ },
+ "ProfileCardEdit_Rotation": {
+  "source": "回転",
+  "text": "旋轉"
+ },
+ "ProfileCardEdit_Scale": {
+  "source": "拡大縮小",
+  "text": "縮放"
+ },
+ "ProfileCardEdit_LookingChange": {
+  "source": "キャラの視線を\n切り替えます",
+  "text": "切換角色的\n視線方向"
+ },
+ "ProfileCardEdit_CameraTilt": {
+  "source": "カメラを傾ける\nことができます",
+  "text": "可調整鏡頭的\n傾斜角度"
+ },
+ "CaptainIcon_BGMessage": {
+  "source": "アイコン背景は、１つだけ選択可能です。",
+  "text": "頭像背景只能選擇1個。"
+ },
+ "CaptainIcon_DecoMessage": {
+  "source": "アイコンデコは、１つだけ選択可能です。",
+  "text": "頭像裝飾只能選擇1個。"
+ },
+ "CaptainIcon_Deco": {
+  "source": "アイコンデコ",
+  "text": "頭像裝飾"
+ },
+ "ProfileCardEdit_2DIllust_SizeConfirmation": {
+  "source": "表示サイズ確認",
+  "text": "確認顯示大小"
+ },
+ "FinishEditing": {
+  "source": "編集\n終了",
+  "text": "結束\n編輯"
+ },
+ "LayerOperation": {
+  "source": "レイヤー操作",
+  "text": "圖層操作"
+ },
+ "ProfileCardNamePlaceholder": {
+  "source": "プロフカード名を入力",
+  "text": "輸入個人名片名稱"
+ },
+ "CaptainIconEdit_NonsaveBackMessage": {
+  "source": "キャプテンアイコンが保存されていません。\n保存して戻りますか？",
+  "text": "隊長頭像尚未儲存。\n要儲存並返回嗎？"
+ },
+ "ProfileCardEdit_CustomColor": {
+  "source": "カスタムカラー",
+  "text": "自訂顏色"
+ },
+ "ProfileCardEdit_SnapGuide_ON": {
+  "source": "<size=26>ガイ<space=-4>ド</size>ON",
+  "text": "<size=26>輔助<space=-4>線</size>ON"
+ },
+ "ProfileCardEdit_SnapGuide_OFF": {
+  "source": "<size=26>ガイ<space=-4>ド</size>OFF",
+  "text": "<size=26>輔助<space=-4>線</size>OFF"
+ },
+ "UGCSelectMessage": {
+  "source": "プロフィールに設定したいプロフカードを選んでください",
+  "text": "請選擇要設定至個人檔案的個人名片"
+ },
+ "UGCEditTitle": {
+  "source": "編集モード",
+  "text": "編輯模式"
+ },
+ "LayerCount": {
+  "source": "レイヤー数",
+  "text": "圖層數"
+ },
+ "LayerOperationMessage": {
+  "source": "リスト選択時に、レイヤー編集ができます",
+  "text": "選擇清單項目時，可編輯圖層"
+ },
+ "ProfileCardEdit_3D_CameraLookON": {
+  "source": "目線を戻す",
+  "text": "恢復視線"
+ },
+ "ProfileCardEdit_3D_CameraLookOFF": {
+  "source": "カメラ目線",
+  "text": "看鏡頭"
+ },
+ "UGCMakeMessage": {
+  "source": "新しいプロフカードを作りましょう！",
+  "text": "來製作新的個人名片吧！"
+ },
+ "ProfileCardNewAddition": {
+  "source": "新規プロフカード追加",
+  "text": "新增個人名片"
+ },
+ "ProfileCardDelete": {
+  "source": "削除する",
+  "text": "刪除"
+ },
+ "ProfileCardDeleteTitle": {
+  "source": "削 除",
+  "text": "刪 除"
+ },
+ "ProfileCardRenameTitle": {
+  "source": "プロフカード名変更",
+  "text": "變更個人名片名稱"
+ },
+ "ProfileCardRenameDesc": {
+  "source": "プロフカード名を入力してください。",
+  "text": "請輸入個人名片名稱。"
+ },
+ "ProfileCardNameCannotEmpty": {
+  "source": "プロフカード名は空白にできません",
+  "text": "個人名片名稱不可為空白"
+ },
+ "ProfileCardEdit_2D_Art": {
+  "source": "アートワーク",
+  "text": "美術圖"
+ },
+ "ProfileCardEdit_3D_HowTo_AdvancedSettingMessage": {
+  "source": "3Dキャラの品質設定は、\n保存時に「最高」状態で画像が作成されます。",
+  "text": "3D角色的畫質設定，\n在儲存時會以「最高」狀態產生圖片。"
+ },
+ "ProfileCardEdit_Annotation": {
+  "source": "編集中は、一部素材の画質が荒れる場合があります",
+  "text": "編輯期間，部分素材的畫質可能會較粗糙"
+ },
+ "LayoutCapacityReached": {
+  "source": "これ以上素材を配置できません。",
+  "text": "無法再配置更多素材。"
+ },
+ "ProfileCardEdit_CanNotUseCollaboration": {
+  "source": "コラボ\nヒーローは\n使えません",
+  "text": "無法使用\n合作\n英雄"
+ },
+ "ProfileCardEdit_CanNotUseThumbnailAlert": {
+  "source": "配信サムネイルには使用できない素材が含まれています。\r\n以下の素材を含まないプロフカードを選択してください。",
+  "text": "包含無法用於直播縮圖的素材。\r\n請選擇不包含以下素材的個人名片。"
+ },
+ "ProfileCardEdit_CanNotSaveThumbnailAlert": {
+  "source": "配信サムネイルには使用できない以下の素材が含まれているため、プロフカードを保存できません。",
+  "text": "由於包含以下無法用於直播縮圖的素材，因此無法儲存個人名片。"
+ },
+ "ProfileCardEdit_LiveNG": {
+  "source": "配信×",
+  "text": "直播×"
+ }
+}

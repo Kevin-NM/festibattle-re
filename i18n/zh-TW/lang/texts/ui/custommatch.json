@@ -1,0 +1,238 @@
+{
+ "Custom": {
+  "source": "カスタム",
+  "text": "自訂"
+ },
+ "CreateCustomRoom": {
+  "source": "カスタムマッチ作成",
+  "text": "建立自訂對戰"
+ },
+ "JoinCustomRoomByID": {
+  "source": "ルームコードで参加",
+  "text": "輸入房間代碼加入"
+ },
+ "SearchCustomRoomID": {
+  "source": "ルームコードを検索",
+  "text": "搜尋房間代碼"
+ },
+ "InputCustomRoomID": {
+  "source": "ルームコードを入力",
+  "text": "輸入房間代碼"
+ },
+ "IDSearchTitle": {
+  "source": "ID入力",
+  "text": "輸入ID"
+ },
+ "InputCustomRoomIDMessage": {
+  "source": "0〜9までの6ケタの\n数字を入力してください",
+  "text": "請輸入6位數（0～9）的\n數字"
+ },
+ "CurrentRoomPlayerCount": {
+  "source": "メンバー {0}/12",
+  "text": "成員 {0}/12"
+ },
+ "FailedToInviteOnPartyCreate": {
+  "source": "招待を送れなかったプレイヤーがいます",
+  "text": "部分玩家無法發送邀請"
+ },
+ "KickedCustomMatch": {
+  "source": "カスタムマッチから追放されました。",
+  "text": "已從自訂對戰中被踢出。"
+ },
+ "DelegatedLeader": {
+  "source": "リーダーを委任されました。",
+  "text": "已被委任為隊長。"
+ },
+ "MatchCanceledLeaderCancel": {
+  "source": "リーダーが\nマッチングをキャンセルしました。\n\nホームに戻ります。",
+  "text": "隊長已取消\n配對。\n\n將返回主畫面。"
+ },
+ "MatchCanceledLeaderLostConnect": {
+  "source": "リーダーが\nマッチングから切断されました。\n\nホームに戻ります。",
+  "text": "隊長在配對中\n斷線了。\n\n將返回主畫面。"
+ },
+ "MatchCanceledMatchRuleSwitched": {
+  "source": "マッチが更新されました。\n\nホームに戻ります。",
+  "text": "對戰已更新。\n\n將返回主畫面。"
+ },
+ "MatchCanceledUnknownError": {
+  "source": "エラーが発生しました。\n\nホームに戻ります。",
+  "text": "發生錯誤。\n\n將返回主畫面。"
+ },
+ "MatchCanceledSomePlayerNotSatisfiedEntryCondition": {
+  "source": "試合ルールへの参加条件を満たしていないメンバーがいました。\n\nホームに戻ります。",
+  "text": "有成員未符合對戰規則的參加條件。\n\n將返回主畫面。"
+ },
+ "CircleRoomClosed_RoomCloseTimeout": {
+  "source": "ルームを維持できる最大時間を\n経過したため、ルームを解散しました。",
+  "text": "已超過房間可維持的最長\n時間，房間已解散。"
+ },
+ "ConfirmTransferCircle": {
+  "source": "{0}を退出して\n別のカスタムマッチに参加します。\nよろしいですか？",
+  "text": "確定要退出{0}，\n改加入其他自訂對戰嗎？"
+ },
+ "AddPlayer": {
+  "source": "メンバーを追加",
+  "text": "新增成員"
+ },
+ "SwitchTeam": {
+  "source": "入れ替え",
+  "text": "替換"
+ },
+ "CurrentRule": {
+  "source": "現在のルール",
+  "text": "目前規則"
+ },
+ "CustomMatchIdCopied": {
+  "source": "カスタムルームIDを\nコピーしました。\n",
+  "text": "已複製自訂\n房間ID。\n"
+ },
+ "Replace": {
+  "source": "チーム編集",
+  "text": "編輯隊伍"
+ },
+ "AddMember": {
+  "source": "メンバー追加",
+  "text": "新增成員"
+ },
+ "SelectedRule": {
+  "source": "現在のルール",
+  "text": "目前規則"
+ },
+ "CustomMatch": {
+  "source": "カスタムマッチ",
+  "text": "自訂對戰"
+ },
+ "SelectReplaceMember": {
+  "source": "入れ替えるメンバーを選択してください。",
+  "text": "請選擇要替換的成員。"
+ },
+ "ParticipatingInCustomMatch": {
+  "source": "カスタムマッチ参加中",
+  "text": "自訂對戰參加中"
+ },
+ "ConfirmLeaveCustomMatch": {
+  "source": "{0}を退出します。\nよろしいですか？",
+  "text": "確定要退出{0}嗎？"
+ },
+ "CannotKickYet": {
+  "source": "{0}はカスタムマッチ参加途中です。\n現在退出させることができません。",
+  "text": "{0}正在加入自訂對戰中。\n目前無法踢出。"
+ },
+ "CannotDelegateLeaderYet": {
+  "source": "{0}はカスタムマッチ参加途中です。\n現在リーダーを委任することができません。",
+  "text": "{0}正在加入自訂對戰中。\n目前無法委任隊長。"
+ },
+ "CannotKickInBattle": {
+  "source": "{0}は試合中です。\n現在退出させることができません。",
+  "text": "{0}正在對戰中。\n目前無法踢出。"
+ },
+ "CannotDelegateLeaderInBattle": {
+  "source": "{0}は試合中です。\n現在リーダーを委任することができません。",
+  "text": "{0}正在對戰中。\n目前無法委任隊長。"
+ },
+ "ConfirmKick": {
+  "source": "{0}を退出させます。\nよろしいですか？",
+  "text": "確定要讓{0}退出嗎？"
+ },
+ "ConfirmDelegateLeader": {
+  "source": "{0}にリーダーを委任します。\nよろしいですか？",
+  "text": "確定要將隊長委任給{0}嗎？"
+ },
+ "RoomRename": {
+  "source": "ルーム名変更",
+  "text": "變更房間名稱"
+ },
+ "RoomRenameDesc": {
+  "source": "ルーム名を入力してください。",
+  "text": "請輸入房間名稱。"
+ },
+ "LeavePartyForCreatingCustomMatch": {
+  "source": "パーティーへの参加中は\nカスタムマッチに参加できません。\n\nパーティーを退出して\nルームを作成しますか？",
+  "text": "參加隊伍期間\n無法加入自訂對戰。\n\n要退出隊伍並建立房間嗎？"
+ },
+ "LeavePartyForJoiningCustomMatch": {
+  "source": "パーティーへの参加中は\nカスタムマッチに参加できません。\n\nパーティーを退出して\nルームに参加しますか？",
+  "text": "參加隊伍期間\n無法加入自訂對戰。\n\n要退出隊伍並加入房間嗎？"
+ },
+ "WaitingToStart": {
+  "source": "開始には{0}人以上必要です",
+  "text": "需要{0}人以上才能開始"
+ },
+ "JoinedNotification": {
+  "source": "{0}に\n参加しました",
+  "text": "已加入\n{0}"
+ },
+ "JoinedMemberNotification": {
+  "source": "{0}が\nカスタムマッチに参加しました",
+  "text": "{0}\n加入了自訂對戰"
+ },
+ "LeftMemberNotification": {
+  "source": "{0}が\nカスタムマッチから退出しました",
+  "text": "{0}\n退出了自訂對戰"
+ },
+ "KickedMemberNotification": {
+  "source": "{0}が\nカスタムマッチからキックされました",
+  "text": "{0}\n被踢出了自訂對戰"
+ },
+ "InvitationNotification": {
+  "source": "{0}から\nカスタムマッチに招待されました",
+  "text": "{0}\n邀請你加入自訂對戰"
+ },
+ "DisconnectedMemberNotification": {
+  "source": "{0}が\nサーバーから切断されました",
+  "text": "{0}\n已從伺服器斷線"
+ },
+ "CreatedNotification": {
+  "source": "{0}が作成されました",
+  "text": "已建立{0}"
+ },
+ "SomeOneRestrictedPenalty": {
+  "source": "ルール参加制限中の\nメンバーがいます",
+  "text": "有成員目前\n受限參加規則"
+ },
+ "WaitingForMembers": {
+  "source": "ルームメンバーの\n準備を待っています",
+  "text": "正在等待房間成員\n準備完成"
+ },
+ "OnlyLeaderCanSwapTeam": {
+  "source": "チーム編集できるのはリーダーのみです",
+  "text": "只有隊長才能編輯隊伍"
+ },
+ "OtherPlayerReadyNotification": {
+  "source": "他のプレイヤーが準備完了しています",
+  "text": "已有其他玩家準備完成"
+ },
+ "AllPlayerReadyNotification": {
+  "source": "全てのメンバーが準備完了しました",
+  "text": "所有成員皆已準備完成"
+ },
+ "OnlyLeaderCanChangeRule": {
+  "source": "ルール選択できるのはリーダーのみです",
+  "text": "只有隊長才能選擇規則"
+ },
+ "Spectator": {
+  "source": "観 戦",
+  "text": "觀 戰"
+ },
+ "HeroInfoOpend": {
+  "source": "ヒーロー表示",
+  "text": "顯示英雄"
+ },
+ "HeroInfoNotOpend": {
+  "source": "ヒーロー非表示",
+  "text": "隱藏英雄"
+ },
+ "OnlyLeaderCanChangeSettings": {
+  "source": "操作できるのはリーダーのみです",
+  "text": "只有隊長才能操作"
+ },
+ "MatchCanceledOutOfTrialPeriod": {
+  "source": "レンタルヒーローは終了しました。\n\nマッチングを中断して\nホームに戻ります",
+  "text": "租借英雄期間已結束。\n\n將中斷配對並\n返回主畫面"
+ },
+ "CreateCustomRoom2": {
+  "source": "CPU戦 / ひとりでも練習",
+  "text": "CPU對戰 / 單人練習"
+ }
+}

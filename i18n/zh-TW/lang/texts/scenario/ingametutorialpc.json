@@ -1,0 +1,38 @@
+{
+ "FirstRoom_2": {
+  "source": "私の姿が見えますか？\n<color=#ff0000>カメラを操作</color>してみましょう",
+  "text": "看得到我的身影嗎？\n試著<color=#ff0000>操作鏡頭</color>看看吧"
+ },
+ "FirstRoom_8": {
+  "source": "移動してみましょう\n(コントローラー：左スティック / キーボード：WASD)",
+  "text": "試著移動看看吧\n(控制器：左搖桿 / 鍵盤：WASD)"
+ },
+ "SecondRoom_1_2": {
+  "source": "<color=#ff0000>攻撃</color>してみましょう",
+  "text": "試著進行<color=#ff0000>攻擊</color>吧"
+ },
+ "AssistMode_4": {
+  "source": "<color=#ff0000>カメラの左右操作</color>で<color=#ff0000>表示角度を変更</color>できますよ",
+  "text": "<color=#ff0000>左右操作鏡頭</color>即可<color=#ff0000>變更視角</color>喔"
+ },
+ "AssistMode_8": {
+  "source": "<color=#ff0000>ボム</color>のアイコンを押してください！",
+  "text": "請按下<color=#ff0000>炸彈</color>的圖示！"
+ },
+ "AssistMode_9": {
+  "source": "もう一度押すと<color=#ff0000>設置完了</color>です\nすると――",
+  "text": "再按一次即可<color=#ff0000>完成設置</color>\n這麼一來——"
+ },
+ "AssistMode_13": {
+  "source": "さあ、<color=#ff0000>復活のお時間</color>です！\n<color=#ff0000>私の近くにカーソルを移動</color>して<color=#ff0000>ヒーローのアイコン</color>を押してください",
+  "text": "來，到了<color=#ff0000>復活的時間</color>囉！\n請<color=#ff0000>將游標移到我附近</color>，接著按下<color=#ff0000>英雄圖示</color>"
+ },
+ "ThirdRoom_16": {
+  "source": "新しいドロースキルはひとまず<color=#ff0000>ストック</color>されます\nこのストックのボタンを押してください",
+  "text": "新取得的抽取技能會先<color=#ff0000>放入暫存欄</color>\n請按下這個暫存欄的按鈕"
+ },
+ "ThirdRoom_17": {
+  "source": "セット済みの<color=#ff0000>スキルのどちらかを押して</color>みてください",
+  "text": "請試著<color=#ff0000>按下其中一個技能</color>來替換已裝備的技能"
+ }
+}

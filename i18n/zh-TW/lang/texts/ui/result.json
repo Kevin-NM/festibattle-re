@@ -1,0 +1,642 @@
+{
+ "Rank": {
+  "source": "ランク",
+  "text": "階級"
+ },
+ "HeroLv": {
+  "source": "ヒーローLv",
+  "text": "英雄Lv"
+ },
+ "CaptainLv": {
+  "source": "キャプテンLv",
+  "text": "隊長Lv"
+ },
+ "ExpTicket": {
+  "source": "EXPストーンポイント",
+  "text": "EXP石點數"
+ },
+ "Reward": {
+  "source": "報酬",
+  "text": "獎勵"
+ },
+ "GotReward": {
+  "source": "報酬を受け取りました",
+  "text": "已領取獎勵"
+ },
+ "Parameter": {
+  "source": "パラメータ",
+  "text": "能力值"
+ },
+ "UnlockFunction": {
+  "source": "機能解放",
+  "text": "功能解鎖"
+ },
+ "Total": {
+  "source": "トータル",
+  "text": "總計"
+ },
+ "PersonalScoreDetail_Title": {
+  "source": "試合結果",
+  "text": "對戰結果"
+ },
+ "PersonalScoreDetail_Battle": {
+  "source": "バトル",
+  "text": "戰鬥"
+ },
+ "PersonalScoreDetail_Support": {
+  "source": "サポート",
+  "text": "支援"
+ },
+ "PersonalScoreDetail_Assist": {
+  "source": "アシスト",
+  "text": "輔助"
+ },
+ "PersonalScoreDetail_Bonus": {
+  "source": "追加ボーナス",
+  "text": "額外加分"
+ },
+ "CaptainPlayInfo_Title": {
+  "source": "キャプテンのプレイ情報",
+  "text": "隊長的遊玩資訊"
+ },
+ "CaptainPlayInfo_DrawSkill": {
+  "source": "今回の主な所持ドロースキル",
+  "text": "本場主要持有的抽取技能"
+ },
+ "CaptainPlayInfo_Achieve": {
+  "source": "今回の試合アチーブ",
+  "text": "本場對戰成就"
+ },
+ "Reward_BonusMessage": {
+  "source": "{0}ボーナス！",
+  "text": "{0}獎勵！"
+ },
+ "Reward_BonusMessage_BonusChallenge": {
+  "source": "ボーナスチャレンジ成功",
+  "text": "獎勵挑戰成功"
+ },
+ "Reward_ScoreLackMessage": {
+  "source": "報酬底阿賀不足しているため\n報酬を獲得できません",
+  "text": "因分數不足，\n無法獲得獎勵"
+ },
+ "Report": {
+  "source": "アイテム",
+  "text": "道具"
+ },
+ "ReportSupplementMessage": {
+  "source": "獲得したレポートは\nレポート画面から確認できます　※要文言調整",
+  "text": "獲得的報告可於\n報告畫面確認　※需調整文案"
+ },
+ "ChallengeAgain": {
+  "source": "再挑戦",
+  "text": "再次挑戰"
+ },
+ "ChallengeAgainQuestion": {
+  "source": "再挑戦しますか？",
+  "text": "要再次挑戰嗎？"
+ },
+ "GoHome": {
+  "source": "ホーム",
+  "text": "主畫面"
+ },
+ "Draw": {
+  "source": "引き分け",
+  "text": "平手"
+ },
+ "Boost": {
+  "source": "ブースト",
+  "text": "加成"
+ },
+ "HighRank": {
+  "source": "高順位",
+  "text": "高名次"
+ },
+ "BonusChallenge": {
+  "source": "チャレンジ成功",
+  "text": "挑戰成功"
+ },
+ "Rank_Evaluation": {
+  "source": "今回の評価",
+  "text": "本次評價"
+ },
+ "RankUpMessage": {
+  "source": "{0}ランクへの昇格おめでとうございます！\nこれ以上の昇格には、\nランク戦での活動が必要です。\n\n腕を磨いて毎月のランク戦に挑戦しましょう！",
+  "text": "恭喜晉級至{0}階級！\n若要繼續往上晉級，\n需要參與階級賽。\n\n磨練實力，挑戰每月的階級賽吧！"
+ },
+ "RankUpMessage_Top": {
+  "source": "{0}ランクへの昇格おめでとうございます！\nこれ以上の昇格には、\nランキングTOP{1}入りが必要です。\n\n更なる高みを目指して\nランクマッチに挑戦しましょう！",
+  "text": "恭喜晉級至{0}階級！\n若要繼續往上晉級，\n需要進入排行榜TOP{1}。\n\n以更高峰為目標，\n挑戰階級賽吧！"
+ },
+ "ChangeRankRate": {
+  "source": "変動レート",
+  "text": "變動積分"
+ },
+ "HighestRankRate": {
+  "source": "最高レート",
+  "text": "最高積分"
+ },
+ "UpdateHighestRankRate": {
+  "source": "最高レート更新！",
+  "text": "刷新最高積分！"
+ },
+ "RankSeasonRemainFormat": {
+  "source": "終了まで　あと{0}",
+  "text": "距離結束　還剩{0}"
+ },
+ "Promotion": {
+  "source": "昇格",
+  "text": "晉級"
+ },
+ "WinLose_Draw": {
+  "source": "引き分け",
+  "text": "平手"
+ },
+ "Ranking": {
+  "source": "順位",
+  "text": "名次"
+ },
+ "AcquireScore": {
+  "source": "スコア",
+  "text": "分數"
+ },
+ "Bonus": {
+  "source": "ボーナス",
+  "text": "加分"
+ },
+ "RandomMatch": {
+  "source": "ランダムマッチ",
+  "text": "隨機配對"
+ },
+ "RankGap": {
+  "source": "ランク差ボーナス",
+  "text": "階級差加分"
+ },
+ "Penalty": {
+  "source": "放棄ペナルティ",
+  "text": "棄賽懲罰"
+ },
+ "LoseExemption": {
+  "source": "敗北免除(数的不利)",
+  "text": "敗北免除(人數劣勢)"
+ },
+ "DemoteExemption": {
+  "source": "降格保護",
+  "text": "降級保護"
+ },
+ "GameAction": {
+  "source": "試合での活躍",
+  "text": "對戰表現"
+ },
+ "NumberOfKills": {
+  "source": "倒した数",
+  "text": "擊倒數"
+ },
+ "DefeatSupportNumber": {
+  "source": "撃破サポート数",
+  "text": "擊破支援數"
+ },
+ "NumberOfKnockedDown": {
+  "source": "倒された数",
+  "text": "被擊倒數"
+ },
+ "AcquisitionRunes": {
+  "source": "取得クリスタル",
+  "text": "獲得水晶"
+ },
+ "SuppressionCount": {
+  "source": "制圧回数",
+  "text": "占領次數"
+ },
+ "RepairCount": {
+  "source": "修理回数",
+  "text": "修理次數"
+ },
+ "Times": {
+  "source": "回",
+  "text": "次"
+ },
+ "AverageForThisTime": {
+  "source": "今回の平均",
+  "text": "本場平均"
+ },
+ "DamageDealt": {
+  "source": "与えたダメージ",
+  "text": "造成傷害"
+ },
+ "DamageTaken": {
+  "source": "受けたダメージ",
+  "text": "承受傷害"
+ },
+ "ChipGetLimitMessage": {
+  "source": "本日のバトルでのウェポンチップ入手数が\n上限に達しました。",
+  "text": "今日對戰的武器晶片獲得數\n已達上限。"
+ },
+ "NextGameMessage_ChallengeAgain": {
+  "source": "再挑戦しますか？",
+  "text": "要再次挑戰嗎？"
+ },
+ "NextGameMessage_Asterisk": {
+  "source": "※パーティプレイヤーがホームを選択した場合\n\r強制的にホーム画面に戻ります",
+  "text": "※若隊伍成員選擇返回主畫面，\n\r將強制返回主畫面"
+ },
+ "NextGameMessage_Selection": {
+  "source": "パーティプレイヤーが選択中…",
+  "text": "隊伍成員選擇中…"
+ },
+ "NextGameMessage_ReturnAutomatically": {
+  "source": "試合のルールが変更されたため\n自動でホームに戻ります",
+  "text": "由於對戰規則已變更，\n將自動返回主畫面"
+ },
+ "NextGameMessage_ReturntoHome": {
+  "source": "ホームに戻った\nパーティプレイヤーがいるため\nホームに戻ります",
+  "text": "由於有隊伍成員\n已返回主畫面，\n將返回主畫面"
+ },
+ "NextGameMessage_ReturnTimeout": {
+  "source": "タイムアウトしたため\n自動でホームに戻ります",
+  "text": "由於操作逾時，\n將自動返回主畫面"
+ },
+ "NextGameMessage_Countdown_ReturnHome": {
+  "source": "ホームに戻るまで{0}秒",
+  "text": "距離返回主畫面還有{0}秒"
+ },
+ "SkipAll": {
+  "source": "スキップ",
+  "text": "略過"
+ },
+ "Summary_Present": {
+  "source": "報酬はプレゼントボックスから受け取れます。",
+  "text": "獎勵可至禮物箱領取。"
+ },
+ "EarnRewards": {
+  "source": "報酬獲得",
+  "text": "獲得獎勵"
+ },
+ "Summary_HeroLv": {
+  "source": "ヒーローLv{0}に<color=#009cff>アップ！</color>",
+  "text": "英雄<color=#009cff>升至Lv{0}！</color>"
+ },
+ "Summary_CaptainLv": {
+  "source": "キャプテンLv{0}に<color=#009cff>アップ！</color>",
+  "text": "隊長<color=#009cff>升至Lv{0}！</color>"
+ },
+ "Summary_ExpTicket": {
+  "source": "EXPストーンを<color=#009cff>獲得！</color>",
+  "text": "<color=#009cff>獲得</color>EXP石！"
+ },
+ "Summary_RankUp": {
+  "source": "{0}に<color=#009cff>ランクアップ！</color>",
+  "text": "<color=#009cff>晉級至</color>{0}！"
+ },
+ "Summary_RankDown": {
+  "source": "{0}に<color=#ff366a>ランクダウン・・・</color>",
+  "text": "<color=#ff366a>降級至</color>{0}…"
+ },
+ "Summary_WeaponChip": {
+  "source": "★{0}ウェポンチップを<color=#009cff>獲得！</color>",
+  "text": "<color=#009cff>獲得</color>★{0}武器晶片！"
+ },
+ "Summary_SkinColor": {
+  "source": "カラー熟練度{0}％に<color=#009cff>アップ！</color>",
+  "text": "配色熟練度<color=#009cff>升至{0}％！</color>"
+ },
+ "Summary_WeaponChipLimit": {
+  "source": "<color=#ff366a>バトルでのウェポンチップ入手数が上限に達しました。\n※毎日16時にリセットされます。</color>",
+  "text": "<color=#ff366a>對戰的武器晶片獲得數已達上限。\n※每日16點重置。</color>"
+ },
+ "Summary_ResourceItem": {
+  "source": "{0}×{1}を<color=#009cff>獲得！</color>",
+  "text": "<color=#009cff>獲得</color>{0}×{1}！"
+ },
+ "FirstTime": {
+  "source": "初 回",
+  "text": "首 次"
+ },
+ "EveryTime": {
+  "source": "毎 回",
+  "text": "每 次"
+ },
+ "FavoriteTap": {
+  "source": "お気に入りしたいプレイヤーの★をタップ",
+  "text": "點選★即可關注該玩家"
+ },
+ "CollectivelyFavorite": {
+  "source": "まとめてお気に入り・通報",
+  "text": "一併關注・檢舉"
+ },
+ "AlreadyFriends": {
+  "source": "すでにフレンドです",
+  "text": "已經是好友"
+ },
+ "Collect": {
+  "source": "お気に入り",
+  "text": "關注"
+ },
+ "None": {
+  "source": "な し",
+  "text": "無"
+ },
+ "Disconnected_Timeout": {
+  "source": "一定時間が経過したため、\nチームメンバーとの接続が切れました。\n\nこの画面での\nエモート送信が出来なくなります。\n",
+  "text": "由於經過一段時間，\n與隊伍成員的連線已中斷。\n\n將無法在此畫面\n發送表情動作。\n"
+ },
+ "Disconnected": {
+  "source": "チームメンバーとの接続が切れました。\n\nこの画面での\nエモート送信が出来なくなります。\n",
+  "text": "與隊伍成員的連線已中斷。\n\n將無法在此畫面\n發送表情動作。\n"
+ },
+ "SkinColorLevelRewardTitle": {
+  "source": "ウェアカラー熟練度報酬",
+  "text": "服裝配色熟練度獎勵"
+ },
+ "SkinColorLevelRewardDescription": {
+  "source": "ウェアのカラー熟練度が一定に達したため、\n報酬を入手しました。",
+  "text": "服裝的配色熟練度達到一定程度，\n已獲得獎勵。"
+ },
+ "RankingFormat": {
+  "source": "{0}位",
+  "text": "第{0}名"
+ },
+ "RankPointHelp_Title": {
+  "source": "ランクポイント",
+  "text": "階級點數"
+ },
+ "RankPointHelp_Description": {
+  "source": "試合中の活躍や、所属するランクに応じて計算されます。",
+  "text": "將根據對戰中的表現及所屬階級進行計算。"
+ },
+ "RankPointHelp_Category_Ranking": {
+  "source": "順位",
+  "text": "名次"
+ },
+ "RankPointHelp_Category_AquireScore": {
+  "source": "スコア",
+  "text": "分數"
+ },
+ "RankPointHelp_Category_Bonus": {
+  "source": "ボーナス",
+  "text": "加分"
+ },
+ "RankPointHelp_Description_Win": {
+  "source": "試合の勝敗によって変化します。",
+  "text": "根據對戰的勝敗而變動。"
+ },
+ "RankPointHelp_Description_Ranking": {
+  "source": "試合の順位によって変化します。",
+  "text": "根據對戰的名次而變動。"
+ },
+ "RankPointHelp_Description_AquireScore": {
+  "source": "試合中に獲得したスコアの一部をランクポイントとして獲得できます。",
+  "text": "可將對戰中獲得的部分分數作為階級點數獲得。"
+ },
+ "RankPointHelp_Description_Bonus": {
+  "source": "2回以上連続で勝利すると連勝ボーナスが発生します。\n連勝数はゆるマッチとランクマッチで別にカウントされます。\nその他にも敗北時に特定の条件を満たしているとサポートが発生する場合があります。",
+  "text": "連續勝利2場以上即可獲得連勝加分。\n連勝場數在休閒賽與階級賽中會分開計算。\n此外，敗北時若達成特定條件，也可能會獲得補償加分。"
+ },
+ "RankNonUpdate_NotEnoughScore": {
+  "source": "獲得スコアが不足しているため\nレート変動が発生しません",
+  "text": "因獲得分數不足，\n積分不會變動"
+ },
+ "RankNonUpdate_Penalty": {
+  "source": "放棄ペナルティーのため\nレート変動が発生しません",
+  "text": "因棄賽懲罰，\n積分不會變動"
+ },
+ "Badge_Storehouse": {
+  "source": "重複ウェポンチップは保管庫に入りました。",
+  "text": "重複的武器晶片已送至保管庫。"
+ },
+ "RankReachedLowerLimit": {
+  "source": "これ以上は降格しません",
+  "text": "不會再繼續降級"
+ },
+ "RankReachedUppderLimit": {
+  "source": "これ以上は昇格しません",
+  "text": "無法再繼續晉級"
+ },
+ "RankCasualMatchLimit": {
+  "source": "ゆるマッチではこれ以上昇格しません",
+  "text": "在休閒賽中無法再繼續晉級"
+ },
+ "RankCurrentMatchLimit": {
+  "source": "今回のマッチで昇格可能な最高ランクに達しました",
+  "text": "已達本次對戰可晉級的最高階級"
+ },
+ "RankNoChangesForCasualMatch": {
+  "source": "{0}以上はゆるマッチでレートが変動しません",
+  "text": "{0}以上在休閒賽中積分不會變動"
+ },
+ "TopOf": {
+  "source": "上位",
+  "text": "前"
+ },
+ "Order": {
+  "source": "位",
+  "text": "名"
+ },
+ "NextGameMessage_ReturnTutorial": {
+  "source": "チュートリアルがあるため\r\nホームへ戻ります",
+  "text": "由於接下來有新手教學，\r\n將返回主畫面"
+ },
+ "CanNotFavorite": {
+  "source": "お気に入りできないプレイヤーです",
+  "text": "無法關注此玩家"
+ },
+ "CaptainInfo_Npc_Message": {
+  "source": "プロフィールを確認できないプレイヤーです。",
+  "text": "無法查看此玩家的個人檔案。"
+ },
+ "ChallengeFailedTimeUp": {
+  "source": "制限時間オーバー",
+  "text": "超過限制時間"
+ },
+ "ChallengeFailedDefeated": {
+  "source": "撃破された",
+  "text": "遭到擊破"
+ },
+ "MannersPointFluctuationTitle": {
+  "source": "マナーポイント変動",
+  "text": "禮儀分數變動"
+ },
+ "MannersPointFluctuation": {
+  "source": "マナーポイントが\n変動したためホームに戻ります。",
+  "text": "由於禮儀分數發生變動，\n將返回主畫面。"
+ },
+ "YourTeam_Button": {
+  "source": "味方チーム",
+  "text": "我方隊伍"
+ },
+ "RivalTeam_Button": {
+  "source": "敵チーム",
+  "text": "敵方隊伍"
+ },
+ "SettingConfirm": {
+  "source": "各種設定",
+  "text": "各項設定"
+ },
+ "OverallRanking": {
+  "source": "総合ランキング",
+  "text": "綜合排行榜"
+ },
+ "YourGrades": {
+  "source": "あなたの成績",
+  "text": "你的成績"
+ },
+ "RuleChange": {
+  "source": "ルールが変更されました",
+  "text": "規則已變更"
+ },
+ "ChallengeQuestion": {
+  "source": "挑戦しますか？",
+  "text": "要進行挑戰嗎？"
+ },
+ "HeroSelect": {
+  "source": "ヒーロー選択",
+  "text": "選擇英雄"
+ },
+ "RuleSelect": {
+  "source": "ルール選択",
+  "text": "選擇規則"
+ },
+ "RuleChanged_Title": {
+  "source": "ルール変更",
+  "text": "規則變更"
+ },
+ "RuleChanged_Desc": {
+  "source": "ルールの切り替わり時刻になりました\n挑戦するバトルを選んでください",
+  "text": "已達規則切換時間，\n請選擇要挑戰的對戰"
+ },
+ "Summary_CharaSkinTokenLimit": {
+  "source": "<color=#ff366a>バトルでのウェアジェム入手数が上限に達しました。\n※毎日16時にリセットされます。</color>",
+  "text": "<color=#ff366a>對戰的服裝晶石獲得數已達上限。\n※每日16點重置。</color>"
+ },
+ "CharaSkinTokenGetLimitMessage": {
+  "source": "本日のバトルでのウェアジェム入手数が\n上限に達しました。",
+  "text": "今日對戰的服裝晶石獲得數\n已達上限。"
+ },
+ "ItemGetLimitMessage_ResetDate": {
+  "source": "※入手数は毎日{0}にリセットされます。",
+  "text": "※獲得數將於每日{0}重置。"
+ },
+ "Rank_Under7": {
+  "source": "7位以下",
+  "text": "第7名以下"
+ },
+ "Summary_CharaSkinToken": {
+  "source": "ウェアジェムを<color=#009cff>獲得！</color>",
+  "text": "<color=#009cff>獲得</color>服裝晶石！"
+ },
+ "NextGameMessage_EventStart": {
+  "source": "新しいイベントが\n開催されました\nホームに戻ります",
+  "text": "新的活動\n已開始，\n將返回主畫面"
+ },
+ "NextGameMessage_EventEnd": {
+  "source": "イベントが\n終了しました\nホームに戻ります",
+  "text": "活動\n已結束，\n將返回主畫面"
+ },
+ "LoseGuard": {
+  "source": "敗北ガード",
+  "text": "敗北保護"
+ },
+ "NextGameMessage_Custom_Asterisk": {
+  "source": "※他のプレイヤーがルームを選択した場合、\r\n強制的にルームに戻ります。\r",
+  "text": "※若其他玩家選擇返回房間，\r\n將強制返回房間。\r"
+ },
+ "NextGameMessage_Custom_Home": {
+  "source": "ルームに戻った\r\nプレイヤーがいるため\r\nルームに戻ります\r",
+  "text": "由於有玩家\r\n已返回房間，\r\n將返回房間\r"
+ },
+ "NextGameMessage_Selection_Custom": {
+  "source": "ルームプレイヤーが選択中…",
+  "text": "房間玩家選擇中…"
+ },
+ "ConfirmReturnToHomeInCustomMatch": {
+  "source": "ルームに戻りますか？",
+  "text": "要返回房間嗎？"
+ },
+ "NotFoundRuleErrorMessageInResult": {
+  "source": "ルールが更新されました。\nホームに戻ります。",
+  "text": "規則已更新。\n將返回主畫面。"
+ },
+ "Survive": {
+  "source": "生き残る",
+  "text": "存活"
+ },
+ "KillCount": {
+  "source": "ヒーローで倒す",
+  "text": "以英雄擊倒"
+ },
+ "KillByAssistCount": {
+  "source": "アシストで倒す",
+  "text": "以輔助擊倒"
+ },
+ "SurviveFormat": {
+  "source": "残り{0}人",
+  "text": "剩餘{0}人"
+ },
+ "InitialPoint": {
+  "source": "挑戦\nポイント",
+  "text": "挑戰\n點數"
+ },
+ "RankPointHelp_Category_InitialPoint": {
+  "source": "挑戦ポイント",
+  "text": "挑戰點數"
+ },
+ "RankPointHelp_Category_KillCount": {
+  "source": "ヒーローで倒す",
+  "text": "以英雄擊倒"
+ },
+ "RankPointHelp_Category_AssistKillCount": {
+  "source": "アシストで倒す",
+  "text": "以輔助擊倒"
+ },
+ "RankPointHelp_Category_Survival": {
+  "source": "生き残る",
+  "text": "存活"
+ },
+ "RankPointHelp_Description_InitialPoint": {
+  "source": "試合に挑戦することで変動するポイントです。",
+  "text": "參加對戰時會變動的點數。"
+ },
+ "RankPointHelp_Description_KillCuont": {
+  "source": "ヒーローで倒した人数に応じて獲得できるポイントです。",
+  "text": "根據以英雄擊倒的人數可獲得的點數。"
+ },
+ "RankPointHelp_Description_AssistKillCount": {
+  "source": "アシストモードで倒した人数に応じて獲得できるポイントです。",
+  "text": "根據在輔助模式下擊倒的人數可獲得的點數。"
+ },
+ "RankPointHelp_Description_Survival": {
+  "source": "自身が倒されるまでに生き残っていた人数に応じて獲得できるポイントです。",
+  "text": "根據自身被擊倒時場上剩餘存活人數可獲得的點數。"
+ },
+ "NotSatisfyConditionForOnMatch": {
+  "source": "1試合の基準を満たさないため\nミッションの試合数としてカウントされません",
+  "text": "因未達單場對戰的基準，\n將不計入任務的對戰場數"
+ },
+ "CantGetRPBeforeUnlockRankMatch": {
+  "source": "キャプテンレベル4まで\nレート変動が発生しません\n獲得したRPは\nスコアに自動変換されます\n\n※バトル開始時に付与される\n挑戦ポイントは含まれません",
+  "text": "在隊長等級達到4之前\n積分不會變動，\n獲得的RP\n將自動轉換為分數\n\n※不包含對戰開始時賦予的\n挑戰點數"
+ },
+ "AcquireScoreFromRP": {
+  "source": "獲得スコア",
+  "text": "獲得分數"
+ },
+ "RankPointHelp_Description_BonusSoloSurvival": {
+  "source": "敗北時に特定の条件を満たしているとサポートが発生する場合があります。",
+  "text": "敗北時若達成特定條件，可能會獲得補償加分。"
+ },
+ "NextGameMessage_ReturnLoginBonus": {
+  "source": "日付の更新時刻になったため\r\nホームへ戻ります",
+  "text": "已達換日更新時間，\r\n將返回主畫面"
+ },
+ "CantOpenCustomMatchProfile": {
+  "source": "現在はプロフィールを確認できません。",
+  "text": "目前無法查看個人檔案。"
+ },
+ "CollectReport": {
+  "source": "通報",
+  "text": "檢舉"
+ },
+ "NPCLoseExemption": {
+  "source": "敗北免除(CPU不均衡）",
+  "text": "敗北免除(CPU人數不均)"
+ }
+}

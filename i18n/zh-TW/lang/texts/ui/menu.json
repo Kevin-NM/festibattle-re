@@ -1,0 +1,586 @@
+{
+ "MenuTopShop": {
+  "source": "ショップ",
+  "text": "商店"
+ },
+ "MenuTopTrade": {
+  "source": "交換所",
+  "text": "兌換所"
+ },
+ "MenuTopStory": {
+  "source": "ストーリー",
+  "text": "故事"
+ },
+ "MenuTopAchievement": {
+  "source": "称 号",
+  "text": "稱 號"
+ },
+ "MenuTopOption": {
+  "source": "オプション",
+  "text": "選項"
+ },
+ "MenuTopHelp": {
+  "source": "ヘルプ",
+  "text": "說明"
+ },
+ "MenuTopDatalink": {
+  "source": "データ連携",
+  "text": "資料連動"
+ },
+ "MenuTopInfo": {
+  "source": "各種情報",
+  "text": "各種資訊"
+ },
+ "MenuTopInquiry": {
+  "source": "お問い合わせ",
+  "text": "聯絡客服"
+ },
+ "MenuTopMessage": {
+  "source": "運営メッセージ",
+  "text": "營運團隊訊息"
+ },
+ "MenuTopTitleBack": {
+  "source": "タイトルへ",
+  "text": "返回標題"
+ },
+ "OptionTabSystem": {
+  "source": "システム",
+  "text": "系統"
+ },
+ "OptionTabSound": {
+  "source": "サウンド",
+  "text": "聲音"
+ },
+ "OptionTabBattle": {
+  "source": "バトル",
+  "text": "對戰"
+ },
+ "OptionQuality": {
+  "source": "品 質",
+  "text": "畫 質"
+ },
+ "OptionQualityLight": {
+  "source": "軽量",
+  "text": "輕量"
+ },
+ "OptionQualityMessage": {
+  "source": "バトル中の品質を変更できます。品質が高いほど端末への負荷は大きくなります。",
+  "text": "可變更對戰中的畫質。畫質越高，裝置的負擔越大。"
+ },
+ "OptionAdvancedSetting": {
+  "source": "詳細設定",
+  "text": "進階設定"
+ },
+ "OptionResolution": {
+  "source": "画面解像度",
+  "text": "畫面解析度"
+ },
+ "OptionCharacter": {
+  "source": "キャラクター",
+  "text": "角色"
+ },
+ "OptionEffect": {
+  "source": "エフェクト",
+  "text": "特效"
+ },
+ "OptionPrivacy": {
+  "source": "プライバシー",
+  "text": "隱私"
+ },
+ "OptionPrivacyOnline": {
+  "source": "オンラインステータスの表示",
+  "text": "顯示上線狀態"
+ },
+ "OptionPrivacyOnlineMessage": {
+  "source": "この項目をOFFにすることで、自分のオンラインステータスが他のユーザーに表示されなくなります。\r",
+  "text": "將此項目設為OFF後，其他玩家將不會看到你的上線狀態。"
+ },
+ "OptionPrivacyParty": {
+  "source": "パーティ招待を受け取る",
+  "text": "接收隊伍邀請"
+ },
+ "OptionPrivacyPartyMessage": {
+  "source": "この項目をOFFにすることで、パーティ招待を受け取らなくなります。ONにした場合は個別での設定も可能です。\r",
+  "text": "將此項目設為OFF後，將不再接收隊伍邀請。設為ON時可個別設定接收對象。"
+ },
+ "OptionPrivacyParty_FromFriend": {
+  "source": "フレンドから",
+  "text": "來自好友"
+ },
+ "OptionPrivacyParty_FromCircle": {
+  "source": "サークルメンバー",
+  "text": "社團成員"
+ },
+ "OptionPrivacyMainCircleSelect": {
+  "source": "メイン\r\nサークル設定",
+  "text": "主社團\r\n設定"
+ },
+ "OptionPrivacyMainCircleMessage": {
+  "source": "メインサークルを設定することで\n・プロフィールの所属サークル表示\n・サークル画面に入った際のデフォルト画面表示\nに適用されます。",
+  "text": "設定主社團後，將會套用至：\n・個人檔案中的所屬社團顯示\n・進入社團畫面時的預設顯示畫面"
+ },
+ "OptionPrivacyMention": {
+  "source": "メンションを受け取る\r",
+  "text": "接收標註"
+ },
+ "OptionPrivacyMentionMessage": {
+  "source": "この項目をOFFにすることで、ロビーやサークルにおいて他ユーザーが自分に対してメンションがつけられなくなります。\r",
+  "text": "將此項目設為OFF後，其他玩家在大廳或社團中將無法標註你。"
+ },
+ "OptionPushNotification": {
+  "source": "プッシュ通知を有効にする",
+  "text": "啟用推播通知"
+ },
+ "OptionPushNotificationMessage": {
+  "source": "端末の「設定」→「通知」から「フェスバ+」の通知設定を変更できます。",
+  "text": "可從裝置的「設定」→「通知」變更「祭典對決+」的通知設定。"
+ },
+ "OptionNotificationOperation": {
+  "source": "運営からのおしらせ通知",
+  "text": "營運公告通知"
+ },
+ "OptionNotificationOperationMessage": {
+  "source": "OFFにすることで、ガチャやイベントの更新や、公式配信などがあった際の通知が来なくなります。",
+  "text": "設為OFF後，轉蛋與活動更新、官方直播等將不會發送通知。"
+ },
+ "OptionNotificationLive": {
+  "source": "配信開始時の通知",
+  "text": "直播開始通知"
+ },
+ "OptionNotificationFriend": {
+  "source": "フレンド申請された通知",
+  "text": "收到好友申請的通知"
+ },
+ "OptionNotificationFavorite": {
+  "source": "お気に入りされた通知",
+  "text": "被關注的通知"
+ },
+ "OptionNotificationCircleJoin": {
+  "source": "サークルの参加申請",
+  "text": "社團加入申請"
+ },
+ "OptionNotificationCircleOperation": {
+  "source": "サークル内のおしらせ",
+  "text": "社團內公告"
+ },
+ "OptionSecurity": {
+  "source": "セキュリティ",
+  "text": "安全性"
+ },
+ "OptionSecurityFamiry": {
+  "source": "ご家族安心設定",
+  "text": "家庭安心設定"
+ },
+ "OptionSecurityFamiryMessage": {
+  "source": "ONにすることで、パスワードを設定し、\n有料アイテム購入の際の入力が必要になります。",
+  "text": "設為ON即可設定密碼，\n購買付費道具時需輸入密碼。"
+ },
+ "OptionSecurityStopper": {
+  "source": "使いすぎストッパー",
+  "text": "消費上限提醒"
+ },
+ "OptionSecurityStopperMessage": {
+  "source": "ONにすることで、月のご購入額が50,000円（税抜）を超えた際ジュエル購入時に警告画面を表示します。",
+  "text": "設為ON後，當月購買金額超過50,000日圓（未稅）時，購買寶石會顯示警告畫面。"
+ },
+ "OptionData": {
+  "source": "データ",
+  "text": "資料"
+ },
+ "OptionCashclear": {
+  "source": "キャッシュクリア",
+  "text": "清除快取"
+ },
+ "OptionAllDownload": {
+  "source": "一括ダウンロード",
+  "text": "完整下載"
+ },
+ "OptionAccountDelete": {
+  "source": "アカウントの削除",
+  "text": "刪除帳號"
+ },
+ "OptionVolume": {
+  "source": "ボリューム",
+  "text": "音量"
+ },
+ "OptionVolumeMain": {
+  "source": "ゲーム音量",
+  "text": "遊戲音量"
+ },
+ "OptionVolumeBlockedInVC": {
+  "source": "「ボイチャ参加中」、「配信中」は変更不可",
+  "text": "「參與語音中」、「直播中」無法變更"
+ },
+ "OptionVolumeVCCaption": {
+  "source": "ボイチャ参加中、配信中",
+  "text": "參與語音中、直播中"
+ },
+ "OptionVolumeCharaVoice": {
+  "source": "キャラボイス",
+  "text": "角色語音"
+ },
+ "OptionVolumeInitialSetting": {
+  "source": "初期設定",
+  "text": "初始設定"
+ },
+ "OptionVolumeDoInitialSetting": {
+  "source": "初期設定に戻す",
+  "text": "恢復預設值"
+ },
+ "OptionSensitivity": {
+  "source": "感度設定",
+  "text": "靈敏度設定"
+ },
+ "OptionSensitivityCamera": {
+  "source": "カメラ感度",
+  "text": "鏡頭靈敏度"
+ },
+ "OptionSensitivityAssist": {
+  "source": "アシスト\nカーソル感度",
+  "text": "輔助\n游標靈敏度"
+ },
+ "OptionSensitivityAssistMessage": {
+  "source": "感度を高くすることで、アシスト時のカーソル入力時間に応じた速度変化が起こりやすくなります。\r",
+  "text": "調高靈敏度後，使用輔助時游標會更容易隨輸入時間產生速度變化。"
+ },
+ "OptionSensitivityCameraReversal": {
+  "source": "カメラの反転",
+  "text": "鏡頭反轉"
+ },
+ "OptionSensitivityCameraReversal_X": {
+  "source": "横方向（X軸）",
+  "text": "水平方向（X軸）"
+ },
+ "OptionSensitivityCameraReversal_Y": {
+  "source": "縦方向（Y軸）",
+  "text": "垂直方向（Y軸）"
+ },
+ "OptionAim": {
+  "source": "スキルエイムサポート",
+  "text": "技能瞄準輔助"
+ },
+ "OptionAimSupport": {
+  "source": "エイムサポートを有効にする",
+  "text": "啟用瞄準輔助"
+ },
+ "OptionAimSupportMessage": {
+  "source": "この項目をOFFにすることで、スキルを発動した際のエイムのサポートがなくなります。\r",
+  "text": "將此項目設為OFF後，發動技能時將不會有瞄準輔助。"
+ },
+ "OptionAimSupportPower": {
+  "source": "サポート強度",
+  "text": "輔助強度"
+ },
+ "OptionObject": {
+  "source": "オブジェクトの自動取得",
+  "text": "自動取得物件"
+ },
+ "OptionObjectAuto": {
+  "source": "自動取得を有効にする",
+  "text": "啟用自動取得"
+ },
+ "OptionObjectAutoMessage": {
+  "source": "この項目をONにすることで、スキルカプセルなどの取得をする際に、表示された範囲の中で停止することで取得を開始できます。",
+  "text": "將此項目設為ON後，取得技能膠囊等物件時，只要停留在顯示範圍內即可開始取得。"
+ },
+ "OptionPriorityEnemy": {
+  "source": "優先してターゲットする相手",
+  "text": "優先鎖定目標"
+ },
+ "OptionPriorityEnemy_Hero": {
+  "source": "敵ヒーロー",
+  "text": "敵方英雄"
+ },
+ "OptionPriorityEnemy_Monster": {
+  "source": "モンスター",
+  "text": "怪物"
+ },
+ "OptionPriorityEnemyMessage": {
+  "source": "通常攻撃やスキル速射時などに優先してターゲットする相手を切り替えられます。\r",
+  "text": "可切換普通攻擊或快速施放技能時優先鎖定的目標。"
+ },
+ "OptionPriorityChangeButton": {
+  "source": "切り替えボタンを表示する\r",
+  "text": "顯示切換按鈕"
+ },
+ "OptionPriorityChangeButtonMessage": {
+  "source": "この項目をONにすることで、バトル中にターゲットの優先度を切り替えられるボタンが表示されます。\r",
+  "text": "將此項目設為ON後，對戰中會顯示可切換目標優先順序的按鈕。"
+ },
+ "OptionAimAuto": {
+  "source": "自動で相手をねらう",
+  "text": "自動瞄準對手"
+ },
+ "OptionAimAutoMessage": {
+  "source": "この項目をOFFにすると、スキルボタンの長押し時に自動で相手を狙わなくなります。",
+  "text": "將此項目設為OFF後，長按技能按鈕時將不會自動瞄準對手。"
+ },
+ "OptionInfo": {
+  "source": "試合情報",
+  "text": "對戰資訊"
+ },
+ "OptionInfoTeam": {
+  "source": "試合中の詳細情報を表示",
+  "text": "顯示對戰中的詳細資訊"
+ },
+ "OptionInfoTeamMessage": {
+  "source": "この項目をONにすることで、試合中に表示する情報を追加します。\r",
+  "text": "將此項目設為ON後，對戰中會顯示更多詳細資訊。"
+ },
+ "ConfirmReset": {
+  "source": "初期設定に戻します。\nよろしいですか？",
+  "text": "即將恢復為預設值。\n確定嗎？"
+ },
+ "OptionAdvancedSettingProfileCard": {
+  "source": "詳細設定（プロフカード作成用）",
+  "text": "進階設定（製作個人名片用）"
+ },
+ "OptionNotificationMidnight": {
+  "source": "深夜は通知しない",
+  "text": "深夜時段不通知"
+ },
+ "OptionNotificationMidnightMessage": {
+  "source": "ONにすると、24:00～翌朝6:59の間は通知が発生しなくなります。\r",
+  "text": "設為ON後，24:00～隔日早上6:59期間將不會發送通知。"
+ },
+ "OptionNotificationLive_UserSetting": {
+  "source": "ユーザーごとの設定",
+  "text": "依玩家個別設定"
+ },
+ "OptionPushNotificationChange": {
+  "source": "変更する",
+  "text": "變更"
+ },
+ "OptionNotificationLive_UserSettingMessage": {
+  "source": "配信通知をユーザーごとに切り替えられます。",
+  "text": "可依個別玩家切換是否接收直播通知。"
+ },
+ "OptionNotificationLive_NoSetting": {
+  "source": "設定できません",
+  "text": "無法設定"
+ },
+ "OptionNotificationLive_NoSettingMessage": {
+  "source": "配信通知設定をONにできる上限数を\n超えています。",
+  "text": "已超過可將直播通知設為ON的\n人數上限。"
+ },
+ "AccountMessage": {
+  "source": "アカウント削除の前に、\n以下内容をご確認ください。",
+  "text": "刪除帳號前，\n請先確認以下內容。"
+ },
+ "AccountCheckContent01": {
+  "source": "<color=#ff366a>所持している有償通貨が失効</color>し、今後同じアカウントでのプレイができなくなります。",
+  "text": "<color=#ff366a>持有的付費貨幣將會失效</color>，且今後無法再使用同一帳號遊玩。"
+ },
+ "AccountCheckContent02": {
+  "source": "ランキングなどの一部機能は、削除後一定期間後にゲーム内で反映されます。",
+  "text": "排行榜等部分功能，將於刪除帳號一段時間後才會反映於遊戲內。"
+ },
+ "AccountCheckContent03": {
+  "source": "アカウント削除後、\nいかなる理由でも復旧はできません。",
+  "text": "帳號刪除後，\n無論任何理由皆無法復原。"
+ },
+ "AccountCheckContent04": {
+  "source": "アカウント削除後、ご利用いただいていたアカウントに関するお問い合わせには対応できません。",
+  "text": "帳號刪除後，恕無法受理任何與原使用帳號相關的客服諮詢。"
+ },
+ "DoAccountDelete": {
+  "source": "削除する",
+  "text": "確認刪除"
+ },
+ "AccountDelete": {
+  "source": "削 除",
+  "text": "刪 除"
+ },
+ "AccountDeleteMessage": {
+  "source": "アカウントを削除しますか？",
+  "text": "確定要刪除帳號嗎？"
+ },
+ "AccountDeletionCompleted": {
+  "source": "削除完了",
+  "text": "刪除完成"
+ },
+ "AccountDeletionCompletedMessage": {
+  "source": "アカウントを削除しました。\nタイトル画面へ戻ります。",
+  "text": "已刪除帳號。\n即將返回標題畫面。"
+ },
+ "CantDeleteAccount_Live": {
+  "source": "配信中はアカウントを削除できません。",
+  "text": "直播中無法刪除帳號。"
+ },
+ "CantDeleteAccount_Party": {
+  "source": "パーティ参加中はアカウントを削除できません。",
+  "text": "參與隊伍中無法刪除帳號。"
+ },
+ "OptionQualityChangeConfirmMessage": {
+  "source": "使用中の端末での推奨を超える設定です。\n\n<color=red>推奨を超えるため動作が不安定になる事があります。</color>\n設定しますか？\n\n選択した品質設定:{0}\n使用中端末の推奨:{1}",
+  "text": "此設定超出目前裝置的建議規格。\n\n<color=red>超出建議規格可能導致運作不穩定。</color>\n確定要套用此設定嗎？\n\n選擇的畫質設定:{0}\n目前裝置建議:{1}"
+ },
+ "OptionVoiceChat": {
+  "source": "ボイスチャット",
+  "text": "語音聊天"
+ },
+ "OptionVoiceChatMicSetting": {
+  "source": "ボイスチャット参加時の\nマイク初期状態",
+  "text": "加入語音聊天時的\n麥克風預設狀態"
+ },
+ "OptionVoiceChatMessage": {
+  "source": "この項目をOFFにすることで、パーティを組んだ際、自分のマイクがミュート状態から始まります。",
+  "text": "將此項目設為OFF後，組隊時自己的麥克風預設會是靜音狀態。"
+ },
+ "HeatThermalSetting": {
+  "source": "発熱時フレームレート自動調整",
+  "text": "發熱時自動調整幀率"
+ },
+ "HeatThermalSettingMessage": {
+  "source": "ONにすることで、端末が発熱した際にフレームレートを自動的に調整し端末負荷を軽減します。",
+  "text": "設為ON後，當裝置發熱時會自動調整幀率，減輕裝置負擔。"
+ },
+ "BackToTileInStreaming": {
+  "source": "<color=red>タイトルに戻ると、\n配信が強制終了します</color>\n\n本当にタイトルに戻りますか？",
+  "text": "<color=red>返回標題畫面後，\n將會強制結束直播</color>\n\n確定要返回標題畫面嗎？"
+ },
+ "OptionMinimap": {
+  "source": "ミニマップ設定",
+  "text": "小地圖設定"
+ },
+ "OptionSize": {
+  "source": "サイズ",
+  "text": "大小"
+ },
+ "OptionDisplayType": {
+  "source": "表示タイプ",
+  "text": "顯示類型"
+ },
+ "OptionExpansion": {
+  "source": "拡大",
+  "text": "放大"
+ },
+ "StopperPendBilling": {
+  "source": "使いすぎストッパーが動作しました。\n購入を続けますか？",
+  "text": "已觸發消費上限提醒。\n要繼續購買嗎？"
+ },
+ "ParentalControlPendBilling": {
+  "source": "ご家族安心設定が発動しました。\n購入を続けるにはパスワードを入力してください。",
+  "text": "已啟動家庭安心設定。\n如欲繼續購買，請輸入密碼。"
+ },
+ "DeactivateParentalControl": {
+  "source": "ご家族安心設定を解除します。\nパスワードを入力してください。",
+  "text": "即將解除家庭安心設定。\n請輸入密碼。"
+ },
+ "ParentalControlActivation": {
+  "source": "ご家族安心設定をONにしました。",
+  "text": "已將家庭安心設定設為ON。"
+ },
+ "ParentalControlDeactivation": {
+  "source": "ご家族安心設定をOFFにしました。",
+  "text": "已將家庭安心設定設為OFF。"
+ },
+ "BillingStopperActivation": {
+  "source": "使いすぎストッパーをONにしました。\n月のご購入額が<color=red>50,000円（税抜）を超えた際</color>\nジュエル購入時に警告画面を表示します。",
+  "text": "已將消費上限提醒設為ON。\n當月購買金額<color=red>超過50,000日圓（未稅）時</color>，\n購買寶石會顯示警告畫面。"
+ },
+ "BillingStopperDeactivation": {
+  "source": "使いすぎストッパーを\nOFFにしました。",
+  "text": "已將消費上限提醒\n設為OFF。"
+ },
+ "AccountTransfer": {
+  "source": "アカウント引継ぎ",
+  "text": "帳號繼承"
+ },
+ "EnterTransferCode_Message": {
+  "source": "引継ぎコードを入力してください",
+  "text": "請輸入繼承碼"
+ },
+ "EnterPassword_Message": {
+  "source": "パスワードを入力してください",
+  "text": "請輸入密碼"
+ },
+ "EnterTransferCode": {
+  "source": "引継ぎコードを入力",
+  "text": "輸入繼承碼"
+ },
+ "EnterPassword": {
+  "source": "パスワードを入力",
+  "text": "輸入密碼"
+ },
+ "DataLinkage": {
+  "source": "データ連携",
+  "text": "資料連動"
+ },
+ "DataLinkage_Message": {
+  "source": "アカウントを設定すると\n別端末を利用したり機種変更をした際に\nゲームデータを新しい端末に\n引き継いでご利用いただけます",
+  "text": "完成帳號設定後，\n使用其他裝置或更換手機時，\n即可將遊戲資料繼承至\n新裝置繼續遊玩"
+ },
+ "CooperationWithTransferCode": {
+  "source": "引継ぎコードで連携",
+  "text": "使用繼承碼連動"
+ },
+ "CooperationWithTransferCode_Message": {
+  "source": "アカウントの引継ぎについてお困りの場合は\n\r「お問い合わせ」をご利用ください",
+  "text": "若在帳號繼承時遇到問題，\n請透過「聯絡客服」洽詢"
+ },
+ "OptionQuality_Outgame": {
+  "source": "品質（バトル外）",
+  "text": "畫質（對戰外）"
+ },
+ "OptionQuality_Ingame": {
+  "source": "品質（バトル中）",
+  "text": "畫質（對戰中）"
+ },
+ "OptionQuality_Outgame_Message": {
+  "source": "バトル以外の品質を変更できます。品質が高いほど端末への負荷は大きくなります。",
+  "text": "可變更對戰以外的畫質。畫質越高，裝置的負擔越大。"
+ },
+ "OptionOther": {
+  "source": "その他",
+  "text": "其他"
+ },
+ "OptionVibration": {
+  "source": "振動",
+  "text": "震動"
+ },
+ "OptionLandScape": {
+  "source": "横画面固定モード",
+  "text": "固定橫向畫面模式"
+ },
+ "OptionLandScapeMessage": {
+  "source": "この項目をONにすると、横画面で固定されます。縦表示箇所が小さくなるため、タブレットなど大画面端末での利用をおすすめします。",
+  "text": "將此項目設為ON後，畫面將固定為橫向顯示。由於直向顯示區域會變小，建議在平板等大螢幕裝置上使用。"
+ },
+ "PushNotificationNotAvailable": {
+  "source": "現在、プッシュ通知をご利用になれません。",
+  "text": "目前無法使用推播通知。"
+ },
+ "NotificationFesLinkAccountLink": {
+  "source": "フェスLINKに<color=#ff366a>ログイン</color>してみよう！",
+  "text": "試著<color=#ff366a>登入</color>祭典Link吧！"
+ },
+ "NotificationFesLinkLoginBonus": {
+  "source": "<color=#ff366a>ログインボーナス</color>が受け取れます！",
+  "text": "可領取<color=#ff366a>登入獎勵</color>！"
+ },
+ "ParentalControlSettingText": {
+  "source": "ジュエル購入の際のパスワードを設定しておくと\nお子様の誤操作による購入を防ぐことができ、\n安心してゲームをお楽しみいただけます。",
+  "text": "預先設定購買寶石時的密碼，\n即可防止孩童誤觸購買，\n讓您安心享受遊戲。"
+ },
+ "OptionBgSimpleMode_Confirm_3GB": {
+  "source": "お使いの端末ではシンプルモードを無効化できません",
+  "text": "您目前使用的裝置無法停用簡易模式"
+ },
+ "Cancel": {
+  "source": "キャンセル",
+  "text": "取消"
+ },
+ "Invite": {
+  "source": "招待",
+  "text": "邀請"
+ },
+ "FastestWarmupTitle": {
+  "source": "アプリ起動時の\nウォームアップ軽量化",
+  "text": "啟動遊戲時的\n預載輕量化"
+ },
+ "FastestWarmupMessage": {
+  "source": "この項目をOFFにすると、バトル以外のキャラクターの表示が安定しますが、アプリ起動時のウォームアップに要する時間が増えます。",
+  "text": "將此項目設為OFF後，對戰以外的角色顯示會更加穩定，但啟動遊戲時的預載時間將會增加。"
+ }
+}

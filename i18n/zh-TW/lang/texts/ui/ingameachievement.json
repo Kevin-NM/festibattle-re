@@ -1,0 +1,186 @@
+{
+ "RunePossession1st": {
+  "source": "クリスタル所持数1位",
+  "text": "水晶持有數第1名"
+ },
+ "TotalHealAmount1st": {
+  "source": "回復量1位",
+  "text": "治療量第1名"
+ },
+ "TotalKillCount1st": {
+  "source": "撃破数1位",
+  "text": "擊破數第1名"
+ },
+ "BuffCount1st": {
+  "source": "支援回数1位",
+  "text": "支援次數第1名"
+ },
+ "DebuffCount1st": {
+  "source": "妨害回数1位",
+  "text": "妨礙次數第1名"
+ },
+ "WinnerBonus": {
+  "source": "勝利ボーナス",
+  "text": "勝利獎勵"
+ },
+ "MaxDamage": {
+  "source": "最大ダメージ{0}",
+  "text": "最大傷害{0}"
+ },
+ "KillPlayerCount": {
+  "source": "プレイヤー{0}人撃破",
+  "text": "擊破{0}名玩家"
+ },
+ "TotalGetRune": {
+  "source": "クリスタル累計{0}個獲得",
+  "text": "累計獲得{0}顆水晶"
+ },
+ "TotalKillMonster1st": {
+  "source": "モンスター撃破数1位",
+  "text": "怪物擊破數第1名"
+ },
+ "KoBonus": {
+  "source": "KO勝利ボーナス",
+  "text": "KO勝利獎勵"
+ },
+ "DrawBonus": {
+  "source": "引き分けボーナス",
+  "text": "平手獎勵"
+ },
+ "LastSurvivor": {
+  "source": "不滅のヒーロー",
+  "text": "不滅英雄"
+ },
+ "KillMonsterCount": {
+  "source": "モンスター{0}体撃破",
+  "text": "擊破{0}隻怪物"
+ },
+ "TotalBuffCount": {
+  "source": "総支援回数{0}回",
+  "text": "總支援次數{0}次"
+ },
+ "TotalDebuffCount": {
+  "source": "総妨害回数{0}回",
+  "text": "總妨礙次數{0}次"
+ },
+ "ConstantHeal": {
+  "source": "回復一定量！",
+  "text": "一定治療量！"
+ },
+ "LargeAmountHeal": {
+  "source": "回復大量！",
+  "text": "大量治療！"
+ },
+ "VeryLargeAmountHeal": {
+  "source": "回復超大量！",
+  "text": "超大量治療！"
+ },
+ "ConstantBuff": {
+  "source": "支援一定回数！",
+  "text": "一定支援次數！"
+ },
+ "LargeAmountBuff": {
+  "source": "支援多数！",
+  "text": "多次支援！"
+ },
+ "VeryLargeAmountBuff": {
+  "source": "支援超多数！",
+  "text": "超多次支援！"
+ },
+ "ConstantDeBuff": {
+  "source": "妨害一定回数！",
+  "text": "一定妨礙次數！"
+ },
+ "LargeAmountDeBuff": {
+  "source": "妨害多数！",
+  "text": "多次妨礙！"
+ },
+ "VeryLargeAmountDeBuff": {
+  "source": "妨害超多数！",
+  "text": "超多次妨礙！"
+ },
+ "ConstantDamage": {
+  "source": "ダメージ一定量！",
+  "text": "一定傷害量！"
+ },
+ "LargeDamage": {
+  "source": "ダメージ大量！",
+  "text": "大量傷害！"
+ },
+ "VeryLargeDamage": {
+  "source": "ダメージ超大量！",
+  "text": "超大量傷害！"
+ },
+ "TeamMVP": {
+  "source": "チームMVP",
+  "text": "團隊MVP"
+ },
+ "TerritorySuppression1st": {
+  "source": "アンテナの支配者",
+  "text": "天線支配者"
+ },
+ "TerritorySuppressionCount": {
+  "source": "{0}回制圧",
+  "text": "占領{0}次"
+ },
+ "QuickWinBonus": {
+  "source": "早期勝利ボーナス",
+  "text": "速勝獎勵"
+ },
+ "KillPlayerSupport1st": {
+  "source": "撃破サポート1位",
+  "text": "擊破助攻第1名"
+ },
+ "TotalGetRuneTeam": {
+  "source": "チーム獲得クリスタル数ボーナス",
+  "text": "團隊獲得水晶數獎勵"
+ },
+ "TotalKillPlayerTeam": {
+  "source": "チーム撃破数ボーナス",
+  "text": "團隊擊破數獎勵"
+ },
+ "ZeroHitsSkill": {
+  "source": "間合いの達人",
+  "text": "距離大師"
+ },
+ "Kingslayer": {
+  "source": "キングスレイヤー",
+  "text": "弑王者"
+ },
+ "SurvivalKillPlayer": {
+  "source": "サバイバルの王",
+  "text": "生存之王"
+ },
+ "CannonBreaker": {
+  "source": "キャノンの天敵",
+  "text": "加農砲天敵"
+ },
+ "CannonRecover": {
+  "source": "キャノン整備士",
+  "text": "加農砲維修員"
+ },
+ "GateLiberator": {
+  "source": "ゲートの解放者",
+  "text": "閘門解放者"
+ },
+ "GateGuardian": {
+  "source": "ゲートの守護者",
+  "text": "閘門守護者"
+ },
+ "ReviveBeginner": {
+  "source": "蘇生一定量！",
+  "text": "一定復活數！"
+ },
+ "ReviveExpert": {
+  "source": "蘇生大量！",
+  "text": "大量復活！"
+ },
+ "ReviveMaster": {
+  "source": "蘇生超大量！",
+  "text": "超大量復活！"
+ },
+ "Revive1st": {
+  "source": "味方蘇生数1位",
+  "text": "復活隊友數第1名"
+ }
+}

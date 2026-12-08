@@ -1,0 +1,18 @@
+{
+ "SavePicture": {
+  "source": "{0}\nに画像を保存しました。",
+  "text": "已將圖片儲存至\n{0}。"
+ },
+ "FailPermissionPhotoLibrary": {
+  "source": "写真ライブラリへのアクセス許可が必要です。",
+  "text": "需要存取相簿的權限。"
+ },
+ "AndroidPrePermissionPhotoLibrary": {
+  "source": "写真ライブラリーへ画像を保存します。",
+  "text": "將儲存圖片至相簿。"
+ },
+ "RequirePermissionPhotoLibrary": {
+  "source": "写真ライブラリへのアクセス許可が必要です。\n設定を開きますか？",
+  "text": "需要存取相簿的權限。\n要開啟設定嗎？"
+ }
+}

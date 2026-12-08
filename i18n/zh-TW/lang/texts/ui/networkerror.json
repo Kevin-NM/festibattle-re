@@ -1,0 +1,30 @@
+{
+ "NetworkErrorOnRequestRoomMember": {
+  "source": "マッチング中にエラーが発生しました。\nリトライしますか？",
+  "text": "配對時發生錯誤。\n要重試嗎？"
+ },
+ "NetworkErrorOnStartMatching": {
+  "source": "マッチング開始時にエラーが発生しました。\nリトライしますか？",
+  "text": "開始配對時發生錯誤。\n要重試嗎？"
+ },
+ "NetworkErrorReturnHomeOnMatching": {
+  "source": "一定時間以内に\nマッチングが成立しなかったため\nホームに戻ります。",
+  "text": "由於未能在一定時間內\n完成配對，\n將返回主畫面。"
+ },
+ "NetworkErrorDisconnectedFromGameServer": {
+  "source": "ゲームサーバーから切断されました",
+  "text": "與遊戲伺服器的連線已中斷"
+ },
+ "NetworkErrorFailedToConnectToGameServer": {
+  "source": "ゲームサーバーへの接続に失敗しました",
+  "text": "無法連線至遊戲伺服器"
+ },
+ "RuleSwitchedReturnHomeOnMatching": {
+  "source": "ルール・ステージの\n切り替わり時刻になりました。\n\n新規に参加できる\nプレイヤーがいないため、\nマッチングを解散します。",
+  "text": "已達規則與場地的\n切換時間。\n\n由於沒有可新加入的\n玩家，\n將解散配對。"
+ },
+ "NetworkErrorOnAbortRematch": {
+  "source": "マッチング中にエラーが発生しました。\nマッチングを中断します",
+  "text": "配對時發生錯誤。\n將中斷配對"
+ }
+}

@@ -1,0 +1,778 @@
+{
+ "Chat": {
+  "source": "チャット",
+  "text": "聊天室"
+ },
+ "User": {
+  "source": "配信者情報",
+  "text": "直播主資訊"
+ },
+ "Reward": {
+  "source": "視聴報酬",
+  "text": "觀看獎勵"
+ },
+ "ContributeLv": {
+  "source": "視聴",
+  "text": "觀看"
+ },
+ "Voltage": {
+  "source": "配信ボルテージ",
+  "text": "直播熱度"
+ },
+ "Follow": {
+  "source": "お気に入りする",
+  "text": "關注"
+ },
+ "FollowedMessageFormat": {
+  "source": "<color=#00C1E4>{0}</color>\nをお気に入りしました",
+  "text": "已關注\n<color=#00C1E4>{0}</color>"
+ },
+ "CantUnFollow": {
+  "source": "配信中はお気に入り解除\nできません",
+  "text": "直播期間無法\n取消關注"
+ },
+ "CantUnFollow_OneLine": {
+  "source": "配信中はお気に入り解除できません",
+  "text": "直播期間無法取消關注"
+ },
+ "LiveHistory": {
+  "source": "配信履歴",
+  "text": "直播紀錄"
+ },
+ "LiveDate": {
+  "source": "配信日時",
+  "text": "直播日期時間"
+ },
+ "LiveReward": {
+  "source": "配信終了で貰える報酬",
+  "text": "直播結束可獲獎勵"
+ },
+ "LiveResult": {
+  "source": "視聴終了",
+  "text": "觀看結束"
+ },
+ "Acceptance": {
+  "source": "報酬を受け取りました",
+  "text": "已領取獎勵"
+ },
+ "Streamer": {
+  "source": "配信者",
+  "text": "直播主"
+ },
+ "MatchStart": {
+  "source": "バトルに参加しました！",
+  "text": "已參加對戰！"
+ },
+ "OpeningVoteTypeResultTeamRune_Type": {
+  "source": "クリスタル取得数",
+  "text": "水晶取得數"
+ },
+ "OpeningVoteTypeBroadcasterRank_Type": {
+  "source": "順位",
+  "text": "名次"
+ },
+ "OpeningVoteTypeBroadcasterRank_HintArg": {
+  "source": "{0}位",
+  "text": "第{0}名"
+ },
+ "OpeningVoteTypeBroadcasterRank_HintArgLower": {
+  "source": "{0}位以下",
+  "text": "第{0}名以下"
+ },
+ "OpeningVoteTypeBattleTeamResult3Choises_Type": {
+  "source": "チームの勝敗",
+  "text": "隊伍勝敗"
+ },
+ "OpeningVoteTypeBattleTeamResult2Choises_Type": {
+  "source": "チームの勝敗",
+  "text": "隊伍勝敗"
+ },
+ "OpeningVoteTypeBattlePlayerStatsKillPlayerCount_Type": {
+  "source": "敵の撃破数",
+  "text": "擊破敵人數"
+ },
+ "OpeningVoteTypeBattleTeamResult3Choises_Draw": {
+  "source": "引き分け",
+  "text": "平手"
+ },
+ "OpeningVoteTypeBattleTeamResult2Choises_Draw": {
+  "source": "引き分け",
+  "text": "平手"
+ },
+ "OpeningVoteHint": {
+  "source": "直近3試合：",
+  "text": "最近3場比賽："
+ },
+ "OpeningVoteStart": {
+  "source": "の{0}を予想しよう！",
+  "text": "的{0}，快來預測吧！"
+ },
+ "OpeningVoteTitle": {
+  "source": "{0}の\n{1}を予想しよう！",
+  "text": "快來預測{0}的\n{1}吧！"
+ },
+ "OpeningVoteSelected": {
+  "source": "投票済",
+  "text": "已投票"
+ },
+ "OpeningVoteVoted": {
+  "source": "受付完了\n「{0}」に投票しました",
+  "text": "已完成投票\n已投給「{0}」"
+ },
+ "OpeningVotePercentageDescription": {
+  "source": "バトル終了後の結果発表をお待ちください",
+  "text": "請等待對戰結束後的結果揭曉"
+ },
+ "OpeningVoteResultTitle": {
+  "source": "結果発表",
+  "text": "結果揭曉"
+ },
+ "OpeningVoteResultStartFormat_Chat": {
+  "source": "<color=#FC5D87>{0}</color>の{1}は…？",
+  "text": "<color=#FC5D87>{0}</color>的{1}是…？"
+ },
+ "OpeningVoteResultResultFormat_Chat": {
+  "source": "<color=#FC5D87>{0}</color>の{1}は{2}！{3}",
+  "text": "<color=#FC5D87>{0}</color>的{1}是{2}！{3}"
+ },
+ "OpeningVoteResult_Win": {
+  "source": "あたり！",
+  "text": "猜中了！"
+ },
+ "OpeningVoteResult_Lose": {
+  "source": "はずれ…",
+  "text": "沒猜中…"
+ },
+ "OpeningVoteQuestionFormat_Result": {
+  "source": "<color=#FC5D87>{0}</color>の{1}は…？",
+  "text": "<color=#FC5D87>{0}</color>的{1}是…？"
+ },
+ "OpeningVoteQuestionFormatTypeOnly_Result": {
+  "source": "の{0}は…？",
+  "text": "的{0}是…？"
+ },
+ "DestinyVoteStart": {
+  "source": "試合の行方を左右する運命の選択者は…！？",
+  "text": "左右比賽走向的命運抉擇者會是誰…！？"
+ },
+ "DestinyVoteDescription": {
+  "source": "試合の行方を左右する<color=#EB6100>運命の選択者は…？</color>",
+  "text": "左右比賽走向的<color=#EB6100>命運抉擇者是…？</color>"
+ },
+ "DestinyVoteWinner": {
+  "source": "今回の選択者は…",
+  "text": "本次的抉擇者是…"
+ },
+ "DestinyVoteSelected": {
+  "source": "選択済",
+  "text": "已選擇"
+ },
+ "DestinyVoteUnSelected": {
+  "source": "未選択",
+  "text": "未選擇"
+ },
+ "VoteFinished": {
+  "source": "受付終了",
+  "text": "截止受理"
+ },
+ "DestinyVoteOtherOmen": {
+  "source": "もうすぐイベントが発生します！",
+  "text": "事件即將發生！"
+ },
+ "DestinyVoteOmen": {
+  "source": "もうすぐイベントが発生します！",
+  "text": "事件即將發生！"
+ },
+ "DestinyVoteYou": {
+  "source": "にあなたが選ばれました。",
+  "text": "選中了你。"
+ },
+ "DestinyVoteRandomVote": {
+  "source": "未選択のため自動で選択されました\nイベント発生までしばらくお待ちください",
+  "text": "因未於時限內選擇，系統已自動代為選出\n請稍候至事件發生"
+ },
+ "WatchTime": {
+  "source": "視聴時間",
+  "text": "觀看時間"
+ },
+ "ResultTitle": {
+  "source": "視聴を終了しました",
+  "text": "已結束觀看"
+ },
+ "ResultItem": {
+  "source": "入手アイテム",
+  "text": "獲得道具"
+ },
+ "ResultExp": {
+  "source": "ヒーローEXP",
+  "text": "英雄EXP"
+ },
+ "ResultExpItem": {
+  "source": "EXPストーンポイント",
+  "text": "EXP石點數"
+ },
+ "Next": {
+  "source": "次 へ",
+  "text": "繼 續"
+ },
+ "GiftConfirm_Purchase": {
+  "source": "ギフト石<color=#FC5D87>×{0}個</color>\nを消費して\nギフト「{1}」を贈りますか？",
+  "text": "確定要消耗禮物石<color=#FC5D87>×{0}個</color>\n贈送禮物「{1}」嗎？"
+ },
+ "GiftConfirm_Posession": {
+  "source": "ギフト「{0}」を贈りますか？",
+  "text": "確定要贈送禮物「{0}」嗎？"
+ },
+ "GiftExpiredMessage": {
+  "source": "期間外のため、ギフトを\n贈れませんでした",
+  "text": "因不在有效期間內，\n無法贈送禮物"
+ },
+ "GiftSendFailed_LiveFinished": {
+  "source": "配信が終了しているため、ギフトを\n贈れませんでした",
+  "text": "因直播已經結束，\n無法贈送禮物"
+ },
+ "GiftSend": {
+  "source": "贈 る",
+  "text": "贈 送"
+ },
+ "Gift": {
+  "source": "ギフト",
+  "text": "禮物"
+ },
+ "GiftPosession": {
+  "source": "所持ギフト",
+  "text": "持有禮物"
+ },
+ "GiftPurchase": {
+  "source": "購入ギフト",
+  "text": "購買禮物"
+ },
+ "GiftConfirm_Shortage": {
+  "source": "ギフト石が<color=#FC5D87>{0}個不足</color>しています",
+  "text": "禮物石<color=#FC5D87>不足{0}個</color>"
+ },
+ "LiveFinished": {
+  "source": "配信は終了しました",
+  "text": "直播已結束"
+ },
+ "OpeningChoiceReward": {
+  "source": "<color=#FFF600>【{0}】</color>的中で追加リワードGET!",
+  "text": "猜中<color=#FFF600>【{0}】</color>，追加獎勵GET!"
+ },
+ "OpeningChoiceReward_BigHit": {
+  "source": "<color=#FFF600>【{0}】</color>的中で追加リワード大GET!",
+  "text": "猜中<color=#FFF600>【{0}】</color>，追加大獎GET!"
+ },
+ "ExpBonusDescription": {
+  "source": "配信者が使用したヒーローの\nEXPをおすそわけしてもらいました",
+  "text": "獲得了直播主分享的\n使用英雄EXP"
+ },
+ "EndingDescription": {
+  "source": "労いのコメントを送ってみましょう\nあと{0}秒コメントは配信者へ届きます",
+  "text": "傳送留言慰勞一下直播主吧\n未來{0}秒內的留言仍會送達直播主"
+ },
+ "ExitConfirm_Description": {
+  "source": "視聴を終了しますか？",
+  "text": "確定要結束觀看嗎？"
+ },
+ "ExitConfirm_Attention": {
+  "source": "{0}視聴すると、リワードをもらえます。",
+  "text": "再觀看{0}即可獲得獎勵。"
+ },
+ "LiveInfo_Title": {
+  "source": "今回の配信情報",
+  "text": "本次直播資訊"
+ },
+ "Reward_Title": {
+  "source": "今回の視聴リワード",
+  "text": "本次觀看獎勵"
+ },
+ "ExchangedExpItem_LevelMax": {
+  "source": "LvMAXのため変換されました",
+  "text": "因已達LvMAX而進行轉換"
+ },
+ "ExchangedExpItem_LockHero": {
+  "source": "未解放のため変換されました",
+  "text": "因尚未解鎖而進行轉換"
+ },
+ "ExpItemPoint": {
+  "source": "EXPストーンポイント",
+  "text": "EXP石點數"
+ },
+ "BattlePassPoint": {
+  "source": "バトルパスポイント",
+  "text": "戰鬥通行證點數"
+ },
+ "RewardItemInfoTitle": {
+  "source": "アイテムについて",
+  "text": "關於道具"
+ },
+ "RewardItemInfoDescription": {
+  "source": "配信者のナイスプレイを目撃すると、\n視聴者にアイテムがプレゼントされます。\n\n※公式配信では、通常とは異なる報酬がプレゼントされる場合があります。",
+  "text": "只要目睹直播主的精彩表現，\n觀眾就能獲贈道具獎勵。\n\n※官方直播有時會贈送與平時不同的獎勵。"
+ },
+ "RewardCharaExpInfoTitle": {
+  "source": "ヒーローEXPについて",
+  "text": "關於英雄EXP"
+ },
+ "RewardExpItemInfoTitle": {
+  "source": "EXPストーンポイントについて",
+  "text": "關於EXP石點數"
+ },
+ "RewardExpInfoDescription": {
+  "source": "配信者のバトルリザルトを見届けると、\n配信者が入手したヒーローEXPの一部が、\n視聴者にもプレゼントされます。\nまた、配信者が勝利したり、視聴者がオープニングチョイスを当てると、もらえる量がアップします。\n\n未解放のヒーローや、既に視聴者がLvMAXにしている\nヒーローのEXPはEXPストーンポイントに変換されます。\nEXPストーンポイントが一定値になると、好きな\nヒーローに使用できる「EXPストーン」を入手できます。\n\n※公式配信では、通常とは異なる報酬がプレゼントされる場合があります。",
+  "text": "只要見證直播主的對戰結算，\n直播主獲得的部分英雄EXP\n也會一併分享贈送給觀眾。\n此外，若直播主贏得勝利，或觀眾猜中開場預測，可獲得的數量還會進一步提升。\n\n尚未解鎖的英雄，或是觀眾本身已培育至LvMAX的\n英雄EXP，將會自動轉換為EXP石點數。\n當EXP石點數累積達一定數值後，就能獲得可用於\n任意英雄身上的「EXP石」。\n\n※官方直播有時會贈送與平時不同的獎勵。"
+ },
+ "RewardUnlockConditionFormat": {
+  "source": "{0}視聴すると、視聴終了時に\n以下のリワードをもらえます",
+  "text": "再觀看{0}，於結束觀看時\n即可領取以下獎勵"
+ },
+ "RewardUnlockRemain": {
+  "source": "あと{0}",
+  "text": "還差{0}"
+ },
+ "NoReward": {
+  "source": "なし",
+  "text": "無"
+ },
+ "PleaseSelecting": {
+  "source": "選択してください",
+  "text": "請選擇"
+ },
+ "CanReceiveReward": {
+  "source": "リワードが受け取り可能になりました",
+  "text": "已可領取獎勵"
+ },
+ "ExitConfirm_Button": {
+  "source": "終了する",
+  "text": "結束"
+ },
+ "VoltageDescription_Voltage": {
+  "source": "ボルテージptは、この配信の盛り上がりを表しています。\nptは配信者のプレイや視聴者からのギフトスタンプなどで\n加算されていきます。\nptが多いほど、この配信が番組表で目立ちやすくなります。",
+  "text": "熱度pt代表這場直播的熱烈程度。\n系統會根據直播主的表現以及觀眾送出的禮物貼圖等，\n持續累加pt。\npt越高，這場直播在節目表上就越醒目。"
+ },
+ "VoltageDescription_Gift": {
+  "source": "ギフトスタンプを贈って、配信を応援しましょう!",
+  "text": "贈送禮物貼圖來為直播應援吧!"
+ },
+ "DestinyVote_Start_Roulette": {
+  "source": "試合の行方を左右する運命の選択を\n選ぶのは…！？",
+  "text": "將由誰來做出左右比賽走向的\n命運抉擇呢…！？"
+ },
+ "DestinyVote_Start_Roulette_Chat": {
+  "source": "試合の行方を左右する\n運命の選択を選ぶのは…！？",
+  "text": "將由誰來做出\n左右比賽走向的命運抉擇呢…！？"
+ },
+ "DestinyVoteRoulette_WinnerCaption": {
+  "source": "今回の選択者",
+  "text": "本次抉擇者"
+ },
+ "DestinyVote_Choicer_Roulette": {
+  "source": "Destiny Choice!!にあなたが選ばれました",
+  "text": "你被選中參加Destiny Choice!!了"
+ },
+ "DestinyVote_Choicer_Roulette_Chat": {
+  "source": "<color=#EB6100>Destiny Choice!!</color>に\nあなたが選ばれました",
+  "text": "你被選中參加\n<color=#EB6100>Destiny Choice!!</color>了"
+ },
+ "DestinyVote_AutoVoted": {
+  "source": "未選択のため自動で選択されました\nイベント発生までしばらくお待ちください",
+  "text": "因未於時限內選擇，系統已自動代為選出\n請稍候至事件發生"
+ },
+ "DestinyVote_EventStart_Chat": {
+  "source": "イベント発生！",
+  "text": "事件發生！"
+ },
+ "DestinyVoteDropHugeRuneStone_Caption": {
+  "source": "メガクリスタル出現！",
+  "text": "巨型水晶出現！"
+ },
+ "DestinyVoteDropHugeRuneStone_Rule": {
+  "source": "5個分のクリスタルを入手できる\nメガクリスタルが発生します",
+  "text": "場上將出現可一次獲得\n5個份水晶的巨型水晶"
+ },
+ "DestinyVoteDropHugeRuneStone_Description": {
+  "source": "メガクリスタルを設置する場所を\n下のボタンから一つ選べ！",
+  "text": "請從下方按鈕中選出一處\n設置巨型水晶的地點！"
+ },
+ "DestinyVoteDropHugeRuneStone_Voted": {
+  "source": "発生場所の選択を受け付けました\nイベント発生までしばらくお待ちください",
+  "text": "已受理出現地點的選擇\n請稍候至事件發生"
+ },
+ "DestinyVoteDropHugeRuneStone_Other": {
+  "source": "<color=#EB6100>{0}</color>が「メガクリスタル」の発生場所\nを選択中...イベント発生までしばらくお待ちください",
+  "text": "<color=#EB6100>{0}</color>正在選擇「巨型水晶」的出現地點...\n請稍候至事件發生"
+ },
+ "DestinyVoteDropHugeRuneStone_Other_Chat": {
+  "source": "<color=#EB6100>{0}</color>が「メガクリスタル」の\n発生場所を選択中...",
+  "text": "<color=#EB6100>{0}</color>正在選擇「巨型水晶」的\n出現地點..."
+ },
+ "DestinyVoteDropHugeRuneStone_EventStart": {
+  "source": "<color=#EB6100>{0}</color>が選択した\n「{1}」にメガクリスタルが出現！",
+  "text": "巨型水晶出現在<color=#EB6100>{0}</color>所選擇的\n「{1}」了！"
+ },
+ "DestinyVoteDropBonusGimmick_Caption": {
+  "source": "フルハックマシーン出現！",
+  "text": "全面駭入機器出現！"
+ },
+ "DestinyVoteDropBonusGimmick_Rule": {
+  "source": "すべての拠点を制圧できる\nフルハックマシーンが発生します",
+  "text": "場上將出現可一舉占領\n所有據點的全面駭入機器"
+ },
+ "DestinyVoteDropBonusGimmick_Description": {
+  "source": "フルハックマシーンを設置する場所を\n下のボタンから一つ選べ！",
+  "text": "請從下方按鈕中選出一處\n設置全面駭入機器的地點！"
+ },
+ "DestinyVoteDropBonusGimmick_Voted": {
+  "source": "発生場所の選択を受け付けました\nイベント発生までしばらくお待ちください",
+  "text": "已受理出現地點的選擇\n請稍候至事件發生"
+ },
+ "DestinyVoteDropBonusGimmick_Other": {
+  "source": "<color=#EB6100>{0}</color>が「フルハックマシーン」の発生場所\nを選択中…イベント発生までしばらくお待ちください",
+  "text": "<color=#EB6100>{0}</color>正在選擇「全面駭入機器」的出現地點…\n請稍候至事件發生"
+ },
+ "DestinyVoteDropBonusGimmick_Other_Chat": {
+  "source": "<color=#EB6100>{0}</color>が「フルハックマシーン」の\n発生場所を選択中・・・",
+  "text": "<color=#EB6100>{0}</color>正在選擇「全面駭入機器」的\n出現地點・・・"
+ },
+ "DestinyVoteDropBonusGimmick_EventStart": {
+  "source": "<color=#EB6100>{0}</color>が選択した\n「{1}」にフルハックマシーンが出現！",
+  "text": "全面駭入機器出現在<color=#EB6100>{0}</color>所選擇的\n「{1}」了！"
+ },
+ "DestinyVoteChooseLastHabitableZone_Caption": {
+  "source": "エリア縮小地点",
+  "text": "區域縮小地點"
+ },
+ "DestinyVoteChooseLastHabitableZone_Rule": {
+  "source": "外に出るとダメージを受ける\nエリアが出現します",
+  "text": "場上將出現一旦走出範圍外\n就會受到傷害的區域"
+ },
+ "DestinyVoteChooseLastHabitableZone_Description": {
+  "source": "エリアが縮小する地点を\n下のボタンから一つ選べ！",
+  "text": "請從下方按鈕中選出一處\n區域最終縮小的地點！"
+ },
+ "DestinyVoteChooseLastHabitableZone_Voted": {
+  "source": "エリアが縮小する地点の選択を受け付けました\nイベント発生までしばらくお待ちください",
+  "text": "已受理區域縮小地點的選擇\n請稍候至事件發生"
+ },
+ "DestinyVoteChooseLastHabitableZone_Other": {
+  "source": "<color=#EB6100>{0}</color>が「エリアが縮小する地点」\nを選択中…イベント発生までしばらくお待ちください",
+  "text": "<color=#EB6100>{0}</color>正在選擇「區域縮小的地點」…\n請稍候至事件發生"
+ },
+ "DestinyVoteChooseLastHabitableZone_Other_Chat": {
+  "source": "<color=#EB6100>{0}</color>が「エリアが縮小する地点」\nを選択中…",
+  "text": "<color=#EB6100>{0}</color>正在選擇\n「區域縮小的地點」…"
+ },
+ "DestinyVoteChooseLastHabitableZone_EventStart": {
+  "source": "<color=#EB6100>{0}</color>が選択した\n「{1}」へ縮小するエリアが出現！",
+  "text": "將朝著<color=#EB6100>{0}</color>所選的「{1}」\n縮小的區域出現了！"
+ },
+ "DestinyVoteDropMultiGimmickByMash_Start": {
+  "source": "爆弾が振ってくるぞ！\n支援アイテムで援護しよう！",
+  "text": "炸彈要掉下來啦！\n用支援道具掩護場上吧！"
+ },
+ "DestinyVoteDropMultiGimmickByMash_Caption": {
+  "source": "アイテムの雨",
+  "text": "道具雨"
+ },
+ "DestinyVoteDropMultiGimmickByMash_Hint": {
+  "source": "時間内に<color=#FC5D87>連打</color>しよう！",
+  "text": "在時間內瘋狂<color=#FC5D87>連按</color>吧！"
+ },
+ "DestinyVoteDropMultiGimmickByMash_Description": {
+  "source": "視聴者の<color=#FC5D87>総タップ数</color>に応じて\n支援アイテムが発生します",
+  "text": "將根據觀眾的<color=#FC5D87>總點按次數</color>\n降下支援道具"
+ },
+ "DestinyVoteDropMultiGimmickByMash_Voted": {
+  "source": "みんなのタップ数を集めています\nイベント発生までしばらくお待ちください",
+  "text": "正在統計大家的點按次數\n請稍候至事件發生"
+ },
+ "DestinyVoteDropMultiGimmickByMash_EventStart": {
+  "source": "支援アイテム落下イベント発生！",
+  "text": "支援道具空投事件發生！"
+ },
+ "DestinyVoteDropMultiGimmickByMash_CountDown": {
+  "source": "開始まで",
+  "text": "距離開始"
+ },
+ "DestinyVoteDropMultiGimmickByMash_Result_Count": {
+  "source": "集まった\n総タップ数",
+  "text": "累積的\n總點按次數"
+ },
+ "DestinyVoteDropMultiGimmickByMash_Result_OwnFormat": {
+  "source": "あなたのタップ数：{0}",
+  "text": "你的點按次數：{0}"
+ },
+ "DestinyVoteDropMultiGimmickByMash_Result_Forecast": {
+  "source": "落下予報",
+  "text": "空投預報"
+ },
+ "DestinyVoteDropMultiGimmickByMash_Result_DescriptionFormat": {
+  "source": "爆弾と<color=#FFFF00>【{0}】</color>の支援アイテムが落下！",
+  "text": "炸彈與<color=#FFFF00>【{0}】</color>支援道具降下了！"
+ },
+ "DestinyVoteDropMultiGimmickByMash_Result_DescriptionNoCount": {
+  "source": "爆弾と支援アイテムが落下！",
+  "text": "炸彈與支援道具降下了！"
+ },
+ "DestinyVoteChooseTankEnhancement_Caption": {
+  "source": "キャノンアップグレード",
+  "text": "加農砲升級"
+ },
+ "DestinyVoteChooseTankEnhancement_Rule": {
+  "source": "選択したキャノンの性能がアップグレードされます",
+  "text": "將升級所選的加農砲性能"
+ },
+ "DestinyVoteChooseTankEnhancement_Description": {
+  "source": "キャノンのアップグレードを選ぼう！",
+  "text": "選擇加農砲的升級項目吧！"
+ },
+ "DestinyVoteChooseTankEnhancement_Voted": {
+  "source": "アップグレード選択を受け付けました\nイベント発生までしばらくお待ちください",
+  "text": "已受理升級項目的選擇\n請稍候至事件發生"
+ },
+ "DestinyVoteChooseTankEnhancement_Voted_Chat": {
+  "source": "<color=#EB6100>アップグレード</color>選択を受け付けました\nイベント発生までしばらくお待ちください",
+  "text": "已受理<color=#EB6100>升級項目</color>的選擇\n請稍候至事件發生"
+ },
+ "DestinyVoteChooseTankEnhancement_Other": {
+  "source": "<color=#EB6100>{0}</color>が「キャノンのアップグレード性能」\nを選択中…イベント発生までしばらくお待ちください",
+  "text": "<color=#EB6100>{0}</color>正在選擇「加農砲的升級性能」…\n請稍候至事件發生"
+ },
+ "DestinyVoteChooseTankEnhancement_Other_Chat": {
+  "source": "<color=#EB6100>{0}</color>が\n「キャノンのアップグレード性能」を選択中…",
+  "text": "<color=#EB6100>{0}</color>正在選擇\n「加農砲的升級性能」…"
+ },
+ "DestinyVoteChooseTankEnhancement_EventStart": {
+  "source": "<color=#EB6100>{0}</color>が選択した\nキャノンの「{1}」がアップグレード！",
+  "text": "已根據<color=#EB6100>{0}</color>的選擇，\n升級加農砲的「{1}」！"
+ },
+ "DestinyVoteChooseBonusChallenge_Caption": {
+  "source": "ボーナスチャレンジ",
+  "text": "獎勵挑戰"
+ },
+ "DestinyVoteChooseBonusChallenge_Rule": {
+  "source": "達成すると追加報酬がもらえる\n特別チャレンジを出題します",
+  "text": "發起達成後即可獲得追加獎勵的\n特別挑戰課題"
+ },
+ "DestinyVoteChooseBonusChallenge_Description": {
+  "source": "達成すると追加報酬がもらえる\n特別チャレンジを出題します",
+  "text": "發起達成後即可獲得追加獎勵的\n特別挑戰課題"
+ },
+ "DestinyVoteChooseBonusChallenge_Voted": {
+  "source": "特別チャレンジの選択を受け付けました\nイベント発生までしばらくお待ちください",
+  "text": "已受理特別挑戰的選擇\n請稍候至事件發生"
+ },
+ "DestinyVoteChooseBonusChallenge_Voted_Chat": {
+  "source": "<color=#EB6100>特別チャレンジの内容</color>選択を受け付けました\nイベント発生までしばらくお待ちください",
+  "text": "已受理<color=#EB6100>特別挑戰內容</color>的選擇\n請稍候至事件發生"
+ },
+ "DestinyVoteChooseBonusChallenge_Other": {
+  "source": "<color=#EB6100>{0}</color>が「特別チャレンジの内容」\nを選択中…イベント発生までしばらくお待ちください",
+  "text": "<color=#EB6100>{0}</color>正在選擇「特別挑戰的內容」…\n請稍候至事件發生"
+ },
+ "DestinyVoteChooseBonusChallenge_Other_Chat": {
+  "source": "<color=#EB6100>{0}</color>が\n「特別チャレンジの内容」を選択中…",
+  "text": "<color=#EB6100>{0}</color>正在選擇\n「特別挑戰的內容」…"
+ },
+ "DestinyVoteChooseBonusChallenge_EventStart": {
+  "source": "<color=#EB6100>{0}</color>が選択した\n特別チャレンジが開催中！",
+  "text": "<color=#EB6100>{0}</color>所選擇的\n特別挑戰開跑中！"
+ },
+ "DestinyVoteChooseBonusChallenge_Challenging": {
+  "source": "達成するとボーナス発生！\n特別チャレンジが開催中！",
+  "text": "達成即可獲得額外獎勵！\n特別挑戰開跑中！"
+ },
+ "DestinyVoteChooseBonusChallenge_GetBonus": {
+  "source": "試合報酬がアップ！",
+  "text": "比賽獎勵提升！"
+ },
+ "DestinyVoteChooseBonusChallenge_Clear_Chat": {
+  "source": "<color=#EB6100>{0}</color>がチャレンジ達成！",
+  "text": "<color=#EB6100>{0}</color>達成挑戰了！"
+ },
+ "DestinyVoteChooseBonusChallenge_Failed_Chat": {
+  "source": "<color=#EB6100>{0}</color>がチャレンジ失敗…",
+  "text": "<color=#EB6100>{0}</color>挑戰失敗…"
+ },
+ "TankEnhanceType_Enhanced_Format": {
+  "source": "{0}アップ",
+  "text": "{0}提升"
+ },
+ "PartyRaiseHandRaising": {
+  "source": "パーティ\n<color=#ff366a>申請中！</color>",
+  "text": "隊伍\n<color=#ff366a>申請中！</color>"
+ },
+ "PartyRaiseHandOpen": {
+  "source": "パーティ\n参加希望",
+  "text": "希望加入\n隊伍"
+ },
+ "PartyRaiseHandRequestDescription": {
+  "source": "配信者のパーティに参加を申請しますか？\n配信者があなたを招待したら、視聴を自動終了してパーティメンバーとして参加できます。",
+  "text": "要申請加入直播主的隊伍嗎？\n當直播主向你發出邀請時，系統將自動結束觀看，讓你以隊伍成員身分參加。"
+ },
+ "PartyRaiseHandRequestedFormat": {
+  "source": "配信者{0}にパーティ参加を申請しました。\n\nあなたが視聴を終了した場合、参加申請は自動で取り下げられます。",
+  "text": "已向直播主{0}申請加入隊伍。\n\n若你結束觀看，加入申請將會自動取消。"
+ },
+ "PartyRaiseHandRequestCaption": {
+  "source": "パーティ参加申請",
+  "text": "申請加入隊伍"
+ },
+ "PartyRaiseHandCancelDescription": {
+  "source": "パーティ参加申請を\nキャンセルしますか？",
+  "text": "確定要取消\n加入隊伍申請嗎？"
+ },
+ "PartyRaiseHandCanceled": {
+  "source": "パーティ参加申請を\nキャンセルしました",
+  "text": "已取消\n加入隊伍申請"
+ },
+ "PartyRaiseHandCancelCaption": {
+  "source": "パーティ参加申請キャンセル",
+  "text": "取消加入隊伍申請"
+ },
+ "PartyRaiseHandReachedLimitDescription": {
+  "source": "参加希望者が上限に達したため、\n参加申請できません。",
+  "text": "由於希望加入的人數已達上限，\n目前無法提出申請。"
+ },
+ "DestinyChoice_EventStart_Format_Tank": {
+  "source": "<color=#EB6100>{0}</color>が選択した\nキャノンの「{1}」がアップグレード！",
+  "text": "已根據<color=#EB6100>{0}</color>的選擇，\n升級加農砲的「{1}」！"
+ },
+ "NonGetReward": {
+  "source": "配信者からのおすそわけ報酬はありません",
+  "text": "沒有來自直播主的分享獎勵"
+ },
+ "NicePlayRewardGet": {
+  "source": "視聴リワード",
+  "text": "觀看獎勵"
+ },
+ "NicePlayRewardGet_Chat": {
+  "source": "視聴リワードGET！",
+  "text": "觀看獎勵GET！"
+ },
+ "RemainTime": {
+  "source": "残り時間",
+  "text": "剩餘時間"
+ },
+ "NicePlayAchieved": {
+  "source": "「{0}」を達成！",
+  "text": "達成「{0}」！"
+ },
+ "NicePlay_KillBossMonsterCount": {
+  "source": "ボスモンスター撃破",
+  "text": "擊破首領怪物"
+ },
+ "NicePlay_KillCrownPlayerCount": {
+  "source": "王冠プレイヤーを{0}回撃破",
+  "text": "擊破王冠玩家{0}次"
+ },
+ "NicePlay_MaxRuneCount": {
+  "source": "クリスタルを最大{0}個GET",
+  "text": "最多GET {0}個水晶"
+ },
+ "NicePlay_ConsecutiveKillPlayerCount": {
+  "source": "連続で{0}人倒す",
+  "text": "連續擊倒{0}人"
+ },
+ "NicePlay_KillPlayerCountByAssistUnit": {
+  "source": "アシストで{0}人倒す",
+  "text": "以輔助擊倒{0}人"
+ },
+ "NicePlay_StopCountDown": {
+  "source": "カウントダウンを{0}回阻止",
+  "text": "阻止倒數計時{0}次"
+ },
+ "NicePlay_GetVeryRareDrawSkillCount": {
+  "source": "高レアスキル入手",
+  "text": "獲得高稀有度技能"
+ },
+ "NicePlay_TotalHpHealDamageByCombat": {
+  "source": "他ヒーローを{0:#,0}回復",
+  "text": "為其他英雄回復{0:#,0}"
+ },
+ "NicePlay_TerritorySuppressionCount": {
+  "source": "拠点を{0}回制圧",
+  "text": "占領據點{0}次"
+ },
+ "NicePlay_SuppressAllTerritoryEventTriggerCount": {
+  "source": "フルハックマシーン破壊",
+  "text": "破壞全面駭入機器"
+ },
+ "NicePlay_KillLastPlayerCountInSurvivalPhase": {
+  "source": "最後の{0}人を撃破",
+  "text": "擊破最後的{0}人"
+ },
+ "NicePlay_SurvivedInSurvivalPhase": {
+  "source": "最後まで生き残る",
+  "text": "存活到最後"
+ },
+ "NicePlay_TankDestructionCountByCombat": {
+  "source": "連続でキャノンを{0}回破壊",
+  "text": "連續破壞加農砲{0}次"
+ },
+ "NicePlay_TankRepairCount": {
+  "source": "連続でキャノンを{0}回修理",
+  "text": "連續修理加農砲{0}次"
+ },
+ "NicePlay_OpenGateCount": {
+  "source": "関門を{0}回開放",
+  "text": "開啟閘門{0}次"
+ },
+ "NicePlay_CloseGateCount": {
+  "source": "関門を{0}回閉鎖",
+  "text": "關閉閘門{0}次"
+ },
+ "NicePlay_MaxSurvivalCountWithCrown": {
+  "source": "{0}秒王冠状態になる",
+  "text": "維持王冠狀態{0}秒"
+ },
+ "NicePlay_MaxHugePowerStoneCount": {
+  "source": "パワースフィアを{0}個強化",
+  "text": "強化能量球{0}個"
+ },
+ "NicePlay_TerritoryDefenseStopProgressCount": {
+  "source": "カウントダウンを{0}回阻止",
+  "text": "阻止倒數計時{0}次"
+ },
+ "WatcherEntered": {
+  "source": "が入室しました",
+  "text": "進入了直播室"
+ },
+ "Admin": {
+  "source": "運 営",
+  "text": "營 運"
+ },
+ "AutoComment": {
+  "source": "自動コメント",
+  "text": "自動留言"
+ },
+ "PlayerErrorTitle": {
+  "source": "視聴エラーが発生しました",
+  "text": "發生觀看錯誤"
+ },
+ "PlayerErrorMessage": {
+  "source": "エラーが発生したため、\n視聴を終了します。",
+  "text": "因發生錯誤，\n即將結束觀看。"
+ },
+ "MoveToWatchMessage": {
+  "source": "視聴画面に移動します",
+  "text": "即將前往觀看畫面"
+ },
+ "PublisherIsUnstable": {
+  "source": "配信者の環境が不安定な\n可能性があります。\n再開するまでお待ちください。",
+  "text": "直播主的網路環境\n可能不太穩定。\n請稍候至直播恢復。"
+ },
+ "LiveAborted": {
+  "source": "配信がタイムアウトしたため、\r\n視聴を終了します。\r",
+  "text": "因直播連線逾時，\r\n即將結束觀看。\r"
+ },
+ "PlayerErrorRetryConfirm": {
+  "source": "再接続しますか？",
+  "text": "要重新連線嗎？"
+ },
+ "OfficialLive_GiftAttention": {
+  "source": "公式配信は、ギフトランキングに参加できません。\nギフトを贈るとボルテージのみ上がります。",
+  "text": "官方直播不列入禮物排行榜計算。\n贈送禮物僅會提升熱度。"
+ }
+}

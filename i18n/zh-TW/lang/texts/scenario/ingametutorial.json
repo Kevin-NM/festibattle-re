@@ -1,0 +1,378 @@
+{
+ "FirstRoom_1": {
+  "source": "まずは基本操作をお伝えします",
+  "text": "首先為您說明基本操作"
+ },
+ "FirstRoom_1_1": {
+  "source": "今からフェスティバトルで試合をするのに必要な<color=#ff0000>基本操作</color>をお伝えします",
+  "text": "接下來要向您說明在祭典對決進行比賽所需的<color=#ff0000>基本操作</color>"
+ },
+ "FirstRoom_1_2": {
+  "source": "あなたはいま、<color=#ff0000>ソウルリンク</color>という\n<color=#ff0000>ヒーローとつながる力</color>で赤髪さんとリンクしています",
+  "text": "您現在正透過名為<color=#ff0000>靈魂連結</color>——\n這種<color=#ff0000>與英雄相連的力量</color>，和紅髮先生連結在一起"
+ },
+ "FirstRoom_1_3": {
+  "source": "出題される課題を<color=#ff0000>赤髪さんを操作</color>してクリアしてくださいね",
+  "text": "請試著<color=#ff0000>操作紅髮先生</color>來完成接下來的課題吧"
+ },
+ "FirstRoom_1_4": {
+  "source": "それでは、テスト開始です！",
+  "text": "那麼，測驗開始囉！"
+ },
+ "FirstRoom_2": {
+  "source": "私の姿が見えますか？\n<color=#ff0000>画面の右側をスワイプ</color>すると<color=#ff0000>カメラを動かせます</color>よ",
+  "text": "看得到我的身影嗎？\n<color=#ff0000>滑動畫面右側</color>就可以<color=#ff0000>轉動鏡頭</color>喔"
+ },
+ "FirstRoom_3": {
+  "source": "移動するので、<color=#ff0000>私をカメラで追って</color>くださーい",
+  "text": "我要開始移動囉，請<color=#ff0000>轉動鏡頭追上我</color>吧～"
+ },
+ "FirstRoom_4": {
+  "source": "カメラを操作してマリオンを円の中に入れよう",
+  "text": "操作鏡頭，將瑪莉恩放進圓圈內吧"
+ },
+ "FirstRoom_5": {
+  "source": "こっちでーす",
+  "text": "我在這裡喔～"
+ },
+ "FirstRoom_6": {
+  "source": "こんどはこっちですよー",
+  "text": "這次換到這邊囉～"
+ },
+ "FirstRoom_7": {
+  "source": "はい、オッケーです！\r\n次は私についてきてください",
+  "text": "好，沒問題！\r\n接下來請跟著我走吧"
+ },
+ "FirstRoom_8": {
+  "source": "移動は<color=#ff0000>画面の左側バーチャルスティック</color>を使用してください",
+  "text": "移動時請使用<color=#ff0000>畫面左側的虛擬搖桿</color>"
+ },
+ "FirstRoom_9": {
+  "source": "マリオンの後についていこう",
+  "text": "跟在瑪莉恩後面走吧"
+ },
+ "FirstRoom_10": {
+  "source": "さあ、こっちでーす",
+  "text": "來，往這邊走～"
+ },
+ "FirstRoom_11": {
+  "source": "<color=#ff0000>段差に向かって移動</color>すれば、<color=#ff0000>自動でジャンプ</color>しますよ",
+  "text": "只要<color=#ff0000>朝著高低差處移動</color>，就會<color=#ff0000>自動跳躍</color>喔"
+ },
+ "FirstRoom_11_2": {
+  "source": "乗ると<color=#ff0000>ワープするパネル</color>もありますよ",
+  "text": "場上也有踩上去就會<color=#ff0000>傳送的地板</color>喔"
+ },
+ "FirstRoom_12": {
+  "source": "移動もカンペキ！\nでは、いよいよ<color=#ff0000>戦闘訓練</color>です",
+  "text": "移動也相當完美！\n那麼，重頭戲<color=#ff0000>戰鬥訓練</color>要開始囉"
+ },
+ "SecondRoom_1": {
+  "source": "<color=#ff0000>モンスター</color>が現れました　倒してみましょう！",
+  "text": "<color=#ff0000>怪物</color>出現了，試著打倒牠吧！"
+ },
+ "SecondRoom_1_2": {
+  "source": "<color=#ff0000>画面の右側をタップ</color>すると<color=#ff0000>攻撃</color>です",
+  "text": "<color=#ff0000>輕觸畫面右側</color>即可進行<color=#ff0000>攻擊</color>"
+ },
+ "SecondRoom_2": {
+  "source": "通常攻撃でモンスターを倒そう",
+  "text": "用普通攻擊打倒怪物吧"
+ },
+ "SecondRoom_3": {
+  "source": "わわ、あっさりクリア！？スゴイ！",
+  "text": "哇哇，輕輕鬆鬆就解決了！？太厲害了！"
+ },
+ "SecondRoom_3_2": {
+  "source": "またモンスターが出現しました！",
+  "text": "又有怪物出現了！"
+ },
+ "SecondRoom_3_3": {
+  "source": "<color=#ff0000>ＡＣＴ（アクション）スキル</color>を解放したので、\n次は<color=#ff0000>スキル攻撃</color>で倒してみましょう",
+  "text": "我已經幫您解鎖了<color=#ff0000>ACT（主動）技能</color>，\n這次就試著用<color=#ff0000>技能攻擊</color>打倒牠們吧"
+ },
+ "SecondRoom_4": {
+  "source": "スキルボタンの長押しで目標を自動的にターゲットします",
+  "text": "長按技能按鈕即可自動鎖定目標"
+ },
+ "SecondRoom_4_2": {
+  "source": "それでは、ACT（アクション）スキルを使って\nモンスターを倒してみましょう！",
+  "text": "那麼，請試著使用ACT（主動）技能\n打倒怪物吧！"
+ },
+ "SecondRoom_5": {
+  "source": "アクションスキルでモンスターを倒そう",
+  "text": "用主動技能打倒怪物吧"
+ },
+ "SecondRoom_6": {
+  "source": "わあ、さすがです♪\nすぐに習得しましたね",
+  "text": "哇啊，真不愧是您♪\n一下子就學會了呢"
+ },
+ "SecondRoom_7": {
+  "source": "そこでもうひとつ情報を！　スキルボタンを<color=#ff0000>ワンタップ</color>すると\n近くの相手を<color=#ff0000>自動的にターゲット</color>して<color=#ff0000>スキルを発動</color>できます",
+  "text": "在這裡再告訴您一個小訣竅！只要<color=#ff0000>輕觸一下</color>技能按鈕，\n就能<color=#ff0000>自動鎖定</color>附近的對手並直接<color=#ff0000>發動技能</color>"
+ },
+ "SecondRoom_7_2": {
+  "source": "この方法はお手軽ですが<color=#ff0000>コアゾーンがない</color>ので\nダメージや効果量は<color=#ff0000>少なめ</color>です　状況に合わせ使い分けましょう",
+  "text": "這種方式雖然很方便，但因為<color=#ff0000>沒有核心區</color>，\n傷害與效果量都會<color=#ff0000>比較低</color>　請視情況靈活運用吧"
+ },
+ "SecondRoom_8": {
+  "source": "次のモンスターで試してみてください",
+  "text": "請拿下一隻怪物試試看吧"
+ },
+ "SecondRoom_9": {
+  "source": "スキルボタンタップでモンスターを倒そう",
+  "text": "輕觸技能按鈕打倒怪物吧"
+ },
+ "SecondRoom_10": {
+  "source": "お見事です！",
+  "text": "太精彩了！"
+ },
+ "SecondRoom_11": {
+  "source": "ワンタップのスキル発動はお手軽ですがコアゾーンがないので\nダメージが出ません。状況に合わせて使い分けましょう",
+  "text": "輕觸一下發動技能雖然方便，但因為沒有核心區，\n無法打出高傷害。請視情況靈活運用吧"
+ },
+ "SecondRoom_12": {
+  "source": "見てください！\r\nモンスターがなにか落としていますね",
+  "text": "您看！\r\n怪物好像掉了什麼東西呢"
+ },
+ "SecondRoom_13": {
+  "source": "あれは「<color=#ff0000>スキルボール</color>」といいます\n中身を確認してみましょう",
+  "text": "那個叫做「<color=#ff0000>技能球</color>」\n去看看裡面裝了什麼吧"
+ },
+ "SecondRoom_14": {
+  "source": "スキルボールに近づいてスキルを取得しよう",
+  "text": "靠近技能球並取得技能吧"
+ },
+ "SecondRoom_15": {
+  "source": "ゲットできましたか？\nこれは試合中に入手可能なスキルで「<color=#ff0000>ドロースキル</color>」といいます",
+  "text": "順利拿到了嗎？\n這是在比賽中可以取得的技能，叫做「<color=#ff0000>抽取技能</color>」"
+ },
+ "SecondRoom_16": {
+  "source": "<color=#ff0000>回復</color>や<color=#ff0000>防御</color>、<color=#ff0000>攻撃</color>などいろんな種類があります",
+  "text": "有<color=#ff0000>回復</color>、<color=#ff0000>防禦</color>、<color=#ff0000>攻擊</color>等各式各樣的種類"
+ },
+ "SecondRoom_16_2": {
+  "source": "どんなスキルがはいっているかは開けてみてのお楽しみです♪",
+  "text": "至於裡面裝著什麼技能，就等打開來揭曉驚喜囉♪"
+ },
+ "SecondRoom_17": {
+  "source": "新しいスキルをゲットすると好きなものと入れ替えることができます\nさっそく試してみましょう",
+  "text": "獲得新技能後，可以自由替換掉現有的技能\n馬上來試試看吧"
+ },
+ "SecondRoom_18": {
+  "source": "3つ目を手に入れるとひとまずストックされます\nこのストックをタップしてください",
+  "text": "拿到第3個技能時會先放入暫存欄\n請點選這個暫存欄"
+ },
+ "SecondRoom_19": {
+  "source": "セット済みのスキルのどちらかをタップしてみてください",
+  "text": "接著請點選其中一個已裝備的技能試試看"
+ },
+ "SecondRoom_20": {
+  "source": "はい、入れ替えできました！\n簡単ですね♪",
+  "text": "好，順利替換完成了！\n很簡單對吧♪"
+ },
+ "SecondRoom_21": {
+  "source": "…ちょっとまってください？　あ、あれは――！",
+  "text": "…請等一下喔？　那、那是——！"
+ },
+ "SecondRoom_22": {
+  "source": "あぶなーい！　にげてー！！",
+  "text": "好危險～！　快逃啊！！"
+ },
+ "SecondRoom_23": {
+  "source": "スキルを取得しよう",
+  "text": "取得技能吧"
+ },
+ "AssistMode_1": {
+  "source": "だいじょうぶ、ではないですよね…　今のは<color=#ff0000>ボスモンスター</color>です\nあっという間にやられてしまいました…",
+  "text": "看來…不太妙呢…　剛才那隻是<color=#ff0000>首領怪物</color>\n一轉眼就被牠打倒了…"
+ },
+ "AssistMode_2": {
+  "source": "操作しているヒーローがやられると\n復活までの間は「<color=#ff0000>アシストモード</color>」でプレイできます",
+  "text": "當操作的英雄被打倒時，\n在復活之前都可以透過「<color=#ff0000>輔助模式</color>」繼續參與比賽"
+ },
+ "AssistMode_2_2": {
+  "source": "実際の試合ではヒーローが<color=#ff0000>敵</color>と<color=#ff0000>味方</color>に分かれ戦います",
+  "text": "在正式比賽中，英雄會分成<color=#ff0000>敵方</color>與<color=#ff0000>我方</color>進行對戰"
+ },
+ "AssistMode_3": {
+  "source": "「アシストモード」では<color=#ff0000>仲間をサポート</color>したり\n<color=#ff0000>敵を妨害</color>したりして、<color=#ff0000>チームをアシスト</color>できます",
+  "text": "在「輔助模式」中，可以<color=#ff0000>支援夥伴</color>或是\n<color=#ff0000>妨礙敵人</color>，藉此<color=#ff0000>輔助整個隊伍</color>"
+ },
+ "AssistMode_4": {
+  "source": "<color=#ff0000>画面の右側をスワイプ</color>すれば<color=#ff0000>表示角度を変更</color>できますよ",
+  "text": "<color=#ff0000>滑動畫面右側</color>即可<color=#ff0000>變更視角</color>喔"
+ },
+ "AssistMode_5": {
+  "source": "こちらのボタンで<color=#ff0000>拡大</color>、<color=#ff0000>縮小</color>もできます\n見やすくなるよう調整してくださいね",
+  "text": "用這邊的按鈕還能<color=#ff0000>放大</color>、<color=#ff0000>縮小</color>畫面\n請調整成方便觀察的角度吧"
+ },
+ "AssistMode_6": {
+  "source": "見てください！\nここに<color=#ff0000>モンスター</color>がいますよ",
+  "text": "請看那邊！\n這裡有一隻<color=#ff0000>怪物</color>喔"
+ },
+ "AssistMode_6_2": {
+  "source": "「<color=#ff0000>ボム</color>」の「<color=#ff0000>アシストユニット</color>」を使えば\n<color=#ff0000>ダメージ</color>を与えられます",
+  "text": "只要使用「<color=#ff0000>炸彈</color>」這個「<color=#ff0000>輔助單位</color>」，\n就能對牠造成<color=#ff0000>傷害</color>"
+ },
+ "AssistMode_7": {
+  "source": "バーチャルスティックでカーソルを移動させることができます\r\nカーソルをモンスターの近くに移動させてみましょう",
+  "text": "使用虛擬搖桿即可移動游標\r\n試著把游標移到怪物附近看看吧"
+ },
+ "AssistMode_8": {
+  "source": "タップで<color=#ff0000>ボムを選択</color>してください！",
+  "text": "請輕觸來<color=#ff0000>選擇炸彈</color>！"
+ },
+ "AssistMode_9": {
+  "source": "もう一度タップすると<color=#ff0000>設置完了</color>です\nすると――",
+  "text": "再輕觸一次即可<color=#ff0000>完成設置</color>\n這麼一來——"
+ },
+ "AssistMode_10": {
+  "source": "やりました！\nナイスアシストですよー！",
+  "text": "太棒了！\n真是一記漂亮的輔助喔～！"
+ },
+ "AssistMode_11": {
+  "source": "お上手です！",
+  "text": "做得很棒喔！"
+ },
+ "AssistMode_12": {
+  "source": "バッチリです！\nアシストにも慣れたみたいですね",
+  "text": "太完美了！\n看來您也已經習慣輔助模式了呢"
+ },
+ "AssistMode_12_2": {
+  "source": "あ、もうすぐ<color=#ff0000>復活</color>できそうですね\n<color=#ff0000>残り時間</color>はこの表示で確認できます",
+  "text": "啊，好像差不多可以<color=#ff0000>復活</color>囉\n從這裡的顯示就能確認<color=#ff0000>剩餘時間</color>"
+ },
+ "AssistMode_13": {
+  "source": "さあ、<color=#ff0000>復活のお時間</color>です！\n<color=#ff0000>私の近くにカーソルを移動</color>して<color=#ff0000>ヒーローのアイコンをタップ</color>してください",
+  "text": "來，到了<color=#ff0000>復活的時間</color>囉！\n請<color=#ff0000>將游標移到我附近</color>，接著<color=#ff0000>點選英雄圖示</color>"
+ },
+ "AssistMode_14": {
+  "source": "カーソルをモンスターの近くに移動させよう",
+  "text": "將游標移到怪物附近吧"
+ },
+ "AssistMode_15": {
+  "source": "アシストユニットでモンスターを倒そう",
+  "text": "用輔助單位打倒怪物吧"
+ },
+ "AssistMode_16": {
+  "source": "マリオンの近くにカーソルを移動して復活しよう",
+  "text": "將游標移到瑪莉恩附近來復活吧"
+ },
+ "ThirdRoom_1": {
+  "source": "おかえりなさい！\n復活の手順はもう覚えましたね？",
+  "text": "歡迎回來！\n復活的步驟已經記熟了吧？"
+ },
+ "ThirdRoom_2": {
+  "source": "ついに<color=#ff0000>テストも終盤</color>まで来ました！\n私の後ろに続いてください",
+  "text": "不知不覺<color=#ff0000>測驗也來到尾聲</color>了！\n請跟在我後面走吧"
+ },
+ "ThirdRoom_3": {
+  "source": "先ほどの強敵、<color=#ff0000>ボスモンスター</color>を倒しましょう！",
+  "text": "去打倒剛才那隻強敵——<color=#ff0000>首領怪物</color>吧！"
+ },
+ "ThirdRoom_4": {
+  "source": "戦いに向けて、アドバイスを…！",
+  "text": "在開戰之前，先給您一點建議…！"
+ },
+ "ThirdRoom_5": {
+  "source": "モンスターの近くで移動アクションを2回使ってみよう",
+  "text": "在怪物附近試著使用2次移動動作吧"
+ },
+ "ThirdRoom_5_2": {
+  "source": "モンスターにダメージを与えよう",
+  "text": "對怪物造成傷害吧"
+ },
+ "ThirdRoom_6": {
+  "source": "すごい！もう少しで倒せそうですよ！",
+  "text": "好厲害！再一下下就能打倒牠囉！"
+ },
+ "ThirdRoom_7": {
+  "source": "ヒーローの奥義！\n<color=#ff0000>ＵＬＴ（アルティメット）スキル</color>を解放しました！",
+  "text": "英雄的奧義！\n<color=#ff0000>ULT（終極）技能</color>已經解鎖囉！"
+ },
+ "ThirdRoom_8": {
+  "source": "使い方は先ほどのアクションスキルと同じです。",
+  "text": "使用方法和剛才的主動技能一樣。"
+ },
+ "ThirdRoom_8_2": {
+  "source": "使い方は先ほどのアクションスキルと同じです。",
+  "text": "使用方法和剛才的主動技能一樣。"
+ },
+ "ThirdRoom_9": {
+  "source": "さぁ、<color=#ff0000>ＵＬＴスキル</color>を使って<color=#ff0000>ボスモンスター</color>を倒しましょう！",
+  "text": "來吧，使用<color=#ff0000>ULT技能</color>一舉打倒<color=#ff0000>首領怪物</color>！"
+ },
+ "ThirdRoom_10": {
+  "source": "アルティメットスキルでボスモンスターを倒そう",
+  "text": "用終極技能打倒首領怪物吧"
+ },
+ "ThirdRoom_11": {
+  "source": "やった！　ついに倒しました！\r\nスキルの扱いも完璧ですね！",
+  "text": "太棒了！　終於打倒牠了！\r\n技能也運用得十全十美呢！"
+ },
+ "ThirdRoom_12": {
+  "source": "そうそう、ボスモンスターは<color=#ff0000>超強力なレアドロースキル</color>を<color=#ff0000>ドロップ</color>します\nその威力は<color=#ff0000>ヒーローのどのスキルよりも強力</color>です！",
+  "text": "對了對了，首領怪物會<color=#ff0000>掉落</color><color=#ff0000>超強力的稀有抽取技能</color>\n它的威力可是<color=#ff0000>比英雄自身的任何技能都還要強大</color>喔！"
+ },
+ "ThirdRoom_13": {
+  "source": "それではゲットしてみましょう",
+  "text": "那麼我們趕快去撿起來吧"
+ },
+ "ThirdRoom_14": {
+  "source": "スキルボールに近づいてレアなドロースキルを取得しよう",
+  "text": "靠近技能球並取得稀有的抽取技能吧"
+ },
+ "ThirdRoom_15": {
+  "source": "３つ目のドロースキルをゲットすると\n<color=#ff0000>すでに持っているドロースキルと入れ替える</color>ことができます",
+  "text": "獲得第3個抽取技能時，\n可以<color=#ff0000>和目前已持有的抽取技能進行替換</color>"
+ },
+ "ThirdRoom_16": {
+  "source": "新しいドロースキルはひとまず<color=#ff0000>ストック</color>されます\nこのストックをタップしてください",
+  "text": "新取得的抽取技能會先<color=#ff0000>放入暫存欄</color>\n請點選這個暫存欄"
+ },
+ "ThirdRoom_17": {
+  "source": "セット済みのスキルの<color=#ff0000>どちらかをタップ</color>してください",
+  "text": "請<color=#ff0000>點選其中一個</color>已裝備的技能"
+ },
+ "ThirdRoom_18": {
+  "source": "はい、入れ替えできました！\n簡単ですね♪",
+  "text": "好，順利替換完成了！\n很簡單對吧♪"
+ },
+ "ThirdRoom_19": {
+  "source": "試合中に<color=#ff0000>ボスモンスターと遭遇</color>したら\n<color=#ff0000>レアドロースキル狙いで倒す</color>のも戦術の一つですよ",
+  "text": "在比賽中要是<color=#ff0000>遇到首領怪物</color>，\n<color=#ff0000>為了搶稀有抽取技能而去討伐牠</color>也是很棒的戰術之一喔"
+ },
+ "ThirdRoom_20_1": {
+  "source": "さあ、次が最後の課題です！",
+  "text": "好，接下來就是最後一項課題了！"
+ },
+ "ThirdRoom_20_2": {
+  "source": "これまでお伝えしたことを駆使して、<color=#ff0000>私を倒して</color>ください",
+  "text": "請靈活運用到目前為止所學到的技巧，<color=#ff0000>試著打倒我</color>吧"
+ },
+ "ThirdRoom_20_3": {
+  "source": "私も本気でいかせてもらいます！",
+  "text": "我也會全力以赴應戰的！"
+ },
+ "ThirdRoom_20_4": {
+  "source": "では、いきますよ！",
+  "text": "那麼，我要上囉！"
+ },
+ "ThirdRoom_21_1": {
+  "source": "いたた…　初めてとは思えない強さ…",
+  "text": "好痛痛…　真不敢相信您是第一次上場，太強了…"
+ },
+ "ThirdRoom_21_2": {
+  "source": "さすがです！\nお伝えしたことを完璧にマスターしていますね♪",
+  "text": "真不愧是您！\n剛才教您的技巧已經完全融會貫通了呢♪"
+ },
+ "ThirdRoom_21_3": {
+  "source": "これで<color=#ff0000>テストはすべて終了</color>です！　おつかれ様でした！",
+  "text": "這樣一來<color=#ff0000>所有測驗就全部結束</color>囉！　真是辛苦您了！"
+ },
+ "ThirdRoom_22": {
+  "source": "マリオンを倒そう",
+  "text": "打倒瑪莉恩吧"
+ }
+}

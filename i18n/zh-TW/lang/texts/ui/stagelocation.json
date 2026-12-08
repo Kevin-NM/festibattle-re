@@ -1,0 +1,290 @@
+{
+ "Beach": {
+  "source": "浜辺",
+  "text": "海灘"
+ },
+ "CenterTown": {
+  "source": "中央の街",
+  "text": "中央街道"
+ },
+ "StartPoint": {
+  "source": "スタート地点",
+  "text": "起點"
+ },
+ "NearPlayerCharacterPoint": {
+  "source": "プレイヤーキャラクターの近く",
+  "text": "玩家角色附近"
+ },
+ "Pond": {
+  "source": "沼",
+  "text": "沼澤"
+ },
+ "HotSpring": {
+  "source": "温泉",
+  "text": "溫泉"
+ },
+ "Townsite": {
+  "source": "街中",
+  "text": "街區"
+ },
+ "Castle": {
+  "source": "お城",
+  "text": "城堡"
+ },
+ "StatueOfTanuki": {
+  "source": "星たぬき像前",
+  "text": "星狸貓像前"
+ },
+ "BuildingOfCFA": {
+  "source": "CFA本部ビル",
+  "text": "CFA總部大樓"
+ },
+ "SkyCorridor": {
+  "source": "空中回廊",
+  "text": "空中迴廊"
+ },
+ "PointA": {
+  "source": "A地点",
+  "text": "A點"
+ },
+ "PointB": {
+  "source": "B地点",
+  "text": "B點"
+ },
+ "PointC": {
+  "source": "C地点",
+  "text": "C點"
+ },
+ "astra_hugeCrystal_1": {
+  "source": "広々とした浜辺",
+  "text": "寬廣的海灘"
+ },
+ "astra_hugeCrystal_2": {
+  "source": "街中のステージ",
+  "text": "街中舞台"
+ },
+ "astra_hugeCrystal_3": {
+  "source": "海辺の谷間",
+  "text": "海邊山谷"
+ },
+ "aoi_hugeCrystal_1": {
+  "source": "一番高いやぐら",
+  "text": "最高的高塔"
+ },
+ "aoi_hugeCrystal_2": {
+  "source": "平坦な広場",
+  "text": "平坦廣場"
+ },
+ "aoi_hugeCrystal_3": {
+  "source": "回復温泉のそば",
+  "text": "回復溫泉旁"
+ },
+ "elysium_hugeCrystal_1": {
+  "source": "広々としたビーチ",
+  "text": "寬廣的沙灘"
+ },
+ "elysium_hugeCrystal_2": {
+  "source": "狭いビルの屋上",
+  "text": "狹窄的大樓屋頂"
+ },
+ "elysium_hugeCrystal_3": {
+  "source": "細長い飛び降り台",
+  "text": "細長的跳台"
+ },
+ "elysium2_hugeCrystal_1": {
+  "source": "広大な中央広場",
+  "text": "廣闊的中央廣場"
+ },
+ "elysium2_hugeCrystal_2": {
+  "source": "トリッキーな踊り場",
+  "text": "棘手的平台"
+ },
+ "elysium2_hugeCrystal_3": {
+  "source": "狭い高台",
+  "text": "狹窄的高台"
+ },
+ "aoi_fullHackMachine_1": {
+  "source": "狭い高台",
+  "text": "狹窄的高台"
+ },
+ "aoi_fullHackMachine_2": {
+  "source": "建物のはざま",
+  "text": "建築物夾縫"
+ },
+ "aoi_stormPoint1": {
+  "source": "孤高の物見台",
+  "text": "孤高的瞭望台"
+ },
+ "aoi_stormPoint2": {
+  "source": "入り組んだお城前",
+  "text": "錯綜複雜的城堡前"
+ },
+ "aoi_stormPoint3": {
+  "source": "広々とした神社",
+  "text": "寬廣的神社"
+ },
+ "elysium2_rim": {
+  "source": "外周：上部",
+  "text": "外圍：上方"
+ },
+ "elysium2_rim_2": {
+  "source": "外周：左部",
+  "text": "外圍：左側"
+ },
+ "elysium2_rim_3": {
+  "source": "外周：下部",
+  "text": "外圍：下方"
+ },
+ "elysium_right": {
+  "source": "街中：右部",
+  "text": "街區：右側"
+ },
+ "elysium_left": {
+  "source": "街中：左部",
+  "text": "街區：左側"
+ },
+ "elysium2_beach": {
+  "source": "ビーチ",
+  "text": "沙灘"
+ },
+ "elysium2_roofTop": {
+  "source": "屋上",
+  "text": "屋頂"
+ },
+ "elysium3_stand": {
+  "source": "小さな足場",
+  "text": "小立足點"
+ },
+ "elysium3_flatland": {
+  "source": "入り組んだ平地",
+  "text": "錯綜的平地"
+ },
+ "red_temple": {
+  "source": "神殿前の高台",
+  "text": "神殿前高台"
+ },
+ "red_citadel": {
+  "source": "城塞前の高台",
+  "text": "要塞前高台"
+ },
+ "red2_stand": {
+  "source": "小さな高台",
+  "text": "小高台"
+ },
+ "red2_flatland": {
+  "source": "平坦な広間",
+  "text": "平坦大廳"
+ },
+ "red2_alley": {
+  "source": "入り組んだ小路",
+  "text": "錯綜的小巷"
+ },
+ "elysium3_lowerFlatland": {
+  "source": "なだらかな坂道",
+  "text": "平緩坡道"
+ },
+ "elysium3_center": {
+  "source": "広々とした広場",
+  "text": "寬廣廣場"
+ },
+ "elysium3_smallStand": {
+  "source": "小さな高台",
+  "text": "小高台"
+ },
+ "red_HugeCrystal_1": {
+  "source": "地球儀前広場",
+  "text": "地球儀前廣場"
+ },
+ "red_HugeCrystal_2": {
+  "source": "神殿跡地前",
+  "text": "神殿遺跡前"
+ },
+ "red_HugeCrystal_3": {
+  "source": "中央ステージ",
+  "text": "中央舞台"
+ },
+ "hotelfront": {
+  "source": "ホテル前",
+  "text": "飯店前"
+ },
+ "bottom": {
+  "source": "スライダー出口前",
+  "text": "滑水道出口前"
+ },
+ "next_1": {
+  "source": "スライダーの横",
+  "text": "滑水道旁"
+ },
+ "next_2": {
+  "source": "スライダーの横",
+  "text": "滑水道旁"
+ },
+ "next_3": {
+  "source": "スライダー入口前",
+  "text": "滑水道入口前"
+ },
+ "catcastle1": {
+  "source": "城の前",
+  "text": "城堡前"
+ },
+ "catcastle2": {
+  "source": "城の前",
+  "text": "城堡前"
+ },
+ "centerfield": {
+  "source": "中央の広場",
+  "text": "中央廣場"
+ },
+ "miku_TS": {
+  "source": "南広場",
+  "text": "南廣場"
+ },
+ "miku_TS_2": {
+  "source": "左部高台",
+  "text": "左側高台"
+ },
+ "miku_TS_3": {
+  "source": "右部高台",
+  "text": "右側高台"
+ },
+ "Halfanni_MapPin_1": {
+  "source": "北西部",
+  "text": "西北部"
+ },
+ "Halfanni_MapPin_2": {
+  "source": "北東部",
+  "text": "東北部"
+ },
+ "Halfanni_MapPin_3": {
+  "source": "南西部",
+  "text": "西南部"
+ },
+ "Halfanni_MapPin_4": {
+  "source": "南東部",
+  "text": "東南部"
+ },
+ "anniversary_MapPin1": {
+  "source": "下段",
+  "text": "下層"
+ },
+ "anniversary_MapPin2": {
+  "source": "中段",
+  "text": "中層"
+ },
+ "anniversary_MapPin3": {
+  "source": "上段",
+  "text": "上層"
+ },
+ "Saltyport_MapPin2": {
+  "source": "中央広間",
+  "text": "中央大廳"
+ },
+ "Saltyport_MapPin3": {
+  "source": "星たぬき像前",
+  "text": "星狸貓像前"
+ },
+ "Saltyport_MapPin4": {
+  "source": "にゃとP像前",
+  "text": "喵托P像前"
+ }
+}

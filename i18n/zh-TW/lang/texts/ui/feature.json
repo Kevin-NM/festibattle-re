@@ -1,0 +1,86 @@
+{
+ "News": {
+  "source": "お知らせ",
+  "text": "公告"
+ },
+ "Profile": {
+  "source": "プロフィール",
+  "text": "個人檔案"
+ },
+ "Party": {
+  "source": "パーティ",
+  "text": "隊伍"
+ },
+ "Friend": {
+  "source": "フレンド",
+  "text": "好友"
+ },
+ "Mission": {
+  "source": "ミッション",
+  "text": "任務"
+ },
+ "Quest": {
+  "source": "クエスト",
+  "text": "委託"
+ },
+ "LiveMenu": {
+  "source": "配信MENU",
+  "text": "直播MENU"
+ },
+ "Gacha": {
+  "source": "ガチャ",
+  "text": "轉蛋"
+ },
+ "Lobby": {
+  "source": "ロビー",
+  "text": "大廳"
+ },
+ "Shop": {
+  "source": "ショップ",
+  "text": "商店"
+ },
+ "Exchange": {
+  "source": "交換所",
+  "text": "兌換所"
+ },
+ "Story": {
+  "source": "ストーリー",
+  "text": "故事"
+ },
+ "Achievement": {
+  "source": "称号",
+  "text": "稱號"
+ },
+ "Present": {
+  "source": "プレゼント",
+  "text": "禮物"
+ },
+ "Assist": {
+  "source": "アシスト編成",
+  "text": "輔助編組"
+ },
+ "Episode": {
+  "source": "エピソード",
+  "text": "劇情"
+ },
+ "AccountLink": {
+  "source": "データ連携",
+  "text": "資料連動"
+ },
+ "FesLink": {
+  "source": "フェスLink",
+  "text": "祭典Link"
+ },
+ "BoostItemSetting": {
+  "source": "ブーストアイテム",
+  "text": "加成道具"
+ },
+ "CustomMatch": {
+  "source": "カスタムマッチ",
+  "text": "自訂對戰"
+ },
+ "Invite": {
+  "source": "招待",
+  "text": "邀請"
+ }
+}

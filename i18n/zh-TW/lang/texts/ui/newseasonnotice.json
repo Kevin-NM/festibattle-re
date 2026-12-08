@@ -1,0 +1,18 @@
+{
+ "NewSeasonNoticeTitle_Season": {
+  "source": "新シーズン開幕！",
+  "text": "新賽季開幕！"
+ },
+ "NewSeasonNoticeTitle_RankMatch": {
+  "source": "新ランクマッチ開始！",
+  "text": "新階級賽開始！"
+ },
+ "NewSeasonNoticeTitle_BattlePass": {
+  "source": "新バトルパス開始！",
+  "text": "新戰鬥通行證開始！"
+ },
+ "NewRankMedal": {
+  "source": "新ランク\nメダル",
+  "text": "新階級\n獎章"
+ }
+}

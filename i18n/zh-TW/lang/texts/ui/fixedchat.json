@@ -1,0 +1,46 @@
+{
+ "EditDialog_Tile": {
+  "source": "チャット定型文編集",
+  "text": "編輯快捷訊息"
+ },
+ "EditDialog_Message_Matching": {
+  "source": "タップで編集ができます\n※最大文字数10文字",
+  "text": "輕觸即可編輯\n※最多10個字"
+ },
+ "EditDialog_Message": {
+  "source": "タップで編集ができます\n※最大文字数10文字",
+  "text": "輕觸即可編輯\n※最多10個字"
+ },
+ "EditDialog_RestoreDefault": {
+  "source": "{0}をデフォルトに戻す",
+  "text": "將{0}恢復預設"
+ },
+ "Tab_Matching": {
+  "source": "マッチ用",
+  "text": "對戰用"
+ },
+ "Tab_LiveWatch1": {
+  "source": "視聴用 1",
+  "text": "觀看用 1"
+ },
+ "Tab_LiveWatch2": {
+  "source": "視聴用 2",
+  "text": "觀看用 2"
+ },
+ "RestoreDefaultConfirm": {
+  "source": "{0}をデフォルトに戻します。\nよろしいですか？",
+  "text": "確定要將{0}恢復為預設值嗎？"
+ },
+ "MyTeam": {
+  "source": "自チーム",
+  "text": "我方隊伍"
+ },
+ "CommentEditAlertTitle": {
+  "source": "コメント入力",
+  "text": "輸入留言"
+ },
+ "CommentEditAlertBodyEmpty": {
+  "source": "コメントは空白にできません",
+  "text": "留言不可為空白"
+ }
+}

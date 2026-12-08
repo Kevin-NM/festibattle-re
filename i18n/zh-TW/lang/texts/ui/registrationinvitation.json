@@ -1,0 +1,86 @@
+{
+ "InviteCode": {
+  "source": "招待コード",
+  "text": "邀請碼"
+ },
+ "CopyInviteCode": {
+  "source": "招待コードをコピー",
+  "text": "複製邀請碼"
+ },
+ "Save": {
+  "source": "保存",
+  "text": "儲存"
+ },
+ "Share": {
+  "source": "シェア",
+  "text": "分享"
+ },
+ "InviteMission": {
+  "source": "招待ミッション",
+  "text": "邀請任務"
+ },
+ "IndirectInviteMission": {
+  "source": "リンクミッション",
+  "text": "連結任務"
+ },
+ "InviteRewards": {
+  "source": "招待報酬",
+  "text": "邀請獎勵"
+ },
+ "IndirectInviteRewards": {
+  "source": "リンク報酬",
+  "text": "連結獎勵"
+ },
+ "ReceiveInvite": {
+  "source": "達成済み",
+  "text": "已達成"
+ },
+ "NoteReceiveInvite": {
+  "source": "二次元コードや招待URLから\n招待を受け取って報酬GET！",
+  "text": "透過QR Code或邀請網址\n接受邀請領取獎勵吧！"
+ },
+ "NoteInvite": {
+  "source": "友達を招待して一緒に遊ぼう！",
+  "text": "邀請好友一起來玩吧！"
+ },
+ "InviteButton": {
+  "source": "招待する",
+  "text": "發送邀請"
+ },
+ "EmptyInviteMission": {
+  "source": "現在招待ミッションはありません",
+  "text": "目前沒有邀請任務"
+ },
+ "EmptyIndirectInviteMission": {
+  "source": "現在リンクミッションはありません",
+  "text": "目前沒有連結任務"
+ },
+ "EnterInviteCode": {
+  "source": "招待コードを入力",
+  "text": "輸入邀請碼"
+ },
+ "Save2DBarcode": {
+  "source": "二次元コードを保存",
+  "text": "儲存QR Code"
+ },
+ "ShareInviteUrl": {
+  "source": "招待URLをシェア",
+  "text": "分享邀請網址"
+ },
+ "InviteCodeFormat": {
+  "source": "招待コード:{0}",
+  "text": "邀請碼:{0}"
+ },
+ "UnlockConditionInviteMission": {
+  "source": "キャプテンレベルを{0}にすると、\n招待を送れるようになるよ！！",
+  "text": "隊長等級達到{0}，\n即可發送邀請喔！！"
+ },
+ "AlreadyInvited": {
+  "source": "招待を受けとり済み",
+  "text": "已接受邀請"
+ },
+ "FindInviteCode": {
+  "source": "招待コード\n{0}\nを確認しました。\nチュートリアルを突破して招待を成立させよう！",
+  "text": "已確認邀請碼\n{0}\n。\n完成新手教學來成立邀請吧！"
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "Main": {
+  "source": "メイン",
+  "text": "主線"
+ },
+ "Episode_Hero": {
+  "source": "エピソード【ヒーロー】",
+  "text": "劇情【英雄】"
+ },
+ "Episode_Main": {
+  "source": "エピソード【メイン】",
+  "text": "劇情【主線】"
+ },
+ "Episode_Memory": {
+  "source": "エピソード【メモリー】",
+  "text": "劇情【回憶】"
+ },
+ "Title_Hero_Format": {
+  "source": "【{0}】エピソード",
+  "text": "【{0}】劇情"
+ },
+ "EpisodeRelease": {
+  "source": "エピソード解放！",
+  "text": "劇情解鎖！"
+ },
+ "Later": {
+  "source": "あとで",
+  "text": "稍後"
+ },
+ "EpisodePlay_Message_Hero": {
+  "source": "ヒーローのエピソードを再生しますか？",
+  "text": "要播放英雄的劇情嗎？"
+ },
+ "EpisodePlay_Message_Hero_FromGacha": {
+  "source": "ヒーローのエピソードを再生しますか？\n<line-height=1.4em><color=#ff366a>エピソード内のヒーローの姿は、実際に\n排出されるウェアとは異なる場合があります。</color>",
+  "text": "要播放英雄的劇情嗎？\n<line-height=1.4em><color=#ff366a>劇情中英雄的外觀，可能會與實際\n抽出的服裝有所不同。</color>"
+ },
+ "EpisodePlayback_Message": {
+  "source": "続けて次のエピソードを再生しますか？",
+  "text": "要接著播放下一話劇情嗎？"
+ },
+ "EpisodeRelease_Message": {
+  "source": "下記の条件を満たすとエピソードが解放されます。",
+  "text": "達成以下條件即可解鎖劇情。"
+ },
+ "Released": {
+  "source": "解放済",
+  "text": "已解鎖"
+ },
+ "PickUp": {
+  "source": "ピックアップ！",
+  "text": "精選！"
+ },
+ "NoEpisode_Achieved": {
+  "source": "現在開催中のエピソードはありません",
+  "text": "目前沒有開放中的劇情"
+ },
+ "NoEpisode_Achieved_Memory": {
+  "source": "過去に開催されたエピソードを確認できます\r\n現在確認できる過去のエピソードはありません",
+  "text": "可在此查看過去曾開放的劇情\r\n目前沒有可查看的過去劇情"
+ },
+ "NowOpen": {
+  "source": "開催中",
+  "text": "開放中"
+ },
+ "Memory": {
+  "source": "メモリー",
+  "text": "回憶"
+ },
+ "HowManyGamesLeft": {
+  "source": "あと{0}回バトル",
+  "text": "再對戰{0}場"
+ },
+ "AllRelease": {
+  "source": "全話解放中！",
+  "text": "全話解鎖中！"
+ },
+ "ExpiredNotificationAllRelease": {
+  "source": "{0}まで 無条件で全話解放！",
+  "text": "至{0}止 無條件全話解鎖！"
+ }
+}

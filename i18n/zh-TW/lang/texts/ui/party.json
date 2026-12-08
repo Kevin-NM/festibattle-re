@@ -1,0 +1,558 @@
+{
+ "Invitation": {
+  "source": "招 待",
+  "text": "邀 請"
+ },
+ "InviteOnlineUser": {
+  "source": "招 待（オンラインのみ）",
+  "text": "邀 請（僅限線上）"
+ },
+ "Entry": {
+  "source": "参 加",
+  "text": "參 加"
+ },
+ "GuildMember": {
+  "source": "メンバー",
+  "text": "成員"
+ },
+ "Party": {
+  "source": "パーティ",
+  "text": "隊伍"
+ },
+ "FormedParty": {
+  "source": "結成パーティ",
+  "text": "已組隊伍"
+ },
+ "MakeParty": {
+  "source": "パーティを作成",
+  "text": "建立隊伍"
+ },
+ "JoinedParty": {
+  "source": "いまの\nパーティに入る",
+  "text": "進入\n目前的隊伍"
+ },
+ "EntryID": {
+  "source": "ID入力で参加",
+  "text": "輸入ID參加"
+ },
+ "EntryParty": {
+  "source": "パーティに参加",
+  "text": "參加隊伍"
+ },
+ "OfferingPartyTab": {
+  "source": "参加可能パーティ",
+  "text": "可參加的隊伍"
+ },
+ "InvitedPartyTab": {
+  "source": "招待されたパーティ",
+  "text": "受邀的隊伍"
+ },
+ "OfferingListEmpty": {
+  "source": "参加可能パーティはありません",
+  "text": "目前沒有可參加的隊伍"
+ },
+ "InvitedListEmpty": {
+  "source": "招待されたパーティはありません",
+  "text": "目前沒有受邀的隊伍"
+ },
+ "FriendTab": {
+  "source": "フレンド",
+  "text": "好友"
+ },
+ "GuildTab": {
+  "source": "所属ギルド",
+  "text": "所屬公會"
+ },
+ "ViewerTab": {
+  "source": "視聴者",
+  "text": "觀眾"
+ },
+ "FriendListEmpty": {
+  "source": "オンラインのフレンドがいません",
+  "text": "目前沒有線上的好友"
+ },
+ "GuildListEmpty": {
+  "source": "所属しているギルドはありません",
+  "text": "沒有所屬的公會"
+ },
+ "ViewerListEmpty": {
+  "source": "視聴してる人はいません",
+  "text": "目前沒有人正在觀看"
+ },
+ "RaiseHandViewerListEmpty": {
+  "source": "挙手している視聴者がいません",
+  "text": "沒有舉手的觀眾"
+ },
+ "JoinedMemberCount": {
+  "source": "メンバー",
+  "text": "成員"
+ },
+ "JoinedNotification": {
+  "source": "{0}に\n参加しました",
+  "text": "已參加\n{0}"
+ },
+ "JoinedMemberNotification": {
+  "source": "{0}が\nパーティに参加しました",
+  "text": "{0}\n已參加隊伍"
+ },
+ "LeftMemberNotification": {
+  "source": "{0}が\nパーティから退出しました",
+  "text": "{0}\n已退出隊伍"
+ },
+ "KickedMemberNotification": {
+  "source": "{0}が\nパーティからキックされました",
+  "text": "{0}\n已被踢出隊伍"
+ },
+ "InvitationNotification": {
+  "source": "{0}から\nパーティに招待されました",
+  "text": "收到來自{0}的\n隊伍邀請"
+ },
+ "DisconnectedMemberNotification": {
+  "source": "{0}が\nサーバーから切断されました",
+  "text": "{0}\n已與伺服器斷線"
+ },
+ "GuildMemberList": {
+  "source": "所属ギルドメンバー",
+  "text": "所屬公會成員"
+ },
+ "GuildMemberListEmpty": {
+  "source": "オンライン中のメンバーがいません",
+  "text": "沒有線上的成員"
+ },
+ "IDSearch": {
+  "source": "パーティIDを検索",
+  "text": "搜尋隊伍ID"
+ },
+ "IDSearchPlaceholder": {
+  "source": "6ケタのパーティIDを入力",
+  "text": "輸入6位數隊伍ID"
+ },
+ "IDSearchMessage": {
+  "source": "0〜9までの6ケタの\n数字を入力してください",
+  "text": "請輸入0～9的\n6位數數字"
+ },
+ "Invited": {
+  "source": "招待中",
+  "text": "邀請中"
+ },
+ "Joined": {
+  "source": "参加中",
+  "text": "參加中"
+ },
+ "PartyForming": {
+  "source": "パーティ結成中",
+  "text": "組隊中"
+ },
+ "NotInLive": {
+  "source": "配信していません",
+  "text": "未在直播"
+ },
+ "ConfirmJoinInvitedParty": {
+  "source": "{0}に\n{1}へ招待されました。\nパーティに参加しますか？",
+  "text": "{0}邀請你加入\n{1}。\n要參加隊伍嗎？"
+ },
+ "ConfirmJoinInvitedPartyInLive": {
+  "source": "配信者{0}に\n{1}へ招待されました。\n視聴を終了し、パーティに参加しますか？",
+  "text": "直播主{0}邀請你加入\n{1}。\n要結束觀看並參加隊伍嗎？"
+ },
+ "ConfirmLeaveParty": {
+  "source": "{0}を退出します。\nよろしいですか？",
+  "text": "即將退出{0}。\n確定嗎？"
+ },
+ "ConfirmKick": {
+  "source": "{0}を退出させます。\nよろしいですか？",
+  "text": "要將{0}移出隊伍。\n確定嗎？"
+ },
+ "ConfirmDelegateLeader": {
+  "source": "{0}にリーダーを委任します。\nよろしいですか？",
+  "text": "要將隊長委任給{0}。\n確定嗎？"
+ },
+ "ConfirmTransferParty": {
+  "source": "{0}を退出して\n別のパーティに参加します。\nよろしいですか？",
+  "text": "將退出{0}，\n並參加其他隊伍。\n確定嗎？"
+ },
+ "KickedParty": {
+  "source": "パーティを除名されました。",
+  "text": "你已被移出隊伍。"
+ },
+ "DelegatedLeader": {
+  "source": "リーダーを委任されました。",
+  "text": "已被委任為隊長。"
+ },
+ "IDLiveHide": {
+  "source": "ID:配信中のため非表示",
+  "text": "ID:直播中隱藏"
+ },
+ "IDHide": {
+  "source": "ID:非表示中",
+  "text": "ID:隱藏中"
+ },
+ "CantUnfriendPartyMember": {
+  "source": "パーティメンバーはフレンド解除できません。",
+  "text": "無法與隊伍成員解除好友。"
+ },
+ "CannotKickYet": {
+  "source": "{0}はパーティー参加途中です。\n現在退出させることができません。",
+  "text": "{0}正在加入隊伍中。\n目前無法將其移出。"
+ },
+ "CannotDelgateLeaderYet": {
+  "source": "{0}はパーティー参加途中です。\n現在リーダーを委任することができません。",
+  "text": "{0}正在加入隊伍中。\n目前無法委任隊長。"
+ },
+ "CannotKickInBattle": {
+  "source": "{0}は試合中です。\n現在退出させることができません。",
+  "text": "{0}正在對戰中。\n目前無法將其移出。"
+ },
+ "CannotDelgateLeaderInBattle": {
+  "source": "{0}は試合中です。\n現在リーダーを委任することができません。",
+  "text": "{0}正在對戰中。\n目前無法委任隊長。"
+ },
+ "MasterVolume": {
+  "source": "パーティ参加中のゲーム音量",
+  "text": "參加隊伍時的遊戲音量"
+ },
+ "ApproveMicPermission": {
+  "source": "ボイスチャットが使用できます。\nマイクアクセスを許可してください。",
+  "text": "可使用語音聊天。\n請允許麥克風存取權限。"
+ },
+ "ConfirmMicOn": {
+  "source": "ボイスチャットが使用できます。\nマイクをオンにしますか？",
+  "text": "可使用語音聊天。\n要開啟麥克風嗎？"
+ },
+ "MembersInLive": {
+  "source": "{0}\nが配信中です。",
+  "text": "{0}\n正在直播中。"
+ },
+ "ConfirmMicOnForLiveStart": {
+  "source": "{0}が配信を開始しました。\n一緒にボイスチャットをすると\nあなたの声も配信されます。\nマイクをONにしたままにしますか？",
+  "text": "{0}已開始直播。\n若一起進行語音聊天，\n你的聲音也會被直播出去。\n要維持開啟麥克風嗎？"
+ },
+ "ConfirmMicOnForFriendInLive": {
+  "source": "{0}は配信中です。\n一緒にボイスチャットをすると\nあなたの声も配信されます。\nマイクをONにしたままにしますか？",
+  "text": "{0}正在直播中。\n若一起進行語音聊天，\n你的聲音也會被直播出去。\n要維持開啟麥克風嗎？"
+ },
+ "ConfirmRestartVoiceChat": {
+  "source": "ボイスチャットに参加していません。\nボイスチャットを開始しますか？",
+  "text": "尚未加入語音聊天。\n要開始語音聊天嗎？"
+ },
+ "CannotUnmuteNotFriend": {
+  "source": "ボイスチャットはフレンド同士のみ可能です。",
+  "text": "僅限好友之間可使用語音聊天。"
+ },
+ "ConfirmMicOnInLive": {
+  "source": "現在配信中のメンバーがいます。\n一緒にボイスチャットをすると\nあなたの声も配信されますが\nマイクをONにしてよろしいですか？",
+  "text": "目前有成員正在直播中。\n若一起進行語音聊天，\n你的聲音也會被直播出去，\n確定要開啟麥克風嗎？"
+ },
+ "WaitingForOtherMembers": {
+  "source": "他パーティメンバーの準備を待っています。",
+  "text": "正在等待其他隊伍成員準備。"
+ },
+ "WaitingForMembers": {
+  "source": "パーティメンバーの\n準備を待っています",
+  "text": "正在等待隊伍成員\n完成準備"
+ },
+ "WaitingForBattleEnd": {
+  "source": "試合中のパーティメンバーがいます。",
+  "text": "有隊伍成員正在對戰中。"
+ },
+ "WaitingForBattleEnd2": {
+  "source": "試合中のパーティ\nメンバーがいます",
+  "text": "有隊伍成員\n正在對戰中"
+ },
+ "MemberVolume": {
+  "source": "パーティメンバーの音量",
+  "text": "隊伍成員的音量"
+ },
+ "VoiceSetDialogTitle": {
+  "source": "ボイスチャット設定",
+  "text": "語音聊天設定"
+ },
+ "PartyMakeComplete": {
+  "source": "パーティ作成完了",
+  "text": "已建立隊伍"
+ },
+ "PartyJoinComplete": {
+  "source": "パーティ参加完了",
+  "text": "已參加隊伍"
+ },
+ "PartyExitComplete": {
+  "source": "パーティ退出完了",
+  "text": "已退出隊伍"
+ },
+ "VoiceOnOffChangeMessage": {
+  "source": "いつでもON、OFF切り替え可能です",
+  "text": "隨時可切換ON、OFF"
+ },
+ "VoiceOnMessage": {
+  "source": "ボイスチャットが使用できます。\nマイクをONにしますか？",
+  "text": "可使用語音聊天。\n要開啟麥克風嗎？"
+ },
+ "VoiceOffMessage": {
+  "source": "ボイスチャットを終了しました。",
+  "text": "已結束語音聊天。"
+ },
+ "IDSearchTitle": {
+  "source": "ID入力",
+  "text": "輸入ID"
+ },
+ "SupplementMatchMessage": {
+  "source": "6人未満は、バトル時にランダムマッチングで補充されます。",
+  "text": "未滿6人時，對戰會透過隨機配對補充人數。"
+ },
+ "MakedNotification": {
+  "source": "{0}が\n作成されました。",
+  "text": "{0}\n已建立。"
+ },
+ "PartyReJoinMessage": {
+  "source": "パーティ招待は10分間有効です。\n拒否した招待も、有効時間中であれば\n「パーティに参加」から再び参加できます。",
+  "text": "隊伍邀請在10分鐘內有效。\n即使拒絕邀請，只要在有效時間內，\n仍可從「參加隊伍」再次參加。"
+ },
+ "VoiceChatStartConfirm": {
+  "source": "ボイスチャットに参加しますか？\n<color=#ff366a>イヤホンの使用を推奨します</color>",
+  "text": "要加入語音聊天嗎？\n<color=#ff366a>建議使用耳機</color>"
+ },
+ "MemberAllReady": {
+  "source": "メンバーが準備完了になりました。",
+  "text": "成員皆已準備完成。"
+ },
+ "VoiceChatNotStarted": {
+  "source": "ボイスチャット未参加",
+  "text": "未加入語音聊天"
+ },
+ "LeaveVoiceChat": {
+  "source": "無 効",
+  "text": "停 用"
+ },
+ "LeaveVoiceChatConfirm": {
+  "source": "ボイスチャットを無効にしますか？",
+  "text": "要停用語音聊天嗎？"
+ },
+ "VoiceChatStartConfirmTitle": {
+  "source": "ボイスチャット確認",
+  "text": "語音聊天確認"
+ },
+ "VoiceChatActiveMessage": {
+  "source": "イヤホンを使用しない場合、\n消音モード中でも音が出るようになります。\nまた、ゲーム音が聞こえにくくなる場合があります。",
+  "text": "若未使用耳機，\n即使處於靜音模式也會發出聲音。\n此外，遊戲音效可能會變得較難聽見。"
+ },
+ "DoViceChat": {
+  "source": "す る",
+  "text": "開 啟"
+ },
+ "DoNotViceChat": {
+  "source": "しない",
+  "text": "不開啟"
+ },
+ "MatchCanceledLeaderCancel": {
+  "source": "パーティのリーダーが\nマッチングをキャンセルしました。\n\nホームに戻ります。",
+  "text": "隊伍隊長\n已取消配對。\n\n將返回主畫面。"
+ },
+ "MatchCanceledLeaderLostConnect": {
+  "source": "パーティのリーダーが\nマッチングから切断されました。\n\nホームに戻ります。",
+  "text": "隊伍隊長\n已從配對中斷線。\n\n將返回主畫面。"
+ },
+ "MatchCanceledMatchRuleSwitched": {
+  "source": "マッチが更新されました",
+  "text": "對戰已更新"
+ },
+ "HomeBalloon_Online": {
+  "source": "オンライン",
+  "text": "線上"
+ },
+ "HomeBalloon_RaiseHand": {
+  "source": "視聴者",
+  "text": "觀眾"
+ },
+ "PartyTopBalloon_Online": {
+  "source": "招待可能プレイヤー",
+  "text": "可邀請的玩家"
+ },
+ "Invitation_OnlineFriend": {
+  "source": "オンラインのフレンド招待",
+  "text": "邀請線上的好友"
+ },
+ "Invitation_OnlineFriendMessage": {
+  "source": "したフレンドに一斉に招待を送れます。",
+  "text": "可向勾選的好友一併發送邀請。"
+ },
+ "Invitation_Broadcast": {
+  "source": "招待を送る",
+  "text": "發送邀請"
+ },
+ "JoinRequestTitle": {
+  "source": "パーティ参加希望",
+  "text": "隊伍參加申請"
+ },
+ "JoinRequestMessage": {
+  "source": "{0}が\n\rパーティへの参加を希望しています。\n\r参加を承認しますか？",
+  "text": "{0}\n希望參加隊伍。\n要同意參加嗎？"
+ },
+ "JoinRequestMute": {
+  "source": "10分間 {0}からの\n申請をミュート",
+  "text": "10分鐘內將來自{0}\n的申請靜音"
+ },
+ "FailedToInviteOnPartyCreate": {
+  "source": "招待を送れなかったプレイヤーがいます",
+  "text": "有部分玩家無法發送邀請"
+ },
+ "DoInvitation": {
+  "source": "招待す<space=-3>る",
+  "text": "發送邀<space=-3>請"
+ },
+ "PartyJoinedMessage": {
+  "source": "「{0}」参加中",
+  "text": "「{0}」參加中"
+ },
+ "JoinRequest": {
+  "source": "参加申請",
+  "text": "申請參加"
+ },
+ "JoinRequested": {
+  "source": "参加申請中",
+  "text": "申請參加中"
+ },
+ "JoinRequestAccepted": {
+  "source": "{0}が\nパーティへの参加を承認しました。\nパーティに参加しますか？",
+  "text": "{0}\n已同意你參加隊伍。\n要參加隊伍嗎？"
+ },
+ "JoinRequestRejected": {
+  "source": "{0}に\n参加できません",
+  "text": "無法參加\n{0}"
+ },
+ "MakePartyAndInvitation": {
+  "source": "パーティを作成して\n招待する",
+  "text": "建立隊伍並\n發送邀請"
+ },
+ "SomeOneLockedRule": {
+  "source": "ルール解放前の\nメンバーがいます",
+  "text": "有成員尚未解鎖\n此規則"
+ },
+ "Recommend": {
+  "source": "おすすめ",
+  "text": "推薦"
+ },
+ "Mic": {
+  "source": "マイク",
+  "text": "麥克風"
+ },
+ "AllMute": {
+  "source": "一括ミュート",
+  "text": "全部靜音"
+ },
+ "RenameDialogAnnotation": {
+  "source": "※最大15文字まで入力できます。",
+  "text": "※最多可輸入15個字。"
+ },
+ "MatchCanceledBetaTestOutMatchTermTitle": {
+  "source": "メンテナンスのお知らせ",
+  "text": "維護通知"
+ },
+ "MatchCanceledBetaTestOutMatchTerm": {
+  "source": "現在、システムのアップデートに伴い、\n<color=#ff366a>バトル機能のメンテナンス</color>を行っております。\n\n再開時間は公式Xでご確認ください。\n\nバトル以外はプレイ可能ですので、\n完了まで、今しばらくお待ちください。",
+  "text": "目前配合系統更新，\n正在進行<color=#ff366a>對戰功能維護</color>。\n\n重新開放時間請至官方X確認。\n\n對戰以外的功能仍可正常遊玩，\n維護完成前請稍候。"
+ },
+ "PartyRename": {
+  "source": "パーティ名変更",
+  "text": "變更隊伍名稱"
+ },
+ "PartyRenameDesc": {
+  "source": "パーティ名を入力してください。",
+  "text": "請輸入隊伍名稱。"
+ },
+ "SomeOneRestrictedPenalty": {
+  "source": "ルール参加制限中の\nメンバーがいます",
+  "text": "有成員正處於\n規則參加限制中"
+ },
+ "MatchingPenaltyCanNotJoin": {
+  "source": "マッチング参加制限中のため、パーティーに参加できません。\r",
+  "text": "因處於配對參加限制中，無法參加隊伍。"
+ },
+ "MatchingPenaltyCanNotCreate": {
+  "source": "マッチング参加制限中のため、パーティーの作成はできません",
+  "text": "因處於配對參加限制中，無法建立隊伍"
+ },
+ "PartyRoomClosed_RoomCloseTimeout": {
+  "source": "パーティを維持できる最大時間を\r\n経過したため、パーティを解散しました。",
+  "text": "因已超過可維持隊伍的上限時間，\r\n隊伍已解散。"
+ },
+ "Id_Copy": {
+  "source": "コピー",
+  "text": "複製"
+ },
+ "PartyIdCopied": {
+  "source": "パーティIDを\nコピーしました。\n",
+  "text": "已複製\n隊伍ID。\n"
+ },
+ "ConfirmRetryPrizmConnect": {
+  "source": "サーバーに接続できませんでした。\nリトライしますか？",
+  "text": "無法連線至伺服器。\n要重試嗎？"
+ },
+ "FesLink_Post_Title": {
+  "source": "フェスLINKに投稿する",
+  "text": "發布至祭典LINK"
+ },
+ "FesLink_Post_Comment": {
+  "source": "コメント（入力必須）",
+  "text": "留言（必填）"
+ },
+ "FesLink_Post_SelectTag": {
+  "source": "タグを選択（{0}/{1}）",
+  "text": "選擇標籤（{0}/{1}）"
+ },
+ "FesLink_Post_Addition": {
+  "source": "追加",
+  "text": "新增"
+ },
+ "FesLink_Post": {
+  "source": "投稿する",
+  "text": "發布"
+ },
+ "FesLink_Post_AdditionTag": {
+  "source": "タグを追加",
+  "text": "新增標籤"
+ },
+ "FesLink_Post_Recruitment": {
+  "source": "で募集",
+  "text": "招募"
+ },
+ "FesLink_Post_Success": {
+  "source": "フェスLinkに投稿しました。\n応募があるまでゲーム内でお待ちください。\n※フェスLINKへの反映に\n数十秒程度かかる場合がございます",
+  "text": "已發布至祭典Link。\n在有人應徵前請於遊戲內稍候。\n※顯示於祭典LINK可能需要\n數十秒左右的時間"
+ },
+ "ToFesLink_Button": {
+  "source": "フェスLINKへ",
+  "text": "前往祭典LINK"
+ },
+ "FesLink_Post_Comment_PlaceHolder": {
+  "source": "パーティ募集の内容を入力しよう",
+  "text": "輸入隊伍招募的內容吧"
+ },
+ "LeaveCustomMatchForCreatingParty": {
+  "source": "カスタムマッチへの参加中は\nパーティーに参加できません。\n\nカスタムマッチを退出して\nパーティーを作成しますか？",
+  "text": "參加自訂對戰期間\n無法參加隊伍。\n\n要退出自訂對戰\n並建立隊伍嗎？"
+ },
+ "LeaveCustomMatchForJoiningParty": {
+  "source": "カスタムマッチへの参加中は\nパーティーに参加できません。\n\nカスタムマッチを退出して\nパーティーに参加しますか？",
+  "text": "參加自訂對戰期間\n無法參加隊伍。\n\n要退出自訂對戰\n並參加隊伍嗎？"
+ },
+ "UserInCustomMatch": {
+  "source": "カスタムマッチ参加中",
+  "text": "自訂對戰參加中"
+ },
+ "MatchCanceledGameSeasonPhaseSwitched": {
+  "source": "新シーズンがはじまりました。\n\nマッチングを中断して\nホームに戻ります。",
+  "text": "新賽季已開始。\n\n將中斷配對\n並返回主畫面。"
+ },
+ "MatchCanceledOutOfTrialPeriod": {
+  "source": "レンタルヒーローは終了しました。\n\nマッチングを中断して\nホームに戻ります",
+  "text": "租借英雄期間已結束。\n\n將中斷配對\n並返回主畫面"
+ },
+ "MatchCanceledMatchingTimeRestrictedTitle": {
+  "source": "お知らせ",
+  "text": "通知"
+ },
+ "MatchCanceledMatchingTimeRestricted": {
+  "source": "ただいまの時間はバトルは準備中です。\r\n\r\nホーム画面に戻ります。",
+  "text": "目前時段對戰尚在準備中。\r\n\r\n將返回主畫面。"
+ }
+}

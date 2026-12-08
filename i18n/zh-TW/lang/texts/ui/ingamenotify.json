@@ -1,0 +1,766 @@
+{
+ "DrawSkillGet": {
+  "source": "ドロースキル「<color=#00ff00ff>{0}</color>」をゲット",
+  "text": "獲得抽取技能「<color=#00ff00ff>{0}</color>」"
+ },
+ "FriendKilledEnemy": {
+  "source": "<color=#62faff>{0}</color>が<color=#ff96e5>{1}</color>を撃破",
+  "text": "<color=#62faff>{0}</color>擊破了<color=#ff96e5>{1}</color>"
+ },
+ "EnemyKilledEnemy": {
+  "source": "<color=#ff96e5>{0}</color>が<color=#ff96e5>{1}</color>を撃破",
+  "text": "<color=#ff96e5>{0}</color>擊破了<color=#ff96e5>{1}</color>"
+ },
+ "MonsterKilledEnemy": {
+  "source": "<color=#d28fffff>{0}</color>が<color=#ff96e5>{1}</color>を撃破",
+  "text": "<color=#d28fffff>{0}</color>擊破了<color=#ff96e5>{1}</color>"
+ },
+ "EnemyKilledFriend": {
+  "source": "<color=#62faff>{0}</color>が<color=#ff96e5>{1}</color>に倒された",
+  "text": "<color=#62faff>{0}</color>被<color=#ff96e5>{1}</color>擊倒了"
+ },
+ "FriendKilledFriend": {
+  "source": "<color=#62faff>{0}</color>が<color=#62faff>{1}</color>に倒された",
+  "text": "<color=#62faff>{0}</color>被<color=#62faff>{1}</color>擊倒了"
+ },
+ "MonsterKilledFriend": {
+  "source": "<color=#62faff>{0}</color>が<color=#d28fffff>{1}</color>に倒された",
+  "text": "<color=#62faff>{0}</color>被<color=#d28fffff>{1}</color>擊倒了"
+ },
+ "EnemyGimmickKilledMe": {
+  "source": "<color=#ff96e5>{0}</color>の<color=#ff96e5>{1}</color>に倒された",
+  "text": "被<color=#ff96e5>{0}</color>的<color=#ff96e5>{1}</color>擊倒了"
+ },
+ "FriendAssistUnitPlaced": {
+  "source": "<color=#62faff>{0}</color>が<color=#62faff>{1}</color>を配置",
+  "text": "<color=#62faff>{0}</color>配置了<color=#62faff>{1}</color>"
+ },
+ "FriendLegendRuneGet": {
+  "source": "<color=#62faff>{0}</color>が<color=#ffff00ff>クリスタル</color>を{1}個目ゲット",
+  "text": "<color=#62faff>{0}</color>獲得了第{1}顆<color=#ffff00ff>水晶</color>"
+ },
+ "FriendLegendRuneLost": {
+  "source": "<color=#62faff>自チーム</color>の<color=#ffff00ff>クリスタル</color>が{0}個ロスト",
+  "text": "<color=#62faff>我方隊伍</color>失去了{0}顆<color=#ffff00ff>水晶</color>"
+ },
+ "EnemyLegendRuneGet": {
+  "source": "<color=#ff96e5>{0}</color>が<color=#ffff00ff>クリスタル</color>を{1}個目ゲット",
+  "text": "<color=#ff96e5>{0}</color>獲得了第{1}顆<color=#ffff00ff>水晶</color>"
+ },
+ "EnemyLegendRuneLost": {
+  "source": "<color=#ff96e5>敵チーム</color>の<color=#ffff00ff>クリスタル</color>が{0}個ロスト",
+  "text": "<color=#ff96e5>敵方隊伍</color>失去了{0}顆<color=#ffff00ff>水晶</color>"
+ },
+ "ValuationLegendRuneCount": {
+  "source": "クリスタルを獲得",
+  "text": "獲得水晶"
+ },
+ "ValuationLegendRuneAssistCount": {
+  "source": "クリスタル獲得を支援",
+  "text": "協助獲得水晶"
+ },
+ "ValuationCrownTimer": {
+  "source": "王冠で一定時間生存",
+  "text": "持王冠存活一定時間"
+ },
+ "ValuationTotalDamage": {
+  "source": "敵にダメージ",
+  "text": "對敵人造成傷害"
+ },
+ "ValuationTotalHeal": {
+  "source": "味方を回復",
+  "text": "治療隊友"
+ },
+ "ValuationKill": {
+  "source": "敵プレイヤー撃破",
+  "text": "擊破敵方玩家"
+ },
+ "RebornFriend": {
+  "source": "フィールドに再登場！",
+  "text": "重返戰場！"
+ },
+ "RebornEnemy": {
+  "source": "フィールドに再登場",
+  "text": "重返戰場"
+ },
+ "ValuationPutAssist": {
+  "source": "アシストユニット設置",
+  "text": "設置輔助單位"
+ },
+ "ShortMonsterKilledFriend": {
+  "source": "モンスターに<color=#ff0000>倒された</color>",
+  "text": "被怪物<color=#ff0000>擊倒</color>"
+ },
+ "ShortEnemyKilledFriend": {
+  "source": "敵に<color=#ff0000>倒された</color>…",
+  "text": "被敵人<color=#ff0000>擊倒</color>…"
+ },
+ "ShortFriendKilledFriend": {
+  "source": "味方に<color=#ff0000>倒された</color>…",
+  "text": "被隊友<color=#ff0000>擊倒</color>…"
+ },
+ "ShortMonsterKilledEnemy": {
+  "source": "モンスターに<color=#ff0000>倒された</color>",
+  "text": "被怪物<color=#ff0000>擊倒</color>"
+ },
+ "ShortEnemyKilledEnemy": {
+  "source": "味方に<color=#ff0000>倒された</color>",
+  "text": "被隊友<color=#ff0000>擊倒</color>"
+ },
+ "ShortFriendKilledEnemy": {
+  "source": "敵を<color=#5fff40>撃破</color>！",
+  "text": "<color=#5fff40>擊破</color>敵人！"
+ },
+ "ShortRebornFriend": {
+  "source": "フィールドに<color=#5fff40>再登場</color>！",
+  "text": "<color=#5fff40>重返</color>戰場！"
+ },
+ "ShortRebornEnemy": {
+  "source": "フィールドに<color=#5fff40>再登場</color>！",
+  "text": "<color=#5fff40>重返</color>戰場！"
+ },
+ "ShortFriendAssistUnitPlaced": {
+  "source": "{0}を配置",
+  "text": "配置了{0}"
+ },
+ "ShortFriendLegendRuneGet": {
+  "source": "クリスタル{0}個目！",
+  "text": "第{0}顆水晶！"
+ },
+ "ShortEnemyLegendRuneGet": {
+  "source": "クリスタル{0}個目！",
+  "text": "第{0}顆水晶！"
+ },
+ "ShortFriendLegendRuneLost": {
+  "source": "クリスタル{0}個ロスト…",
+  "text": "失去{0}顆水晶…"
+ },
+ "ShortEnemyLegendRuneLost": {
+  "source": "クリスタル{0}個ロスト…",
+  "text": "失去{0}顆水晶…"
+ },
+ "ValuationHealBonus": {
+  "source": "回復量ボーナス",
+  "text": "治療量獎勵"
+ },
+ "ValuationKillByAssist": {
+  "source": "アシストで撃破",
+  "text": "以輔助擊破"
+ },
+ "ValuationLegendRuneMaxCount": {
+  "source": "クリスタル数ボーナス",
+  "text": "水晶數獎勵"
+ },
+ "ValuationSurvivalTime": {
+  "source": "一定時間生存",
+  "text": "存活一定時間"
+ },
+ "ValuationGiveEnhance": {
+  "source": "味方を支援",
+  "text": "支援隊友"
+ },
+ "ValuationGiveWeak": {
+  "source": "敵を妨害",
+  "text": "妨礙敵人"
+ },
+ "ValuationGiveEnhanceByAssist": {
+  "source": "アシストで支援",
+  "text": "以輔助支援"
+ },
+ "ValuationGiveWeakByAssist": {
+  "source": "アシストで妨害",
+  "text": "以輔助妨礙"
+ },
+ "ValuationKillManyMonster": {
+  "source": "モンスターを撃破",
+  "text": "擊破怪物"
+ },
+ "ValuationPrayGrave": {
+  "source": "味方の復活を支援",
+  "text": "協助隊友復活"
+ },
+ "ValuationBigDamageBonus": {
+  "source": "大ダメージボーナス",
+  "text": "高額傷害獎勵"
+ },
+ "InGameBehaviourNotify_1": {
+  "source": "浜辺と中央の街に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "海灘與中央街道出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_2": {
+  "source": "{loc:2}と{loc:3}に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "{loc:2}與{loc:3}出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_3": {
+  "source": "{loc:2}に<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>ジャガー</color>が出現！",
+  "text": "{loc:2}出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>美洲豹</color>！"
+ },
+ "InGameBehaviourNotify_4": {
+  "source": "チームが<color=#ff96e5>ピンチ</color>だ…！敵を倒そう！",
+  "text": "我方處於<color=#ff96e5>劣勢</color>…！快擊倒敵人吧！"
+ },
+ "InGameBehaviourNotify_5": {
+  "source": "チームが<color=#62faff>優勢</color>だ！もっとクリスタルを集めよう！",
+  "text": "我方佔據<color=#62faff>優勢</color>！繼續收集更多水晶吧！"
+ },
+ "InGameBehaviourNotify_6": {
+  "source": "<color=#ff96e5>敵チーム</color>の人数は少ない！チャンスだ！",
+  "text": "<color=#ff96e5>敵方隊伍</color>人數佔劣勢！好機會！"
+ },
+ "InGameBehaviourNotify_7": {
+  "source": "<color=#ff96e5>敵チーム</color>の人数が多い！敵を倒そう！",
+  "text": "<color=#ff96e5>敵方隊伍</color>人數佔優勢！快擊倒敵人吧！"
+ },
+ "InGameBehaviourNotify_8": {
+  "source": "残り時間は<color=#ffff00ff>あと{0}分</color>！",
+  "text": "剩餘時間<color=#ffff00ff>還有{0}分鐘</color>！"
+ },
+ "InGameBehaviourNotify_9": {
+  "source": "{loc:2001}と五重の塔に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "{loc:2001}與五重塔出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_10": {
+  "source": "城下町に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "城下町出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_11": {
+  "source": "温泉に<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>大鬼</color>が出現！",
+  "text": "溫泉出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>大鬼</color>！"
+ },
+ "InGameBehaviourNotify_12": {
+  "source": "神社と城に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "神社與城堡出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_13": {
+  "source": "神社と城に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "神社與城堡出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_14": {
+  "source": "<color=#00ff00ff>第一エリア</color>が<color=#ffff00ff>出現！</color>",
+  "text": "<color=#00ff00ff>第一區域</color><color=#ffff00ff>出現！</color>"
+ },
+ "InGameBehaviourNotify_15": {
+  "source": "<color=#00ff00ff>第二エリア</color>が<color=#ffff00ff>出現！</color>",
+  "text": "<color=#00ff00ff>第二區域</color><color=#ffff00ff>出現！</color>"
+ },
+ "InGameBehaviourNotify_16": {
+  "source": "<color=#00ff00ff>第三エリア</color>が<color=#ffff00ff>出現！</color>",
+  "text": "<color=#00ff00ff>第三區域</color><color=#ffff00ff>出現！</color>"
+ },
+ "InGameBehaviourNotify_17": {
+  "source": "<color=#00ff00ff>最4エリア</color>が<color=#ffff00ff>出現！</color>",
+  "text": "<color=#00ff00ff>第四區域</color><color=#ffff00ff>出現！</color>"
+ },
+ "InGameBehaviourNotify_18": {
+  "source": "<color=#00ff00ff>相手チーム</color>を<color=#ffff00ff>殲滅せよ</color>出現！",
+  "text": "<color=#00ff00ff>殲滅</color><color=#ffff00ff>敵方隊伍！</color>"
+ },
+ "InGameBehaviourNotify_19": {
+  "source": "<color=#00ff00ff>1番区画</color>に<color=#ffff00ff>クリスタル</color>出現！",
+  "text": "<color=#00ff00ff>1號區劃</color>出現<color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_20": {
+  "source": "<color=#00ff00ff>2番区画</color>に<color=#ffff00ff>クリスタル</color>出現！",
+  "text": "<color=#00ff00ff>2號區劃</color>出現<color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_21": {
+  "source": "<color=#00ff00ff>3番区画</color>に<color=#ffff00ff>ボスモンスター</color>のジャガーの気配！",
+  "text": "<color=#00ff00ff>3號區劃</color>感覺到<color=#ffff00ff>首領怪物</color>美洲豹的氣息！"
+ },
+ "InGameBehaviourNotify_22": {
+  "source": "<color=#00ff00ff>3番区画</color>に<color=#ffff00ff>クリスタル</color>出現！",
+  "text": "<color=#00ff00ff>3號區劃</color>出現<color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_23": {
+  "source": "<color=#00ff00ff>4番区画</color>に<color=#ffff00ff>クリスタル</color>出現！",
+  "text": "<color=#00ff00ff>4號區劃</color>出現<color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_24": {
+  "source": "<color=#ff96e5>敵チーム</color>の残り人数は<color=#ff96e5>あと1人</color>だ！",
+  "text": "<color=#ff96e5>敵方隊伍</color>只剩<color=#ff96e5>最後1人</color>！"
+ },
+ "InGameBehaviourNotify_25": {
+  "source": "<color=#62faff>自チーム</color>の残り人数は<color=#62faff>あと1人</color>だ！",
+  "text": "<color=#62faff>我方隊伍</color>只剩<color=#62faff>最後1人</color>！"
+ },
+ "InGameBehaviourNotify_26": {
+  "source": "<color=#ffff00ff>最終エリア</color>が収縮開始！",
+  "text": "<color=#ffff00ff>最終區域</color>開始收縮！"
+ },
+ "InGameBehaviourNotify_27": {
+  "source": "<color=#ffff00ff>第一エリア</color>が縮小開始！",
+  "text": "<color=#ffff00ff>第一區域</color>開始縮小！"
+ },
+ "InGameBehaviourNotify_28": {
+  "source": "<color=#ffff00ff>最終エリア</color>が縮小開始！",
+  "text": "<color=#ffff00ff>最終區域</color>開始縮小！"
+ },
+ "InGameBehaviourNotify_29": {
+  "source": "中央広場に<sprite=13><color=#ffff00ff>メガクリスタル</color>出現！",
+  "text": "中央廣場出現<sprite=13><color=#ffff00ff>巨型水晶</color>！"
+ },
+ "InGameBehaviourNotify_30": {
+  "source": "五重の塔に<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>大鬼</color>が出現！",
+  "text": "五重塔出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>大鬼</color>！"
+ },
+ "InGameBehaviourNotify_31": {
+  "source": "<sprite=5><color=#ffff00ff>パワースフィア </color>を集めよう！",
+  "text": "收集<sprite=5><color=#ffff00ff>能量球</color>吧！"
+ },
+ "InGameBehaviourNotify_32": {
+  "source": "復活ができなくなりました！",
+  "text": "已無法復活！"
+ },
+ "InGameBehaviourNotify_33": {
+  "source": "<color=#ff4c65>残り30秒 </color>で復活ができなくなります！",
+  "text": "<color=#ff4c65>剩餘30秒</color>後將無法復活！"
+ },
+ "InGameBehaviourNotify_34": {
+  "source": "夜遊びエリアと浮島エリアに<sprite=4><color=#ffff00ff>クリスタル</color>が出現！",
+  "text": "夜遊區與浮島區出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_35": {
+  "source": "夜遊びエリアに<sprite=4><color=#ffff00ff>クリスタル</color>が出現！",
+  "text": "夜遊區出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_36": {
+  "source": "浮島エリアに<sprite=4><color=#ffff00ff>クリスタル</color>が出現！",
+  "text": "浮島區出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_37": {
+  "source": "センターストリートに<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "中央大街出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_38": {
+  "source": "ビルの上に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "大樓頂樓出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_39": {
+  "source": "C.F.A本部前に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "C.F.A總部前出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_40": {
+  "source": "海岸ラウンジに<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "海岸休憩區出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_41": {
+  "source": "C.F.A本部前に<sprite=1><color=#ff4c65>ボスモンスター</color>出現！",
+  "text": "C.F.A總部前出現<sprite=1><color=#ff4c65>首領怪物</color>！"
+ },
+ "InGameBehaviourNotify_42": {
+  "source": "C.F.A本部前に<sprite=13><color=#ffff00ff>メガクリスタル</color>出現！",
+  "text": "C.F.A總部前出現<sprite=13><color=#ffff00ff>巨型水晶</color>！"
+ },
+ "InGameBehaviourNotify_43": {
+  "source": "ビルの上に<sprite=13><color=#ffff00ff>メガクリスタル</color>出現！",
+  "text": "大樓頂樓出現<sprite=13><color=#ffff00ff>巨型水晶</color>！"
+ },
+ "InGameBehaviourNotify_44": {
+  "source": "外周に<sprite=4><color=#ffff00ff>クリスタル</color>が出現！",
+  "text": "外圍出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_45": {
+  "source": "中央に<sprite=4><color=#ffff00ff>クリスタル</color>が出現！",
+  "text": "中央出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_46": {
+  "source": "中央に<sprite=1><color=#ff4c65>キング羽星たぬき</color>出現！",
+  "text": "中央出現<sprite=1><color=#ff4c65>王者羽翼星狸貓</color>！"
+ },
+ "InGameBehaviourNotify_47": {
+  "source": "敵より先に<sprite=4><color=#ffff00ff>クリスタル</color>を集めよう！",
+  "text": "搶在敵人之前收集<sprite=4><color=#ffff00ff>水晶</color>吧！"
+ },
+ "InGameBehaviourNotify_48": {
+  "source": "3つの<sprite=6><color=#ffff00ff>アンテナ</color>を全て制圧しよう！",
+  "text": "占領全部3座<sprite=6><color=#ffff00ff>天線</color>吧！"
+ },
+ "InGameBehaviourNotify_49": {
+  "source": "<sprite=6><color=#ffff00ff>キャノンを</color>修理しましょう",
+  "text": "去修理<sprite=6><color=#ffff00ff>加農砲</color>吧"
+ },
+ "InGameBehaviourNotify_50": {
+  "source": "{loc:12}に<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>ジャガー</color>が出現！",
+  "text": "{loc:12}出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>美洲豹</color>！"
+ },
+ "InGameBehaviourNotify_51": {
+  "source": "{loc:12}に<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>大鬼</color>が出現！",
+  "text": "{loc:12}出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>大鬼</color>！"
+ },
+ "InGameBehaviourNotify_52": {
+  "source": "中心部に<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>キング羽星たぬき</color>が出現！",
+  "text": "中心部出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>王者羽翼星狸貓</color>！"
+ },
+ "InGameBehaviourNotify_53": {
+  "source": "{loc:2}に<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>ジャガー</color>が出現！",
+  "text": "{loc:2}出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>美洲豹</color>！"
+ },
+ "InGameBehaviourNotify_54": {
+  "source": "温泉に<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>大鬼</color>が出現！",
+  "text": "溫泉出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>大鬼</color>！"
+ },
+ "InGameBehaviourNotify_55": {
+  "source": "味方の人数が少ない！<color=#ff96e5>アンテナの守りにまわろう</color>！",
+  "text": "隊友人數較少！<color=#ff96e5>去防守天線吧</color>！"
+ },
+ "InGameBehaviourNotify_56": {
+  "source": "敵の人数が少ない！<color=#62faff>アンテナの制圧チャンス</color>！",
+  "text": "敵方人數較少！<color=#62faff>占領天線的好機會</color>！"
+ },
+ "InGameBehaviourNotify_57": {
+  "source": "街中に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "街區出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_58": {
+  "source": "ビルの屋上と海辺に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "大樓屋頂與海邊出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_59": {
+  "source": "海辺}に<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>キング羽星たぬき</color>が出現！",
+  "text": "海邊出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>王者羽翼星狸貓</color>！"
+ },
+ "InGameBehaviourNotify_63": {
+  "source": "街中に<sprite=4><color=#ffff00ff>クリスタル</color>が出現！",
+  "text": "街區出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_64": {
+  "source": "ビーチと屋上に<sprite=4><color=#ffff00ff>クリスタル</color>が出現！",
+  "text": "沙灘與屋頂出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_65": {
+  "source": "ビーチに<sprite=1><color=#ff4c65>キング羽星たぬき</color>出現！",
+  "text": "沙灘出現<sprite=1><color=#ff4c65>王者羽翼星狸貓</color>！"
+ },
+ "InGameBehaviourNotify_66": {
+  "source": "中心部に<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>恐竜王レチリード</color>が出現！",
+  "text": "中心部出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>恐龍王雷奇利德</color>！"
+ },
+ "InGameBehaviourNotify_67": {
+  "source": "中心部に<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>キング羽星たぬき</color>が出現！",
+  "text": "中心部出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>王者羽翼星狸貓</color>！"
+ },
+ "InGameBehaviourNotify_68": {
+  "source": "離れた浮島に<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>キング羽星たぬき</color>が出現！",
+  "text": "遠處浮島出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>王者羽翼星狸貓</color>！"
+ },
+ "KilledEnemy": {
+  "source": "<color=#ff96e5>{0}</color>を撃破",
+  "text": "擊破<color=#ff96e5>{0}</color>"
+ },
+ "EnemyKilledMe": {
+  "source": "[CHARACTER]<color=#ff96e5>{0}</color>に倒された",
+  "text": "[CHARACTER]被<color=#ff96e5>{0}</color>擊倒了"
+ },
+ "EnemyKilledMeDesc": {
+  "source": "[CHARACTER]<color=#ff96e5>{0}</color>の{1}にやられた",
+  "text": "[CHARACTER]被<color=#ff96e5>{0}</color>的{1}打倒了"
+ },
+ "RivalStopCountDown": {
+  "source": "[CHARACTER]<color=#ff96e5>{0}</color>にカウントダウンを阻止された",
+  "text": "[CHARACTER]倒數被<color=#ff96e5>{0}</color>阻止了"
+ },
+ "TeamMateStopCountDown": {
+  "source": "[CHARACTER]<color=#62faff>{0}</color>がカウントダウンを阻止した！",
+  "text": "[CHARACTER]<color=#62faff>{0}</color>阻止了倒數！"
+ },
+ "RivalKillBossMonster": {
+  "source": "[CHARACTER]<color=#ff96e5>{0}</color>がボスを撃破！<sprite=2>レアスキル出現！",
+  "text": "[CHARACTER]<color=#ff96e5>{0}</color>擊破了首領！<sprite=2>稀有技能出現！"
+ },
+ "TeamMateKillBossMonster": {
+  "source": "[CHARACTER]<color=#62faff>{0}</color>がボスを撃破！<sprite=2>レアスキル出現！",
+  "text": "[CHARACTER]<color=#62faff>{0}</color>擊破了首領！<sprite=2>稀有技能出現！"
+ },
+ "RivalGetHugeRune": {
+  "source": "[CHARACTER]<color=#ff96e5>{0}</color>が<sprite=13>メガクリスタルを獲得！",
+  "text": "[CHARACTER]<color=#ff96e5>{0}</color>獲得了<sprite=13>巨型水晶！"
+ },
+ "TeamMateGetHugeRune": {
+  "source": "[CHARACTER]<color=#62faff>{0}が<sprite=13>メガクリスタルを獲得！",
+  "text": "[CHARACTER]<color=#62faff>{0}獲得了<sprite=13>巨型水晶！"
+ },
+ "RivalGetVeryRareSkill": {
+  "source": "[CHARACTER]<color=#ff96e5>{0}</color>が★5{1}を獲得！",
+  "text": "[CHARACTER]<color=#ff96e5>{0}</color>獲得了★5{1}！"
+ },
+ "TeamMateGetVeryRareSkill": {
+  "source": "[CHARACTER]<color=#62faff>{0}</color>が★5{1}を獲得！",
+  "text": "[CHARACTER]<color=#62faff>{0}</color>獲得了★5{1}！"
+ },
+ "KillCrownPlayer": {
+  "source": "<sprite=10><color=#ff96e5>王冠プレイヤー</color>を撃破！",
+  "text": "擊破<sprite=10><color=#ff96e5>王冠玩家</color>！"
+ },
+ "LittleContinuousKill": {
+  "source": "<color=#62faff>{0}</color>が<color=#ffff00ff>{2}連続撃破</color>を達成！",
+  "text": "<color=#62faff>{0}</color>達成了<color=#ffff00ff>{2}連殺</color>！"
+ },
+ "ManyContinuousKill": {
+  "source": "<color=#62faff>{0}</color>が<color=#ffff00ff>大量撃破</color>を達成！",
+  "text": "<color=#62faff>{0}</color>達成了<color=#ffff00ff>大量擊破</color>！"
+ },
+ "LittleContinuousKillBigInfo": {
+  "source": "[CHARACTER]<color=#62faff>{0}</color>が<color=#ffff00ff>{2}連続撃破</color>を達成！",
+  "text": "[CHARACTER]<color=#62faff>{0}</color>達成了<color=#ffff00ff>{2}連殺</color>！"
+ },
+ "ManyContinuousKillBigInfo": {
+  "source": "[CHARACTER]<color=#62faff>{0}</color>が<color=#ffff00ff>大量撃破</color>を達成！",
+  "text": "[CHARACTER]<color=#62faff>{0}</color>達成了<color=#ffff00ff>大量擊破</color>！"
+ },
+ "TeamMateTerritorySuppression": {
+  "source": "[CHARACTER]<color=#62faff>{0}</color>が<sprite=6>アンテナ{1}をハックした！",
+  "text": "[CHARACTER]<color=#62faff>{0}</color>駭入了<sprite=6>天線{1}！"
+ },
+ "RivalTerritorySuppression": {
+  "source": "[CHARACTER]<color=#ff96e5>{0}</color>に<sprite=7>アンテナ{1}をハックされた！",
+  "text": "<sprite=7>天線{1}被[CHARACTER]<color=#ff96e5>{0}</color>駭入了！"
+ },
+ "TeamMateTerritorySuppressionBoostStart": {
+  "source": "<color=#62faff>{0}</color>が<color=#00ff00ff>モチーフを破壊</color>！<color=#00ff00ff>制圧ブースト開始</color>！",
+  "text": "<color=#62faff>{0}</color><color=#00ff00ff>破壞了裝置</color>！<color=#00ff00ff>占領加速開始</color>！"
+ },
+ "RivalTerritorySuppressionBoostStart": {
+  "source": "<color=#ff96e5>{0}</color>が<color=#00ff00ff>モチーフを破壊</color>！<color=#00ff00ff>制圧ブースト開始</color>！",
+  "text": "<color=#ff96e5>{0}</color><color=#00ff00ff>破壞了裝置</color>！<color=#00ff00ff>占領加速開始</color>！"
+ },
+ "TeamMateTerritorySuppressionBoostFinish": {
+  "source": "<color=#62faff>自分チーム</color>の<color=#00ff00ff>制圧ブーストが終了</color>！",
+  "text": "<color=#62faff>我方隊伍</color>的<color=#00ff00ff>占領加速結束</color>！"
+ },
+ "RivalTerritorySuppressionBoostFinish": {
+  "source": "<color=#ff96e5>相手チーム</color>の<color=#00ff00ff>制圧ブーストが終了</color>！",
+  "text": "<color=#ff96e5>敵方隊伍</color>的<color=#00ff00ff>占領加速結束</color>！"
+ },
+ "TeamMateTerritorySuppressionSuppressAll": {
+  "source": "[CHARACTER]<color=#62faff>{0}</color>が<sprite=3>フルハックマシーンを起動！",
+  "text": "[CHARACTER]<color=#62faff>{0}</color>啟動了<sprite=3>全面駭入機器！"
+ },
+ "RivalTerritorySuppressionSuppressAll": {
+  "source": "[CHARACTER]<color=#ff96e5>{0}</color>が<sprite=3>フルハックマシーンを起動！",
+  "text": "[CHARACTER]<color=#ff96e5>{0}</color>啟動了<sprite=3>全面駭入機器！"
+ },
+ "TeamMateOvertime": {
+  "source": "<color=#62faff>自分チーム</color>がカウントダウン中！延長戦に突入！",
+  "text": "<color=#62faff>我方隊伍</color>倒數中！進入延長賽！"
+ },
+ "RivalOvertime": {
+  "source": "<color=#ff96e5>相手チーム</color>がカウントダウン中！延長戦に突入！",
+  "text": "<color=#ff96e5>敵方隊伍</color>倒數中！進入延長賽！"
+ },
+ "RivalStartOpeningGate": {
+  "source": "<color=#ff96e5>相手チーム</color>が<sprite=11>関門を開放しようとしている！",
+  "text": "<color=#ff96e5>敵方隊伍</color>正試圖開啟<sprite=11>閘門！"
+ },
+ "RivalStartClosingGate": {
+  "source": "<color=#ff96e5>相手チーム</color>が<sprite=12>関門を閉鎖しようとしている！",
+  "text": "<color=#ff96e5>敵方隊伍</color>正試圖關閉<sprite=12>閘門！"
+ },
+ "RivalOpenedGate": {
+  "source": "[CHARACTER]<color=#ff96e5>{0}</color>が<sprite=11>関門を開放した！",
+  "text": "[CHARACTER]<color=#ff96e5>{0}</color>開啟了<sprite=11>閘門！"
+ },
+ "RivalClosedGate": {
+  "source": "[CHARACTER]<color=#ff96e5>{0}</color>が<sprite=12>関門を閉鎖した！",
+  "text": "[CHARACTER]<color=#ff96e5>{0}</color>關閉了<sprite=12>閘門！"
+ },
+ "TeamMateOpenedGate": {
+  "source": "[CHARACTER]<color=#62faff>{0}</color>が<sprite=12>関門を開放した！",
+  "text": "[CHARACTER]<color=#62faff>{0}</color>開啟了<sprite=12>閘門！"
+ },
+ "TeamMateClosedGate": {
+  "source": "[CHARACTER]<color=#62faff>{0}</color>が<sprite=11>関門を閉鎖した！",
+  "text": "[CHARACTER]<color=#62faff>{0}</color>關閉了<sprite=11>閘門！"
+ },
+ "RivalRepairedTank": {
+  "source": "[CHARACTER]<color=#ff96e5>{0}</color>が<sprite=8>キャノンを修理した！",
+  "text": "[CHARACTER]<color=#ff96e5>{0}</color>修好了<sprite=8>加農砲！"
+ },
+ "TeamMateRepairedTank": {
+  "source": "[CHARACTER]<color=#62faff>{0}</color>が<sprite=8>キャノンを修理した！",
+  "text": "[CHARACTER]<color=#62faff>{0}</color>修好了<sprite=8>加農砲！"
+ },
+ "RivalDestroyedTank": {
+  "source": "[CHARACTER]<color=#ff96e5>{0}</color>が<sprite=8>キャノンを破壊した！",
+  "text": "[CHARACTER]<color=#ff96e5>{0}</color>破壞了<sprite=8>加農砲！"
+ },
+ "TeamMateDestroyedTank": {
+  "source": "[CHARACTER]<color=#62faff>{0}</color>が<sprite=8>キャノンを破壊した！",
+  "text": "[CHARACTER]<color=#62faff>{0}</color>破壞了<sprite=8>加農砲！"
+ },
+ "OutBattleField": {
+  "source": "戦闘区域を離脱",
+  "text": "離開戰鬥區域"
+ },
+ "ShortOutBattleField": {
+  "source": "<color=#ff0000>戦闘区域を離脱</color>",
+  "text": "<color=#ff0000>離開戰鬥區域</color>"
+ },
+ "OutBattleFieldEnemy": {
+  "source": "<color=#ff96e5>{0}</color>戦闘区域を離脱",
+  "text": "<color=#ff96e5>{0}</color>離開戰鬥區域"
+ },
+ "OutBattleFieldFriend": {
+  "source": "<color=#62faff>{0}</color>戦闘区域を離脱",
+  "text": "<color=#62faff>{0}</color>離開戰鬥區域"
+ },
+ "TeamMateLead": {
+  "source": "<color=#62faff>自分チーム</color>がリードした！",
+  "text": "<color=#62faff>我方隊伍</color>取得領先！"
+ },
+ "RivalLead": {
+  "source": "<color=#ff96e5>相手チーム</color>にリードされた…",
+  "text": "被<color=#ff96e5>敵方隊伍</color>反超了…"
+ },
+ "EnemyNormalAttackKilledMeDesc": {
+  "source": "[CHARACTER]<color=#ff96e5>{0}</color>の通常攻撃{1}でやられた...",
+  "text": "[CHARACTER]被<color=#ff96e5>{0}</color>的普通攻擊{1}打倒了..."
+ },
+ "EnemySkillAttackKilledMeDesc": {
+  "source": "[CHARACTER]<color=#ff96e5>{0}</color>の{1}でやられた...",
+  "text": "[CHARACTER]被<color=#ff96e5>{0}</color>的{1}打倒了..."
+ },
+ "EnemySpikeKilledMeDesc": {
+  "source": "[CHARACTER]<color=#ff96e5>{0}</color>の反撃ダメージでやられた...",
+  "text": "[CHARACTER]被<color=#ff96e5>{0}</color>的反擊傷害打倒了..."
+ },
+ "EnemyAssistAttackKilledMeDesc": {
+  "source": "[CHARACTER]<color=#ff96e5>{0}</color>のギミック{1}</color>でやられた...",
+  "text": "[CHARACTER]被<color=#ff96e5>{0}</color>的機關{1}</color>打倒了..."
+ },
+ "WarningPlayerStartingPoint": {
+  "source": "この足場は戦闘区域外になる。<color=#ff96e5>今すぐ下へ降りろ！</color>",
+  "text": "此處將成為戰鬥區域外。<color=#ff96e5>立刻往下跳！</color>"
+ },
+ "white_map1": {
+  "source": "スポーン地点付近に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "重生點附近出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "white_map2": {
+  "source": "中央に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "中央出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "white_map3": {
+  "source": "左右に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "左右兩側出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_60": {
+  "source": "中心部に<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>恐竜王レチリード</color>が出現！",
+  "text": "中心部出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>恐龍王雷奇利德</color>！"
+ },
+ "InGameBehaviourNotify_61": {
+  "source": "手前の広場に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "前方廣場出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_62": {
+  "source": "中心部に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "中心部出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_70": {
+  "source": "城前に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "城堡前出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_71": {
+  "source": "中央の広場に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "中央廣場出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_72": {
+  "source": "広間に<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>クマ先生</color>が出現！",
+  "text": "大廳出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>熊老師</color>！"
+ },
+ "InGameBehaviourNotify_73": {
+  "source": "ウォータースライダーの周りに<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "滑水道周圍出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_74": {
+  "source": "ウォータースライダーの周りに<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "滑水道周圍出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_75": {
+  "source": "中央の広間に<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>キング羽星たぬき</color>が出現！",
+  "text": "中央大廳出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>王者羽翼星狸貓</color>！"
+ },
+ "InGameBehaviourNotify_76": {
+  "source": "南広場に<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>キング羽星たぬき</color>が出現！",
+  "text": "南廣場出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>王者羽翼星狸貓</color>！"
+ },
+ "InGameBehaviourNotify_77": {
+  "source": "中央に<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>キング羽星たぬき</color>が出現！",
+  "text": "中央出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>王者羽翼星狸貓</color>！"
+ },
+ "InGameBehaviourNotify_78": {
+  "source": "南東部に<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>キング羽星たぬき</color>が出現！",
+  "text": "東南部出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>王者羽翼星狸貓</color>！"
+ },
+ "InGameBehaviourNotify_79": {
+  "source": "<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>グレイルジャガー</color>が出現！",
+  "text": "出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>聖杯美洲豹</color>！"
+ },
+ "InGameBehaviourNotify_80": {
+  "source": "<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>大鬼</color>が出現！",
+  "text": "出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>大鬼</color>！"
+ },
+ "InGameBehaviourNotify_81": {
+  "source": "<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>恐竜王レチリード</color>が出現！",
+  "text": "出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>恐龍王雷奇利德</color>！"
+ },
+ "InGameBehaviourNotify_82": {
+  "source": "敵が<sprite=5><color=#ff96e5>アルティメットスフィア</color>獲得！",
+  "text": "敵人獲得了<sprite=5><color=#ff96e5>終極能量球</color>！"
+ },
+ "InGameBehaviourNotify_83": {
+  "source": "敵の<sprite=5><color=#ff4c65>アルティメットヒーロー</color>誕生！",
+  "text": "敵方的<sprite=5><color=#ff4c65>終極英雄</color>誕生！"
+ },
+ "InGameBehaviourNotify_84": {
+  "source": "<sprite=5><color=#ffff00ff>アルティメットヒーロー</color>誕生！",
+  "text": "<sprite=5><color=#ffff00ff>終極英雄</color>誕生！"
+ },
+ "InGameBehaviourNotify_85": {
+  "source": "最後まで生き残り<color=#ffff00ff>ラストヒーロー</color>を目指そう！",
+  "text": "生存到最後，朝<color=#ffff00ff>最終英雄</color>邁進吧！"
+ },
+ "InGameBehaviourNotify_86": {
+  "source": "<color=#ff4c65>ゴールド星たぬき</color>が<sprite=5><color=#ff4c65>アルティメットスフィア</color>を持って出現！",
+  "text": "<color=#ff4c65>黃金星狸貓</color>帶著<sprite=5><color=#ff4c65>終極能量球</color>出現了！"
+ },
+ "InGameBehaviourNotify_87": {
+  "source": "味方チームが<color=#62faff>{0}</color>カウント到達！",
+  "text": "我方隊伍達成<color=#62faff>{0}</color>計數！"
+ },
+ "InGameBehaviourNotify_88": {
+  "source": "敵チームが<color=#ff96e5>{0}</color>カウント到達！",
+  "text": "敵方隊伍達成<color=#ff96e5>{0}</color>計數！"
+ },
+ "InGameBehaviourNotify_89": {
+  "source": "下段に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "下層出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_90": {
+  "source": "中段に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "中層出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_91": {
+  "source": "上段に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "上層出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_92": {
+  "source": "中段に<sprite=1><color=#ff4c65>ボスモンスター</color>の<color=#ff4c65>恐竜王レチリード</color>が出現！",
+  "text": "中層出現<sprite=1><color=#ff4c65>首領怪物</color><color=#ff4c65>恐龍王雷奇利德</color>！"
+ },
+ "InGameBehaviourNotify_93": {
+  "source": "中央広間に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "中央大廳出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_94": {
+  "source": "中央高台に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "中央高台出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_95": {
+  "source": "星たぬき像前に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "星狸貓像前出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ },
+ "InGameBehaviourNotify_96": {
+  "source": "にゃとP像前に<sprite=4><color=#ffff00ff>クリスタル</color>出現！",
+  "text": "喵托P像前出現<sprite=4><color=#ffff00ff>水晶</color>！"
+ }
+}

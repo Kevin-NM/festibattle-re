@@ -1,0 +1,486 @@
+{
+ "SkillModeDesc": {
+  "source": "長押しでスキル範囲表示",
+  "text": "長按顯示技能範圍"
+ },
+ "Unacquired": {
+  "source": "未取得",
+  "text": "尚未取得"
+ },
+ "Go": {
+  "source": "行く!",
+  "text": "出發!"
+ },
+ "NowMatching": {
+  "source": "マッチング中...",
+  "text": "配對中..."
+ },
+ "CompleteMatching": {
+  "source": "準備完了！",
+  "text": "準備完成！"
+ },
+ "MatchingLoadingMsg": {
+  "source": "マップを構築中...",
+  "text": "建構地圖中..."
+ },
+ "Remaining": {
+  "source": "残り",
+  "text": "剩餘"
+ },
+ "Respawn": {
+  "source": "復活まで",
+  "text": "距離復活"
+ },
+ "SkillModeHint": {
+  "source": "長押しで狙え！",
+  "text": "長按瞄準！"
+ },
+ "PrayGrave": {
+  "source": "祈ると<b>早く復活</b>",
+  "text": "祈禱可<b>加速復活</b>"
+ },
+ "GraveName": {
+  "source": "<color=#00ffffff>{0}</color>の墓",
+  "text": "<color=#00ffffff>{0}</color>之墓"
+ },
+ "StockSkillHint": {
+  "source": "入れ替え",
+  "text": "替換"
+ },
+ "SkillChange": {
+  "source": "タップで\n入れ替え",
+  "text": "輕觸即可\n替換"
+ },
+ "DisableRespawn": {
+  "source": "復活することができません",
+  "text": "無法復活"
+ },
+ "TerritorySuppressionBoost": {
+  "source": "制圧速度UP",
+  "text": "占領速度UP"
+ },
+ "UnlockButtonRuneSolo": {
+  "source": "取る",
+  "text": "拾取"
+ },
+ "UnlockButtonRuneCoop": {
+  "source": "協力",
+  "text": "合作"
+ },
+ "UnlockButtonMegaRuneSolo": {
+  "source": "取る",
+  "text": "拾取"
+ },
+ "UnlockButtonMegaRuneCoop": {
+  "source": "協力",
+  "text": "合作"
+ },
+ "UnlockButtonChestSolo": {
+  "source": "取る",
+  "text": "拾取"
+ },
+ "UnlockButtonChestCoop": {
+  "source": "取る",
+  "text": "拾取"
+ },
+ "UnlockButtonGraveSolo": {
+  "source": "祈る",
+  "text": "祈禱"
+ },
+ "UnlockButtonGraveCoop": {
+  "source": "協力",
+  "text": "合作"
+ },
+ "UnlockButtonTerritorySolo": {
+  "source": "ハック",
+  "text": "駭入"
+ },
+ "UnlockButtonTerritoryCoop": {
+  "source": "協力",
+  "text": "合作"
+ },
+ "UnlockButtonPowerStoneSolo": {
+  "source": "取る",
+  "text": "拾取"
+ },
+ "UnlockButtonPowerStoneCoop": {
+  "source": "取得不可",
+  "text": "無法取得"
+ },
+ "UnlockButtonDropBoxSolo": {
+  "source": "取る",
+  "text": "拾取"
+ },
+ "UnlockButtonDropBoxCoop": {
+  "source": "取得不可",
+  "text": "無法取得"
+ },
+ "UnlockButtonRepairCoop": {
+  "source": "協力",
+  "text": "合作"
+ },
+ "UnlockButtonOpenGateSolo": {
+  "source": "ひらく",
+  "text": "開啟"
+ },
+ "UnlockButtonOpenGateCoop": {
+  "source": "協力",
+  "text": "合作"
+ },
+ "UnlockButtonCloseGateSolo": {
+  "source": "とじる",
+  "text": "關閉"
+ },
+ "UnlockButtonCloseGateCoop": {
+  "source": "協力",
+  "text": "合作"
+ },
+ "HpCostSkillHint": {
+  "source": "HP消費で発動",
+  "text": "消耗HP發動"
+ },
+ "UntilShrinkStart": {
+  "source": "縮小開始まで",
+  "text": "距離開始縮小"
+ },
+ "UntilShrinkEnd": {
+  "source": "縮小完了まで",
+  "text": "距離縮小完成"
+ },
+ "GameSetReasonMyTeamKillAllByPlayer": {
+  "source": "<color=#007eff>{0}</color>が",
+  "text": "<color=#007eff>{0}</color>"
+ },
+ "GameSetReasonMyTeamKillAllByMonster": {
+  "source": "<color=#ff4c65>{0}</color>が",
+  "text": "<color=#ff4c65>{0}</color>"
+ },
+ "GameSetReasonMyTeamKillAllByGimmick": {
+  "source": "<color=#ca4cff>{0}</color>が",
+  "text": "<color=#ca4cff>{0}</color>"
+ },
+ "GameSetReasonOpTeamKillAllByPlayer": {
+  "source": "<color=#ff4c65>{0}</color>に",
+  "text": "被<color=#ff4c65>{0}</color>"
+ },
+ "GameSetReasonOpTeamKillAllByMonster": {
+  "source": "<color=#ff4c65>{0}</color>に",
+  "text": "被<color=#ff4c65>{0}</color>"
+ },
+ "GameSetReasonOpTeamKillAllByGimmick": {
+  "source": "<color=#ca4cff>{0}</color>に",
+  "text": "被<color=#ca4cff>{0}</color>"
+ },
+ "DisableRespawnTop": {
+  "source": "倒されると<br>復活できません！",
+  "text": "遭到擊倒將<br>無法復活！"
+ },
+ "DisableRespawnWarning": {
+  "source": "<color=#000000>まもなく</color><color=#ff0000>復活不可</color>",
+  "text": "<color=#000000>即將</color><color=#ff0000>無法復活</color>"
+ },
+ "DisableRespawnUntilStart": {
+  "source": "サバイバル開始まで",
+  "text": "距離生存戰開始"
+ },
+ "KillCause_BySkill": {
+  "source": "スキルで",
+  "text": "以技能"
+ },
+ "KillCause_ByNormalAttack": {
+  "source": "攻撃で",
+  "text": "以普通攻擊"
+ },
+ "KillCause_ByAssistUnit": {
+  "source": "ギミックで",
+  "text": "以機關"
+ },
+ "KillCause_ByStatusEffect": {
+  "source": "状態異常で",
+  "text": "以異常狀態"
+ },
+ "KillCause_BySupport": {
+  "source": "サポートで",
+  "text": "以支援"
+ },
+ "KillCause_BySpike": {
+  "source": "反撃で",
+  "text": "以反擊"
+ },
+ "WaitMatching": {
+  "source": "マッチング中です･･･",
+  "text": "配對中・・・"
+ },
+ "WaitBattlePrepare": {
+  "source": "バトルの準備中です･･･",
+  "text": "對戰準備中・・・"
+ },
+ "EnableSkillRecastBoost": {
+  "source": "スキル",
+  "text": "技能"
+ },
+ "EnableUniqueActionRecastBoost": {
+  "source": "回避・移動アクション",
+  "text": "閃避・移動動作"
+ },
+ "RecastBoostMenu": {
+  "source": "クールタイム短縮",
+  "text": "縮短冷卻時間"
+ },
+ "SingleModeMenu": {
+  "source": "メニュー",
+  "text": "選單"
+ },
+ "DrawSkillGrant": {
+  "source": "ドロースキル付与",
+  "text": "賦予抽取技能"
+ },
+ "DamageDetailDisplay": {
+  "source": "詳細パラメータの表示",
+  "text": "顯示詳細能力值"
+ },
+ "SandbagCharaType": {
+  "source": "練習ロボのタイプ",
+  "text": "練習機器人類型"
+ },
+ "TrainingFinishButton": {
+  "source": "トレーニング終了",
+  "text": "結束訓練"
+ },
+ "TrainingFinishConfirm": {
+  "source": "トレーニングを終了しますか？",
+  "text": "確定要結束訓練嗎？"
+ },
+ "DrawSkillFilterTarget": {
+  "source": "エイムあり",
+  "text": "需瞄準"
+ },
+ "DrawSkillFilterCenter": {
+  "source": "エイムなし",
+  "text": "免瞄準"
+ },
+ "TrainingTotalDamage": {
+  "source": "合計ダメージ",
+  "text": "總傷害"
+ },
+ "TrainingTotalHeal": {
+  "source": "合計回復",
+  "text": "總治療"
+ },
+ "Continue": {
+  "source": "つづける",
+  "text": "繼續"
+ },
+ "Retry": {
+  "source": "再挑戦",
+  "text": "再次挑戰"
+ },
+ "FinishHeroChallenge": {
+  "source": "チャレンジ終了",
+  "text": "結束挑戰"
+ },
+ "ConfirmRetryHeroChallenge": {
+  "source": "再挑戦しますか？\r\n※今回達成したサブチャレンジの進捗はリセットされます。",
+  "text": "要再次挑戰嗎？\r\n※本次達成的副挑戰進度將會重置。"
+ },
+ "ConfirmFinishHeroChallenge": {
+  "source": "チャレンジを終了しますか？\r\n※今回達成したサブチャレンジの進捗はリセットされます。",
+  "text": "確定要結束挑戰嗎？\r\n※本次達成的副挑戰進度將會重置。"
+ },
+ "RetryButton": {
+  "source": "再挑戦する",
+  "text": "再次挑戰"
+ },
+ "BotMatchingTime": {
+  "source": "<color=#ffff00ff>{0}秒以内</color>にマッチング完了",
+  "text": "將於<color=#ffff00ff>{0}秒內</color>完成配對"
+ },
+ "BotMatchingFinish": {
+  "source": "マッチングを締め切りました",
+  "text": "配對已截止"
+ },
+ "KilledTips_ByNormalAttack_Near": {
+  "source": "ピンチになったら移動アクションで離脱しよう",
+  "text": "陷入危機時就用移動動作撤退吧"
+ },
+ "KilledTips_ByNormalAttack_Far": {
+  "source": "遠距離攻撃は壁に隠れたりしてやりすごそう",
+  "text": "面對遠距離攻擊，可以躲在牆後避開"
+ },
+ "KilledTips_BySkill_NormalHit": {
+  "source": "スキルは攻撃範囲が表示されるので見逃さないように！",
+  "text": "技能會顯示攻擊範圍，可別看漏了！"
+ },
+ "KilledTips_BySkill_CoreHit": {
+  "source": "相手の近くや正面はダメージを受けやすい。なるべく避けよう",
+  "text": "敵人附近或正前方容易承受高傷害，盡量閃開吧"
+ },
+ "KilledTips_ByAssistUnit": {
+  "source": "アシストの発動までには時間がある。落ち着いて回避しよう",
+  "text": "輔助發動前有反應時間，冷靜閃避吧"
+ },
+ "KilledTips_ByStatusEffect_Burnning": {
+  "source": "燃焼は直接HPにダメージが入る！すぐにHP回復しよう",
+  "text": "燃燒會直接扣減HP！趕快回復HP吧"
+ },
+ "KilledTips_ByStatusEffect_Poison": {
+  "source": "毒は直接HPにダメージが入る！すぐにHP回復しよう",
+  "text": "毒會直接扣減HP！趕快回復HP吧"
+ },
+ "KilledTips_ByDeathArea": {
+  "source": "ダメージエリアの収縮先をミニマップで確認してみよう",
+  "text": "試著在小地圖確認傷害區域的縮小方向吧"
+ },
+ "KilledTips_BySpike": {
+  "source": "攻撃すると反撃のダメージを受ける敵もいる。気を付けよう",
+  "text": "部分敵人在受攻擊時會造成反擊傷害，請多加小心"
+ },
+ "KilledTips_ByOther": {
+  "source": "HP回復ポイントの場所はミニマップで確認できる",
+  "text": "可以在小地圖確認HP回復點的位置"
+ },
+ "StrollFinishButton": {
+  "source": "マップさんぽ終了",
+  "text": "結束地圖散步"
+ },
+ "StrollFinishConfirm": {
+  "source": "マップさんぽを終了しますか？",
+  "text": "確定要結束地圖散步嗎？"
+ },
+ "AfkCheck_Countdown": {
+  "source": "一定時間操作が行われていません。\n{0:F1}秒以内に再開しない場合\n自動的に試合から離脱します。\n（離脱時はペナルティが発生します。）",
+  "text": "已有一段時間沒有任何操作。\n若未於{0:F1}秒內恢復操作，\n系統將自動讓您離開對戰。\n（離線退出將會受到懲罰。）"
+ },
+ "AfkCheck_Failed": {
+  "source": "一定時間操作が無かったため、試合から離脱します。",
+  "text": "因一段時間沒有操作，已離開對戰。"
+ },
+ "NoticeMasterDataUpdateMatchingTerminate": {
+  "source": "データ更新があります。\n更新のためマッチングは解散されます。\n\nタイトルに戻ります。",
+  "text": "有資料更新。\n為進行更新，配對將解散。\n\n即將返回主畫面。"
+ },
+ "MasterDataUpdateMatchingTerminated": {
+  "source": "データ更新のため\nマッチングが解散されました。\n\nタイトルに戻ります。",
+  "text": "因資料更新，\n配對已解散。\n\n即將返回主畫面。"
+ },
+ "NoticeMasterDataUpdateMatchingTerminateInLive": {
+  "source": "データ更新があります。\n更新のためマッチングを解散し、\n配信を終了します。\n<color=#ff366a>60分以内に配信を再開すると、\nボルテージの値が引き継がれます。</color>\n\nタイトルに戻ります。",
+  "text": "有資料更新。\n為進行更新，將解散配對並\n結束直播。\n<color=#ff366a>若於60分鐘內重新開始直播，\n熱度數值將會繼承。</color>\n\n即將返回主畫面。"
+ },
+ "MasterDataUpdateMatchingTerminatedInLive": {
+  "source": "データ更新のためマッチングを解散し、\n配信を終了します。\n<color=#ff366a>60分以内に配信を再開すると、\nボルテージの値が引き継がれます。</color>\n\nタイトルに戻ります。",
+  "text": "因資料更新，已解散配對並\n結束直播。\n<color=#ff366a>若於60分鐘內重新開始直播，\n熱度數值將會繼承。</color>\n\n即將返回主畫面。"
+ },
+ "NoticeAssetUpdateMatchingTerminate": {
+  "source": "データ更新があります。\nダウンロードのため\nマッチングは解散されます。\n\nタイトルに戻ります。",
+  "text": "有資料更新。\n為進行下載，\n配對將解散。\n\n即將返回主畫面。"
+ },
+ "AssetUpdateMatchingTerminated": {
+  "source": "データ更新のため\nマッチングが解散されました。\n\nタイトルに戻ります。",
+  "text": "因資料更新，\n配對已解散。\n\n即將返回主畫面。"
+ },
+ "NoticeAssetUpdateMatchingTerminateInLive": {
+  "source": "データ更新があります。\nダウンロードのためマッチングを解散し\n配信を終了します。\n<color=#ff366a>60分以内に配信を再開すると、\nボルテージの値が引き継がれます。</color>\n\nタイトルに戻ります。",
+  "text": "有資料更新。\n為進行下載，將解散配對並\n結束直播。\n<color=#ff366a>若於60分鐘內重新開始直播，\n熱度數值將會繼承。</color>\n\n即將返回主畫面。"
+ },
+ "AssetUpdateMatchingTerminatedInLive": {
+  "source": "データ更新のため\nマッチングを解散し、配信を終了します。\n<color=#ff366a>60分以内に配信を再開すると、\nボルテージの値が引き継がれます。</color>\n\nタイトルに戻ります。",
+  "text": "因資料更新，已解散配對並\n結束直播。\n<color=#ff366a>若於60分鐘內重新開始直播，\n熱度數值將會繼承。</color>\n\n即將返回主畫面。"
+ },
+ "MatchingTerminateTitle": {
+  "source": "データ更新",
+  "text": "資料更新"
+ },
+ "RespawnImpossible": {
+  "source": "復活不可",
+  "text": "無法復活"
+ },
+ "Decision": {
+  "source": "決定：",
+  "text": "確認："
+ },
+ "NormalAttack": {
+  "source": "通常攻撃：",
+  "text": "普通攻擊："
+ },
+ "Switching_Decision": {
+  "source": "切り替え/決定：",
+  "text": "切換/確認："
+ },
+ "SurviveTillTheEnd": {
+  "source": "最後まで生き残れ！",
+  "text": "生存到最後吧！"
+ },
+ "Withdrawal": {
+  "source": "離脱する",
+  "text": "離開對戰"
+ },
+ "GradePointValuationDetail_01": {
+  "source": "他の生存者が倒される",
+  "text": "其他生存者遭到擊倒"
+ },
+ "GradePointValuationDetail_02": {
+  "source": "敵を倒す",
+  "text": "擊倒敵人"
+ },
+ "GradePointValuationDetail_03": {
+  "source": "アシストモードで敵を倒す",
+  "text": "在輔助模式下擊倒敵人"
+ },
+ "ChatEmoteSwitchingDecision": {
+  "source": "チャットエモート切り替え：",
+  "text": "切換聊天/表情動作："
+ },
+ "ChatSwitchingDecision": {
+  "source": "チャット切り替え：",
+  "text": "切換聊天："
+ },
+ "EmoteSwitchingDecision": {
+  "source": "エモート切り替え：",
+  "text": "切換表情動作："
+ },
+ "MuteSwitchingDecision": {
+  "source": "ミュート切り替え：",
+  "text": "切換靜音："
+ },
+ "ConfirmRetreat": {
+  "source": "バトルを離脱しますか？",
+  "text": "確定要離開對戰嗎？"
+ },
+ "SkillSelection": {
+  "source": "スキル選択：",
+  "text": "選擇技能："
+ },
+ "MouseWheel": {
+  "source": "マウスホイール",
+  "text": "滑鼠滾輪"
+ },
+ "Activation": {
+  "source": "発動：",
+  "text": "發動："
+ },
+ "Assist_Selection": {
+  "source": "選択：",
+  "text": "選擇："
+ },
+ "Selected": {
+  "source": "選択中",
+  "text": "選擇中"
+ },
+ "MatchingCancel_DisconnectPartyMember": {
+  "source": "パーティーのメンバーが退出したためマッチングを中断します。",
+  "text": "因隊伍成員已退出，將中斷配對。"
+ },
+ "UniqueAssistInvalid": {
+  "source": "使用不可",
+  "text": "無法使用"
+ },
+ "SpecialAssistSkill": {
+  "source": "専用アシスト",
+  "text": "專用輔助"
+ },
+ "ExclusiveHint": {
+  "source": "<size=24>味方チーム\n発動中</size>",
+  "text": "<size=24>我方隊伍\n發動中</size>"
+ }
+}

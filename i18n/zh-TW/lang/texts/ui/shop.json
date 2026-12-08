@@ -1,0 +1,98 @@
+{
+ "Title": {
+  "source": "ジュエル購入",
+  "text": "購買寶石"
+ },
+ "Paid": {
+  "source": "有償",
+  "text": "付費"
+ },
+ "Free": {
+  "source": "無償",
+  "text": "免費"
+ },
+ "Bonus": {
+  "source": "おまけ",
+  "text": "加贈"
+ },
+ "Possession": {
+  "source": "所持",
+  "text": "持有"
+ },
+ "SlotRemain": {
+  "source": "回数:",
+  "text": "次數:"
+ },
+ "Notation": {
+  "source": "特定商取引に基づく表示\n資金決済第13条に基づく表示",
+  "text": "基於特定商業交易法之標示\n基於資金決算法第13條之標示"
+ },
+ "ConfirmTitle": {
+  "source": "購入確認",
+  "text": "購買確認"
+ },
+ "Purchase": {
+  "source": "購入する",
+  "text": "購買"
+ },
+ "ConfirmSentence": {
+  "source": "{0}を\n購入してよろしいですか？",
+  "text": "確定要購買\n{0}嗎？"
+ },
+ "OfferPeriod": {
+  "source": "yyyy/MM/dd HH:mmまで",
+  "text": "至yyyy/MM/dd HH:mm止"
+ },
+ "ConstantProductTitle": {
+  "source": "ジュエル{0}個",
+  "text": "寶石{0}個"
+ },
+ "SlotRemainCount": {
+  "source": "あと{0}回",
+  "text": "剩餘{0}次"
+ },
+ "OfferPeriodLabel": {
+  "source": "提供期間",
+  "text": "販售期間"
+ },
+ "PurchaseCompleteTitle": {
+  "source": "購入完了",
+  "text": "購買完成"
+ },
+ "PurchaseComplete": {
+  "source": "ジュエルを購入しました。",
+  "text": "已購買寶石。"
+ },
+ "PurchaseCancelTitle": {
+  "source": "購入キャンセル",
+  "text": "取消購買"
+ },
+ "PurchaseCancel": {
+  "source": "購入をキャンセルしました。",
+  "text": "已取消購買。"
+ },
+ "NotationTitle": {
+  "source": "各種表記などについて",
+  "text": "關於各項標示"
+ },
+ "ProductDetailTitle": {
+  "source": "商品詳細",
+  "text": "商品詳情"
+ },
+ "PurchaseFailed": {
+  "source": "購入に失敗しました。",
+  "text": "購買失敗。"
+ },
+ "PurchaseFailedTitle": {
+  "source": "購入失敗",
+  "text": "購買失敗"
+ },
+ "PurchaseRestoreTitle": {
+  "source": "購入の復帰",
+  "text": "恢復購買"
+ },
+ "PurchaseRestore": {
+  "source": "中断された購入の復帰処理を行いました。",
+  "text": "已執行中斷購買項目的恢復處理。"
+ }
+}

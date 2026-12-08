@@ -1,0 +1,82 @@
+{
+ "Daily": {
+  "source": "デイリー",
+  "text": "每日"
+ },
+ "Main": {
+  "source": "メイン",
+  "text": "主線"
+ },
+ "Title": {
+  "source": "称 号",
+  "text": "稱 號"
+ },
+ "Hero": {
+  "source": "ヒーロー",
+  "text": "英雄"
+ },
+ "Regular": {
+  "source": "定 常",
+  "text": "常 駐"
+ },
+ "Mission": {
+  "source": "【ミッション】",
+  "text": "【任務】"
+ },
+ "Receive": {
+  "source": "受け取る",
+  "text": "領取"
+ },
+ "Mission_Title": {
+  "source": "ミッション",
+  "text": "任務"
+ },
+ "Mission_Achieved": {
+  "source": "ミッション【達成済】",
+  "text": "任務【已達成】"
+ },
+ "NoMission_Achieved": {
+  "source": "達成済のミッションがまだありません",
+  "text": "目前尚無已達成的任務"
+ },
+ "Achieved_Message": {
+  "source": "※達成済みリストは、30件を超えると 古いものから順に削除されます。",
+  "text": "※已達成清單超過30筆時，將從最舊的紀錄依序刪除。"
+ },
+ "Challenging": {
+  "source": "挑戦中",
+  "text": "挑戰中"
+ },
+ "Achieved": {
+  "source": "達成済",
+  "text": "已達成"
+ },
+ "Event": {
+  "source": "イベント",
+  "text": "活動"
+ },
+ "NoMission_Challenging": {
+  "source": "挑戦中のミッションはありません",
+  "text": "目前沒有挑戰中的任務"
+ },
+ "Challenging_Mission": {
+  "source": "【挑戦中】",
+  "text": "【挑戰中】"
+ },
+ "DesignatedHero": {
+  "source": "ヒーロー指定",
+  "text": "指定英雄"
+ },
+ "WearDesignation": {
+  "source": "ウェア指定",
+  "text": "指定服裝"
+ },
+ "BeginnerMissionComplete": {
+  "source": "７日間ログインして初心者ミッション\n\nを<color=#ff366a>コンプリート</color>しよう！",
+  "text": "登入７天，將新手任務\n\n全部<color=#ff366a>完成</color>吧！"
+ },
+ "EventMission": {
+  "source": "イベントミッション",
+  "text": "活動任務"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "LiveCategoryTab_Pickup": {
+  "source": "ピックアップ",
+  "text": "精選"
+ },
+ "LiveCategoryTab_Official": {
+  "source": "公式配信",
+  "text": "官方直播"
+ },
+ "LiveCategoryTab_Popular": {
+  "source": "人気",
+  "text": "熱門"
+ },
+ "LiveCategoryTab_New": {
+  "source": "新着",
+  "text": "最新"
+ },
+ "LiveCategoryTab_Favorite": {
+  "source": "お気に入り",
+  "text": "關注"
+ },
+ "LiveCategoryTab_Battle": {
+  "source": "バトル",
+  "text": "對戰"
+ },
+ "LiveCategoryTab_Talk": {
+  "source": "雑談",
+  "text": "閒聊"
+ },
+ "LiveCategoryTab_Gacha": {
+  "source": "ガチャ",
+  "text": "轉蛋"
+ },
+ "PageTab_Category": {
+  "source": "カテゴリで見る",
+  "text": "依分類瀏覽"
+ },
+ "PageTab_Character": {
+  "source": "ヒーローで見る",
+  "text": "依英雄瀏覽"
+ },
+ "LiveNothing": {
+  "source": "現在、配信はありません",
+  "text": "目前沒有正在進行的直播"
+ },
+ "NewCharacter": {
+  "source": "新ヒーロー",
+  "text": "新英雄"
+ },
+ "NewSkin": {
+  "source": "新ウェア",
+  "text": "新服裝"
+ },
+ "CharacterLiveCaptionFormat": {
+  "source": "{0}で配信中",
+  "text": "正以{0}直播中"
+ },
+ "CharaSelectTitle": {
+  "source": "ヒーロー選択",
+  "text": "選擇英雄"
+ },
+ "TimeGapAttention": {
+  "source": "実際の配信とフェスチャンネルの表示内容に時間差があるため、配信では表示と異なるヒーローに変更されている場合があります。",
+  "text": "由於實際直播與祭典頻道顯示的內容會有時間差，直播中可能已更換為與顯示不同的英雄。"
+ },
+ "WatchStart": {
+  "source": "視聴する",
+  "text": "開始觀看"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "EventPassCategory_Gacha": {
+  "source": "ガチャ",
+  "text": "轉蛋"
+ },
+ "EventPassCategory_EventEpisode": {
+  "source": "イベント\nエピソード",
+  "text": "活動\n劇情"
+ },
+ "EventPassCategory_EventMission": {
+  "source": "イベント\nミッション",
+  "text": "活動\n任務"
+ },
+ "All_Receive": {
+  "source": "一括\n受け取り",
+  "text": "全部\n領取"
+ },
+ "EventPassRewards": {
+  "source": "イベントパス報酬",
+  "text": "活動通行證獎勵"
+ },
+ "EventPassPickupCharaType_NewChara": {
+  "source": "新登場\nヒーロー",
+  "text": "新登場\n英雄"
+ },
+ "EventPassPickupCharaType_NewSkin": {
+  "source": "新登場\nウェア",
+  "text": "新登場\n服裝"
+ },
+ "EventPassPickupCharaType_Collabo": {
+  "source": "コラボ\nヒーロー",
+  "text": "合作\n英雄"
+ },
+ "EventEpisode_StartAt": {
+  "source": "{0} 解放予定",
+  "text": "{0} 預定解鎖"
+ },
+ "HeroEpisode": {
+  "source": "ヒーロー\nエピソード",
+  "text": "英雄\n劇情"
+ },
+ "HeroEpisodeSelect": {
+  "source": "ヒーローエピソード選択",
+  "text": "選擇英雄劇情"
+ },
+ "HeroEpisodeSelectMessage": {
+  "source": "エピソードを読むヒーローを選択してください",
+  "text": "請選擇要閱讀劇情的英雄"
+ },
+ "EventPassPickupLabelType_NewChara": {
+  "source": "新登場\nヒーロー",
+  "text": "新登場\n英雄"
+ },
+ "EventPassPickupLabelType_NewSkin": {
+  "source": "新登場\nウェア",
+  "text": "新登場\n服裝"
+ },
+ "EventPassPickupLabelType_Collabo": {
+  "source": "コラボ\nヒーロー",
+  "text": "合作\n英雄"
+ },
+ "EventPassPickupLabelType_NewExtraSkill": {
+  "source": "新登場\nEXチップ",
+  "text": "新登場\nEX晶片"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "Rarity": {
+  "source": "レアリティ",
+  "text": "稀有度"
+ },
+ "Group": {
+  "source": "種別",
+  "text": "類別"
+ },
+ "Rarity_1": {
+  "source": "星1",
+  "text": "1星"
+ },
+ "Rarity_2": {
+  "source": "星2",
+  "text": "2星"
+ },
+ "Rarity_3": {
+  "source": "星3",
+  "text": "3星"
+ },
+ "Rarity_4": {
+  "source": "星4",
+  "text": "4星"
+ },
+ "Rarity_5": {
+  "source": "星5",
+  "text": "5星"
+ },
+ "SortDialogTitle": {
+  "source": "ソート",
+  "text": "排序"
+ },
+ "SortTab": {
+  "source": "並び替え",
+  "text": "排序"
+ },
+ "FilterTab": {
+  "source": "絞り込み",
+  "text": "篩選"
+ },
+ "CharaType": {
+  "source": "タイプ",
+  "text": "類型"
+ },
+ "Grade": {
+  "source": "ランク",
+  "text": "階級"
+ }
+}

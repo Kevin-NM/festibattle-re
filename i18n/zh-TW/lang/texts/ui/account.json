@@ -1,0 +1,34 @@
+{
+ "Error": {
+  "source": "連携情報の更新に\n失敗しました",
+  "text": "連動資訊\n更新失敗"
+ },
+ "Success": {
+  "source": "連携登録に\n成功しました",
+  "text": "帳號連動\n成功"
+ },
+ "ConfirmUnLink": {
+  "source": "{0}アカウント\nとの連携を\n解除しますか？",
+  "text": "確定要解除與\n{0}帳號的\n連動嗎？"
+ },
+ "UnLinkSuccess": {
+  "source": "連携解除に\n成功しました",
+  "text": "解除連動\n成功"
+ },
+ "AccountLink": {
+  "source": "データ連携",
+  "text": "資料連動"
+ },
+ "AccountLinkDescription": {
+  "source": "アカウント設定をすると\n別端末を利用したり機種変更をした際に\nゲームデータを新しい端末に\n引き継いでご利用いただけます",
+  "text": "完成帳號設定後，\n使用其他裝置或更換手機時，\n即可將遊戲資料繼承至\n新裝置繼續遊玩"
+ },
+ "Linked": {
+  "source": "連携済み",
+  "text": "已連動"
+ },
+ "LinkedDescription": {
+  "source": "既にアカウント連携済みです",
+  "text": "已完成帳號連動"
+ }
+}

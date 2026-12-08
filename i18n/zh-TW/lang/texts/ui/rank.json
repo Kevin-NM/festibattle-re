@@ -1,0 +1,170 @@
+{
+ "Chara_Rank_Format": {
+  "source": "{0}のランク",
+  "text": "{0}的階級"
+ },
+ "Opened_Season_Format": {
+  "source": "{0}開催中",
+  "text": "{0}進行中"
+ },
+ "Chara_Rank_List": {
+  "source": "所持ヒーローの到達ランク",
+  "text": "持有英雄的達成階級"
+ },
+ "Rank_Name_Format": {
+  "source": "{0}ランク",
+  "text": "{0}階級"
+ },
+ "Trade_Shop": {
+  "source": "交換所",
+  "text": "兌換所"
+ },
+ "Page_Button_Record": {
+  "source": "レコード",
+  "text": "紀錄"
+ },
+ "Page_Button_Season": {
+  "source": "開催中",
+  "text": "進行中"
+ },
+ "Record_Rank": {
+  "source": "最高ランク",
+  "text": "最高階級"
+ },
+ "Season_Remain_Format": {
+  "source": "終了まで　あと{0}",
+  "text": "距離結束　還剩{0}"
+ },
+ "Record_Title": {
+  "source": "過去ランクマッチハイスコア",
+  "text": "歷屆階級賽最高分"
+ },
+ "Total_Point_Title": {
+  "source": "総合ランク",
+  "text": "綜合階級"
+ },
+ "Total_Point_Ranking": {
+  "source": "総合ランクポイント  ランキング",
+  "text": "綜合階級點數  排行榜"
+ },
+ "Your_Ranking": {
+  "source": "あなたのランキング",
+  "text": "你的名次"
+ },
+ "Rank_Format": {
+  "source": "{0}<size=-10>位</size>",
+  "text": "{0}<size=-10>名</size>"
+ },
+ "World_Ranking": {
+  "source": "ローカルランキング",
+  "text": "地區排行榜"
+ },
+ "World": {
+  "source": "ローカル",
+  "text": "地區"
+ },
+ "Friend": {
+  "source": "フレンド",
+  "text": "好友"
+ },
+ "Chara_Point_Ranking_Format": {
+  "source": "{0} ランキング",
+  "text": "{0} 排行榜"
+ },
+ "Chara_Reward_Format": {
+  "source": "{0} 報酬獲得状況",
+  "text": "{0} 獎勵獲得狀況"
+ },
+ "Current_Rate": {
+  "source": "現在のRP",
+  "text": "目前的RP"
+ },
+ "Your_Ranking_Vertical": {
+  "source": "あなたの\nランキング",
+  "text": "你的\n名次"
+ },
+ "Sub_Rank_Reward": {
+  "source": "到達ランク報酬",
+  "text": "達成階級獎勵"
+ },
+ "Rank_Reward": {
+  "source": "終了時ランク報酬",
+  "text": "結算階級獎勵"
+ },
+ "Rank_Reward_Format": {
+  "source": "{0}ランク",
+  "text": "{0}階級"
+ },
+ "Rank_Reward_Attention": {
+  "source": "集計締め切り時点でのランクに応じた報酬が受け取れます。",
+  "text": "可領取結算截止時所處階級對應的獎勵。"
+ },
+ "Rank_Detail": {
+  "source": "ランク詳細",
+  "text": "階級詳情"
+ },
+ "Reward_First": {
+  "source": "初回",
+  "text": "首次"
+ },
+ "Reward_Every": {
+  "source": "毎回",
+  "text": "每次"
+ },
+ "No_Ranked": {
+  "source": "圏外",
+  "text": "榜外"
+ },
+ "RateRanking": {
+  "source": "ランキング",
+  "text": "排行榜"
+ },
+ "Opened_Phase_Title": {
+  "source": "ランクマッチ開催中！",
+  "text": "階級賽進行中！"
+ },
+ "CaptainRanking": {
+  "source": "キャプテン\nランキング",
+  "text": "隊長\n排行榜"
+ },
+ "Title_Point_List": {
+  "source": "総合ランクポイント内訳",
+  "text": "綜合階級點數明細"
+ },
+ "NoRankingData": {
+  "source": "ランキングデータがありません",
+  "text": "尚無排行榜資料"
+ },
+ "Totalling_Phase_Title": {
+  "source": "{0}マッチ終了",
+  "text": "{0}對戰結束"
+ },
+ "Season_Remain_NextPhase_Format": {
+  "source": "あと {0}",
+  "text": "還剩 {0}"
+ },
+ "NextEventNotification": {
+  "source": "次回予告",
+  "text": "下次預告"
+ },
+ "Reward": {
+  "source": "報 酬",
+  "text": "獎 勵"
+ },
+ "Total_Point_Reward": {
+  "source": "総合ランクポイント報酬",
+  "text": "綜合階級點數獎勵"
+ },
+ "Achievement": {
+  "source": "{0}人\n到達",
+  "text": "{0}人\n達成"
+ },
+ "AchievementDescription": {
+  "source": "ヒーロー{0}人を\n{1}ランクに到達させて\n報酬をアンロックしましょう！\nあと{2}人",
+  "text": "讓{0}名英雄\n達成{1}階級\n來解鎖獎勵吧！\n還差{2}人"
+ },
+ "Received": {
+  "source": "既に\n受取済\nです",
+  "text": "已經\n領取\n完畢"
+ }
+}

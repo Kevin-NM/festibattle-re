@@ -1,0 +1,198 @@
+{
+ "Skills": {
+  "source": "出現スキル",
+  "text": "出現技能"
+ },
+ "Detail": {
+  "source": "ルール詳細",
+  "text": "規則詳情"
+ },
+ "ModeTitle_Graded": {
+  "source": "ランクマッチ",
+  "text": "階級賽"
+ },
+ "ModeDescription_Graded": {
+  "source": "たがいの腕前を競うガチバトル！\nレート変動大。レート変動は<color=#ff366a>レジェンド</color>まで",
+  "text": "互相較量實力的認真對戰！\n積分變動大。積分變動上限至<color=#ff366a>LEGEND</color>"
+ },
+ "ModeTitle_Casual": {
+  "source": "ゆるマッチ",
+  "text": "休閒賽"
+ },
+ "ModeDescription_Casual": {
+  "source": "ゆるく楽しむワイワイバトル！\nレート変動小。レート変動は<color=#ff366a>プロⅠ</color>まで",
+  "text": "輕鬆同樂的歡樂對戰！\n積分變動小。積分變動上限至<color=#ff366a>PROⅠ</color>"
+ },
+ "Selecting": {
+  "source": "選択中",
+  "text": "選擇中"
+ },
+ "Selecting_2": {
+  "source": "択",
+  "text": "擇"
+ },
+ "RuleRemainTimePrefix": {
+  "source": "更新まで {0}",
+  "text": "距離更新 {0}"
+ },
+ "Training": {
+  "source": "トレーニング",
+  "text": "訓練"
+ },
+ "MoreDetail": {
+  "source": "より\n詳しく",
+  "text": "查看\n詳情"
+ },
+ "SkillsTitle": {
+  "source": "出現ドロースキル一覧",
+  "text": "出現抽取技能一覽"
+ },
+ "SkillsDescription": {
+  "source": "{0}では\n以下のドロースキルが出現します",
+  "text": "在{0}中\n會出現以下抽取技能"
+ },
+ "TermAggregate": {
+  "source": "現在 集計中...",
+  "text": "目前結算中..."
+ },
+ "TermBreakTime": {
+  "source": "鋭意 準備中...",
+  "text": "全力準備中..."
+ },
+ "ScheduleFormat": {
+  "source": "【次回予告】{0:yyyy/M/d HH:mm}より開催予定！",
+  "text": "【下次預告】預定於{0:yyyy/M/d HH:mm}舉辦！"
+ },
+ "SelectOnlyLeader": {
+  "source": "リーダーのみが選択可能です",
+  "text": "只有隊長可以選擇"
+ },
+ "SomeOneLockedRule": {
+  "source": "ルール解放前のメンバーがいます",
+  "text": "有成員尚未解鎖此規則"
+ },
+ "Everyone": {
+  "source": "ルール選択",
+  "text": "規則選擇"
+ },
+ "Single": {
+  "source": "ヒーローチャレンジ",
+  "text": "英雄挑戰"
+ },
+ "SkillTarget": {
+  "source": "ターゲット対称：{0}",
+  "text": "目標對象：{0}"
+ },
+ "AvailableChips": {
+  "source": "現在入手可能なチップ",
+  "text": "目前可獲得的晶片"
+ },
+ "ModeDescription_Traning": {
+  "source": "プレイヤーのスキルを試し打ちしたり\nドロースキルを自由に確認することができます。",
+  "text": "可以試用玩家技能\n或自由確認各種抽取技能。"
+ },
+ "ModeTitle_Stroll": {
+  "source": "マップさんぽ",
+  "text": "地圖散步"
+ },
+ "ModeDescription_Stroll": {
+  "source": "誰もいないマップを散歩することができます。",
+  "text": "可以在無人的地圖上自由散步。"
+ },
+ "TrainingCharaSelect": {
+  "source": "ヒーロー選択",
+  "text": "選擇英雄"
+ },
+ "TrainingConfirm": {
+  "source": "このヒーローで練習場へ行きますか？",
+  "text": "確定要使用這位英雄前往練習場嗎？"
+ },
+ "MedalAcquisitionConditions": {
+  "source": "サブチャレンジ達成条件",
+  "text": "副挑戰達成條件"
+ },
+ "MedalCompleteReward": {
+  "source": "サブチャレンジコンプリート報酬",
+  "text": "副挑戰全達成獎勵"
+ },
+ "ChallengeConfirm": {
+  "source": "Challenge{0}に挑戦しますか？",
+  "text": "確定要挑戰Challenge{0}嗎？"
+ },
+ "ToChallenge": {
+  "source": "挑戦する",
+  "text": "前往挑戰"
+ },
+ "NextChallengeConfirm": {
+  "source": "続けて挑戦しますか？",
+  "text": "要繼續挑戰嗎？"
+ },
+ "NextChallenge": {
+  "source": "続けて挑戦する",
+  "text": "繼續挑戰"
+ },
+ "ChallengeSelect": {
+  "source": "チャレンジセレクト",
+  "text": "選擇挑戰"
+ },
+ "Medal": {
+  "source": "サブチャレンジ",
+  "text": "副挑戰"
+ },
+ "TrainingStageName": {
+  "source": "エリジウム練習場",
+  "text": "伊利修姆練習場"
+ },
+ "InGameTutorialStageName": {
+  "source": "エリジウム",
+  "text": "伊利修姆"
+ },
+ "InGameTutorialReplayConfirm": {
+  "source": "操作説明チュートリアルを開始しますか？",
+  "text": "要開始操作說明教學嗎？"
+ },
+ "SomeOneRestrictedRule": {
+  "source": "ルール参加制限中のメンバーがいます",
+  "text": "有成員受限參加此規則"
+ },
+ "Level": {
+  "source": "難易度",
+  "text": "難度"
+ },
+ "TrainingConfirm_Live": {
+  "source": "配信中は、バトルの品質が\n配信専用設定に切り替わります",
+  "text": "直播期間，對戰畫質將\n切換為直播專用設定"
+ },
+ "Solo": {
+  "source": "ソロ",
+  "text": "單人"
+ },
+ "Multi": {
+  "source": "マルチ",
+  "text": "多人"
+ },
+ "CurrentBonus": {
+  "source": "発生中のボーナス",
+  "text": "目前生效的加成"
+ },
+ "Party_Precautions": {
+  "source": "パーティを組んでいる場合参加できません",
+  "text": "組隊期間無法參加"
+ },
+ "BonusEmpty": {
+  "source": "発生中のボーナスはありません",
+  "text": "目前沒有生效的加成"
+ },
+ "InGameTutorialReplayConfirmPC": {
+  "source": "操作説明チュートリアルを開始しますか？\n\n一部コンフィグを変更していると、正しい表示にならない部分があります。",
+  "text": "要開始操作說明教學嗎？\n\n若變更了部分設定，可能會出現顯示不正確的情況。"
+ },
+ "FeaturedRule": {
+  "source": "特殊ルール",
+  "text": "特殊規則"
+ },
+ "RuleStartAtTimePrefix": {
+  "source": "開催まであと {0}",
+  "text": "距離開始還有 {0}"
+ }
+}

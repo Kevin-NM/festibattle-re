@@ -1,0 +1,38 @@
+{
+ "HeroMission_Modal": {
+  "source": "【ヒーローミッション】",
+  "text": "【英雄任務】"
+ },
+ "HeroMission": {
+  "source": "ヒーローミッション",
+  "text": "英雄任務"
+ },
+ "Read": {
+  "source": "読む",
+  "text": "閱讀"
+ },
+ "Release": {
+  "source": "解放",
+  "text": "解鎖"
+ },
+ "CommonMission": {
+  "source": "共通ミッション",
+  "text": "共通任務"
+ },
+ "DedicatedMission": {
+  "source": "専用ミッション",
+  "text": "專屬任務"
+ },
+ "ReleaseStory": {
+  "source": "解放ストーリー",
+  "text": "解鎖故事"
+ },
+ "HeroMissionLater": {
+  "source": "あとで",
+  "text": "稍後"
+ },
+ "HeroMissionTalk": {
+  "source": "話す",
+  "text": "對話"
+ }
+}

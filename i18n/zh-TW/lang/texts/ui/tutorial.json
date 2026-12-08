@@ -1,0 +1,142 @@
+{
+ "SelectLook": {
+  "source": "<color=#00c0ff>みため</color>を選んでください",
+  "text": "請選擇<color=#00c0ff>外觀</color>"
+ },
+ "SelectColor": {
+  "source": "<color=#00c0ff>カラー</color>を選んでください",
+  "text": "請選擇<color=#00c0ff>配色</color>"
+ },
+ "LookDecisionMessage": {
+  "source": "このみためで良いですか？\n※設定は後からでも変更できます。",
+  "text": "確定要使用這個外觀嗎？\n※設定之後仍可隨時變更。"
+ },
+ "EnterYourName": {
+  "source": "名前を入力してください。",
+  "text": "請輸入名字。"
+ },
+ "MaxNumberOfWords": {
+  "source": "※最大10文字まで入力できます。\n※名前は後からでも変更できます。",
+  "text": "※最多可輸入10個字。\n※名字之後仍可隨時變更。"
+ },
+ "Placeholder": {
+  "source": "キャプテン",
+  "text": "隊長"
+ },
+ "TutorialBattle": {
+  "source": "模擬戦",
+  "text": "模擬戰"
+ },
+ "TutorialGachaSpinButton": {
+  "source": "10回まわす",
+  "text": "抽10次"
+ },
+ "TutorialUnavailableFeature": {
+  "source": "{0}はチュートリアル終了後に解放されます。",
+  "text": "{0}將於新手教學結束後解鎖。"
+ },
+ "ChangedUnknownRule": {
+  "source": "初めて遊ぶルールに変更されました。\n準備完了状態を解除します。",
+  "text": "已變更為首次遊玩的規則，\n將解除準備完成狀態。"
+ },
+ "GoBackOne": {
+  "source": "ひとつ戻る",
+  "text": "返回上一步"
+ },
+ "ConfirmStepSkip": {
+  "source": "過去にチュートリアルを\n完了しています\n\n{0}まで\nスキップしますか？",
+  "text": "您過去已完成過新手教學\n\n要直接略過至\n{0}嗎？"
+ },
+ "TutorialSkipToStep_1": {
+  "source": "アカウント登録",
+  "text": "註冊帳號"
+ },
+ "TutorialSkipToStep_2": {
+  "source": "最初のガチャ",
+  "text": "首次轉蛋"
+ },
+ "TutorialSkipToStep_3": {
+  "source": "10連ガチャ",
+  "text": "10連轉蛋"
+ },
+ "TutorialExit": {
+  "source": "スキップ",
+  "text": "略過"
+ },
+ "TutorialExitConfirmation": {
+  "source": "操作チュートリアルを終了しますか？",
+  "text": "確定要結束操作教學嗎？"
+ },
+ "TutorialSkipMovie": {
+  "source": "まとめ動画を見てスキップする",
+  "text": "觀看總整理影片並略過"
+ },
+ "TutorialSkip": {
+  "source": "スキップする",
+  "text": "略過"
+ },
+ "TutorialSkipMovie_Explanation": {
+  "source": "スマホの対戦アクションゲームに慣れていて\n<color=#ff366a>このゲームの特徴的な機能だけ知りたい人</color>に\nおススメです。\n",
+  "text": "推薦給熟悉手機對戰動作遊戲，\n<color=#ff366a>只想快速了解本作特色功能</color>\n的玩家。\n"
+ },
+ "TutorialSkip_Explanation": {
+  "source": "<color=#ff366a>友達などから教わる環境がある</color>、もしくは\nスマホの対戦アクションゲームに慣れていて\n<color=#ff366a>すぐに他のプレイヤーと試合を始めたい人</color>に\nおススメです。\n",
+  "text": "推薦給<color=#ff366a>有朋友在旁指導</color>，或是\n熟悉手機對戰動作遊戲、\n<color=#ff366a>想立刻與其他玩家開始對戰</color>\n的玩家。\n"
+ },
+ "TutorialSkip_AllSkipConfirm": {
+  "source": "テスト(操作チュートリアル)\nを終了します\n\nよろしいですか？",
+  "text": "即將結束測驗(操作教學)\n\n確定嗎？"
+ },
+ "TutorialSkip_DigestSkipConfirm": {
+  "source": "<color=#ff366a>まとめ動画の再生後</color>\nテスト(操作チュートリアル)\nを終了します\n\nよろしいですか？",
+  "text": "<color=#ff366a>播放完總整理影片後</color>\n即將結束測驗(操作教學)\n\n確定嗎？"
+ },
+ "TutorialSkip_SkipButton": {
+  "source": "終了する",
+  "text": "結束"
+ },
+ "TutorialSkip_PlayBattle": {
+  "source": "バトルに参加",
+  "text": "參加對戰"
+ },
+ "TutorialSkip_BattleSkipMessage": {
+  "source": "初戦は対戦相手が<color=#ff366a>練習用のAI</color>となっています。\n気軽にバトルに参加してみましょう。\n\n協力対戦アクションゲームに慣れている人は\nスキップすることもできます。",
+  "text": "首戰的對手為<color=#ff366a>練習用AI</color>。\n請放輕鬆參加對戰試試看吧。\n\n熟悉團隊對戰動作遊戲的玩家\n也可以選擇直接略過。"
+ },
+ "TutorialSkip_BattleSkipTitle": {
+  "source": "初めての試合",
+  "text": "第一場比賽"
+ },
+ "TutorialSkip_BattleSkipConfirmMessage": {
+  "source": "初めての試合をスキップしますか？\n\n<color=#ff366a>友達などから教わる環境がある</color>、もしくは\r\nスマホの対戦アクションゲームに慣れていて\r\nすぐに他のプレイヤーと試合を始めたい人に\r\nおススメです。",
+  "text": "確定要略過第一場比賽嗎？\n\n推薦給<color=#ff366a>有朋友在旁指導</color>，或是\r\n熟悉手機對戰動作遊戲、\r\n想立刻與其他玩家開始對戰\r\n的玩家。"
+ },
+ "Tutorial_Battle": {
+  "source": "チュートリアルバトルを",
+  "text": "教學對戰"
+ },
+ "GotoNewHero": {
+  "source": "新しいヒーローを\n見てみよう！",
+  "text": "去看看\n新英雄吧！"
+ },
+ "GotoBattleWithNewHero": {
+  "source": "新しいヒーローを使って\n試合に慣れてみよう！",
+  "text": "使用新英雄\n熟悉比賽吧！"
+ },
+ "GotoMissionAndReceiveReward": {
+  "source": "ミッションを達成して\n報酬を受け取ろう！",
+  "text": "達成任務\n領取獎勵吧！"
+ },
+ "TutorialSkipMovie_Explanation_PC": {
+  "source": "対戦アクションゲームに慣れていて\n<color=#ff366a>このゲームの特徴的な機能だけ知りたい人</color>に\nおススメです。\n",
+  "text": "推薦給熟悉對戰動作遊戲，\n<color=#ff366a>只想快速了解本作特色功能</color>\n的玩家。\n"
+ },
+ "TutorialSkip_Explanation_PC": {
+  "source": "<color=#ff366a>友達などから教わる環境がある</color>、もしくは\n対戦アクションゲームに慣れていて\n<color=#ff366a>すぐに他のプレイヤーと試合を始めたい人</color>に\nおススメです。\n",
+  "text": "推薦給<color=#ff366a>有朋友在旁指導</color>，或是\n熟悉對戰動作遊戲、\n<color=#ff366a>想立刻與其他玩家開始對戰</color>\n的玩家。\n"
+ },
+ "TutorialSkip_BattleSkipConfirmMessage_PC": {
+  "source": "初めての試合をスキップしますか？\n\n<color=#ff366a>友達などから教わる環境がある</color>、もしくは\n対戦アクションゲームに慣れていて\nすぐに他のプレイヤーと試合を始めたい人に\nおススメです。",
+  "text": "確定要略過第一場比賽嗎？\n\n推薦給<color=#ff366a>有朋友在旁指導</color>，或是\n熟悉對戰動作遊戲、\n想立刻與其他玩家開始對戰\n的玩家。"
+ }
+}

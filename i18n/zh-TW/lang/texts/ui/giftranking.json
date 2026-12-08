@@ -1,0 +1,38 @@
+{
+ "YourRanking": {
+  "source": "あなたのランキング",
+  "text": "你的排行"
+ },
+ "Total": {
+  "source": "総合",
+  "text": "綜合"
+ },
+ "Daily": {
+  "source": "デイリー",
+  "text": "每日"
+ },
+ "GiftRanking": {
+  "source": "配信者ランキング",
+  "text": "直播主排行榜"
+ },
+ "CurrentTerm": {
+  "source": "今回",
+  "text": "本期"
+ },
+ "PreviousTerm": {
+  "source": "前回",
+  "text": "上期"
+ },
+ "NoDataDescription": {
+  "source": "ギフトポイントが一定以上の配信者が\nランキングに掲載されます",
+  "text": "禮物點數達一定標準以上的直播主\n將會刊登於排行榜上"
+ },
+ "AggregatingDescription": {
+  "source": "現在集計中です",
+  "text": "目前正在統計中"
+ },
+ "Ranking": {
+  "source": "位",
+  "text": "名"
+ }
+}

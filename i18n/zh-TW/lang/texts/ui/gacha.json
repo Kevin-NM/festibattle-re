@@ -1,0 +1,498 @@
+{
+ "PickupRemainingQuantity": {
+  "source": "あと<size=34><color=#ff366a>{0}個</color></size>で",
+  "text": "再<size=34><color=#ff366a>{0}個</color></size>"
+ },
+ "PickupRemainingQuantityL": {
+  "source": "あと<color=#ff366a>{0}個</color>で",
+  "text": "再<color=#ff366a>{0}個</color>"
+ },
+ "Possession": {
+  "source": "所持",
+  "text": "持有"
+ },
+ "Possession_Paid": {
+  "source": "所持 有償",
+  "text": "持有 付費"
+ },
+ "Rremaining": {
+  "source": "残数",
+  "text": "剩餘"
+ },
+ "Rremaining_Paid": {
+  "source": "残数 有償",
+  "text": "剩餘 付費"
+ },
+ "GachaStamp": {
+  "source": "ガチャスタンプ",
+  "text": "轉蛋集點"
+ },
+ "GachaMention": {
+  "source": "特定商取引法の表示\n資金決済法の表示",
+  "text": "特定商業交易法標示\n資金決算法標示"
+ },
+ "GachaHistory": {
+  "source": "ガチャ履歴",
+  "text": "轉蛋紀錄"
+ },
+ "JewelLimit": {
+  "source": "ジュエル限定",
+  "text": "寶石限定"
+ },
+ "GachaConfirmChoiceSentence": {
+  "source": "{0}または\n{1}消費して\n{2}を{3}回まわします。",
+  "text": "將消耗{0}\n或{1}\n抽取{3}次{2}。"
+ },
+ "OfferPeriod": {
+  "source": "{0}〜{1}まで",
+  "text": "{0}～{1}止"
+ },
+ "NoticeJewelConsumingOrder": {
+  "source": "※無償ジュエルから先に消費されます。",
+  "text": "※將優先消耗免費寶石。"
+ },
+ "GachaConfirmSentence": {
+  "source": "{0}消費して\n{1}を{2}回まわします。\n本当によろしいですか？",
+  "text": "將消耗{0}\n抽取{2}次{1}。\n確定要抽取嗎？"
+ },
+ "GachaCostJewel": {
+  "source": "ジュエルを<color=#ff366a>{0}個</color>",
+  "text": "寶石<color=#ff366a>{0}個</color>"
+ },
+ "GachaCostJewel_Paid": {
+  "source": "有償ジュエルを<color=#ff366a>{0}個</color>",
+  "text": "付費寶石<color=#ff366a>{0}個</color>"
+ },
+ "GachaCostTicket": {
+  "source": "ガチャチケットを<color=#ff366a>{0}枚</color>",
+  "text": "轉蛋券<color=#ff366a>{0}張</color>"
+ },
+ "NotEnoughJewelTicket": {
+  "source": "<color=#ff366a>チケット、ジュエルが不足しています。</color>\nジュエル購入画面に移動しますか？",
+  "text": "<color=#ff366a>轉蛋券、寶石不足。</color>\n要前往購買寶石畫面嗎？"
+ },
+ "NotEnoughJewelTicket_Paid": {
+  "source": "<color=#ff366a>チケット、有償ジュエルが不足しています。</color>\nジュエル購入画面に移動しますか？",
+  "text": "<color=#ff366a>轉蛋券、付費寶石不足。</color>\n要前往購買寶石畫面嗎？"
+ },
+ "NotEnoughJewel": {
+  "source": "<color=#ff366a>ジュエルが不足しています。</color>\nジュエル購入画面に移動しますか？",
+  "text": "<color=#ff366a>寶石不足。</color>\n要前往購買寶石畫面嗎？"
+ },
+ "NotEnoughJewel_Paid": {
+  "source": "<color=#ff366a>有償ジュエルが不足しています。</color>\nジュエル購入画面に移動しますか？",
+  "text": "<color=#ff366a>付費寶石不足。</color>\n要前往購買寶石畫面嗎？"
+ },
+ "NotEnoughJewel_AttentionOnly": {
+  "source": "<color=#ff366a>ジュエルが不足しています。</color>",
+  "text": "<color=#ff366a>寶石不足。</color>"
+ },
+ "NotEnoughJewel_Paid_AttentionOnly": {
+  "source": "<color=#ff366a>有償ジュエルが不足しています。</color>",
+  "text": "<color=#ff366a>付費寶石不足。</color>"
+ },
+ "NotEnoughJewelTicket_AttentionOnly": {
+  "source": "<color=#ff366a>チケット、ジュエルが不足しています。</color>",
+  "text": "<color=#ff366a>轉蛋券、寶石不足。</color>"
+ },
+ "NotEnoughJewelTicket_Paid_AttentionOnly": {
+  "source": "<color=#ff366a>チケット、有償ジュエルが不足しています。</color>",
+  "text": "<color=#ff366a>轉蛋券、付費寶石不足。</color>"
+ },
+ "NotEnoughTicket": {
+  "source": "<color=#ff366a>チケットが不足しています。</color>",
+  "text": "<color=#ff366a>轉蛋券不足。</color>"
+ },
+ "Free": {
+  "source": "無料",
+  "text": "免費"
+ },
+ "DailyFreeGachaSpinFormat": {
+  "source": "1日{0}回無料の\n{1}を{2}回まわします。\nよろしいですか？",
+  "text": "將抽取每日免費{0}次的\n{1} {2}次。\n確定要抽取嗎？"
+ },
+ "FreeGachaSpinFormat": {
+  "source": "無料で\n{0}を{1}回まわします。\nよろしいですか？",
+  "text": "將免費\n抽取{1}次{0}。\n確定要抽取嗎？"
+ },
+ "OfferPeriodLabel": {
+  "source": "提供期間",
+  "text": "開放期間"
+ },
+ "GachaResultStampCardRewardTitle": {
+  "source": "スタンプカード報酬",
+  "text": "集點卡獎勵"
+ },
+ "GachaResultStampCardReward": {
+  "source": "以下のアイテムが\nプレゼントボックスに送られました。",
+  "text": "以下道具已發送至\n禮物箱。"
+ },
+ "NewColor": {
+  "source": "新色",
+  "text": "新配色"
+ },
+ "Next": {
+  "source": "次 へ",
+  "text": "繼 續"
+ },
+ "StyleCardLevelUp": {
+  "source": "ヒーロースタイル Lvアップ",
+  "text": "英雄風格 Lv提升"
+ },
+ "AccessoryUnlockColor": {
+  "source": "アクセサリー カラー解放",
+  "text": "飾品 配色解鎖"
+ },
+ "BadgeLevelUp": {
+  "source": "ウェポンチップ Lvアップ",
+  "text": "武器晶片 Lv提升"
+ },
+ "StyleCardLevelUpSentence": {
+  "source": "Lvアップにより以下の効果が解放されました。",
+  "text": "透過Lv提升，已解鎖以下效果。"
+ },
+ "AccessoryUnlockColorSentence": {
+  "source": "解放したカラーは\nカスタム画面から切り替え可能です。",
+  "text": "已解鎖的配色\n可於自訂畫面切換。"
+ },
+ "WaitingRoomCharacterSkin": {
+  "source": "成長上限に達している\nバトルウェア&ヒーロースタイルは\n保管庫に送られました。",
+  "text": "已達成長上限的\n戰鬥服裝&英雄風格\n已送至保管庫。"
+ },
+ "WaitingRoomBadge": {
+  "source": "成長上限に達している\nウェポンチップは保管庫に送られました。",
+  "text": "已達成長上限的\n武器晶片已送至保管庫。"
+ },
+ "WaitingRoomAccessory": {
+  "source": "新色の解放が上限に達している\nアクセサリーは保管庫に送られました。",
+  "text": "新配色解鎖已達上限的\n飾品已送至保管庫。"
+ },
+ "DrawingwithJewels": {
+  "source": "ジュエルでまわす",
+  "text": "用寶石抽取"
+ },
+ "DrawingwithTicket": {
+  "source": "チケットでまわす",
+  "text": "用轉蛋券抽取"
+ },
+ "GachaDrawingMention": {
+  "source": "※特商法第12条の6に関する事項はこちら",
+  "text": "※關於特商法第12條之6的事項請點此"
+ },
+ "WithGachaStamp": {
+  "source": "ガチャスタンプ付き！",
+  "text": "附贈轉蛋集點！"
+ },
+ "BuyJewel": {
+  "source": "ジュエルを\n購入する",
+  "text": "購買\n寶石"
+ },
+ "Moving": {
+  "source": "移動する",
+  "text": "前往"
+ },
+ "Required": {
+  "source": "必要",
+  "text": "所需"
+ },
+ "Required_Paid": {
+  "source": "必要 有償",
+  "text": "所需 付費"
+ },
+ "DailyLimitResetLabel": {
+  "source": "毎日{0}時にリセット",
+  "text": "每日{0}點重置"
+ },
+ "AccessoryTagCharacter": {
+  "source": "【{0}専用】",
+  "text": "【{0}專用】"
+ },
+ "Guarantee": {
+  "source": "{0}確定！",
+  "text": "必得{0}！"
+ },
+ "GuaranteePickUp": {
+  "source": "ピックアップ",
+  "text": "精選"
+ },
+ "GuaranteeCharaSkin": {
+  "source": "ウェア",
+  "text": "服裝"
+ },
+ "GuaranteeCharaAccessory": {
+  "source": "アクセサリー",
+  "text": "飾品"
+ },
+ "GuaranteeBadge": {
+  "source": "ウェポンチップ",
+  "text": "武器晶片"
+ },
+ "GuaranteeExtraSkill": {
+  "source": "EXスキルチップ",
+  "text": "EX技能晶片"
+ },
+ "AddResource": {
+  "source": "{0}獲得！",
+  "text": "獲得{0}！"
+ },
+ "GuaranteeShort": {
+  "source": "アイテム確定！",
+  "text": "必得道具！"
+ },
+ "AddResourceShort": {
+  "source": "アイテム獲得！",
+  "text": "獲得道具！"
+ },
+ "BattleStyleCard": {
+  "source": "ヒーロースタイル",
+  "text": "英雄風格"
+ },
+ "AcquiredSkin": {
+  "source": "獲得バトルウェア",
+  "text": "獲得戰鬥服裝"
+ },
+ "AcquiredStyleCard": {
+  "source": "獲得ヒーロースタイル",
+  "text": "獲得英雄風格"
+ },
+ "AcquiredAccessory": {
+  "source": "獲得アクセサリー",
+  "text": "獲得飾品"
+ },
+ "AcquiredBadge": {
+  "source": "獲得ウェポンチップ",
+  "text": "獲得武器晶片"
+ },
+ "NewColorRelease": {
+  "source": "新色解放",
+  "text": "新配色解鎖"
+ },
+ "AdditionEffect": {
+  "source": "追加効果",
+  "text": "追加效果"
+ },
+ "Release": {
+  "source": "解放",
+  "text": "解鎖"
+ },
+ "CommonAccessory": {
+  "source": "共通アクセサリー",
+  "text": "共用飾品"
+ },
+ "CommonAccessoryDescription": {
+  "source": "全ヒーロー装備可能の\n{0}アクセサリー",
+  "text": "全英雄皆可裝備的\n{0}飾品"
+ },
+ "CharacterAccressoryDescription": {
+  "source": "{0}専用の\n{1}アクセサリー",
+  "text": "{0}專用的\n{1}飾品"
+ },
+ "Detail": {
+  "source": "詳細",
+  "text": "詳情"
+ },
+ "GachaTicketNotice": {
+  "source": "※ガチャチケットには利用可能なガチャに制限が\n　あり、有効期限が存在する場合があります。\n※<color=#ff366a>有効期限を過ぎますと無効</color>になりますので\n　ご注意ください。",
+  "text": "※轉蛋券設有可使用的轉蛋限制，\n　且可能設有有效期限。\n※<color=#ff366a>超過有效期限將會失效</color>，\n　敬請注意。"
+ },
+ "GachaDetail": {
+  "source": "ガチャ詳細",
+  "text": "轉蛋詳情"
+ },
+ "ExpirationDate": {
+  "source": "有効期限",
+  "text": "有效期限"
+ },
+ "GachaPickupDescriptionStyleCard": {
+  "source": "バトルウェア入手時、{0}専用ヒーロースタイルを獲得できます。",
+  "text": "獲得戰鬥服裝時，可一併獲得{0}專用英雄風格。"
+ },
+ "GachaPickupDescriptionChara": {
+  "source": "※未解放ヒーローのバトルウェアを獲得した場合、そのヒーローが解放されます。",
+  "text": "※獲得未解鎖英雄的戰鬥服裝時，將會一併解鎖該英雄。"
+ },
+ "GachaPickupDescriptionSkinColor": {
+  "source": "※ウェア獲得後に、カラークロス等を使って解放できます。",
+  "text": "※獲得服裝後，可使用配色布料等道具解鎖。"
+ },
+ "GachaPickupDescriptionAccessoryColor": {
+  "source": "※重複して入手した同じアクセサリーを消費して解放できます。",
+  "text": "※可消耗重複獲得的相同飾品來解鎖。"
+ },
+ "DefaultColor": {
+  "source": "デフォルト",
+  "text": "預設"
+ },
+ "AnotherColor": {
+  "source": "アナザーカラー",
+  "text": "異色"
+ },
+ "Color": {
+  "source": "カラー",
+  "text": "配色"
+ },
+ "Skin": {
+  "source": "バトルウェア",
+  "text": "戰鬥服裝"
+ },
+ "HeadAccessory": {
+  "source": "頭アクセサリー",
+  "text": "頭部飾品"
+ },
+ "BackAccessory": {
+  "source": "背中アクセサリー",
+  "text": "背部飾品"
+ },
+ "WeaponAccessory": {
+  "source": "武器アクセサリー",
+  "text": "武器飾品"
+ },
+ "EquipableHero": {
+  "source": "装備可能なヒーロー",
+  "text": "可裝備的英雄"
+ },
+ "GachaSpinConfirm": {
+  "source": "まわす",
+  "text": "抽取"
+ },
+ "GachaSpin": {
+  "source": "{0}回まわす",
+  "text": "抽{0}次"
+ },
+ "WebViewTitleCommercial": {
+  "source": "特定商取引法第12条の6に関する事項",
+  "text": "關於特定商業交易法第12條之6的事項"
+ },
+ "WebViewTitleGachaDetail": {
+  "source": "ガチャ詳細画面",
+  "text": "轉蛋詳情畫面"
+ },
+ "WebViewTitleStampCard": {
+  "source": "スタンプカードについて",
+  "text": "關於集點卡"
+ },
+ "WebViewTitleTopCommercial": {
+  "source": "各種表記について",
+  "text": "關於各項標示"
+ },
+ "WebViewTabCommercial": {
+  "source": "特定商取引法",
+  "text": "特定商業交易法"
+ },
+ "WebViewTabFund": {
+  "source": "資金決済法",
+  "text": "資金決算法"
+ },
+ "WebViewTabDetail": {
+  "source": "ガチャ詳細",
+  "text": "轉蛋詳情"
+ },
+ "WebViewTabRatio": {
+  "source": "提供内容",
+  "text": "提供內容"
+ },
+ "WaitingRoomMessage": {
+  "source": "重複アイテムは<color=#ffba36>保管庫</color>に入りました",
+  "text": "重複道具已送至<color=#ffba36>保管庫</color>"
+ },
+ "MainEffect": {
+  "source": "メイン効果",
+  "text": "主要效果"
+ },
+ "SkinDetail": {
+  "source": "バトルウェア詳細",
+  "text": "戰鬥服裝詳情"
+ },
+ "SkinColorDetail": {
+  "source": "バトルウェアカラー詳細",
+  "text": "戰鬥服裝配色詳情"
+ },
+ "BadgeDetail": {
+  "source": "ウェポンチップ詳細",
+  "text": "武器晶片詳情"
+ },
+ "HeadAccessoryDetail": {
+  "source": "頭アクセサリー詳細",
+  "text": "頭部飾品詳情"
+ },
+ "BackAccessoryDetail": {
+  "source": "背中アクセサリー詳細",
+  "text": "背部飾品詳情"
+ },
+ "WeaponAccessoryDetail": {
+  "source": "武器アクセサリー詳細",
+  "text": "武器飾品詳情"
+ },
+ "ColorConfirm": {
+  "source": "カラーを\n見る",
+  "text": "查看\n配色"
+ },
+ "Paid": {
+  "source": "有償",
+  "text": "付費"
+ },
+ "GachaList": {
+  "source": "ガチャ一覧",
+  "text": "轉蛋一覽"
+ },
+ "OfferPeriodEndAt": {
+  "source": "{0}まで",
+  "text": "至{0}止"
+ },
+ "CountLimit": {
+  "source": "{0}回限定",
+  "text": "限定{0}次"
+ },
+ "DailyCountLimit": {
+  "source": "1日{0}回限定",
+  "text": "每日限定{0}次"
+ },
+ "DailyCountLimitFree": {
+  "source": "1日{0}回無料！",
+  "text": "每日免費{0}次！"
+ },
+ "Pull": {
+  "source": "引き直す",
+  "text": "重新抽取"
+ },
+ "RespinDescription": {
+  "source": "赤髪のヒーローを除くリリースラインナップ\nヒーロー13人の<color=#ffba36>原作デザインウェア1着</color>を必ず排出します。\nこのガチャは確定するまで<color=#ffba36>何度でも引き直す</color>ことができます。",
+  "text": "必定會抽出除紅髮冒險家以外的開服陣容\n13名英雄的<color=#ffba36>1套原作設計服裝</color>。\n在按下確定前，此轉蛋<color=#ffba36>可無限次重新抽取</color>。"
+ },
+ "RespinFixConfirmMessage": {
+  "source": "今回の１０回ガチャで\r\n内容を確定しますか？\r",
+  "text": "要確定本次１０連轉蛋的\r\n內容嗎？\r"
+ },
+ "RespinConfirmMessage": {
+  "source": "今回の１０回ガチャで\r\n入手した内容は\r\nリセットされます\r\n\r\n引き直しをしますか？\r",
+  "text": "本次１０連轉蛋\r\n獲得的內容\r\n將會被重置\r\n\r\n確定要重新抽取嗎？\r"
+ },
+ "DateOfExpiry": {
+  "source": "有効期限確認",
+  "text": "確認有效期限"
+ },
+ "RemainCount": {
+  "source": "あと{0}回",
+  "text": "剩餘{0}次"
+ },
+ "ResetDailyProductsTitle": {
+  "source": "データ更新",
+  "text": "資料更新"
+ },
+ "ResetDailyProductsMessage": {
+  "source": "データの切り替わり\n時刻になったため\n再読み込みを行います。",
+  "text": "已達資料換日\n時間，\n將重新讀取資料。"
+ },
+ "AcquiredExtraSkill": {
+  "source": "獲得EXスキルチップ",
+  "text": "獲得EX技能晶片"
+ },
+ "ExSkillDetail": {
+  "source": "EXスキルチップ詳細",
+  "text": "EX技能晶片詳情"
+ },
+ "ExSkill": {
+  "source": "EXスキル",
+  "text": "EX技能"
+ }
+}

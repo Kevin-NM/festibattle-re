@@ -1,0 +1,18 @@
+{
+ "EventEndMessage": {
+  "source": "イベントは終了しました",
+  "text": "活動已結束"
+ },
+ "EventEndBannerMessage": {
+  "source": "イベント終了",
+  "text": "活動結束"
+ },
+ "EventStateAggregateMessage": {
+  "source": "集計中",
+  "text": "結算中"
+ },
+ "EventStateResultMessage": {
+  "source": "結果発表！",
+  "text": "結果發表！"
+ }
+}

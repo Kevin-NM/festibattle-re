@@ -1,0 +1,218 @@
+{
+ "Follow": {
+  "source": "お気に入り",
+  "text": "關注"
+ },
+ "Friend": {
+  "source": "フレンド一覧",
+  "text": "好友一覽"
+ },
+ "Search": {
+  "source": "検 索",
+  "text": "搜 尋"
+ },
+ "Follower": {
+  "source": "あなたをお気に入り中",
+  "text": "關注你的玩家"
+ },
+ "FriendList": {
+  "source": "フレンド一覧",
+  "text": "好友一覽"
+ },
+ "ReceivedRequest": {
+  "source": "届いた申請",
+  "text": "收到的申請"
+ },
+ "Block": {
+  "source": "ブロック",
+  "text": "封鎖"
+ },
+ "Online": {
+  "source": "オンライン",
+  "text": "線上"
+ },
+ "LastLogin": {
+  "source": "最終ログイン",
+  "text": "最後登入"
+ },
+ "BeFollowed": {
+  "source": "あなたをお気に入り中",
+  "text": "關注你的玩家"
+ },
+ "DoFollow": {
+  "source": "お気に入りする",
+  "text": "關注"
+ },
+ "DoUnfollow": {
+  "source": "お気に入り解除",
+  "text": "解除關注"
+ },
+ "DoUnfriend": {
+  "source": "フレンド解除",
+  "text": "解除好友"
+ },
+ "DoAccept": {
+  "source": "承 認",
+  "text": "同 意"
+ },
+ "DoDeny": {
+  "source": "削除する",
+  "text": "刪除"
+ },
+ "DoCancel": {
+  "source": "取り下げる",
+  "text": "撤回"
+ },
+ "DoUnblock": {
+  "source": "ブロック解除",
+  "text": "解除封鎖"
+ },
+ "Number": {
+  "source": "件数",
+  "text": "數量"
+ },
+ "SearchIDorAccount": {
+  "source": "プレイヤー名を検索",
+  "text": "搜尋玩家名稱"
+ },
+ "PleaseSearchIDorAccount": {
+  "source": "プレイヤー名を検索してください",
+  "text": "請搜尋玩家名稱"
+ },
+ "DaysAgo": {
+  "source": "{0}日前",
+  "text": "{0}天前"
+ },
+ "HoursAgo": {
+  "source": "{0}時間前",
+  "text": "{0}小時前"
+ },
+ "MinutesAgo": {
+  "source": "{0}分前",
+  "text": "{0}分鐘前"
+ },
+ "NoFollower": {
+  "source": "あなたをお気に入りしている人はまだいません",
+  "text": "目前還沒有關注你的玩家"
+ },
+ "NoFollowing": {
+  "source": "お気に入りしている人はまだいません",
+  "text": "目前還沒有關注的玩家"
+ },
+ "NoFriend": {
+  "source": "フレンドはまだいません",
+  "text": "目前還沒有好友"
+ },
+ "NoReceivedRequest": {
+  "source": "届いた申請はまだありません",
+  "text": "目前還沒有收到的申請"
+ },
+ "NoSentRequest": {
+  "source": "申請している人はまだいません",
+  "text": "目前還沒有申請中的玩家"
+ },
+ "NoBlocking": {
+  "source": "ブロックしている人はまだいません",
+  "text": "目前還沒有封鎖的玩家"
+ },
+ "NoPlayer": {
+  "source": "プレイヤーが見つかりませんでした",
+  "text": "找不到玩家"
+ },
+ "ConfirmUnfriend": {
+  "source": "{0}との\nフレンドを解除しますか？",
+  "text": "要與{0}\n解除好友嗎？"
+ },
+ "ConfirmUnblock": {
+  "source": "{0}の\nブロックを解除しますか？",
+  "text": "要解除對{0}的\n封鎖嗎？"
+ },
+ "ConfirmAcceptRequest": {
+  "source": "{0}から\n届いた申請を承認しますか？",
+  "text": "要同意來自{0}的\n申請嗎？"
+ },
+ "ConfirmDenyRequest": {
+  "source": "{0}から\n届いた申請を削除しますか？",
+  "text": "要刪除來自{0}的\n申請嗎？"
+ },
+ "ConfirmCancelRequest": {
+  "source": "{0}へ\n送った申請を取り下げますか？",
+  "text": "要撤回發給{0}的\n申請嗎？"
+ },
+ "DoCancelComplement": {
+  "source": "<size=26>送った申請</size>\n取り下げる",
+  "text": "<size=26>發出的申請</size>\n撤回"
+ },
+ "DoAcceptComplement": {
+  "source": "<size=26>届いた申請</size>\n承 認",
+  "text": "<size=26>收到的申請</size>\n同 意"
+ },
+ "DoDenyComplement": {
+  "source": "<size=26>届いた申請</size>\n削除する",
+  "text": "<size=26>收到的申請</size>\n刪除"
+ },
+ "FriendRequest": {
+  "source": "フレンド申請",
+  "text": "好友申請"
+ },
+ "DoUnfriendMessage": {
+  "source": "フレンドを解除しますか？",
+  "text": "要解除好友嗎？"
+ },
+ "DoUnfriendDesc": {
+  "source": "※再度フレンドになるには申請が必要です。\r\n※フレンドを解除後は相互にお気に入りリストへ\r\n　追加されます。",
+  "text": "※若要再次成為好友，需重新提出申請。\r\n※解除好友後，雙方將會互相加入\r\n　關注名單中。"
+ },
+ "DoUnfavorite": {
+  "source": "お気に入りも解除する",
+  "text": "同時解除關注"
+ },
+ "DoUnfavoriteDesc": {
+  "source": "※相手のお気に入りリストからは外れません。",
+  "text": "※不會從對方的關注名單中移除。"
+ },
+ "FriendedBecauseMutualRequest": {
+  "source": "お互いにフレンド申請をしたため\nフレンドになりました。",
+  "text": "由於雙方互相提出好友申請，\n已成為好友。"
+ },
+ "FriendRequestMessage": {
+  "source": "申請しました",
+  "text": "已送出申請"
+ },
+ "RequestCancelMessage": {
+  "source": "申請を取り消しました",
+  "text": "已取消申請"
+ },
+ "DoFollowMessage": {
+  "source": "お気に入りしました",
+  "text": "已關注"
+ },
+ "DoUnfollowMessage": {
+  "source": "お気に入り解除しました",
+  "text": "已解除關注"
+ },
+ "ListCount": {
+  "source": "件数",
+  "text": "數量"
+ },
+ "Report": {
+  "source": "通　報",
+  "text": "檢　舉"
+ },
+ "BlockConfirm": {
+  "source": "{0}をブロックしますか？\n\n※ブロックしても、バトルでマッチングする\n可能性があります。\n※視聴時の自分のコメントは、\n同じ配信を視聴しているブロック相手にも見えます。",
+  "text": "要封鎖{0}嗎？\n\n※即使封鎖，在對戰中仍有可能\n配對到對方。\n※觀看直播時自己的留言，\n觀看同一直播的封鎖對象也能看見。"
+ },
+ "BlockCompleted": {
+  "source": "{0}を\nブロックしました",
+  "text": "已封鎖\n{0}"
+ },
+ "PartyMemberBlockAlart": {
+  "source": "パーティ結成中の相手はブロックできません",
+  "text": "無法封鎖組隊中的對象"
+ },
+ "CustomMatchPlayerBlockAlert": {
+  "source": "同じルームのメンバーはブロックできません",
+  "text": "無法封鎖同一房間的成員"
+ }
+}

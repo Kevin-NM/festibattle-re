@@ -1,0 +1,86 @@
+{
+ "AssistUnitPropertyDamage": {
+  "source": "#ダメージ",
+  "text": "#傷害"
+ },
+ "AssistUnitPropertyHeal": {
+  "source": "#ヒール",
+  "text": "#治療"
+ },
+ "AssistUnitPropertySupport": {
+  "source": "#サポート",
+  "text": "#支援"
+ },
+ "AssistUnitPropertyTrap": {
+  "source": "#トラップ",
+  "text": "#陷阱"
+ },
+ "AssistUnitBehaviorBuilding": {
+  "source": "建物",
+  "text": "建築"
+ },
+ "AssistUnitBehaviorTime": {
+  "source": "時限",
+  "text": "限時"
+ },
+ "AssistUnitBehaviorItem": {
+  "source": "アイテム",
+  "text": "道具"
+ },
+ "SkillHitDataFixedDamage": {
+  "source": "固定ダメージ<color=#00C1E4>{0}</color>",
+  "text": "固定傷害<color=#00C1E4>{0}</color>"
+ },
+ "SkillHitDataKnockback": {
+  "source": "ノックバック・<color=#00C1E4>{0}</color>",
+  "text": "擊退・<color=#00C1E4>{0}</color>"
+ },
+ "SkillHitDataHealValue": {
+  "source": "HPを<color=#00C1E4>{0}</color>回復",
+  "text": "回復<color=#00C1E4>{0}</color>HP"
+ },
+ "SkillHitDataArmorHealValue": {
+  "source": "アーマー<color=#00C1E4>{0}</color>回復",
+  "text": "回復<color=#00C1E4>{0}</color>護甲"
+ },
+ "StatusTypeREGENE_HP": {
+  "source": "HPを秒毎<color=#00C1E4>{0}</color>回復",
+  "text": "每秒回復<color=#00C1E4>{0}</color>HP"
+ },
+ "StatusTypeREGENE_SHIELD": {
+  "source": "アーマーを毎秒<color=#00C1E4>{0}</color>回復",
+  "text": "每秒回復<color=#00C1E4>{0}</color>護甲"
+ },
+ "GimmickHP_LifeTime": {
+  "source": "<color=#00C1E4>{0}</color>秒間設置",
+  "text": "設置<color=#00C1E4>{0}</color>秒"
+ },
+ "GimmickHP_Limit": {
+  "source": "設置の<color=#00C1E4>{0}</color>秒後に発動",
+  "text": "設置<color=#00C1E4>{0}</color>秒後發動"
+ },
+ "StatusTypeBURNING": {
+  "source": "燃焼を<color=#00C1E4>{0}</color>秒間付与",
+  "text": "賦予燃燒<color=#00C1E4>{0}</color>秒"
+ },
+ "GimmickHP_LifeMax": {
+  "source": "アシストの最大HP <color=#00C1E4>{0}</color>",
+  "text": "輔助最大HP <color=#00C1E4>{0}</color>"
+ },
+ "GimmickAreaShield": {
+  "source": "味方へのダメージを吸収",
+  "text": "吸收對隊友的傷害"
+ },
+ "CombatParamTypeSprintSpeed_Time": {
+  "source": "移動速度UP<color=#00C1E4>{0}</color>秒間付与",
+  "text": "賦予移動速度提升<color=#00C1E4>{0}</color>秒"
+ },
+ "StatusTypeSLOW": {
+  "source": "移動速度低下を<color=#00C1E4>{0}</color>秒間付与",
+  "text": "賦予移動速度降低<color=#00C1E4>{0}</color>秒"
+ },
+ "AttackFieldCylinderRadius": {
+  "source": "効果半径<color=#00C1E4>{0}</color>m",
+  "text": "效果半徑<color=#00C1E4>{0}</color>m"
+ }
+}

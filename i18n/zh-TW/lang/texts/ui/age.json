@@ -1,0 +1,114 @@
+{
+ "InvalidDate_Empty": {
+  "source": "生年月が入力されていません。",
+  "text": "尚未輸入出生年月。"
+ },
+ "InvalidDate": {
+  "source": "無効な生年月が入力されています。",
+  "text": "輸入的出生年月無效。"
+ },
+ "ConfirmAge_ConfirmMessage": {
+  "source": "で登録します\nよろしいですか？",
+  "text": "將以此出生年月登錄\n確定嗎？"
+ },
+ "ConfirmAge_CancelAlert": {
+  "source": "フェスバ+のプレイには\n生年月の確認が必要です",
+  "text": "遊玩祭典對決+\n需要先確認出生年月"
+ },
+ "ConfirmAge": {
+  "source": "年齢確認",
+  "text": "年齡確認"
+ },
+ "ConfirmAge_Note_1": {
+  "source": "あなたの年齢によって\n使える機能が制限される場合があります\n必ず正しい年齢を入力してください",
+  "text": "部分功能可能會依你的年齡\n而有所限制\n請務必輸入正確的年齡"
+ },
+ "ConfirmAge_Note_2": {
+  "source": "<ruby=ほごしゃ>保護者</ruby>にあなたの<ruby=う>生</ruby>まれた<ruby=とし>年</ruby>と<ruby=つき>月</ruby>を\n<ruby=にゅうりょく>入力</ruby>してもらってください",
+  "text": "請由家長協助輸入\n你的出生年份與月份"
+ },
+ "ConfirmAge_Warning_1": {
+  "source": "<color=#ff366a>※あとから生年月の変更はできません</color>",
+  "text": "<color=#ff366a>※出生年月設定後即無法變更</color>"
+ },
+ "ConfirmAge_Warning_2": {
+  "source": "<color=#ff366a>※おとなの<ruby=ひと>人</ruby>にボタンを<ruby=お>押</ruby>してもらってください</color>",
+  "text": "<color=#ff366a>※請讓大人幫忙按下按鈕</color>"
+ },
+ "ConfirmAge_Note_Child": {
+  "source": "<ruby=みせいねん>未成年</ruby>(18<ruby=さいみまん>歳未満</ruby>)の<ruby=かた>方</ruby>へ",
+  "text": "致未成年(未滿18歲)的玩家"
+ },
+ "Year_PlaceHolder": {
+  "source": "西暦",
+  "text": "西元"
+ },
+ "BirthDate": {
+  "source": "生年月",
+  "text": "出生年月"
+ },
+ "AgeLimitation_Note_1": {
+  "source": "下表のとおり年齢によって\r\n視聴・配信・定型文・ボイスチャット機能の\n使用可否・1ヶ月に購入できる金額が決まっています\r\n",
+  "text": "如下表所示，系統會依年齡決定\r\n觀看、直播、快捷訊息、語音聊天功能的\n開放與否，以及每月的購買金額上限\r\n"
+ },
+ "Under_Thirteen": {
+  "source": "13歳未満",
+  "text": "未滿13歲"
+ },
+ "Under_Sixteen": {
+  "source": "13歳以上16歳未満",
+  "text": "13歲以上未滿16歲"
+ },
+ "Under_Eighteen": {
+  "source": "16歳以上18歳未満",
+  "text": "16歲以上未滿18歲"
+ },
+ "Over_Eighteen": {
+  "source": "18歳以上",
+  "text": "18歲以上"
+ },
+ "AgeLimitation_Under_Thirteen": {
+  "source": "ジュエル購入不可、視聴・配信・定型文・\nボイスチャット使用不可",
+  "text": "不可購買寶石，不可使用觀看、直播、\n快捷訊息、語音聊天"
+ },
+ "AgeLimitation_Under_Sixteen": {
+  "source": "1ヵ月ジュエル4,950円(税込)まで\n購入可能",
+  "text": "每月最多可購買寶石\n至4,950日圓(含稅)"
+ },
+ "AgeLimitation_Under_Eighteen": {
+  "source": "1ヵ月ジュエル11,000円(税込)まで\n購入可能",
+  "text": "每月最多可購買寶石\n至11,000日圓(含稅)"
+ },
+ "AgeLimitation_Over_Eighteen": {
+  "source": "制限なし",
+  "text": "無限制"
+ },
+ "AgeLimitation_Note2": {
+  "source": "かならず<ruby=ほごしゃ>保護者</ruby>の<ruby=きょか>許可</ruby>をもらってから\nアイテムを<ruby=こうにゅう>購入</ruby>してください",
+  "text": "購買道具前，請務必先取得\n家長的同意"
+ },
+ "Alert_FixedChat_Under_Thirteen": {
+  "source": "13歳未満の方は\n定型文チャットを使用できません。",
+  "text": "未滿13歲的玩家\n無法使用快捷訊息。"
+ },
+ "Alert_Chat_Under_Thirteen": {
+  "source": "13歳未満の方は\nボイスチャット、および\n定型文チャットを使用できません。",
+  "text": "未滿13歲的玩家\n無法使用語音聊天\n以及快捷訊息。"
+ },
+ "Alert_LiveWatch_Under_Thirteen": {
+  "source": "13歳未満の方は\n視聴することができません。",
+  "text": "未滿13歲的玩家\n無法觀看直播。"
+ },
+ "Alert_LiveStreaming_Under_Thirteen": {
+  "source": "13歳未満の方は\n配信することができません。",
+  "text": "未滿13歲的玩家\n無法進行直播。"
+ },
+ "Age_Register": {
+  "source": "登録する",
+  "text": "登錄"
+ },
+ "OfficialLive_Under_Thirteen": {
+  "source": "13歳未満の方は\n公式配信のみ\n視聴することができます。",
+  "text": "未滿13歲的玩家\n僅可觀看\n官方直播。"
+ }
+}

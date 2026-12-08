@@ -1,0 +1,98 @@
+{
+ "ReportDialog_Description": {
+  "source": "不正行為、不適切行為について、詳細をご報告ください。\nいただいた内容を元に調査いたします。\nなお、返信はいたしておりませんので、\nあらかじめご了承ください。",
+  "text": "請詳細說明違規或不當行為的具體情況。\n我們將根據您提供的內容進行調查。\n此外，檢舉結果恕不另行回覆，\n敬請見諒。"
+ },
+ "UserName": {
+  "source": "ユーザー名：",
+  "text": "玩家名稱："
+ },
+ "ReportDialog_PopupLabel": {
+  "source": "主にあてはまる不正行為を選んでください <color=#ff366a>(必須)</color>",
+  "text": "請選擇最符合的違規行為 <color=#ff366a>(必填)</color>"
+ },
+ "Report_Option_Leaving": {
+  "source": "悪質な放置、途中退出行為",
+  "text": "惡意掛機、中途退出"
+ },
+ "Report_Option_Nuisance": {
+  "source": "利敵行動などの迷惑行為",
+  "text": "資敵等干擾遊戲行為"
+ },
+ "Report_Option_Cheating": {
+  "source": "改造やチートによる不正行為",
+  "text": "修改程式或使用外掛等作弊行為"
+ },
+ "Report_Option_InappropriateComment": {
+  "source": "不適切な発言、コメント",
+  "text": "不當發言、留言"
+ },
+ "Report_Option_InappropriateLive": {
+  "source": "不適切な配信",
+  "text": "不當的直播內容"
+ },
+ "Report_Option_InappropriateName": {
+  "source": "不適切な名前",
+  "text": "不當的名稱"
+ },
+ "Report_Option_InappropriateImage": {
+  "source": "不適切なプロフカード",
+  "text": "不當的個人名片"
+ },
+ "ReportDialog_DescriptionLabel": {
+  "source": "不正行為の詳細 <color=#ff366a>(必須)</color>",
+  "text": "違規行為詳情 <color=#ff366a>(必填)</color>"
+ },
+ "ReportButton": {
+  "source": "通報する",
+  "text": "送出檢舉"
+ },
+ "ReportCompleted": {
+  "source": "通報内容を送信しました",
+  "text": "已送出檢舉內容"
+ },
+ "Report": {
+  "source": "通 報",
+  "text": "檢 舉"
+ },
+ "EnterDetails": {
+  "source": "詳細を入力",
+  "text": "輸入詳情"
+ },
+ "ResultReportDialog_Description": {
+  "source": "不正行為、不適切行為について、詳細をご報告ください。いただいた内容を元に調査いたします。\nなお、返信はいたしておりませんので、あらかじめご了承ください。",
+  "text": "請詳細說明違規或不當行為的具體情況。我們將根據您提供的內容進行調查。\n此外，檢舉結果恕不另行回覆，敬請見諒。"
+ },
+ "Report_Option_InappropriateUserName": {
+  "source": "不適切なキャプテン名",
+  "text": "不當的隊長名稱"
+ },
+ "Report_Option_InappropriateUserComment": {
+  "source": "不適切なプロフィールコメント",
+  "text": "不當的個人檔案留言"
+ },
+ "Report_Option_InappropriateIcon": {
+  "source": "不適切なアイコン",
+  "text": "不當的頭像"
+ },
+ "Report_Option_InappropriateChatText": {
+  "source": "不適切な定型文チャット",
+  "text": "不當的快捷訊息"
+ },
+ "Report_Option_InappropriateLiveTitle": {
+  "source": "不適切な配信タイトル",
+  "text": "不當的直播標題"
+ },
+ "Report_Option_LiveComment": {
+  "source": "配信中のコメント",
+  "text": "直播中的留言"
+ },
+ "Report_Option_BattlePlay": {
+  "source": "バトル中の悪質な行為",
+  "text": "對戰中的惡意行為"
+ },
+ "Report_Option_VoiceChatOrLiveTalk": {
+  "source": "ボイスチャットや配信時の不適切な発言",
+  "text": "語音聊天或直播時的不當發言"
+ }
+}

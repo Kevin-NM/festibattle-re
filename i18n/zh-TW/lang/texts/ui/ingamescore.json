@@ -1,0 +1,402 @@
+{
+ "LegendRuneCount": {
+  "source": "クリスタルを獲得",
+  "text": "獲得水晶"
+ },
+ "LegendRuneAssistCount": {
+  "source": "クリスタル獲得を支援",
+  "text": "協助獲得水晶"
+ },
+ "CrownTimer": {
+  "source": "王冠で一定時間生存",
+  "text": "持王冠存活一定時間"
+ },
+ "TotalDamage": {
+  "source": "敵にダメージ",
+  "text": "對敵人造成傷害"
+ },
+ "TotalHeal": {
+  "source": "味方を回復",
+  "text": "治療隊友"
+ },
+ "KillPlayer": {
+  "source": "敵プレイヤー撃破",
+  "text": "擊破敵方玩家"
+ },
+ "PutAssist": {
+  "source": "アシストユニット設置",
+  "text": "設置輔助單位"
+ },
+ "HealBonus": {
+  "source": "回復量ボーナス",
+  "text": "治療量獎勵"
+ },
+ "KillByAssist": {
+  "source": "アシストで撃破",
+  "text": "以輔助擊破"
+ },
+ "LegendRuneMaxCount": {
+  "source": "クリスタル数ボーナス",
+  "text": "水晶數獎勵"
+ },
+ "SurvivalTime": {
+  "source": "一定時間生存",
+  "text": "存活一定時間"
+ },
+ "GiveEnhance": {
+  "source": "味方を支援",
+  "text": "支援隊友"
+ },
+ "GiveWeak": {
+  "source": "敵を妨害",
+  "text": "妨礙敵人"
+ },
+ "GiveEnhanceByAssist": {
+  "source": "アシストで支援",
+  "text": "以輔助支援"
+ },
+ "GiveWeakByAssist": {
+  "source": "アシストで妨害",
+  "text": "以輔助妨礙"
+ },
+ "KillManyMonster": {
+  "source": "モンスターを撃破",
+  "text": "擊破怪物"
+ },
+ "PrayGrave": {
+  "source": "味方の復活を支援",
+  "text": "協助隊友復活"
+ },
+ "BigDamageBonus": {
+  "source": "大ダメージボーナス",
+  "text": "高額傷害獎勵"
+ },
+ "StopCountDown": {
+  "source": "カウントダウン阻止",
+  "text": "阻止倒數"
+ },
+ "KillBossMonster": {
+  "source": "ボスモンスターを撃破",
+  "text": "擊破首領怪物"
+ },
+ "UnlockMegaRuneChest": {
+  "source": "メガクリスタルを獲得",
+  "text": "獲得巨型水晶"
+ },
+ "GetVeryRareSkill": {
+  "source": "激レアスキルを獲得",
+  "text": "獲得超稀有技能"
+ },
+ "KillCrownPlayer": {
+  "source": "王冠プレイヤーを撃破",
+  "text": "擊破王冠玩家"
+ },
+ "ConsecutiveKillPlayerBit": {
+  "source": "連続撃破ボーナス",
+  "text": "連續擊破獎勵"
+ },
+ "ConsecutiveKillPlayerMany": {
+  "source": "大連続撃破ボーナス",
+  "text": "大量連殺獎勵"
+ },
+ "WinnerBonus": {
+  "source": "勝利ボーナス",
+  "text": "勝利獎勵"
+ },
+ "KoBonus": {
+  "source": "KO勝利ボーナス",
+  "text": "KO勝利獎勵"
+ },
+ "DrawBonus": {
+  "source": "引き分けボーナス",
+  "text": "平手獎勵"
+ },
+ "LastSurvivor": {
+  "source": "不滅のヒーロー",
+  "text": "不滅英雄"
+ },
+ "RunePosession1st": {
+  "source": "クリスタル所持数1位",
+  "text": "水晶持有數第1名"
+ },
+ "TotalHealAmount1st": {
+  "source": "回復量1位",
+  "text": "治療量第1名"
+ },
+ "TotalKillCount1st": {
+  "source": "撃破数1位",
+  "text": "擊破數第1名"
+ },
+ "BuffCount1st": {
+  "source": "支援回数1位",
+  "text": "支援次數第1名"
+ },
+ "DebuffCount1st": {
+  "source": "妨害回数1位",
+  "text": "妨礙次數第1名"
+ },
+ "TotalKillMonster1st": {
+  "source": "モンスター撃破数1位",
+  "text": "怪物擊破數第1名"
+ },
+ "TeamMVP": {
+  "source": "チームMVP",
+  "text": "團隊MVP"
+ },
+ "TerritorySuppressionCount": {
+  "source": "アンテナをハック",
+  "text": "駭入天線"
+ },
+ "TerritorySuppressionAssistCount": {
+  "source": "アンテナハックを支援",
+  "text": "協助駭入天線"
+ },
+ "TerritorySuppression1st": {
+  "source": "拠点制圧回数1位",
+  "text": "據點占領次數第1名"
+ },
+ "TerritoryDefenseKillPlayer": {
+  "source": "敵を撃破（防衛）",
+  "text": "擊破敵人（防衛）"
+ },
+ "TerritoryDefenseTotalDamage": {
+  "source": "防衛ダメージボーナス",
+  "text": "防衛傷害獎勵"
+ },
+ "QuickWinBonus": {
+  "source": "早期勝利ボーナス",
+  "text": "速勝獎勵"
+ },
+ "TerritorySuppressionSuppressAll": {
+  "source": "フルハックを発動",
+  "text": "發動全面駭入"
+ },
+ "SurvivalPhaseConsecutiveKillPlayer": {
+  "source": "復活不可で敵撃破",
+  "text": "無法復活時擊破敵人"
+ },
+ "SurvivalPhaseConsecutiveKillPlayerBit": {
+  "source": "復活不可で敵連続撃破",
+  "text": "無法復活時連續擊破"
+ },
+ "SurvivalPhaseKillByAssist": {
+  "source": "復活不可で敵撃破",
+  "text": "無法復活時擊破敵人"
+ },
+ "KilledLastPlayer": {
+  "source": "最後の1人を倒した",
+  "text": "擊倒最後一人"
+ },
+ "SurvivalPhaseSurvivalTime": {
+  "source": "生存した時間",
+  "text": "存活時間"
+ },
+ "SurvivalPhaseLastSurvivor": {
+  "source": "敵全員撃破時まで生存",
+  "text": "存活至全滅敵人"
+ },
+ "PowerSphereCount": {
+  "source": "スフィア取得",
+  "text": "取得能量球"
+ },
+ "PowerSphereAssistCount": {
+  "source": "スフィア協力取得",
+  "text": "協力取得能量球"
+ },
+ "DeathBoxCount": {
+  "source": "ドロップスフィア取得",
+  "text": "取得掉落能量球"
+ },
+ "DeathBoxAssistCount": {
+  "source": "ドロップスフィア協力",
+  "text": "協力取得掉落能量球"
+ },
+ "UltUseCount": {
+  "source": "ULTスキル発動",
+  "text": "發動ULT技能"
+ },
+ "KillPlayerSupport": {
+  "source": "プレイヤー撃破支援",
+  "text": "擊破玩家助攻"
+ },
+ "KillPlayerSupportByAssist": {
+  "source": "プレイヤー撃破支援",
+  "text": "擊破玩家助攻"
+ },
+ "KillMonsterSupport": {
+  "source": "モンスター撃破支援",
+  "text": "擊破怪物助攻"
+ },
+ "KillMonsterSupportByAssist": {
+  "source": "モンスター撃破支援",
+  "text": "擊破怪物助攻"
+ },
+ "KillBossSupport": {
+  "source": "ボス撃破支援",
+  "text": "擊破首領助攻"
+ },
+ "KillBossSupportByAssist": {
+  "source": "ボス撃破支援",
+  "text": "擊破首領助攻"
+ },
+ "KillPlayerCountWhileAlive": {
+  "source": "生存中に大量撃破",
+  "text": "存活期間大量擊破"
+ },
+ "VanishLegendRune": {
+  "source": "クリスタルを破壊",
+  "text": "破壞水晶"
+ },
+ "BuffCountWhileAlive": {
+  "source": "生存中に大量支援",
+  "text": "存活期間大量支援"
+ },
+ "DebuffCountWhileAlive": {
+  "source": "生存中に大量妨害",
+  "text": "存活期間大量妨礙"
+ },
+ "TotalDamageWhileAlive": {
+  "source": "生存中に大量ダメージ",
+  "text": "存活期間大量傷害"
+ },
+ "TotalDamageByAssist": {
+  "source": "アシスト大量ダメージ",
+  "text": "輔助大量傷害"
+ },
+ "KillMonsterCountWhileAlive": {
+  "source": "生存中に大量討伐",
+  "text": "存活期間大量討伐"
+ },
+ "KillMonsterCountByAssist": {
+  "source": "アシストで大量討伐",
+  "text": "以輔助大量討伐"
+ },
+ "TotalHealWhileAlive": {
+  "source": "生存中に大量回復",
+  "text": "存活期間大量治療"
+ },
+ "TotalHealByAssist": {
+  "source": "アシストで大量回復",
+  "text": "以輔助大量治療"
+ },
+ "GateOpen": {
+  "source": "ゲートを開放",
+  "text": "開啟閘門"
+ },
+ "GateClose": {
+  "source": "ゲートを閉鎖",
+  "text": "關閉閘門"
+ },
+ "CanonRepair": {
+  "source": "キャノンを修理",
+  "text": "修理加農砲"
+ },
+ "CanonDestruction": {
+  "source": "キャノンを破壊",
+  "text": "破壞加農砲"
+ },
+ "CanonDefenseKillPlayer": {
+  "source": "敵を撃破（防衛）",
+  "text": "擊破敵人（防衛）"
+ },
+ "CanonDefenseKillPlayerSupport": {
+  "source": "敵を撃破支援（防衛）",
+  "text": "擊破敵人助攻（防衛）"
+ },
+ "CanonDefenseSurvivalTime": {
+  "source": "キャノンを防衛",
+  "text": "防衛加農砲"
+ },
+ "CanonAssistRepair": {
+  "source": "キャノンを修理支援",
+  "text": "協助修理加農砲"
+ },
+ "GateAssistOpen": {
+  "source": "ゲートを開放支援",
+  "text": "協助開啟閘門"
+ },
+ "GateAssistClose": {
+  "source": "ゲートを閉鎖支援",
+  "text": "協助關閉閘門"
+ },
+ "GateDefenseKillPlayer": {
+  "source": "敵を撃破（防衛）",
+  "text": "擊破敵人（防衛）"
+ },
+ "GateDefenseKillPlayerSupport": {
+  "source": "敵を撃破支援（防衛）",
+  "text": "擊破敵人助攻（防衛）"
+ },
+ "GateDefenseSurvivalTime": {
+  "source": "ゲートを防衛",
+  "text": "防衛閘門"
+ },
+ "CanonAssistDestruction": {
+  "source": "キャノンを破壊",
+  "text": "破壞加農砲"
+ },
+ "TerritoryDefenseSurvivalTime": {
+  "source": "アンテナを防衛",
+  "text": "防衛天線"
+ },
+ "TerritoryDefenseObstruction": {
+  "source": "ハックを妨害",
+  "text": "妨礙駭入"
+ },
+ "TotalTakenDamage": {
+  "source": "ダメージを受ける",
+  "text": "承受傷害"
+ },
+ "TotalTakenDamageSkill": {
+  "source": "敵のスキルを受ける",
+  "text": "承受敵方技能"
+ },
+ "ZeroHitsSkill": {
+  "source": "間合いの達人",
+  "text": "距離大師"
+ },
+ "Kingslayer": {
+  "source": "キングスレイヤー",
+  "text": "弑王者"
+ },
+ "SurvivalKillPlayer": {
+  "source": "サバイバルの王",
+  "text": "生存之王"
+ },
+ "CannonBreaker": {
+  "source": "キャノンの天敵",
+  "text": "加農砲天敵"
+ },
+ "CannonRecover": {
+  "source": "キャノン整備士",
+  "text": "加農砲維修員"
+ },
+ "GateLiberator": {
+  "source": "ゲートの解放者",
+  "text": "閘門解放者"
+ },
+ "GateGuardian": {
+  "source": "ゲートの守護者",
+  "text": "閘門守護者"
+ },
+ "ReviveBonus": {
+  "source": "味方を蘇生",
+  "text": "復活隊友"
+ },
+ "ReviveBeginner": {
+  "source": "蘇生一定量！",
+  "text": "一定復活數！"
+ },
+ "ReviveExpert": {
+  "source": "蘇生大量！",
+  "text": "大量復活！"
+ },
+ "ReviveMaster": {
+  "source": "蘇生超大量！",
+  "text": "超大量復活！"
+ },
+ "Revive1st": {
+  "source": "味方蘇生数1位",
+  "text": "復活隊友數第1名"
+ }
+}
