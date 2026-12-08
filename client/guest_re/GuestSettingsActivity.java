@@ -109,21 +109,7 @@ public final class GuestSettingsActivity extends Activity {
             String portText = Integer.toString(serverPort);
             String gameLanguage = selectedLanguage();
             start.setEnabled(false);
-            status.setText(both("アセットを準備しています…", "正在準備安裝包內的資產…"));
-            ASSET_IMPORT.execute(() -> {
-                try {
-                    GuestAssets.prepare(this, percent -> runOnUiThread(() ->
-                        status.setText(both("アセットを準備しています… ", "正在準備安裝包內的資產… ") + percent + "%")));
-                    runOnUiThread(() -> launchGame(start, ipv4, serverPort, portText, gameLanguage));
-                } catch (IOException error) {
-                    Log.e("GuestRE", "Could not prepare installed assets", error);
-                    runOnUiThread(() -> {
-                        status.setText(both("アセットを準備できませんでした。APK 一式がすべてインストールされ、空き容量が十分か確認してください。",
-                            "無法準備本機資產。請確認已安裝完整 APK 組，並保留足夠空間。"));
-                        start.setEnabled(true);
-                    });
-                }
-            });
+            launchGame(start, ipv4, serverPort, portText, gameLanguage);
         } catch (IllegalArgumentException invalid) {
             status.setText(both("サーバーの IPv4 アドレスと正しい HTTPS ポートを入力してください。",
                                 "請輸入伺服器的 IPv4 位址和有效的 HTTPS 通訊埠。"));
@@ -146,15 +132,23 @@ public final class GuestSettingsActivity extends Activity {
                 if (isFinishing() || isDestroyed()) {
                     return;
                 }
-                status.setText(both("ゲームの言語を設定しています…", "正在設定遊戲文字語言…"));
+                status.setText(both("アセットを準備しています…", "正在準備遊戲資料…"));
                 ASSET_IMPORT.execute(() -> {
-                    String failure = registerLanguage(gameLanguage, serverPort);
+                    // Assets first (the one-APK build asks the server where to
+                    // download them), then the game text language.
+                    String failure = prepareAssets();
+                    if (failure == null) {
+                        runOnUiThread(() -> status.setText(
+                            both("ゲームの言語を設定しています…", "正在設定遊戲文字語言…")));
+                        failure = registerLanguage(gameLanguage, serverPort);
+                    }
+                    String result = failure;
                     runOnUiThread(() -> {
                         if (isFinishing() || isDestroyed()) {
                             return;
                         }
-                        if (failure != null) {
-                            status.setText(failure);
+                        if (result != null) {
+                            status.setText(result);
                             start.setEnabled(true);
                             return;
                         }
@@ -181,6 +175,35 @@ public final class GuestSettingsActivity extends Activity {
         } catch (IOException error) {
             start.setEnabled(true);
             status.setText(both("ゲーム内ページの接続を設定できませんでした。", "無法設定遊戲內網頁的連線。"));
+        }
+    }
+
+    /** Unpacks or downloads the game assets; returns null on success, otherwise the message to show. */
+    private String prepareAssets() {
+        try {
+            GuestAssets.prepare(this, this::assetBase, percent -> runOnUiThread(() ->
+                status.setText(both("アセットを準備しています… ", "正在準備遊戲資料… ") + percent + "%")));
+            return null;
+        } catch (IOException error) {
+            Log.e("GuestRE", "Could not prepare the game assets", error);
+            return both("アセットを準備できませんでした。ネットワークと空き容量を確認して、もう一度お試しください。",
+                        "無法準備遊戲資料。請確認網路連線和剩餘空間後再試一次。");
+        }
+    }
+
+    /** Download address of the asset packs, from the server (one-APK build only). */
+    private String assetBase() throws IOException {
+        HttpsURLConnection request = GuestWebRoute.openGameApi("/re/asset-source");
+        try {
+            int code = request.getResponseCode();
+            if (code != 200) {
+                throw new IOException("The server names no asset download (HTTP " + code + ")");
+            }
+            return new JSONObject(readSmall(request.getInputStream())).getString("base");
+        } catch (JSONException invalid) {
+            throw new IOException("Invalid asset download answer", invalid);
+        } finally {
+            request.disconnect();
         }
     }
 

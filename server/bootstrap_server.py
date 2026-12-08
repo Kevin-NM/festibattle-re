@@ -35,6 +35,7 @@ import device_registry
 import episode_lib
 import friend_lib
 import game_language
+import local_settings
 import ui_text
 import state_store
 import guest_prizm
@@ -1745,7 +1746,8 @@ class H(BaseHTTPRequestHandler):
         if language != game_language.ORIGINAL:
             self.wfile = io.BytesIO()
         try:
-            if not self._serve_game_language(method, local):
+            if not (self._serve_asset_source(method)
+                    or self._serve_game_language(method, local)):
                 self._dispatch_request(method, local, advertised_host)
         finally:
             game_language.REQUEST_LANGUAGE.reset(token)
@@ -1757,6 +1759,29 @@ class H(BaseHTTPRequestHandler):
                 except Exception as error:  # never lose the answer over a translation
                     print(f"  ! response translation failed: {error!r}", flush=True)
                 real.write(raw)
+
+    def _serve_asset_source(self, method):
+        """GET /re/asset-source: where the one-APK Guest build downloads its
+        asset packs (local_settings guest_asset_base), 404 when not set."""
+        if self.path.partition("?")[0].rstrip("/") != "/re/asset-source":
+            return False
+        base = local_settings.GUEST_ASSET_BASE
+        if method != "GET":
+            status, answer = 405, {"ok": False, "error": "use GET"}
+        elif not (base.startswith("https://") and base.endswith("/")):
+            status, answer = 404, {"ok": False, "error": "no asset download configured"}
+        else:
+            status, answer = 200, {"ok": True, "base": base}
+        print(f"[asset-source] {method} -> {status}", flush=True)
+        payload = json.dumps(answer).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(payload)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        if method != "HEAD":
+            self.wfile.write(payload)
+        return True
 
     def _serve_game_language(self, method, local):
         """GET /re/game-language?lang=<code>: the Guest RE launcher picks the

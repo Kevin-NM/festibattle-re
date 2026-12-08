@@ -228,6 +228,13 @@ class StandaloneTest(unittest.TestCase):
             self.assertNotEqual(provision[1], gacha_lib.MANIFEST_HASH)
             # Loopback is not the Main emulator: no token, no save.
             self.assertNotEqual(get(ja, "/api/user/top")[0], 200)
+            # The one-APK Guest asks where its asset packs are.
+            with patch.object(lan_room_server.bootstrap.local_settings, "GUEST_ASSET_BASE", ""):
+                self.assertEqual(get(ja, "/re/asset-source")[0], 404)
+            base = "https://packs.example/abc/"
+            with patch.object(lan_room_server.bootstrap.local_settings, "GUEST_ASSET_BASE", base):
+                status, raw, _ = get(zh, "/re/asset-source")
+                self.assertEqual((status, json.loads(raw)["base"]), (200, base))
             # Master data is shared: the game loads it without its token.
             version = msgpack.unpackb(get(zh, "/api/fixed-data/check-version")[1], raw=False)
             self.assertEqual(get(zh, f"/api/fixed-data/load?dataVersion={version['dataVersion']}"

@@ -10,6 +10,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -33,10 +35,24 @@ import java.util.zip.ZipFile;
 final class GuestAssets {
     private static final String INDEX = "guest-cache-index.tsv";
     private static final String PREFIX = "assets/guest-cache/";
+    private static final long MAX_PACK_BYTES = 1L << 30;
+    private static final int TIMEOUT_MS = 30000;
+
+    /** Where packs come from when the APK set has no asset splits (one-APK build). */
+    interface Source {
+        /** HTTPS base URL of the packs: the pack GuestCacheAssets01 is base + "GuestCacheAssets01.zip". */
+        String baseUrl() throws IOException;
+    }
 
     private GuestAssets() {}
 
-    static void prepare(Context context, IntConsumer progress) throws IOException {
+    /**
+     * Fills the game cache from the asset packs listed in the APK's index.
+     * A pack comes from its installed Android split (the full APK set) or, in
+     * the one-APK build, is downloaded from source; either way its entries
+     * must match the index digest before it counts as done.
+     */
+    static void prepare(Context context, Source source, IntConsumer progress) throws IOException {
         File files = context.getExternalFilesDir(null);
         if (files == null) {
             throw new IOException("Guest storage is unavailable");
@@ -48,18 +64,31 @@ final class GuestAssets {
         Path temporary = markers.resolve("copy.part");
         List<String[]> packs = readIndex(context);
         Map<String, String> installed = installedPacks(context.getApplicationInfo());
-        for (String[] pack : packs) {
-            if (!installed.containsKey(pack[0])) {
-                throw new IOException("Missing Android split " + pack[0]);
-            }
-        }
+        String base = null;
         int completed = 0;
         try {
             for (String[] pack : packs) {
                 Path marker = markers.resolve(pack[0]);
                 byte[] version = pack[1].getBytes(StandardCharsets.US_ASCII);
                 if (!Files.exists(marker) || !Arrays.equals(Files.readAllBytes(marker), version)) {
-                    unpack(installed.get(pack[0]), cache, temporary, Integer.parseInt(pack[2]), pack[1]);
+                    String split = installed.get(pack[0]);
+                    if (split != null) {
+                        unpack(split, cache, temporary, Integer.parseInt(pack[2]), pack[1]);
+                    } else {
+                        if (base == null) {
+                            base = checkedBase(source.baseUrl());
+                        }
+                        Path download = markers.resolve(pack[0] + ".zip.part");
+                        int done = completed;
+                        download(new URL(base + pack[0] + ".zip"), download, fraction ->
+                            progress.accept((int) ((done + fraction * 0.9) * 100 / packs.size())));
+                        try {
+                            unpack(download.toString(), cache, temporary, Integer.parseInt(pack[2]), pack[1]);
+                        } finally {
+                            // A pack that does not match is fetched again from the start.
+                            Files.deleteIfExists(download);
+                        }
+                    }
                     Files.write(temporary, version);
                     Files.move(temporary, marker, StandardCopyOption.ATOMIC_MOVE,
                                StandardCopyOption.REPLACE_EXISTING);
@@ -68,6 +97,59 @@ final class GuestAssets {
             }
         } finally {
             Files.deleteIfExists(temporary);
+        }
+    }
+
+    private static String checkedBase(String base) throws IOException {
+        if (base == null || !base.startsWith("https://") || !base.endsWith("/") || base.length() > 512) {
+            throw new IOException("Invalid asset download address");
+        }
+        return base;
+    }
+
+    /** Downloads url into target, resuming a partial file; fraction reports 0..1. */
+    private static void download(URL url, Path target, java.util.function.DoubleConsumer fraction)
+            throws IOException {
+        long have = Files.exists(target) ? Files.size(target) : 0;
+        HttpURLConnection request = (HttpURLConnection) url.openConnection();
+        try {
+            request.setConnectTimeout(TIMEOUT_MS);
+            request.setReadTimeout(TIMEOUT_MS);
+            request.setInstanceFollowRedirects(false);
+            if (have > 0) {
+                request.setRequestProperty("Range", "bytes=" + have + "-");
+            }
+            int code = request.getResponseCode();
+            boolean resumed = code == 206;
+            if (code != 200 && !resumed) {
+                throw new IOException("Asset download returned HTTP " + code);
+            }
+            long remaining = request.getContentLengthLong();
+            long total = resumed ? have + remaining : remaining;
+            if (remaining < 0 || total > MAX_PACK_BYTES) {
+                throw new IOException("Unexpected asset pack size");
+            }
+            long written = resumed ? have : 0;
+            byte[] buffer = new byte[256 * 1024];
+            try (InputStream input = request.getInputStream();
+                 OutputStream output = resumed
+                     ? Files.newOutputStream(target, java.nio.file.StandardOpenOption.APPEND)
+                     : Files.newOutputStream(target)) {
+                int length;
+                while ((length = input.read(buffer)) != -1) {
+                    output.write(buffer, 0, length);
+                    written += length;
+                    if (written > total) {
+                        throw new IOException("Asset pack is larger than announced");
+                    }
+                    fraction.accept((double) written / total);
+                }
+            }
+            if (written != total) {
+                throw new IOException("Asset download was cut short");
+            }
+        } finally {
+            request.disconnect();
         }
     }
 
@@ -118,10 +200,13 @@ final class GuestAssets {
     private static Map<String, String> installedPacks(ApplicationInfo application) throws IOException {
         String[] names = application.splitNames;
         String[] files = application.splitSourceDirs;
-        if (names == null || files == null || names.length != files.length) {
-            throw new IOException("Guest APK splits are missing");
-        }
         Map<String, String> installed = new HashMap<>();
+        if (names == null || files == null) {
+            return installed;  // one-APK build: every pack is downloaded
+        }
+        if (names.length != files.length) {
+            throw new IOException("Guest APK splits are inconsistent");
+        }
         for (int index = 0; index < names.length; index++) {
             installed.put(names[index], files[index]);
         }

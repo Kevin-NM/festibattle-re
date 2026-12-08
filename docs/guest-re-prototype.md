@@ -24,6 +24,10 @@ python client/guest_re/build.py <備份目錄> <新輸出目錄> --build-tools <
 
 建置時會用 `client/patch_zh_font.py` 把 Windows 內建的 Noto Sans TC（`--zh-font-donor` 可指定其他字型）缺的繁體中文字補進遊戲字型；加 `--no-zh-font` 保留原本的日文字型。啟動器的「遊戲文字」可選日本語或繁體中文，按「連線」時向伺服器登記語言（`/re/game-language`），伺服器依裝置 IP 提供對應的固定資料，並回傳該語言的 UI 文字包清單；啟動器把清單裡的檔案（資產清單與文字包，依 md5 跳過已有的）下載到 `files/cache/caches/` 後才啟動遊戲。遊戲只讀這個快取、不會自己從 CDN 下載資產。選擇存在 Guest RE 的設定。
 
+### 單一 APK（不需要 SAI）
+
+`python client/guest_re/one_apk.py <build.py 輸出> <新資料夾> --build-tools <BuildTools目錄> --keystore <Guest簽章金鑰>` 把 base、arm64 程式庫與 Unity 資料合成一個約 350 MB 的 APK（清空 manifest 的 `requiredSplitTypes`，任何安裝程式都能裝），並把資產分割檔另存為 `packs/GuestCacheAssetsNN.zip`。啟動器準備資產時，缺的資產包若沒有對應的已安裝分割檔，就向伺服器的 `/re/asset-source` 取得下載位址（`server/settings.local.json` 的 `guest_asset_base`，HTTPS、以 `/` 結尾），下載 `<位址>GuestCacheAssetsNN.zip`（可續傳），用 APK 內的索引驗證後解開，再刪掉下載檔。資產包可以放在 Cloudflare R2 等不計下載流量的地方，見 [deploy/seedbox/README.md](../deploy/seedbox/README.md)。
+
 完整的遊戲資產會從 `data/assets/a/` 依版本清單驗證後裝入 `split_GuestCacheAssets*.apk`。基礎 APK、既有分割檔與資產分割檔是同一套安裝包，Android 安裝後只顯示一個 Guest RE。單一超過 4 GB 的 APK 需要 ZIP64，Android 的 APK 簽章驗證不支援該格式。[AOSP APK 簽章驗證](https://github.com/aosp-mirror/platform_frameworks_base/blob/master/core/java/android/util/apk/ApkSigningBlockUtils.java), [Android 分割 APK](https://developer.android.com/guide/app-bundle/app-bundle-format)
 
 Guest RE 的 `BuildConfig` 提供 Android 版本代碼 `99` 與版本名稱 `2.12.2`。遊戲會依目前的套件名稱讀取這些欄位，再決定如何載入本機固定資料。

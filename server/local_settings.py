@@ -31,6 +31,9 @@ _SPEC = {
     "guest_host": (("DGS_GUEST_HOST", "FESTIBATTLE_LAN_HOST"), "192.168.1.114"),
     "frida_python": (("DGS_FRIDA_PY",),
                      os.path.join(ROOT, "work", "scratch_frida", "venv16", "Scripts", "python.exe")),
+    # HTTPS folder of the Guest asset packs for the one-APK Guest build
+    # (GuestCacheAssets01.zip ...); empty: that build cannot start here.
+    "guest_asset_base": (("DGS_GUEST_ASSET_BASE",), ""),
 }
 
 
@@ -84,6 +87,7 @@ MAIN_SERIAL = _VALUES["main_serial"][0]
 GUEST_SERIAL = _VALUES["guest_serial"][0]
 GUEST_HOST = _VALUES["guest_host"][0]
 FRIDA_PYTHON = _VALUES["frida_python"][0]
+GUEST_ASSET_BASE = _VALUES["guest_asset_base"][0]
 
 
 def main(argv):

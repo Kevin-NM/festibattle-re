@@ -73,3 +73,25 @@
 - 埠開在主機的 `127.0.0.1`，共用主機上的其他使用者也連得到（遊戲 API 仍需要登入）。埠被占用時，複製 `festi.env.example` 為 `festi.env` 改埠號。
 - 停止：`sh deploy/seedbox/festi.sh stop`。紀錄在 `~/festibattle/run/`。
 - 主機上的存檔是獨立的一份：之後在電腦上玩的進度不會自動同步過去，反之亦然。
+
+## 單一 APK：遊戲資料放 Cloudflare R2
+
+單一 APK（`client/guest_re/one_apk.py`，約 350 MB）不含遊戲資料。第一次開啟時，啟動器向伺服器問資料包的位址，再從那裡下載 13 個資料包（共 5.4 GB）。資料包放在 Cloudflare R2：R2 不收下載流量費，也不吃 seedbox 的流量。
+
+1. 註冊 Cloudflare，開通 R2（需要綁付款方式；10 GB 以內免費）。
+2. 建一個儲存桶（bucket），在它的設定裡開啟 **Public access → r2.dev subdomain**，記下 `https://pub-….r2.dev` 位址。`r2.dev` 有速度限制，少數人下載夠用；人多時改接自己的網域。
+3. 在 R2 建一組 **API token**（權限：該儲存桶的 Object Read & Write），記下 Access Key ID、Secret Access Key 和 endpoint。這些只填在你自己電腦的 rclone 設定裡。
+4. 安裝 [rclone](https://rclone.org/downloads/)，執行 `rclone config` 新增一個 S3 遠端（provider 選 Cloudflare），名稱例如 `r2`，填入上一步的值。
+5. 上傳資料包到儲存桶裡一個隨機名稱的資料夾（只有拿到完整網址的人找得到）：
+
+   ```powershell
+   rclone copy work\guest-re\one-apk-2026-12-08\packs r2:<儲存桶>/<隨機資料夾> --progress
+   ```
+
+6. 在伺服器的 `server/settings.local.json` 設定位址（結尾要有 `/`），重啟伺服器：
+
+   ```json
+   {"guest_asset_base": "https://pub-….r2.dev/<隨機資料夾>/"}
+   ```
+
+APK 本身也可以放同一個儲存桶，或任何雲端硬碟。
