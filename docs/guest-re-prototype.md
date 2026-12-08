@@ -12,6 +12,16 @@ python client/guest_re/build.py <備份目錄> <新輸出目錄> --build-tools <
 
 建置工具檢查支援的 ARM64 函式庫雜湊，驗證每個輸出分割 APK 的簽章。備份 APK、輸出 APK 和簽章金鑰保留在本機。
 
+搭配本專案的共用伺服器（`start.bat`、`--standalone`）時，三個憑證要對上伺服器：
+
+| 參數 | 用這個 | 用途 |
+|---|---|---|
+| `--web-ca` | `server/certs/apica.crt` | 啟動器與遊戲內網頁信任伺服器的 HTTPS（伺服器憑證由這個 CA 簽） |
+| `--dtls-ca` | `server/certs/guest_dtls_ca.crt` | 對戰 DTLS 的信任錨（2026-12-08 從已安裝的 Guest 取出，保持與之前相同） |
+| `--prizm-cert` | `server/certs/prizm_guest.crt` | 房間服務憑證指紋（`server/make_prizm_cert.py` 產生） |
+
+輸入目錄只放原版 `base.apk`、`split_config.arm64_v8a.apk`、`split_UnityDataAssetPack.apk` 三個檔（目錄裡的每個 `.apk` 都會被重新打包）。另加 `--npc-room-button`。`--web-ca` 給錯時，啟動器按「連線」會顯示無法連到伺服器（logcat：Trust anchor for certification path not found）。
+
 建置時會用 `client/patch_zh_font.py` 把 Windows 內建的 Noto Sans TC（`--zh-font-donor` 可指定其他字型）缺的繁體中文字補進遊戲字型；加 `--no-zh-font` 保留原本的日文字型。啟動器的「遊戲文字」可選日本語或繁體中文，按「連線」時向伺服器登記語言（`/re/game-language`），伺服器依裝置 IP 提供對應的固定資料，並回傳該語言的 UI 文字包清單；啟動器把清單裡的檔案（資產清單與文字包，依 md5 跳過已有的）下載到 `files/cache/caches/` 後才啟動遊戲。遊戲只讀這個快取、不會自己從 CDN 下載資產。選擇存在 Guest RE 的設定。
 
 完整的遊戲資產會從 `data/assets/a/` 依版本清單驗證後裝入 `split_GuestCacheAssets*.apk`。基礎 APK、既有分割檔與資產分割檔是同一套安裝包，Android 安裝後只顯示一個 Guest RE。單一超過 4 GB 的 APK 需要 ZIP64，Android 的 APK 簽章驗證不支援該格式。[AOSP APK 簽章驗證](https://github.com/aosp-mirror/platform_frameworks_base/blob/master/core/java/android/util/apk/ApkSigningBlockUtils.java), [Android 分割 APK](https://developer.android.com/guide/app-bundle/app-bundle-format)

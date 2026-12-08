@@ -33,6 +33,8 @@ NATIVE_PATCHES = {
 MAIN = "jp.colopl.gvg"
 GUEST = "re.fest.guest"
 SETUP_ACTIVITY = "re.fest.guest.setup.GuestSettingsActivity"
+# Name of the launcher icon (the setup activity's label).
+LAUNCHER_LABEL = "祭典對決+"
 ANDROID_NS = "http://schemas.android.com/apk/res/android"
 NONE = 0xFFFFFFFF
 NETWORK_CONFIG_ATTRIBUTE = 0x01010527
@@ -739,7 +741,7 @@ def manifest(blob, add_launcher):
     trust_attribute = "networkSecurityConfig"
     if trust_attribute in strings:
         raise ValueError("review existing Android network security configuration")
-    additions = [trust_attribute, SETUP_ACTIVITY, "Guest RE", hidden_category, *TELEMETRY_SETTINGS]
+    additions = [trust_attribute, SETUP_ACTIVITY, LAUNCHER_LABEL, hidden_category, *TELEMETRY_SETTINGS]
     parts[0] = 1, add_string_pool(pool, additions)
     strings.update((value, count + index) for index, value in enumerate(additions))
 
@@ -754,7 +756,7 @@ def manifest(blob, add_launcher):
     launch_main = strings["android.intent.action.MAIN"]
     hidden = strings[hidden_category]
     setup = (
-        element(activity, attribute(ns, strings["label"], 3, strings["Guest RE"]),
+        element(activity, attribute(ns, strings["label"], 3, strings[LAUNCHER_LABEL]),
                 attribute(ns, name, 3, strings[SETUP_ACTIVITY]), attribute(ns, strings["exported"], 18, NONE))
         + element(intent)
         + element(action, attribute(ns, name, 3, launch_main)) + end_element(action)
@@ -842,10 +844,15 @@ def replace_dtls_anchor(metadata, public_ca):
         raise ValueError("DTLS CA must fit the 1284-byte Unity metadata slot exactly")
     middle = DTLS_TRUST_OFFSET + DTLS_TRUST_SLOT_SIZE
     end = middle + DTLS_TRUST_SLOT_SIZE
-    first, second = metadata[DTLS_TRUST_OFFSET:middle], metadata[middle:end]
-    if len(first) != DTLS_TRUST_SLOT_SIZE or first != second:
-        raise ValueError("Unsupported Unity DTLS trust-anchor layout")
-    x509.load_pem_x509_certificate(first)
+    # The shipped client holds two different COLOPL roots (valid one day
+    # apart); both slots must be whole PEM certificates of the slot size.
+    for slot in (metadata[DTLS_TRUST_OFFSET:middle], metadata[middle:end]):
+        if len(slot) != DTLS_TRUST_SLOT_SIZE or not slot.startswith(b"-----BEGIN CERTIFICATE-----"):
+            raise ValueError("Unsupported Unity DTLS trust-anchor layout")
+        try:
+            x509.load_pem_x509_certificate(slot)
+        except ValueError as error:
+            raise ValueError("Unsupported Unity DTLS trust-anchor layout") from error
     return metadata[:DTLS_TRUST_OFFSET] + public_ca * 2 + metadata[end:]
 
 

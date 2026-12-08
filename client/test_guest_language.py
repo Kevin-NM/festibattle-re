@@ -43,6 +43,29 @@ class LauncherLanguageTest(unittest.TestCase):
         self.assertIn("GuestWebRoute.configure(ipv4, gamePort", switch)
 
 
+@unittest.skipUnless((ROOT / "data" / "apk" / "base.apk").is_file(), "needs data/apk/base.apk")
+class LauncherLabelTest(unittest.TestCase):
+    def test_launcher_icon_has_the_chinese_name(self):
+        with ZipFile(ROOT / "data" / "apk" / "base.apk") as base:
+            patched = build.manifest(base.read("AndroidManifest.xml"), True)
+        label = build.LAUNCHER_LABEL.encode("utf-16le")
+        self.assertEqual(patched.count(label), 1)
+        self.assertNotIn("Guest RE".encode("utf-16le"), patched)
+
+    def test_dtls_anchor_replaces_both_shipped_roots(self):
+        ca = ROOT / "server" / "certs" / "guest_dtls_ca.crt"
+        if not ca.is_file():
+            self.skipTest("needs server/certs/guest_dtls_ca.crt")
+        with ZipFile(ROOT / "data" / "apk" / "base.apk") as base:
+            original = base.read(build.DTLS_METADATA)
+        start, size = build.DTLS_TRUST_OFFSET, build.DTLS_TRUST_SLOT_SIZE
+        patched = build.replace_dtls_anchor(original, ca.read_bytes())
+        self.assertEqual(len(patched), len(original))
+        self.assertEqual(patched[start:start + size], patched[start + size:start + 2 * size])
+        self.assertEqual(patched[:start], original[:start])
+        self.assertEqual(patched[start + 2 * size:], original[start + 2 * size:])
+
+
 class RepackReplacementTest(unittest.TestCase):
     def test_replaces_named_entries_and_keeps_compression(self):
         with TemporaryDirectory() as temporary:

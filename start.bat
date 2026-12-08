@@ -61,7 +61,11 @@ if /i "%~1"=="game" (
 exit /b 0
 
 :server
-"%PY%" %PY_ARGS% -u lobby\lan_room_server.py --guest-host "%CFG_GUEST_HOST%" --guest-prizm-cert "server\certs\prizm_lan.crt" --guest-artwork-port 4480
+rem Guest RE pins the room service certificate it was built with: prizm_guest.crt
+rem (server\make_prizm_cert.py) for current builds, prizm_lan.crt for older ones.
+set "PRIZM_CERT=server\certs\prizm_lan.crt"
+if exist "server\certs\prizm_guest.crt" set "PRIZM_CERT=server\certs\prizm_guest.crt"
+"%PY%" %PY_ARGS% -u lobby\lan_room_server.py --guest-host "%CFG_GUEST_HOST%" --guest-prizm-cert "%PRIZM_CERT%" --guest-artwork-port 4480
 if not errorlevel 1 exit /b 0
 
 :failed

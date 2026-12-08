@@ -15,7 +15,7 @@
 
 1. 依 [data/README.md](data/README.md) 放入遊戲資料與擷取回應。
 2. 將 `server/account.example.json` 複製為 `server/account.local.json`，填入封存的帳號身分。沒有這個檔案時，伺服器會改用佔位身分啟動。
-3. 確認 `server/certs/` 已放好本機憑證；Guest 至少需要 `prizm_lan.crt`。
+3. 確認 `server/certs/` 已放好本機憑證；Guest 至少需要房間服務憑證 `prizm_guest.crt`（舊建置用 `prizm_lan.crt`），見 [docs/guest-re-prototype.md](docs/guest-re-prototype.md)。
 4. 模擬器或網路和預設不同時，將 `server/settings.example.json` 複製為 `server/settings.local.json`，只留下要改的項目。
 
 `account.local.json`、`settings.local.json`、`certs/`、存檔與 log 都只留在本機，不會進入 Git。
