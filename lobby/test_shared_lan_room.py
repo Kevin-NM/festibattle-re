@@ -228,13 +228,19 @@ class StandaloneTest(unittest.TestCase):
             self.assertNotEqual(provision[1], gacha_lib.MANIFEST_HASH)
             # Loopback is not the Main emulator: no token, no save.
             self.assertNotEqual(get(ja, "/api/user/top")[0], 200)
-            # The one-APK Guest asks where its asset packs are.
-            with patch.object(lan_room_server.bootstrap.local_settings, "GUEST_ASSET_BASE", ""):
-                self.assertEqual(get(ja, "/re/asset-source")[0], 404)
-            base = "https://packs.example/abc/"
-            with patch.object(lan_room_server.bootstrap.local_settings, "GUEST_ASSET_BASE", base):
-                status, raw, _ = get(zh, "/re/asset-source")
-                self.assertEqual((status, json.loads(raw)["base"]), (200, base))
+            # The one-APK Guest asks for each asset pack's address.
+            settings = lan_room_server.bootstrap.local_settings
+            with patch.object(settings, "GUEST_ASSET_BASE", ""):
+                self.assertEqual(get(ja, "/re/asset-url?pack=GuestCacheAssets01")[0], 404)
+            base = "https://acct.r2.example/bucket/v1/"
+            with patch.multiple(settings, GUEST_ASSET_BASE=base, GUEST_ASSET_KEY_ID="KEY",
+                                GUEST_ASSET_SECRET="SECRET"):
+                self.assertEqual(get(ja, "/re/asset-url?pack=../x")[0], 400)
+                status, raw, _ = get(zh, "/re/asset-url?pack=GuestCacheAssets02")
+                url = json.loads(raw)["url"]
+                self.assertEqual(status, 200)
+                self.assertTrue(url.startswith(base + "GuestCacheAssets02.zip?X-Amz-Algorithm="))
+                self.assertNotIn("SECRET", url)
             # Master data is shared: the game loads it without its token.
             version = msgpack.unpackb(get(zh, "/api/fixed-data/check-version")[1], raw=False)
             self.assertEqual(get(zh, f"/api/fixed-data/load?dataVersion={version['dataVersion']}"

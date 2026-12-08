@@ -181,7 +181,7 @@ public final class GuestSettingsActivity extends Activity {
     /** Unpacks or downloads the game assets; returns null on success, otherwise the message to show. */
     private String prepareAssets() {
         try {
-            GuestAssets.prepare(this, this::assetBase, percent -> runOnUiThread(() ->
+            GuestAssets.prepare(this, this::packUrl, percent -> runOnUiThread(() ->
                 status.setText(both("アセットを準備しています… ", "正在準備遊戲資料… ") + percent + "%")));
             return null;
         } catch (IOException error) {
@@ -191,15 +191,15 @@ public final class GuestSettingsActivity extends Activity {
         }
     }
 
-    /** Download address of the asset packs, from the server (one-APK build only). */
-    private String assetBase() throws IOException {
-        HttpsURLConnection request = GuestWebRoute.openGameApi("/re/asset-source");
+    /** Download address of one asset pack, from the server (one-APK build only). */
+    private String packUrl(String pack) throws IOException {
+        HttpsURLConnection request = GuestWebRoute.openGameApi("/re/asset-url?pack=" + pack);
         try {
             int code = request.getResponseCode();
             if (code != 200) {
                 throw new IOException("The server names no asset download (HTTP " + code + ")");
             }
-            return new JSONObject(readSmall(request.getInputStream())).getString("base");
+            return new JSONObject(readSmall(request.getInputStream())).getString("url");
         } catch (JSONException invalid) {
             throw new IOException("Invalid asset download answer", invalid);
         } finally {

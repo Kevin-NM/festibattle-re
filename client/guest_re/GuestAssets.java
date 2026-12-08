@@ -40,8 +40,8 @@ final class GuestAssets {
 
     /** Where packs come from when the APK set has no asset splits (one-APK build). */
     interface Source {
-        /** HTTPS base URL of the packs: the pack GuestCacheAssets01 is base + "GuestCacheAssets01.zip". */
-        String baseUrl() throws IOException;
+        /** HTTPS address of one pack's zip; asked again before every pack, since it may expire. */
+        String packUrl(String pack) throws IOException;
     }
 
     private GuestAssets() {}
@@ -64,7 +64,6 @@ final class GuestAssets {
         Path temporary = markers.resolve("copy.part");
         List<String[]> packs = readIndex(context);
         Map<String, String> installed = installedPacks(context.getApplicationInfo());
-        String base = null;
         int completed = 0;
         try {
             for (String[] pack : packs) {
@@ -75,12 +74,10 @@ final class GuestAssets {
                     if (split != null) {
                         unpack(split, cache, temporary, Integer.parseInt(pack[2]), pack[1]);
                     } else {
-                        if (base == null) {
-                            base = checkedBase(source.baseUrl());
-                        }
+                        URL address = checkedUrl(source.packUrl(pack[0]));
                         Path download = markers.resolve(pack[0] + ".zip.part");
                         int done = completed;
-                        download(new URL(base + pack[0] + ".zip"), download, fraction ->
+                        download(address, download, fraction ->
                             progress.accept((int) ((done + fraction * 0.9) * 100 / packs.size())));
                         try {
                             unpack(download.toString(), cache, temporary, Integer.parseInt(pack[2]), pack[1]);
@@ -100,11 +97,11 @@ final class GuestAssets {
         }
     }
 
-    private static String checkedBase(String base) throws IOException {
-        if (base == null || !base.startsWith("https://") || !base.endsWith("/") || base.length() > 512) {
+    private static URL checkedUrl(String address) throws IOException {
+        if (address == null || !address.startsWith("https://") || address.length() > 2048) {
             throw new IOException("Invalid asset download address");
         }
-        return base;
+        return new URL(address);
     }
 
     /** Downloads url into target, resuming a partial file; fraction reports 0..1. */

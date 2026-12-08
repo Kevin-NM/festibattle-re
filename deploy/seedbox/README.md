@@ -76,22 +76,27 @@
 
 ## 單一 APK：遊戲資料放 Cloudflare R2
 
-單一 APK（`client/guest_re/one_apk.py`，約 350 MB）不含遊戲資料。第一次開啟時，啟動器向伺服器問資料包的位址，再從那裡下載 13 個資料包（共 5.4 GB）。資料包放在 Cloudflare R2：R2 不收下載流量費，也不吃 seedbox 的流量。
+單一 APK（`client/guest_re/one_apk.py`，約 350 MB）不含遊戲資料。第一次開啟時，啟動器向伺服器要每個資料包的下載網址，再從 Cloudflare R2 直接下載 13 個資料包（共 5.4 GB）。R2 不收下載流量費，資料也不經過 seedbox。
 
-1. 註冊 Cloudflare，開通 R2（需要綁付款方式；10 GB 以內免費）。
-2. 建一個儲存桶（bucket），在它的設定裡開啟 **Public access → r2.dev subdomain**，記下 `https://pub-….r2.dev` 位址。`r2.dev` 有速度限制，少數人下載夠用；人多時改接自己的網域。
-3. 在 R2 建一組 **API token**（權限：該儲存桶的 Object Read & Write），記下 Access Key ID、Secret Access Key 和 endpoint。這些只填在你自己電腦的 rclone 設定裡。
-4. 安裝 [rclone](https://rclone.org/downloads/)，執行 `rclone config` 新增一個 S3 遠端（provider 選 Cloudflare），名稱例如 `r2`，填入上一步的值。
-5. 上傳資料包到儲存桶裡一個隨機名稱的資料夾（只有拿到完整網址的人找得到）：
+儲存桶保持**私有**：伺服器用一把唯讀金鑰替每個資料包簽一條 12 小時後失效的網址（`server/asset_url.py`）。只有連得到伺服器的裝置拿得到網址，網址外流也很快失效，外人無法直接刷你的儲存桶。
+
+1. 註冊 Cloudflare，開通 R2（要綁付款方式；每月 10 GB 儲存、1000 萬次讀取以內免費，下載流量不收費）。建議在 Billing → Notifications 設定用量計費通知。
+2. 建一個儲存桶（例如 `festibattle-guest`），**不要**開 Public access。
+3. 在 R2 的 **Manage API tokens** 建兩把只限這個儲存桶的金鑰：
+   - 上傳用：Object Read & Write。上傳完就可以刪掉。
+   - 伺服器用：Object Read only。
+4. 上傳資料包（隱藏輸入金鑰，不寫入 rclone 設定檔；需要 [rclone](https://rclone.org/downloads/)）：
 
    ```powershell
-   rclone copy work\guest-re\one-apk-2026-12-08\packs r2:<儲存桶>/<隨機資料夾> --progress
+   python deploy\seedbox\r2_keys.py upload --account <帳號ID> --bucket festibattle-guest --folder <資料夾> --packs work\guest-re\one-apk-2026-12-08d\packs
    ```
 
-6. 在伺服器的 `server/settings.local.json` 設定位址（結尾要有 `/`），重啟伺服器：
+5. 把唯讀金鑰存到 seedbox 的 `server/settings.local.json`（權限 600），再重啟伺服器：
 
-   ```json
-   {"guest_asset_base": "https://pub-….r2.dev/<隨機資料夾>/"}
+   ```powershell
+   python deploy\seedbox\r2_keys.py seedbox --account <帳號ID> --bucket festibattle-guest --folder <資料夾>
    ```
 
-APK 本身也可以放同一個儲存桶，或任何雲端硬碟。
+   這會寫入 `guest_asset_base`（`https://<帳號ID>.r2.cloudflarestorage.com/<儲存桶>/<資料夾>/`）、`guest_asset_key_id`、`guest_asset_secret`。也可以用環境變數 `DGS_GUEST_ASSET_BASE`／`DGS_GUEST_ASSET_KEY_ID`／`DGS_GUEST_ASSET_SECRET`。沒有金鑰時，`guest_asset_base` 被當成公開資料夾，直接把網址給出去。
+
+`<帳號ID>` 是 Cloudflare 網址 `dash.cloudflare.com/<帳號ID>/…` 裡那串 32 個字元。

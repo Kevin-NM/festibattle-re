@@ -21,6 +21,7 @@ from uuid import NAMESPACE_URL, uuid5
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import asset_url  # one-APK Guest pack download addresses
 import account_identity  # archived login/token/userId (git-ignored local file)
 import account_lib  # loginId / session token -> save
 import savedata_lib as sd  # galgame save-slot overrides (shared with savedata_server)
@@ -1746,7 +1747,7 @@ class H(BaseHTTPRequestHandler):
         if language != game_language.ORIGINAL:
             self.wfile = io.BytesIO()
         try:
-            if not (self._serve_asset_source(method)
+            if not (self._serve_asset_url(method)
                     or self._serve_game_language(method, local)):
                 self._dispatch_request(method, local, advertised_host)
         finally:
@@ -1760,19 +1761,28 @@ class H(BaseHTTPRequestHandler):
                     print(f"  ! response translation failed: {error!r}", flush=True)
                 real.write(raw)
 
-    def _serve_asset_source(self, method):
-        """GET /re/asset-source: where the one-APK Guest build downloads its
-        asset packs (local_settings guest_asset_base), 404 when not set."""
-        if self.path.partition("?")[0].rstrip("/") != "/re/asset-source":
+    def _serve_asset_url(self, method):
+        """GET /re/asset-url?pack=GuestCacheAssets01: download address of one
+        asset pack of the one-APK Guest build (asset_url.py); 404 when no
+        download is configured.  Presigned addresses expire, so the Guest
+        asks again before every pack."""
+        path, _, query = self.path.partition("?")
+        if path.rstrip("/") != "/re/asset-url":
             return False
-        base = local_settings.GUEST_ASSET_BASE
+        pack = dict(parse_qsl(query)).get("pack", "")
         if method != "GET":
             status, answer = 405, {"ok": False, "error": "use GET"}
-        elif not (base.startswith("https://") and base.endswith("/")):
-            status, answer = 404, {"ok": False, "error": "no asset download configured"}
         else:
-            status, answer = 200, {"ok": True, "base": base}
-        print(f"[asset-source] {method} -> {status}", flush=True)
+            try:
+                url = asset_url.pack_url(pack)
+            except ValueError:
+                status, answer = 400, {"ok": False, "error": "unknown pack"}
+            else:
+                if url is None:
+                    status, answer = 404, {"ok": False, "error": "no asset download configured"}
+                else:
+                    status, answer = 200, {"ok": True, "url": url}
+        print(f"[asset-url] {method} {pack[:32]!r} -> {status}", flush=True)
         payload = json.dumps(answer).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")

@@ -34,7 +34,12 @@ _SPEC = {
     # HTTPS folder of the Guest asset packs for the one-APK Guest build
     # (GuestCacheAssets01.zip ...); empty: that build cannot start here.
     "guest_asset_base": (("DGS_GUEST_ASSET_BASE",), ""),
+    # Read-only S3/R2 access key of that folder's bucket: the bucket stays
+    # private and the server hands out expiring addresses (asset_url.py).
+    "guest_asset_key_id": (("DGS_GUEST_ASSET_KEY_ID",), ""),
+    "guest_asset_secret": (("DGS_GUEST_ASSET_SECRET",), ""),
 }
+SECRET_KEYS = {"guest_asset_secret"}
 
 
 class SettingsError(ValueError):
@@ -88,6 +93,8 @@ GUEST_SERIAL = _VALUES["guest_serial"][0]
 GUEST_HOST = _VALUES["guest_host"][0]
 FRIDA_PYTHON = _VALUES["frida_python"][0]
 GUEST_ASSET_BASE = _VALUES["guest_asset_base"][0]
+GUEST_ASSET_KEY_ID = _VALUES["guest_asset_key_id"][0]
+GUEST_ASSET_SECRET = _VALUES["guest_asset_secret"][0]
 
 
 def main(argv):
@@ -99,7 +106,9 @@ def main(argv):
         print(f"GAME_ACTIVITY={GAME_ACTIVITY}")
         return 0
     for key, (value, source) in _VALUES.items():
-        print(f"{key:13} {value}   ({source})")
+        if key in SECRET_KEYS and value:
+            value = "(set)"
+        print(f"{key:18} {value}   ({source})")
     return 0
 
 

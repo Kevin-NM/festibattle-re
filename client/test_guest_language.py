@@ -71,14 +71,14 @@ class OneApkTest(unittest.TestCase):
         java = LAUNCHER.read_text(encoding="utf-8")
         ready = java.split("GuestWebRoute.configure(")[1]
         self.assertLess(ready.index("prepareAssets()"), ready.index("registerLanguage(gameLanguage"))
-        self.assertIn('openGameApi("/re/asset-source")', java)
+        self.assertIn('openGameApi("/re/asset-url?pack=" + pack)', java)
 
     def test_downloads_only_packs_without_a_split(self):
         java = (ROOT / "client" / "guest_re" / "GuestAssets.java").read_text(encoding="utf-8")
         branch = java.split("String split = installed.get(pack[0]);")[1]
-        self.assertLess(branch.index("unpack(split"), branch.index("source.baseUrl()"))
+        self.assertLess(branch.index("unpack(split"), branch.index("source.packUrl(pack[0])"))
         # A downloaded pack is checked like a split before it counts as done.
-        self.assertLess(branch.index("download(new URL("), branch.index("unpack(download.toString()"))
+        self.assertLess(branch.index("download(address,"), branch.index("unpack(download.toString()"))
 
     @unittest.skipUnless((ROOT / "data" / "apk" / "base.apk").is_file(), "needs data/apk/base.apk")
     def test_clears_required_split_types(self):

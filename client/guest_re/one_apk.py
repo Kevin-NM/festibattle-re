@@ -20,6 +20,7 @@ GUEST_RE_KS_PASS holds the keystore password, as for build.py.
 import argparse
 import hashlib
 from pathlib import Path
+import os
 import shutil
 import struct
 import subprocess
@@ -110,7 +111,10 @@ def copy_packs(build, packs):
     digests = {}
     for split in sorted(build.glob(f"{PACK_PREFIX}*.apk")):
         name = split.name[len("split_"):-len(".apk")] + ".zip"
-        shutil.copyfile(split, packs / name)
+        try:
+            os.link(split, packs / name)  # same bytes: share them when the disk allows
+        except OSError:
+            shutil.copyfile(split, packs / name)
         digests[name] = hashlib.sha256((packs / name).read_bytes()).hexdigest()
     if not digests:
         raise ValueError("the build has no asset splits")

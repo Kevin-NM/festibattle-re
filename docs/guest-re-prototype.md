@@ -26,7 +26,7 @@ python client/guest_re/build.py <備份目錄> <新輸出目錄> --build-tools <
 
 ### 單一 APK（不需要 SAI）
 
-`python client/guest_re/one_apk.py <build.py 輸出> <新資料夾> --build-tools <BuildTools目錄> --keystore <Guest簽章金鑰>` 把 base、arm64 程式庫與 Unity 資料合成一個約 350 MB 的 APK（清空 manifest 的 `requiredSplitTypes`，任何安裝程式都能裝），並把資產分割檔另存為 `packs/GuestCacheAssetsNN.zip`。啟動器準備資產時，缺的資產包若沒有對應的已安裝分割檔，就向伺服器的 `/re/asset-source` 取得下載位址（`server/settings.local.json` 的 `guest_asset_base`，HTTPS、以 `/` 結尾），下載 `<位址>GuestCacheAssetsNN.zip`（可續傳），用 APK 內的索引驗證後解開，再刪掉下載檔。資產包可以放在 Cloudflare R2 等不計下載流量的地方，見 [deploy/seedbox/README.md](../deploy/seedbox/README.md)。
+`python client/guest_re/one_apk.py <build.py 輸出> <新資料夾> --build-tools <BuildTools目錄> --keystore <Guest簽章金鑰>` 把 base、arm64 程式庫與 Unity 資料合成一個約 350 MB 的 APK（清空 manifest 的 `requiredSplitTypes`，任何安裝程式都能裝），並把資產分割檔另存為 `packs/GuestCacheAssetsNN.zip`。啟動器準備資產時，缺的資產包若沒有對應的已安裝分割檔，就向伺服器的 `/re/asset-url?pack=GuestCacheAssetsNN` 取得該包的下載網址（`server/asset_url.py`：設定了 `guest_asset_key_id`／`guest_asset_secret` 時，對私有儲存桶簽一條 12 小時後失效的 SigV4 網址；否則直接用 `guest_asset_base` 加檔名），下載（可續傳；每包重新要網址），用 APK 內的索引驗證後解開，再刪掉下載檔。資產包可以放在 Cloudflare R2 等不計下載流量的地方，見 [deploy/seedbox/README.md](../deploy/seedbox/README.md)。
 
 完整的遊戲資產會從 `data/assets/a/` 依版本清單驗證後裝入 `split_GuestCacheAssets*.apk`。基礎 APK、既有分割檔與資產分割檔是同一套安裝包，Android 安裝後只顯示一個 Guest RE。單一超過 4 GB 的 APK 需要 ZIP64，Android 的 APK 簽章驗證不支援該格式。[AOSP APK 簽章驗證](https://github.com/aosp-mirror/platform_frameworks_base/blob/master/core/java/android/util/apk/ApkSigningBlockUtils.java), [Android 分割 APK](https://developer.android.com/guide/app-bundle/app-bundle-format)
 
