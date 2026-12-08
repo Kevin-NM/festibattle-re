@@ -31,7 +31,7 @@ import msgpack
 ROOT = Path(__file__).resolve().parents[1]
 FIXED_DATA = ROOT / "data/assets/api/fixed-data/load/101.msgpack"
 HEADING = re.compile(r"^## (\d+)　(.+?) → (.+?)(?: ❓)?$")
-PRE_NAME = re.compile(r"^- \*\*preName\*\*：(.+?) → (.+?)$")
+PRE_NAME = re.compile(r"^- \*\*preName\*\*：(.+?) → (.+?)(?: ❓)?$")
 BLOCK = re.compile(r"```text\n(.*?)\n```", re.S)
 MARKUP = re.compile(r"</?[a-z]+(?:=[^>]*)?>")
 
