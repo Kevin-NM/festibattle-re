@@ -74,7 +74,7 @@ extendedKeyUsage = serverAuth
 Main 是 MuMu 裡的原版客戶端，要對戰也需要原生 DGS。準備步驟目前沒有自動化腳本：
 - 需要 root 的 MuMu，把 `apica.crt` 裝進系統信任庫，並把遊戲網域導到本機伺服器。
 - 要裝替換過 DTLS CA 的客戶端。
-- 過程記錄在 [native-re-multiplayer.md](native-re-multiplayer.md) 和 [history/revival_architecture.md](history/revival_architecture.md)。
+- 原理見 [architecture.md](architecture.md)，對戰環境見 [native-re-multiplayer.md](native-re-multiplayer.md)。
 
 只開大廳、不對戰的話，不需要 Main，見 [deploy/seedbox/README.md](../deploy/seedbox/README.md)。
 

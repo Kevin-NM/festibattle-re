@@ -1,10 +1,10 @@
-# Guest RE 區網連線原型
+# Guest RE 客戶端
 
-Guest RE 使用獨立的 Android 套件 `re.fest.guest`。開啟後輸入電腦的區網 IPv4 和 HTTPS 埠，再按「連線」。位址儲存在 Guest RE 的設定。遊戲 API 與內嵌 WebView 的遊戲網頁保留原 HTTPS 主機名稱及憑證驗證，使用所選的區網位址。Wi‑Fi 可維持 DHCP。
+Guest RE 是重新打包的獨立 Android 套件 `re.fest.guest`，可以和原版客戶端並存。開啟後輸入伺服器的位址（區網或 Tailscale）和 HTTPS 埠，再按「連線」。位址儲存在 Guest RE 的設定。遊戲 API 與內嵌 WebView 的遊戲網頁保留原 HTTPS 主機名稱及憑證驗證，使用所選的區網位址。Wi‑Fi 可維持 DHCP。
 
-## 以本機備份建置
+## 建置
 
-需要原型支援的 RE 客戶端分割 APK 備份、Python 3.12 與 pyelftools、JDK 17、支援 AArch64 的 LLVM、Android SDK Build Tools、Android 平台的 `android.jar` 和 AndroidX WebKit 1.11.0 AAR。使用 Guest RE 專用的本機金鑰，金鑰別名為 `guest-re`，密碼由目前程序的 `GUEST_RE_KS_PASS` 提供。[AndroidX WebKit](https://developer.android.com/jetpack/androidx/releases/webkit)
+需要 2.12.2 版原版客戶端的分割 APK、Python 3.12 與 pyelftools、JDK 17、支援 AArch64 的 LLVM、Android SDK Build Tools、Android 平台的 `android.jar` 和 AndroidX WebKit 1.11.0 AAR。使用 Guest RE 專用的本機金鑰，金鑰別名為 `guest-re`，密碼由目前程序的 `GUEST_RE_KS_PASS` 提供。[AndroidX WebKit](https://developer.android.com/jetpack/androidx/releases/webkit)
 
 ~~~powershell
 python client/guest_re/build.py <備份目錄> <新輸出目錄> --build-tools <BuildTools目錄> --android-jar <android.jar> --webkit-aar <webkit.aar> --web-ca <本機CA公開憑證.crt> --keystore <Guest簽章金鑰>
@@ -17,7 +17,7 @@ python client/guest_re/build.py <備份目錄> <新輸出目錄> --build-tools <
 | 參數 | 用這個 | 用途 |
 |---|---|---|
 | `--web-ca` | `server/certs/apica.crt` | 啟動器與遊戲內網頁信任伺服器的 HTTPS（伺服器憑證由這個 CA 簽） |
-| `--dtls-ca` | `server/certs/guest_dtls_ca.crt` | 對戰 DTLS 的信任錨（2026-12-08 從已安裝的 Guest 取出，保持與之前相同） |
+| `--dtls-ca` | `server/certs/guest_dtls_ca.crt` | 對戰 DTLS 的信任錨（要和 DGS 憑證的簽發者一致） |
 | `--prizm-cert` | `server/certs/prizm_guest.crt` | 房間服務憑證指紋（`server/make_prizm_cert.py` 產生） |
 
 輸入目錄只放原版 `base.apk`、`split_config.arm64_v8a.apk`、`split_UnityDataAssetPack.apk` 三個檔（目錄裡的每個 `.apk` 都會被重新打包）。另加 `--npc-room-button`。`--web-ca` 給錯時，啟動器按「連線」會顯示無法連到伺服器（logcat：Trust anchor for certification path not found）。
@@ -51,14 +51,8 @@ Guest RE 不經過 Google Play 計費（模擬器與重簽 APK 都會回報「In
 
 啟動器的文字是日文與繁體中文並列。伺服器位址接受區網私有位址和 Tailscale 的 `100.64.0.0/10`。
 
-## 在區網測試
+## 連線檢查
 
-1. 啟動使用 RE 客戶端已信任憑證的測試 HTTPS 服務，確認監聽電腦的區網 IPv4。要測登入時，該服務需將裝置綁到 Dashboard 的獨立存檔。
-2. 將整組輸出的 APK 一起安裝到測試 Android 裝置。開啟 Guest RE，輸入本機伺服器的 IPv4 和 HTTPS 埠。首次按「連線」會先從已安裝的分割 APK 準備本機資產，完成後才啟動遊戲。已完成的資產分割檔可在下次啟動重用。裝置須同時容納安裝包和解出的資產快取。[ADB 安裝分割 APK](https://developer.android.com/tools/adb#move)
-3. 在服務端確認收到 `GET /api/game/bootstrap`。本機伺服器對有獨立存檔綁定的 Guest RE 回覆 `bootType=1`、`sunsetTexts=[]`，開啟「TAP TO START」。點擊後應收到 `GET /api/game/provision`。新裝置先顯示本機使用說明和資料儲存說明。驗收時確認登入後可以用安裝包內建的資產顯示首頁，並在服務端檢查沒有大量資產下載請求。區網 DNS 埠 53 僅用於原 RE 客戶端的 DNS 方案。
-
-目前原型使用手動輸入與既有 RE 客戶端的憑證信任。QR Code 配對及不同電腦的憑證註冊由後續交付流程處理。
-
-## 手機加入多人房間的驗收計畫
-
-手機只安裝 Guest RE。電腦啟動本機伺服器、Dashboard 和對戰需要的主機程序。先讓兩位玩家各自進首頁。接著由手機輸入 Main 建立的六位房碼，核對雙端均顯示 `2/12`，再驗證兩位真人與補位的 AI 角色同場對戰。主機程序能否全程在背景運作需另行驗證。
+1. 啟動伺服器（`start.bat`，或 standalone 模式），確認它監聽的位址。PC 模式要先在儀表板把裝置綁到獨立存檔。
+2. 把整組輸出的 APK 一起安裝到 Android 裝置。開啟 Guest RE，輸入本機伺服器的 IPv4 和 HTTPS 埠。首次按「連線」會先從已安裝的分割 APK 準備本機資產，完成後才啟動遊戲。已完成的資產分割檔可在下次啟動重用。裝置須同時容納安裝包和解出的資產快取。[ADB 安裝分割 APK](https://developer.android.com/tools/adb#move)
+3. 在服務端確認收到 `GET /api/game/bootstrap`。本機伺服器對有獨立存檔綁定的 Guest RE 回覆 `bootType=1`、`sunsetTexts=[]`，開啟「TAP TO START」。點擊後應收到 `GET /api/game/provision`。新裝置先顯示本機使用說明和資料儲存說明。登入後應該用安裝包內建的資產顯示首頁，伺服器上不會出現大量資產下載請求。Guest RE 不需要區網 DNS，那只給原版客戶端用（[lan-access.md](lan-access.md)）。

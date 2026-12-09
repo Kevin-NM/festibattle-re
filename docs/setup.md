@@ -17,7 +17,7 @@
 1. 依 [data/README.md](../data/README.md) 放入遊戲資料與擷取回應。
 2. 封存的帳號身分：把 `server/account.example.json` 複製成 `server/account.local.json` 再填入。沒有這個檔案時，伺服器會用佔位身分啟動。
 3. 本機憑證放在 `server/certs/`。Guest 至少需要房間服務憑證 `prizm_guest.crt`，用 `server/make_prizm_cert.py` 產生。
-4. 模擬器或網路設定和預設不同時，把 `server/settings.example.json` 複製成 `server/settings.local.json`，只留下要改的項目。
+4. 把 `server/settings.example.json` 複製成 `server/settings.local.json`，至少填 `guest_host`（這台電腦的區網位址），其他項目和預設相同就刪掉。沒有 `guest_host` 時，`start.bat` 會停下來提示。
 
 ### 本機設定
 
@@ -30,7 +30,7 @@ start.bat、遊戲伺服器、儀表板和購買掛鉤都讀同一份設定（`s
 | `adb` | `DGS_ADB` | MuMu 內建的 `adb.exe` |
 | `main_serial` | `DGS_SERIAL` | `127.0.0.1:16416` |
 | `guest_serial` | `DGS_GUEST_SERIAL` | `127.0.0.1:16384` |
-| `guest_host` | `DGS_GUEST_HOST` | `192.168.1.114` |
+| `guest_host` | `DGS_GUEST_HOST` | 無，**必填**：這台電腦的區網位址，例如 `192.168.1.20` |
 | `frida_python` | `DGS_FRIDA_PY` | `work/scratch_frida/venv16/Scripts/python.exe` |
 | `dashboard_password` | `DGS_DASHBOARD_PASSWORD` | 未設定（儀表板只接受本機連線） |
 | `guest_asset_base`、`guest_asset_key_id`、`guest_asset_secret` | — | 未設定（單一 APK 的資料下載位置與 R2 金鑰） |

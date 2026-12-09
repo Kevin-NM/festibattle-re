@@ -18,6 +18,8 @@
 
 對戰要用遊戲原本的對戰伺服器（原生 DGS），它只能跑在 Android 上，所以要開戰，主機必須是有 MuMu 的 Windows PC。seedbox 這類 Linux 主機只能開大廳和房間，不能開戰。
 
+PC 主機的對戰另外需要一套 Android 端的 DGS 環境，這部分還沒有自動化，見 [docs/native-re-multiplayer.md](docs/native-re-multiplayer.md)。
+
 ## 三種玩法
 
 1. **PC 主機**：Windows PC 跑 MuMu 和 `start.bat`。Main 模擬器就是主機玩家。
@@ -53,7 +55,7 @@ Guest RE 有兩種安裝檔：
 | `deploy/seedbox/` | Linux 主機部署腳本、R2 金鑰設定 | 原始碼 |
 | `i18n/` | 繁體中文譯文與匯入工具 | 原始碼 |
 | `research/` | 逆向分析用的 probe、Frida hook、反組譯工具、Unity co-op 原型 | 原始碼 |
-| `docs/` | 操作說明；`docs/history/` 是過去的交接與架構紀錄 | 文件 |
+| `docs/` | 說明文件 | 文件 |
 | `data/` | 遊戲資產、快取種子、擷取回應、原始 APK、IL2CPP dump | 只在本機 |
 | `server/certs/`、`server/*.json` | 憑證、私鑰、帳號身分、存檔、設定 | 只在本機 |
 | `work/` | APK 建置產物、實驗用副本、暫存 | 只在本機 |
@@ -73,13 +75,13 @@ python run_tests.py
 
 - [Clone 之後還缺什麼](docs/local-files.md)
 - [PC 主機設定與啟動](docs/setup.md)
-- [區網房間、啟動與沒有 Main 的伺服器](docs/local-room-lobby.md)
-- [原生 RE 多人對戰（兩台 MuMu 與原生 DGS）](docs/native-re-multiplayer.md)
-- [區網存取與 DNS](docs/lan-access.md)
+- [共用房間服務（PC 模式、standalone 模式）](docs/local-room-lobby.md)
+- [架構：原本的服務和本專案怎麼取代](docs/architecture.md)
+- [對戰、NPC 與房內設定](docs/native-re-multiplayer.md)
+- [讓原版客戶端從區網連進來（DNS）](docs/lan-access.md)
 - [Guest RE 客戶端與建置](docs/guest-re-prototype.md)
 - [遊戲文字語言與翻譯流程](docs/i18n.md)
 - [放在 seedbox 上（Tailscale、R2、儀表板）](deploy/seedbox/README.md)
 - [朋友安裝說明（範本）](docs/friend-install.md)
-- [轉蛋篩選的原生入口調查](docs/gacha-filter-native-entry.md)
-- [過去的交接與架構紀錄](docs/history/)
+- [扭蛋篩選：入口與原生修補選項](docs/gacha-filter-native-entry.md)
 - [給 AI 代理的工作說明](AGENTS.md)（Claude Code 讀 [CLAUDE.md](CLAUDE.md)，它會引入 AGENTS.md）

@@ -12,6 +12,8 @@
 !/client/
 !/research/
 !/docs/
+# Handoff notes written for earlier agent sessions stay on this machine.
+/docs/history/
 !/i18n/
 !/deploy/
 !/.gitattributes

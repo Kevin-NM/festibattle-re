@@ -8,7 +8,7 @@
 2. 用 Unity `6000.3.27f1` 開啟 `research/unity-coop-prototype/unity`，進入 `Assets/Arena.unity` 後按 Play。桌面版也可用 Unity 的 `Lan Co-op > Build Windows Player` 選單打包。
 3. 第一端選 **Create room**，第二端填入房碼並選 **Join**。用方向鍵或 WASD 移動。
 
-兩台電腦在同一個區網時，以 `python research/unity-coop-prototype/server.py --bind 0.0.0.0` 啟動，並在兩端填伺服器電腦的區網位址，例如 `http://192.168.1.114:17891`。這版的 HTTP 介面供信任的本機與區網環境使用。
+兩台電腦在同一個區網時，以 `python research/unity-coop-prototype/server.py --bind 0.0.0.0` 啟動，並在兩端填伺服器電腦的區網位址，例如 `http://192.168.1.20:17891`。這版的 HTTP 介面供信任的本機與區網環境使用。
 
 ## 場次與同步
 

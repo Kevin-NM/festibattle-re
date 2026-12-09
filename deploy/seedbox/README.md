@@ -44,7 +44,7 @@
 4. **產生房間服務憑證（在電腦上）**：把區網位址和上一步的 Tailscale 位址都寫進去，再把這個檔案複製到主機（SSH 會問密碼）：
 
    ```powershell
-   python server/make_prizm_cert.py server/certs/prizm_guest.crt 192.168.1.114 100.x.x.x
+   python server/make_prizm_cert.py server/certs/prizm_guest.crt <區網位址> 100.x.x.x
    ```
 
    ```powershell
@@ -98,7 +98,7 @@ Tailscale 會把連到 seedbox 的每個埠轉給本機 `127.0.0.1`，共用主�
 4. 上傳資料包（隱藏輸入金鑰，不寫入 rclone 設定檔；需要 [rclone](https://rclone.org/downloads/)）：
 
    ```powershell
-   python deploy\seedbox\r2_keys.py upload --account <帳號ID> --bucket festibattle-guest --folder <資料夾> --packs work\guest-re\one-apk-2026-12-08d\packs
+   python deploy\seedbox\r2_keys.py upload --account <帳號ID> --bucket festibattle-guest --folder <資料夾> --packs <one_apk.py 的輸出資料夾>\packs
    ```
 
 5. 把唯讀金鑰存到 seedbox 的 `server/settings.local.json`（權限 600），再重啟伺服器：
