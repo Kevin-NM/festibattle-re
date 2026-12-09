@@ -3,6 +3,8 @@
 /*
 !/.gitignore
 !/README.md
+!/AGENTS.md
+!/CLAUDE.md
 !/start.bat
 !/run_tests.py
 !/server/

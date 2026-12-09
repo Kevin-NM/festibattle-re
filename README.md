@@ -82,3 +82,4 @@ python run_tests.py
 - [朋友安裝說明（範本）](docs/friend-install.md)
 - [轉蛋篩選的原生入口調查](docs/gacha-filter-native-entry.md)
 - [過去的交接與架構紀錄](docs/history/)
+- [給 AI 代理的工作說明](AGENTS.md)（Claude Code 讀 [CLAUDE.md](CLAUDE.md)，它會引入 AGENTS.md）
