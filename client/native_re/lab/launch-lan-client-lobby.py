@@ -17,7 +17,9 @@ import lan_room_server as app
 from local_room_lobby import Lobby, RoomSession
 
 
-HOST = "192.168.1.114"
+import local_settings  # noqa: E402
+
+HOST = local_settings.GUEST_HOST
 GUEST_SERIAL = "127.0.0.1:16384"
 DEFAULT_ROOM_RULE = None
 NPC_RULES = {}

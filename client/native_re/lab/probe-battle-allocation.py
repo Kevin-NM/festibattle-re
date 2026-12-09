@@ -12,6 +12,7 @@ from urllib.parse import parse_qs
 from uuid import uuid4
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "lobby"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "server"))
 import lan_room_server as app
 from local_room_lobby import INFO, RPC_STATUS_OK, RoomSession, SPECTATOR_TEAM
 
@@ -243,7 +244,8 @@ def main():
                 "--guest-prizm": "17890", "--guest-artwork-port": "4481"}
     if len(sys.argv) != 1:
         raise SystemExit("This probe only runs on its isolated ports and snapshot.")
-    battle_host = "192.168.1.114"
+    import local_settings
+    battle_host = local_settings.GUEST_HOST
     snapshot = Path(__file__).with_name("battle-allocation-state")
     sys.argv.extend(["--guest-host", battle_host, "--state", str(snapshot),
                      "--guest-prizm-cert", "server/certs/prizm_lan.crt"])

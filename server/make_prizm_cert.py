@@ -9,7 +9,7 @@ build works with all of them.  The leaf is signed by the local API CA
 (certs/apica.crt and .key) and uses the room service key (certs/prizm.key);
 it lasts until the CA does.  A new certificate means a new Guest build.
 
-    python server/make_prizm_cert.py server/certs/prizm_guest.crt 192.168.1.114 100.64.1.2
+    python server/make_prizm_cert.py server/certs/prizm_guest.crt 192.168.1.20 100.64.1.2
 """
 
 import argparse

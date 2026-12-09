@@ -37,11 +37,11 @@ class IssueTest(unittest.TestCase):
 
     def test_lists_every_address_and_chains_to_the_ca(self):
         from cryptography import x509
-        leaf, ca = x509.load_pem_x509_certificates(self.issue(["192.168.1.114", "100.101.102.103"]))
+        leaf, ca = x509.load_pem_x509_certificates(self.issue(["192.168.1.20", "100.101.102.103"]))
         self.assertEqual(ca, self.ca)
         names = leaf.extensions.get_extension_for_class(x509.SubjectAlternativeName).value
         self.assertEqual(names.get_values_for_type(x509.IPAddress),
-                         [ipaddress.IPv4Address("192.168.1.114"), ipaddress.IPv4Address("100.101.102.103")])
+                         [ipaddress.IPv4Address("192.168.1.20"), ipaddress.IPv4Address("100.101.102.103")])
         self.assertEqual(leaf.public_key().public_numbers(), self.key.public_key().public_numbers())
         leaf.verify_directly_issued_by(self.ca)
         self.assertEqual(leaf.not_valid_after_utc, self.ca.not_valid_after_utc)

@@ -9,7 +9,9 @@ import argparse
 import struct
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 
-SO = r"D:\Claude\Unity\FestibattleRE\data\extract\libil2cpp.so"
+import os
+
+SO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "extract", "libil2cpp.so")
 
 
 def main():

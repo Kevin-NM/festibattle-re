@@ -1,7 +1,7 @@
 {
-  "adb": "C:\Program Files\Netease\MuMuPlayer\nx_main\adb.exe",
+  "adb": "C:/Program Files/Netease/MuMuPlayer/nx_main/adb.exe",
   "main_serial": "127.0.0.1:16416",
   "guest_serial": "127.0.0.1:16384",
-  "guest_host": "192.168.1.114",
-  "frida_python": "D:\path\to\frida16-venv\Scripts\python.exe"
+  "guest_host": "192.168.1.20",
+  "frida_python": "C:/path/to/frida16-venv/Scripts/python.exe"
 }

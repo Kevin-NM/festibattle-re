@@ -33,6 +33,10 @@ if not defined CFG_OK (
   echo [X] 無法讀取本機設定。請執行 python server\local_settings.py 查看錯誤。
   goto failed
 )
+if not defined CFG_GUEST_HOST (
+  echo [X] 尚未設定這台電腦的區網位址。請在 server\settings.local.json 設定 "guest_host"，或設定環境變數 DGS_GUEST_HOST。
+  goto failed
+)
 
 if /i "%~1"=="_server" goto server
 

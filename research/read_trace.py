@@ -1,10 +1,10 @@
-import json, struct, subprocess, sys
+import json, os, struct, subprocess, sys
 
 ADB = r'C:/Program Files/Netease/MuMuPlayer/nx_main/adb.exe'
 SERIAL = 'emulator-5556'
 BASE = 0x79afce400000
 PID = sys.argv[1] if len(sys.argv) > 1 else subprocess.check_output([ADB, '-s', SERIAL, 'shell', 'su', '0', 'pidof', 'jp.colopl.gvg'], text=True).strip().split()[0]
-MANIFEST = sys.argv[2] if len(sys.argv) > 2 else r'D:/Claude/Unity/FestibattleRE/work/custom_battle/libil2cpp.hud_probe1.json'
+MANIFEST = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'work', 'custom_battle', 'libil2cpp.hud_probe1.json')
 
 m = json.load(open(MANIFEST))
 trace_va = m['waiting_trace_va']

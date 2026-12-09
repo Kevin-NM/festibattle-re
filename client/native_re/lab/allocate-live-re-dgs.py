@@ -18,12 +18,15 @@ import msgpack
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "server"))
+import local_settings  # noqa: E402
+
 context = ssl.create_default_context(cafile=str(ROOT / "server/certs/apica.crt"))
 context.check_hostname = False
 
 
 def room(port):
-    with closing(HTTPSConnection("192.168.1.114", port, context=context, timeout=5)) as connection:
+    with closing(HTTPSConnection(local_settings.GUEST_HOST, port, context=context, timeout=5)) as connection:
         connection.request("POST", "/api/user/login", b"\x80")
         response = connection.getresponse()
         auth = response.getheader("Authorization")

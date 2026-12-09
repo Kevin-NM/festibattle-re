@@ -9,7 +9,7 @@ from unittest.mock import Mock
 from lan_dns import HEADER, TCPHandler, TCPServer, UDPHandler, UDPServer, Upstream, answer, read_tcp_packet, tcp_frame
 
 
-ADDRESS = socket.inet_aton("192.168.1.114")
+ADDRESS = socket.inet_aton("192.168.1.20")
 
 
 def query(name, qtype=1):

@@ -17,10 +17,10 @@ class LocalSettingsTest(unittest.TestCase):
             self.path.write_text(json.dumps(stored), encoding="utf-8")
         return {key: value for key, (value, _) in local_settings.load(str(self.path), environ or {}).items()}
 
-    def test_defaults_match_the_original_mumu_setup(self):
+    def test_defaults_match_mumu_and_leave_the_lan_address_unset(self):
         values = self.load()
         self.assertEqual((values["main_serial"], values["guest_serial"], values["guest_host"]),
-                         ("127.0.0.1:16416", "127.0.0.1:16384", "192.168.1.114"))
+                         ("127.0.0.1:16416", "127.0.0.1:16384", ""))
 
     def test_file_overrides_defaults_and_environment_overrides_file(self):
         stored = {"main_serial": "127.0.0.1:5555", "guest_host": "10.0.0.2"}

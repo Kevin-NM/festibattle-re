@@ -4,7 +4,9 @@ import bisect
 import re
 import sys
 
-INDEX = r"D:\Claude\Unity\FestibattleRE\data\capture\api_index2.txt"
+import os
+
+INDEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "capture", "api_index2.txt")
 
 names = {}
 with open(INDEX, encoding="utf-8", errors="replace") as f:

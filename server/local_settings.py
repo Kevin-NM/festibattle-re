@@ -28,7 +28,7 @@ _SPEC = {
             r"C:\Program Files\Netease\MuMuPlayer\nx_main\adb.exe"),
     "main_serial": (("DGS_SERIAL", "FESTIB_SERIAL"), "127.0.0.1:16416"),
     "guest_serial": (("DGS_GUEST_SERIAL",), "127.0.0.1:16384"),
-    "guest_host": (("DGS_GUEST_HOST", "FESTIBATTLE_LAN_HOST"), "192.168.1.114"),
+    "guest_host": (("DGS_GUEST_HOST", "FESTIBATTLE_LAN_HOST"), ""),
     "frida_python": (("DGS_FRIDA_PY",),
                      os.path.join(ROOT, "work", "scratch_frida", "venv16", "Scripts", "python.exe")),
     # HTTPS folder of the Guest asset packs for the one-APK Guest build

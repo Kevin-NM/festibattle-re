@@ -3,7 +3,7 @@
 # Usage: boot_capture.sh <tag> [pre_tap_wait] [post_tap_wait]
 ADB="C:/Program Files/Netease/MuMuPlayer/nx_main/adb.exe"
 DEV="127.0.0.1:16416"
-OUT="D:/Claude/Unity/FestibattleRE/data/capture"
+OUT="$(cd "$(dirname "$0")/.." && pwd)/data/capture"
 TAG="${1:-run}"
 PRE="${2:-50}"
 POST="${3:-35}"
