@@ -12,6 +12,8 @@
 
 ## 第一次設定
 
+每個檔案的來源與產生方式見 [local-files.md](local-files.md)。
+
 1. 依 [data/README.md](../data/README.md) 放入遊戲資料與擷取回應。
 2. 封存的帳號身分：把 `server/account.example.json` 複製成 `server/account.local.json` 再填入。沒有這個檔案時，伺服器會用佔位身分啟動。
 3. 本機憑證放在 `server/certs/`。Guest 至少需要房間服務憑證 `prizm_guest.crt`，用 `server/make_prizm_cert.py` 產生。

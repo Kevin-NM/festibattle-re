@@ -2,7 +2,7 @@
 
 フェスバ+（Festibattle）官方服務已於 2026-11-11 結束，這是私人保存專案。我們在本機重建了遊戲 API、存檔和自訂房大廳，讓原本的 Android 客戶端離線也能玩，還支援區網、Tailscale 的真人對戰和 NPC。
 
-僅供私人保存與研究。本 repo 只有原始碼和文件，**不含遊戲資料、APK、憑證、帳號或存檔**，這些都留在本機（見〈目錄〉）。
+僅供私人保存與研究。本 repo 只有原始碼和文件，**不含遊戲資料、APK、憑證、帳號或存檔**，這些都留在本機。clone 下來後缺哪些、自己抓的檔案放哪裡，見 [docs/local-files.md](docs/local-files.md)。
 
 ## 能做什麼
 
@@ -30,6 +30,7 @@ Guest RE 有兩種安裝檔：
 
 ## 開始使用
 
+- clone 後還缺的檔案和放置位置：[docs/local-files.md](docs/local-files.md)
 - PC 主機的需求、第一次設定、啟動、帳號：[docs/setup.md](docs/setup.md)
 - 建置 Guest RE（手機用的客戶端）：[docs/guest-re-prototype.md](docs/guest-re-prototype.md)
 - Linux 主機、Tailscale、R2：[deploy/seedbox/README.md](deploy/seedbox/README.md)
@@ -70,6 +71,7 @@ python run_tests.py
 
 ## 文件
 
+- [Clone 之後還缺什麼](docs/local-files.md)
 - [PC 主機設定與啟動](docs/setup.md)
 - [區網房間、啟動與沒有 Main 的伺服器](docs/local-room-lobby.md)
 - [原生 RE 多人對戰（兩台 MuMu 與原生 DGS）](docs/native-re-multiplayer.md)
