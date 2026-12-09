@@ -65,10 +65,17 @@ start_dashboard() {
         echo "Dashboard not started: set dashboard_password in server/settings.local.json first." >&2
         return 0
     fi
-    (cd "$ROOT/server" && nohup python3 -u savedata_server.py "$DASHBOARD_PORT" >"$RUN/dashboard.log" 2>&1 &
+    # Background only python itself: its PID goes to the pid file, and no
+    # shell is left holding this terminal (or an ssh session) open.
+    (cd "$ROOT/server" || exit 1
+     nohup python3 -u savedata_server.py "$DASHBOARD_PORT" </dev/null >"$RUN/dashboard.log" 2>&1 &
      echo $! >"$RUN/dashboard.pid")
     sleep 2
-    running dashboard && echo "dashboard started on port $DASHBOARD_PORT"
+    if running dashboard; then
+        echo "dashboard started on port $DASHBOARD_PORT"
+    else
+        echo "dashboard stopped right away; see $RUN/dashboard.log" >&2
+    fi
 }
 
 case "${1:-}" in
