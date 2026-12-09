@@ -36,6 +36,7 @@ import threading
 import msgpack
 
 import state_store
+import fixed_overrides
 import text_dictionary
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -202,22 +203,25 @@ def dictionary(language):
 
 
 def localized_fixed_data(data_type, language):
-    """Bytes of a translated fixed-data table, or None to serve the original."""
-    if language == ORIGINAL:
-        return None
-    translation = _translation_path(language, data_type)
+    """Bytes of a fixed-data table as served: translated for `language` and
+    with the local changes of fixed_overrides; None to serve the original file
+    unchanged."""
+    translated = language != ORIGINAL
+    translation = _translation_path(language, data_type) if translated else None
     original = os.path.join(FIXED_DATA_DIR, f"{data_type}.msgpack")
     key = (str(data_type), language)
-    stamp = (_mtime(translation), _mtime(original), text_dictionary.stamp(I18N_DIR, language))
+    stamp = (_mtime(translation) if translation else None, _mtime(original),
+             text_dictionary.stamp(I18N_DIR, language) if translated else None,
+             fixed_overrides.VERSION)
     if stamp[1] is None:
         return None
     with _CACHE_LOCK:
         cached = _CACHE.get(key)
         if cached and cached[0] == stamp:
             return cached[1]
-    words = dictionary(language)
+    words = dictionary(language) if translated else None
     body = None
-    if stamp[0] is not None or words:
+    if stamp[0] is not None or words or fixed_overrides.applies_to(data_type):
         with open(original, "rb") as f:
             data = msgpack.unpackb(f.read(), raw=False, strict_map_key=False)
         changed = False
@@ -227,7 +231,9 @@ def localized_fixed_data(data_type, language):
             for line in apply_translations(data, translations):
                 print(f"  ! {language} fixed-data {data_type} kept original: {line}", flush=True)
             changed = True
-        changed |= words.apply(data) > 0
+        if words:
+            changed |= words.apply(data) > 0
+        changed |= fixed_overrides.apply(data_type, data)
         if changed:
             body = msgpack.packb(data, use_bin_type=True)
     with _CACHE_LOCK:
@@ -252,9 +258,8 @@ def localize_response(body, language):
 
 
 def localize_check_version(body, language):
-    """Point a check-version answer at the translated tables for `language`."""
-    if language == ORIGINAL:
-        return body
+    """Point a check-version answer at the tables served for `language`
+    (translated, or changed by fixed_overrides)."""
     data = msgpack.unpackb(body, raw=False, strict_map_key=False)
     summaries = data.get("dataSummaries") if isinstance(data, dict) else None
     if not isinstance(summaries, list) or not isinstance(data.get("dataVersion"), int):

@@ -146,5 +146,37 @@ class CheckVersionTest(LanguageTestCase):
         self.assertEqual(gl.localize_check_version(body, ZH), body)
 
 
+class FixedOverridesTest(LanguageTestCase):
+    """fixed_overrides: collab heroes get their 3D model in the icon editor."""
+
+    def write_charas(self, rows):
+        path = Path(gl.FIXED_DATA_DIR) / "101.msgpack"
+        path.write_bytes(msgpack.packb({"fixedDataList": {"charas": rows}}, use_bin_type=True))
+
+    def test_collab_heroes_get_their_3d_model_in_every_language(self):
+        collab = {"id": 39, "name": "リヴァイ", "category": 1, "canUseInUgc": True}
+        hero = {"id": 1, "name": "アイリス", "category": 1, "canUseInUgc": True,
+                "canUse3dModelInUgc": True}
+        npc = {"id": 991, "name": "ドクター", "category": 3, "canUseInUgc": True}
+        self.write_charas([collab, hero, npc])
+        for language in ("ja", ZH):
+            with self.subTest(language=language):
+                body = gl.localized_fixed_data(101, language)
+                rows = msgpack.unpackb(body, raw=False)["fixedDataList"]["charas"]
+                self.assertEqual([row.get("canUse3dModelInUgc") for row in rows], [True, True, None])
+                summaries = [{"type": 101, "hash": "x", "size": 1}, {"type": 102, "hash": "y", "size": 2}]
+                answer = msgpack.unpackb(gl.localize_check_version(msgpack.packb(
+                    {"dataVersion": 1772416800, "dataSummaries": summaries}, use_bin_type=True),
+                    language), raw=False)
+                self.assertEqual(answer["dataSummaries"][0]["hash"], hashlib.sha256(body).hexdigest())
+                self.assertEqual(answer["dataSummaries"][1], {"type": 102, "hash": "y", "size": 2})
+                self.assertGreater(answer["dataVersion"], 1772416800)
+
+    def test_tables_without_collab_heroes_stay_the_original(self):
+        self.write_charas([{"id": 1, "name": "アイリス", "category": 1, "canUseInUgc": True,
+                            "canUse3dModelInUgc": True}])
+        self.assertIsNone(gl.localized_fixed_data(101, "ja"))
+
+
 if __name__ == "__main__":
     unittest.main()
