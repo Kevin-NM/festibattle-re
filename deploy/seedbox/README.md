@@ -74,6 +74,16 @@
 - 停止：`sh deploy/seedbox/festi.sh stop`。紀錄在 `~/festibattle/run/`。
 - 主機上的存檔是獨立的一份：之後在電腦上玩的進度不會自動同步過去，反之亦然。
 
+## Dashboard（存檔管理）
+
+Tailscale 會把連到 seedbox 的每個埠轉給本機 `127.0.0.1`，共用主機的其他使用者也連得到 `127.0.0.1`，所以 Dashboard 一定要有密碼：
+
+1. 在 `server/settings.local.json` 加上 `"dashboard_password": "<密碼>"`（或環境變數 `DGS_DASHBOARD_PASSWORD`）。
+2. 在 `deploy/seedbox/festi.env` 設 `DASHBOARD_PORT=<空的埠>`。
+3. `deploy/seedbox/festi.sh start`。沒有密碼時 Dashboard 不會啟動。
+
+手機或電腦連上 Tailscale 後開 `http://<Tailscale 位址>:<埠>/`，瀏覽器會跳出登入框：使用者名稱隨意，密碼填上面那組。操作模擬器（ADB）的功能在 seedbox 上不能用。
+
 ## 單一 APK：遊戲資料放 Cloudflare R2
 
 單一 APK（`client/guest_re/one_apk.py`，約 350 MB）不含遊戲資料。第一次開啟時，啟動器向伺服器要每個資料包的下載網址，再從 Cloudflare R2 直接下載 13 個資料包（共 5.4 GB）。R2 不收下載流量費，資料也不經過 seedbox。

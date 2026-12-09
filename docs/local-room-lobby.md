@@ -27,6 +27,7 @@ python lobby/lan_room_server.py --standalone --guest-host <手機連線用的位
 - 不開 Main 的入口、不需要 ADB 綁定；本機迴路來的連線也當成 Guest，存檔只看登入身分（loginId／token），Dashboard 目前選的存檔也能從 Guest 登入（用封存帳號的 loginId）。
 - 經 Tailscale 免權限模式轉進來的連線都來自 `127.0.0.1`，無法依位址分語言，所以每種遊戲文字語言有自己的 HTTPS 埠：日本語用 `--guest-https`，繁體中文用下一個埠。Guest 啟動器呼叫 `/re/game-language` 時，伺服器回傳該語言的 `port`，啟動器改用那個埠啟動遊戲與遊戲內網頁。
 - `--guest-host` 是手機連線用的位址（寫進房間服務的連線資訊與頭像網址），`--bind-host` 是實際監聽的位址。
+- 經 Tailscale 進來的手機都是 `127.0.0.1`，伺服器分不出是哪一台。伺服器在 `/re/game-language` 回 `deviceRelay`，Guest 啟動器就在手機本機開一個轉接（`GuestRelay.java`），讓遊戲、遊戲內網頁和啟動器自己的請求都經過它；每條連線在 TLS 之前先送一行 `FESTI-DEVICE <金鑰>`（每次安裝隨機產生），TLS 仍是遊戲與伺服器端對端。伺服器記住每個裝置金鑰最近用的存檔，所以房間的 NPC 按鈕和「対戦設定」的背景登入（不帶 loginId）能對到同一個玩家。直接連 TLS 的舊版本照常可用，只是沒有這兩個按鈕。
 - 不能打對戰：原生 DGS 需要 Android 環境。
 
 ## 自動驗證
