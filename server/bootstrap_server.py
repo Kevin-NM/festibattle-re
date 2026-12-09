@@ -31,6 +31,7 @@ import gacha_lib  # local gacha simulator (replaces the static recorded spin)
 import gacha_web  # gacha screen WebViews: banner detail + list filter
 import battle_lib  # offline practice-ground (single-player) battle seed
 import custom_battle  # separate custom-room local-authority seed
+import chara_missions  # hero missions rebuilt from the save
 import custom_maps
 import device_registry
 import episode_lib
@@ -302,6 +303,7 @@ ACCOUNT_ROUTES = {"/api/user/login", "/api/user/register",
 # game text language makes it download every table again.
 TITLE_ROUTES = ACCOUNT_ROUTES | {"/api/game/bootstrap", "/api/game/provision",
                                  "/api/fixed-data/check-version", "/api/fixed-data/load"}
+CHARA_MISSION_ROUTES = ("/api/chara-mission/list", "/api/chara-mission/top")
 # Main-emulator features that never answer LAN devices.
 LOCAL_ONLY_ROUTES = {"/api/custom-match/local-start", "/api/match/battle-finish",
                      "/api/training/start"}
@@ -937,6 +939,19 @@ def response_for(path, advertised_host=None):
             # Registration and transfers are answered in H._account_route.
             token = account_lib.session_token(guest)
             extra = dict(extra, Authorization=f"Bearer {token}")
+    if HAVE_MSGPACK and p in CHARA_MISSION_ROUTES:
+        # Rebuilt per hero from the save (chara_missions.py); the archive
+        # only holds two heroes' lists.
+        pdata = _merged_top()[0]
+        if p == "/api/chara-mission/top":
+            answer = chara_missions.top_body(pdata)
+        else:
+            try:
+                chara_id = int(dict(parse_qsl(path.partition("?")[2])).get("charaId", ""))
+            except ValueError:
+                chara_id = 0
+            answer = chara_missions.list_body(chara_id, pdata)
+        body = msgpack.packb(answer, use_bin_type=True)
     if HAVE_MSGPACK and p == "/api/user/top":
         try:
             data = msgpack.unpackb(body, raw=False, strict_map_key=False)
