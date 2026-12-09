@@ -424,6 +424,7 @@ def main():
         for listener in others:
             Thread(target=listener.serve_forever, daemon=True).start()
             stack.callback(listener.shutdown)
+        bootstrap.prepare_languages_in_background()
         main_api.serve_forever()
 
 

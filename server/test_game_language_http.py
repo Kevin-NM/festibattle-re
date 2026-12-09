@@ -71,6 +71,16 @@ class GameLanguageHttpTest(unittest.TestCase):
         self.assertEqual(self.chara_table(), japanese)
         self.assertEqual(self.check_version(), japanese_version)
 
+    def test_prepared_languages_answer_from_the_cache(self):
+        times = bootstrap.prepare_languages()
+        self.assertEqual(set(times), set(gl.LANGUAGES))
+        with patch.object(bootstrap.ui_text, "build_manifest", side_effect=AssertionError("rebuilt")), \
+                patch.object(gl.msgpack, "unpackb", side_effect=AssertionError("re-read")):
+            answer = json.loads(self.get(f"/re/game-language?lang={ZH}"))
+            self.assertEqual(answer["files"][0]["cache"], f"__manifests/manifest.abbm.{answer['assetHash']}")
+            for name in sorted(Path(gl.FIXED_DATA_DIR).glob("*.msgpack")):
+                gl.localized_fixed_data(name.stem, ZH)
+
     def test_unknown_language_is_refused(self):
         with self.assertRaises(HTTPError) as caught:
             self.get("/re/game-language?lang=en")

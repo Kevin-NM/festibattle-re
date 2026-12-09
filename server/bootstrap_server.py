@@ -10,12 +10,12 @@ api.gvg.colopl.jp -> 10.0.2.2 in the device /system/etc/hosts.
 
 Run:  python -I server/bootstrap_server.py [port]
 """
-import sys, ssl, os, datetime, struct, shutil, glob, io, json, re, traceback
+import sys, ssl, os, datetime, struct, shutil, glob, io, json, re, time, traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from contextvars import ContextVar
 from ipaddress import IPv4Address
 from sqlite3 import Error as DatabaseError
-from threading import Lock
+from threading import Lock, Thread
 from urllib.parse import parse_qsl, unquote
 from uuid import NAMESPACE_URL, uuid5
 
@@ -223,6 +223,37 @@ def _ui_text_files(language):
         asset_hash, files = ui_text.cache_files(game_language.ORIGINAL, MANIFEST_HASH)
     return asset_hash, [{key: entry[key] for key in ("cache", "url", "size", "md5")}
                         for entry in files]
+
+
+def prepare_languages(languages=game_language.LANGUAGES):
+    """Build each language's UI text manifest and fixed-data tables now.
+
+    The first launcher request for a translated language would otherwise
+    build them itself (seconds on a slow host) and the launcher gives up.
+    Returns the seconds taken per language.
+    """
+    times = {}
+    for language in languages:
+        start = time.monotonic()
+        _ui_text_files(language)
+        for name in sorted(os.listdir(game_language.FIXED_DATA_DIR)):
+            if name.endswith(".msgpack"):
+                game_language.localized_fixed_data(name[:-len(".msgpack")], language)
+        times[language] = time.monotonic() - start
+    return times
+
+
+def prepare_languages_in_background(languages=game_language.LANGUAGES):
+    def run():
+        try:
+            times = prepare_languages(languages)
+        except (OSError, ValueError) as error:
+            print(f"  [ui-text] preparing languages failed: {error}", flush=True)
+            return
+        done = ", ".join(f"{language} {seconds:.1f}s" for language, seconds in times.items())
+        print(f"  [ui-text] languages ready: {done}", flush=True)
+
+    Thread(target=run, name="prepare-languages", daemon=True).start()
 
 
 def _localize_provision(body):
@@ -2386,6 +2417,7 @@ def main():
     srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
     print(f"[dgs-bootstrap] HTTPS {net.BIND_HOST}:{port}  cert={os.path.basename(CERT)}  "
           f"msgpack_lib={HAVE_MSGPACK} — waiting for api.gvg.colopl.jp traffic…", flush=True)
+    prepare_languages_in_background()
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
