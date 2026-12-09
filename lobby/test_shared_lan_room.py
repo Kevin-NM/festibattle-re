@@ -252,3 +252,44 @@ class StandaloneTest(unittest.TestCase):
                 status, _, auth = get(ja, "/api/user/login", {"loginId": login})
                 self.assertEqual(status, 200, login)
                 self.assertTrue(auth)
+
+            # The Guest relay names the device before TLS, so the launcher's
+            # background login (NPC button, no loginId) finds the same save.
+            class Relayed(HTTPSConnection):
+                def __init__(self, port, device):
+                    super().__init__("127.0.0.1", port, timeout=10, context=context)
+                    self.device = device
+
+                def connect(self):
+                    raw = socket.create_connection(("127.0.0.1", self.port), timeout=10)
+                    raw.sendall(b"FESTI-DEVICE " + self.device + b"\r\n")
+                    self.sock = context.wrap_socket(raw, server_hostname="api.gvg.colopl.jp")
+
+            def relayed(port, device, path, body=None, auth=None):
+                connection = Relayed(port, device)
+                try:
+                    connection.request("GET" if body is None else "POST", path,
+                                       None if body is None else msgpack.packb(body),
+                                       {"Authorization": auth} if auth else {})
+                    response = connection.getresponse()
+                    return response.status, response.read(), response.getheader("Authorization")
+                finally:
+                    connection.close()
+
+            phone, idle, later = b"a" * 64, b"b" * 64, b"c" * 64
+            self.assertTrue(json.loads(relayed(zh, phone, "/re/game-language?lang=zh-TW")[1])
+                            ["deviceRelay"])
+            status, _, auth = relayed(ja, phone, "/api/user/login",
+                                      {"loginId": accounts.legacy_login_id(other)})
+            self.assertEqual(status, 200)
+            status, _, background = relayed(zh, phone, "/api/user/login", {})
+            self.assertEqual((status, background), (200, auth))
+            # An unknown device, or no relay at all, still needs a loginId.
+            self.assertEqual(relayed(ja, idle, "/api/user/login", {})[0], 400)
+            self.assertEqual(get(ja, "/api/user/login", {})[0], 400)
+            # A device that only used its session token is known too.
+            self.assertEqual(relayed(ja, later, "/api/user/top", auth=auth)[0], 200)
+            self.assertEqual(relayed(ja, later, "/api/user/login", {})[2], auth)
+            # A malformed preface gets no TLS at all.
+            with self.assertRaises((ssl.SSLError, OSError)):
+                relayed(ja, b"z" * 64, "/re/game-language?lang=ja")

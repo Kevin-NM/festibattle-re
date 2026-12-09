@@ -7,6 +7,7 @@ from http.client import HTTPException, HTTPSConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from ipaddress import IPv4Address
 import json
+import re
 from pathlib import Path
 import shutil
 import socket
@@ -53,12 +54,38 @@ class BoundListener:
             raise OSError(f"{self.room_label} {host}:{port}: {exc}") from exc
 
 
+DEVICE_PREFACE = re.compile(rb"FESTI-DEVICE ([0-9a-f]{64})\r\n")
+DEVICE_PREFACE_SIZE = len(b"FESTI-DEVICE ") + 64 + 2
+
+
+def read_device_preface(request):
+    """The device key the Guest launcher's relay sends before TLS, or None
+    when the client starts TLS directly.  Raises OSError for a bad preface."""
+    first = request.recv(1, socket.MSG_PEEK)
+    if first != b"F":
+        return None
+    preface = b""
+    while len(preface) < DEVICE_PREFACE_SIZE:
+        chunk = request.recv(DEVICE_PREFACE_SIZE - len(preface))
+        if not chunk:
+            raise OSError("connection closed in the device preface")
+        preface += chunk
+    match = DEVICE_PREFACE.fullmatch(preface)
+    if match is None:
+        raise OSError("bad device preface")
+    return match.group(1).decode("ascii")
+
+
 class TLSListener(BoundListener):
+    device_relay = False
+
     def process_request_thread(self, request, address):
         try:
             request.settimeout(10)
+            device = read_device_preface(request) if self.device_relay else None
             tls = self.tls_context.wrap_socket(request, server_side=True)
             tls.settimeout(30)
+            tls.festi_device = device
         except OSError as exc:
             prizm.log(f"{self.room_label} TLS failed: {type(exc).__name__}")
             request.close()
@@ -332,6 +359,7 @@ def standalone_listeners(stack, args):
                                             f"HTTPS ({language})"))
         api.game_language = language
         api.artwork_origin = origin
+        api.device_relay = True
         apis.append(api)
     bound = {api.game_language: api.server_address[1] for api in apis}
     for api in apis:

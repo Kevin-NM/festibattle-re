@@ -40,7 +40,8 @@ class LauncherLanguageTest(unittest.TestCase):
         switch = java.split("int gamePort = languagePort;")[1]
         # Another port: the game and its web pages move there before it starts.
         self.assertLess(switch.index('Os.setenv("FESTI_GUEST_PORT"'), switch.index("() -> startGame("))
-        self.assertIn("GuestWebRoute.configure(ipv4, gamePort", switch)
+        self.assertIn("GuestWebRoute.configure(target, targetPort", switch)
+        self.assertIn("? GuestRelay.start(ipv4, gamePort, deviceKey()) : gamePort;", switch)
 
 
 @unittest.skipUnless((ROOT / "data" / "apk" / "base.apk").is_file(), "needs data/apk/base.apk")
@@ -88,6 +89,26 @@ class TailscaleAddressTest(unittest.TestCase):
         for first in ("10", "172", "192"):
             self.assertIn(f"octets[0] == {first}", java)
             self.assertIn(f"address[0] == {first}", native)
+
+
+class DeviceRelayTest(unittest.TestCase):
+    def test_relay_only_when_the_server_asks_and_preface_matches_the_server(self):
+        java = LAUNCHER.read_text(encoding="utf-8")
+        relay = (ROOT / "client" / "guest_re" / "GuestRelay.java").read_text(encoding="utf-8")
+        native = (ROOT / "client" / "guest_re" / "guest_network.c").read_text(encoding="utf-8")
+        self.assertIn('deviceRelay = answer.optBoolean("deviceRelay", false);', java)
+        self.assertIn("GuestRelay.start(ipv4, gamePort, deviceKey())", java)
+        self.assertIn('String target = deviceRelay ? "127.0.0.1" : ipv4;', java)
+        # The native redirect must accept the relay's loopback address.
+        self.assertIn("address[0] == 127", native)
+        # The relay's preface is what the server parses.
+        sys.path.insert(0, str(ROOT / "lobby"))
+        sys.path.insert(0, str(ROOT / "server"))
+        import lan_room_server
+        self.assertIn('"FESTI-DEVICE " + deviceKey + "\\r\\n"', relay)
+        sample = b"FESTI-DEVICE " + b"0" * 64 + b"\r\n"
+        self.assertEqual(len(sample), lan_room_server.DEVICE_PREFACE_SIZE)
+        self.assertTrue(lan_room_server.DEVICE_PREFACE.fullmatch(sample))
 
 
 class OneApkTest(unittest.TestCase):

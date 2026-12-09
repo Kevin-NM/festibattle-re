@@ -58,9 +58,10 @@ static int endpoint(unsigned char address[4], const char **address_text, unsigne
         }
         address[i] = value;
     }
-    /* Private LAN ranges, plus 100.64.0.0/10 (carrier-grade NAT), which is
-     * where Tailscale puts its devices. */
-    if (!(address[0] == 10
+    /* Private LAN ranges, 100.64.0.0/10 (carrier-grade NAT), which is where
+     * Tailscale puts its devices, and loopback for the launcher's relay to a
+     * standalone server (GuestRelay.java). */
+    if (!(address[0] == 10 || address[0] == 127
           || (address[0] == 100 && 64 <= address[1] && address[1] <= 127)
           || (address[0] == 172 && 16 <= address[1] && address[1] <= 31)
           || (address[0] == 192 && address[1] == 168))) {

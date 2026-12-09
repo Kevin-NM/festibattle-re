@@ -310,6 +310,29 @@ LOCAL_ONLY_ROUTES = {"/api/custom-match/local-start", "/api/match/battle-finish"
 # "new account" warning.
 LAN_CLIENT = ContextVar("lan_client", default=False)
 
+# Device keys of a standalone server's relayed connections (the Guest
+# launcher's relay sends one before TLS; lobby/lan_room_server.py reads it):
+# key -> the save that device last used (account_lib.MAIN or a save id).
+# Tailscale in userspace mode makes every phone 127.0.0.1, so this is how the
+# Guest's own background requests (NPC button) find the player's save.
+DEVICE_SAVES = {}
+_DEVICE_SAVES_LOCK = Lock()
+
+
+def remember_device_save(device, binding):
+    if device and binding is not None:
+        with _DEVICE_SAVES_LOCK:
+            DEVICE_SAVES[device] = binding if binding == account_lib.MAIN else binding["id"]
+
+
+def device_binding(device):
+    """The save a relayed device last used, or None."""
+    with _DEVICE_SAVES_LOCK:
+        saved = DEVICE_SAVES.get(device) if device else None
+    if saved is None or saved == account_lib.MAIN:
+        return saved
+    return next((slot for slot in sd.load_state()["slots"] if slot.get("id") == saved), None)
+
 
 # False on a server without the Main emulator (lan_room_server.py --standalone,
 # e.g. a remote host): no request counts as the PC's own loopback, and no save
@@ -1816,6 +1839,10 @@ class H(BaseHTTPRequestHandler):
                 if ports:
                     # One port per language: the launcher switches to it.
                     answer["port"] = ports[language]
+                if getattr(self.server, "device_relay", False):
+                    # Connections arrive without the phone's address: the
+                    # launcher relays them with a device key (DEVICE_SAVES).
+                    answer["deviceRelay"] = True
                 elif local:
                     game_language.set_main_language(language)
                 else:
@@ -1857,6 +1884,7 @@ class H(BaseHTTPRequestHandler):
             return
         try:
             binding = account_lib.binding_for_token(bearer_token(self.headers))
+            remember_device_save(self._device(), binding)
             if binding is None and not local:
                 serial = net.LAN_PEERS.get(self.client_address[0])
                 if serial and serial != sdsrv.SERIAL:
@@ -1904,6 +1932,10 @@ class H(BaseHTTPRequestHandler):
             if lan is not None:
                 LAN_CLIENT.reset(lan)
 
+    def _device(self):
+        """Device key the Guest relay sent before TLS, or None."""
+        return getattr(self.connection, "festi_device", None)
+
     def _send_msgpack(self, method, body, headers=None):
         self.send_response(200)
         self.send_header("Content-Type", "application/msgpack")
@@ -1949,8 +1981,12 @@ class H(BaseHTTPRequestHandler):
                 self._send_msgpack(method, mp_map({"loginId": login_id, "user": user}),
                                    {"Authorization": f"Bearer {token}"})
                 return
+            # The Guest's background login (NPC button) sends no loginId; on
+            # a standalone server its relay names the device instead.
+            remembered = device_binding(self._device()) if "loginId" not in request else None
             try:
-                binding = account_lib.binding_for_login(_field(request, "loginId"), device)
+                binding = (remembered if remembered is not None
+                           else account_lib.binding_for_login(_field(request, "loginId"), device))
             except account_lib.AccountError:
                 # The Main emulator logs in with the archived loginId, which a
                 # clone without account.local.json does not know; keep this
@@ -1980,8 +2016,10 @@ class H(BaseHTTPRequestHandler):
         finally:
             LAN_CLIENT.reset(lan)
             sd.REQUEST_SLOT.reset(context)
+        remember_device_save(self._device(), binding)
         who = "main" if binding == account_lib.MAIN else binding["id"]
-        print(f"  route=account:login -> {who}", flush=True)
+        print(f"  route=account:login -> {who}{' (device)' if remembered is not None else ''}",
+              flush=True)
         self._send_msgpack(method, resp, extra)
 
     @staticmethod

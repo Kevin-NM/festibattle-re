@@ -28,6 +28,8 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.security.SecureRandom;
+import java.util.Locale;
 import javax.net.ssl.HttpsURLConnection;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -44,6 +46,8 @@ public final class GuestSettingsActivity extends Activity {
     private SharedPreferences preferences;
     /** HTTPS port of the chosen language; a standalone server has one per language. */
     private volatile int languagePort;
+    /** The server wants every connection through GuestRelay (standalone server). */
+    private volatile boolean deviceRelay;
 
     /** Launcher text in Japanese, then Traditional Chinese. */
     private static String both(String japanese, String chinese) {
@@ -177,14 +181,19 @@ public final class GuestSettingsActivity extends Activity {
                             return;
                         }
                         int gamePort = languagePort;
-                        if (gamePort == serverPort) {
+                        if (gamePort == serverPort && !deviceRelay) {
                             startGame(ipv4, portText, gameLanguage);
                             return;
                         }
-                        // A standalone server answers each language on its own port.
+                        // A standalone server answers each language on its own
+                        // port, and tells phones apart only by the relay's key.
                         try {
-                            Os.setenv("FESTI_GUEST_PORT", Integer.toString(gamePort), true);
-                            GuestWebRoute.configure(ipv4, gamePort, getMainExecutor(),
+                            String target = deviceRelay ? "127.0.0.1" : ipv4;
+                            int targetPort = deviceRelay
+                                ? GuestRelay.start(ipv4, gamePort, deviceKey()) : gamePort;
+                            Os.setenv("FESTI_GUEST_ADDRESS", target, true);
+                            Os.setenv("FESTI_GUEST_PORT", Integer.toString(targetPort), true);
+                            GuestWebRoute.configure(target, targetPort, getMainExecutor(),
                                 () -> startGame(ipv4, portText, gameLanguage));
                         } catch (ErrnoException | IOException error) {
                             start.setEnabled(true);
@@ -252,6 +261,7 @@ public final class GuestSettingsActivity extends Activity {
      */
     private String registerLanguage(String gameLanguage, int serverPort) {
         languagePort = serverPort;
+        deviceRelay = false;
         JSONObject answer;
         try {
             HttpsURLConnection request = GuestWebRoute.openGameApi("/re/game-language?lang=" + gameLanguage);
@@ -274,6 +284,7 @@ public final class GuestSettingsActivity extends Activity {
                     throw new JSONException("bad port " + named);
                 }
                 languagePort = named;
+                deviceRelay = answer.optBoolean("deviceRelay", false);
             } finally {
                 request.disconnect();
             }
@@ -295,6 +306,22 @@ public final class GuestSettingsActivity extends Activity {
             return both("ゲームのテキストをダウンロードできませんでした。サーバーの起動と空き容量を確認してください。",
                         "無法下載遊戲文字檔案。請確認伺服器已啟動，並保留足夠空間。");
         }
+    }
+
+    /** Random key of this install, sent by GuestRelay so the server knows the device. */
+    private String deviceKey() {
+        String key = preferences.getString("device-key", "");
+        if (!key.matches("[0-9a-f]{64}")) {
+            byte[] random = new byte[32];
+            new SecureRandom().nextBytes(random);
+            StringBuilder hex = new StringBuilder(64);
+            for (byte value : random) {
+                hex.append(String.format(Locale.ROOT, "%02x", value & 0xff));
+            }
+            key = hex.toString();
+            preferences.edit().putString("device-key", key).commit();
+        }
+        return key;
     }
 
     private static String readSmall(InputStream input) throws IOException {
