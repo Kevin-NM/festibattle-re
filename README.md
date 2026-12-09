@@ -2,7 +2,7 @@
 
 フェスバ+（Festibattle）官方服務已於 2026-11-11 結束，這是私人保存專案。我們在本機重建了遊戲 API、存檔和自訂房大廳，讓原本的 Android 客戶端離線也能玩，還支援區網、Tailscale 的真人對戰和 NPC。
 
-僅供私人保存與研究。本 repo 只有原始碼和文件，**不含遊戲資料、APK、憑證、帳號或存檔**，這些都留在本機。clone 下來後缺哪些、自己抓的檔案放哪裡，見 [docs/local-files.md](docs/local-files.md)。
+僅供私人保存與研究，與官方無關。本 repo 是原始碼、文件和譯文，**不含遊戲程式、資產、APK、憑證、帳號或存檔**，這些都留在本機。譯文檔裡有遊戲的日文原文，見〈[版權聲明](#版權聲明)〉。clone 下來後缺哪些、自己抓的檔案放哪裡，見 [docs/local-files.md](docs/local-files.md)。
 
 ## 能做什麼
 
@@ -85,3 +85,14 @@ python run_tests.py
 - [朋友安裝說明（範本）](docs/friend-install.md)
 - [扭蛋篩選：入口與原生修補選項](docs/gacha-filter-native-entry.md)
 - [給 AI 代理的工作說明](AGENTS.md)（Claude Code 讀 [CLAUDE.md](CLAUDE.md)，它會引入 AGENTS.md）
+
+## 版權聲明
+
+- フェスバ+（Festibattle）的遊戲程式、角色、文字、圖像、音樂、商標等，著作權和相關權利都屬於 COLOPL, Inc.。合作角色屬於各自的權利人。
+- 本專案是玩家在官方服務結束後所做的保存與互通研究，**與 COLOPL, Inc. 及各權利人無關**，沒有取得授權或背書，也不用於商業目的。
+- 本 repo 收錄的官方內容：
+  - `i18n/` 譯文檔裡的日文原文，以及以它為基礎的繁體中文譯文。內容是 UI、劇情、主資料的文字，見 [i18n/README.md](i18n/README.md)。
+  - 程式碼和文件裡為了互通而引用的類別名稱、API 路徑、位址和少量反組譯片段。
+- 本 repo **不收錄**遊戲的程式、資產包、圖像、音樂、主資料檔或擷取的 API 回應。要執行，必須自己合法取得這些檔案（見 [docs/local-files.md](docs/local-files.md)）。
+- 權利人如果要求移除任何內容，會配合處理。
+- 本專案自己撰寫的程式碼和文件，目前沒有指定開源授權條款。
