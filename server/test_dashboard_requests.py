@@ -69,6 +69,24 @@ class DashboardRequestTest(unittest.TestCase):
                 self.assertEqual(self.call("POST", "/api/delete", delete, headers, host)[0], 403)
         self.assertIn(self.slot["id"], self.slot_ids())
 
+    def test_password_is_required_and_lets_other_hosts_in(self):
+        import base64
+        import local_settings
+        self.enterContext(patch.object(local_settings, "DASHBOARD_PASSWORD", "s3cret"))
+        host = f"100.64.0.5:{self.port}"
+        good = {"Authorization": "Basic " + base64.b64encode(b"me:s3cret").decode()}
+        bad = {"Authorization": "Basic " + base64.b64encode(b"me:wrong").decode()}
+        self.assertEqual(self.call("GET", "/api/state")[0], 401)
+        self.assertEqual(self.call("GET", "/api/state", headers=bad)[0], 401)
+        self.assertEqual(self.call("POST", "/api/delete", {"id": self.slot["id"]}, bad, host)[0], 401)
+        self.assertIn(self.slot["id"], self.slot_ids())
+        self.assertEqual(self.call("GET", "/api/state", headers=good, host=host)[0], 200)
+        # Cross-site pages stay refused even with the password.
+        evil = dict(good, Origin="http://evil.example")
+        self.assertEqual(self.call("POST", "/api/delete", {"id": self.slot["id"]}, evil, host)[0], 403)
+        self.assertEqual(self.call("POST", "/api/delete", {"id": self.slot["id"]}, good, host)[0], 200)
+        self.assertNotIn(self.slot["id"], self.slot_ids())
+
     def test_transfer_code_issue_and_revoke(self):
         headers = {"Origin": f"http://127.0.0.1:{self.port}"}
         status, result = self.call("POST", "/api/transfer-code", {"id": self.slot["id"]}, headers)

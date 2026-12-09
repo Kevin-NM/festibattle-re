@@ -20,6 +20,9 @@ renamed セーブデータ title-menu button).
 
 Run:  python server/savedata_server.py [port]
 """
+import base64
+import binascii
+import hmac
 import json
 import os
 import shlex
@@ -591,13 +594,41 @@ class Handler(BaseHTTPRequestHandler):
         qs = self.path.split("?", 1)[1] if "?" in self.path else ""
         return dict(parse_qsl(qs, keep_blank_values=True))
 
+    def _authorized(self):
+        """With a Dashboard password: the request must carry it (HTTP Basic,
+        any user name); otherwise answer 401 and return False."""
+        password = local_settings.DASHBOARD_PASSWORD
+        if not password:
+            return True
+        scheme, _, value = (self.headers.get("Authorization") or "").partition(" ")
+        try:
+            given = base64.b64decode(value.strip(), validate=True).decode("utf-8").partition(":")[2]
+        except (binascii.Error, UnicodeDecodeError):
+            given = ""
+        if scheme.lower() == "basic" and hmac.compare_digest(given.encode("utf-8"),
+                                                             password.encode("utf-8")):
+            return True
+        self.close_connection = True
+        data = json.dumps({"ok": False, "error": "需要 Dashboard 密碼"}, ensure_ascii=False).encode("utf-8")
+        self.send_response(401)
+        self.send_header("WWW-Authenticate", 'Basic realm="Festibattle Dashboard", charset="UTF-8"')
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Connection", "close")
+        self.end_headers()
+        self.wfile.write(data)
+        return False
+
     def _trusted(self, method, message="請從本機 Dashboard 操作"):
         """Loopback client, our own Host (no DNS rebinding), same-site page,
-        and JSON for every POST; otherwise answer 403 and return False."""
+        and JSON for every POST; otherwise answer 403 and return False.
+        With a Dashboard password (already checked) any client and Host may
+        call: a rebinding page cannot send the password."""
         host = self.headers.get("Host")
         port = self.server.server_port
-        if (IPv4Address(self.client_address[0]).is_loopback
-                and host in (f"127.0.0.1:{port}", f"localhost:{port}")
+        local = (IPv4Address(self.client_address[0]).is_loopback
+                 and host in (f"127.0.0.1:{port}", f"localhost:{port}"))
+        if ((local or bool(local_settings.DASHBOARD_PASSWORD))
                 and not cross_site(self.headers)
                 and (method != "POST"
                      or self.headers.get_content_type() == "application/json")):
@@ -633,6 +664,8 @@ class Handler(BaseHTTPRequestHandler):
         self._json({"ok": True, **result})
 
     def do_GET(self):
+        if not self._authorized():
+            return
         p = self.path.split("?", 1)[0]
         if p == "/api/devices":
             self._devices("GET")
@@ -648,6 +681,8 @@ class Handler(BaseHTTPRequestHandler):
             self._api("GET", p, self._query())
 
     def do_POST(self):
+        if not self._authorized():
+            return
         p = self.path.split("?", 1)[0]
         try:
             body = self._body()

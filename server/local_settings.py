@@ -38,8 +38,12 @@ _SPEC = {
     # private and the server hands out expiring addresses (asset_url.py).
     "guest_asset_key_id": (("DGS_GUEST_ASSET_KEY_ID",), ""),
     "guest_asset_secret": (("DGS_GUEST_ASSET_SECRET",), ""),
+    # Dashboard password; when set, every Dashboard request needs it (browser
+    # login prompt, any user name) and the Dashboard may be opened from another
+    # address, e.g. over Tailscale on a seedbox.  Empty: this PC only.
+    "dashboard_password": (("DGS_DASHBOARD_PASSWORD",), ""),
 }
-SECRET_KEYS = {"guest_asset_secret"}
+SECRET_KEYS = {"guest_asset_secret", "dashboard_password"}
 
 
 class SettingsError(ValueError):
@@ -95,6 +99,7 @@ FRIDA_PYTHON = _VALUES["frida_python"][0]
 GUEST_ASSET_BASE = _VALUES["guest_asset_base"][0]
 GUEST_ASSET_KEY_ID = _VALUES["guest_asset_key_id"][0]
 GUEST_ASSET_SECRET = _VALUES["guest_asset_secret"][0]
+DASHBOARD_PASSWORD = _VALUES["dashboard_password"][0]
 
 
 def main(argv):
