@@ -36,7 +36,17 @@ def select_test_slot(saves=None):
         return existing_active_slot(saves)
     if saves is None:
         saves = app.sd.load_state()
-    return next((slot for slot in saves["slots"] if slot.get("id") == saves.get("active")), saves["slots"][0])
+    selected = app.sd.REQUEST_SLOT.get()
+    wanted = selected["id"] if selected else saves.get("active")
+    return next((slot for slot in saves["slots"] if slot.get("id") == wanted), saves["slots"][0])
+
+
+def main_test_slot(headers, saves=None):
+    """The save of this login token, or Main's active save before login."""
+    binding = app.bootstrap.account_lib.binding_for_token(app.bootstrap.bearer_token(headers))
+    if isinstance(binding, dict):
+        return binding
+    return existing_active_slot(saves if saves is not None else app.sd.load_state())
 
 
 class TestMainAPI(app.GuestAPI):
@@ -64,15 +74,33 @@ class TestMainAPI(app.GuestAPI):
                 or path in ("/api/custom-match/local-start", "/api/match/battle-finish", "/api/training/start")):
             self.send_error(403, "LAN route unavailable")
             return
+        # The Guest RE launcher registers its language and asks for asset
+        # downloads before it starts the game.
+        if self._serve_asset_url(method) or self._serve_game_language(method, False):
+            return
         # The clean side-by-side installation needs the local onboarding routes.
         # Its save still comes from Main's active slot in this test snapshot.
-        context = app.sd.REQUEST_SLOT.set(app.sd.get_active_slot(app.sd.load_state()))
+        binding = app.bootstrap.account_lib.binding_for_token(app.bootstrap.bearer_token(self.headers))
+        if isinstance(binding, dict):
+            # The NPC button's background login names no account; the relay key does.
+            app.bootstrap.remember_device_save(self._device(), binding)
+        context = app.sd.REQUEST_SLOT.set(main_test_slot(self.headers))
         main_request = MAIN_TEST_REQUEST.set(True)
+        language = app.bootstrap.game_language.language_for(False, self.client_address[0])
+        language_token = app.bootstrap.game_language.REQUEST_LANGUAGE.set(language)
+        real = self.wfile
+        if language != app.bootstrap.game_language.ORIGINAL:
+            self.wfile = app.bootstrap.io.BytesIO()
         try:
             self._handle_request(method, HOST)
         finally:
+            app.bootstrap.game_language.REQUEST_LANGUAGE.reset(language_token)
             MAIN_TEST_REQUEST.reset(main_request)
             app.sd.REQUEST_SLOT.reset(context)
+            if self.wfile is not real:
+                raw = self.wfile.getvalue()
+                self.wfile = real
+                real.write(app.bootstrap.localize_raw_response(raw, language, self.path))
 
 
 class TestContentHTTP(app.ArtworkRequest):
@@ -122,6 +150,8 @@ def listeners(stack, args):
         (HOST, args.guest_https), app.GuestAPI, https, lobby, (f"{HOST}:{args.guest_prizm}", udp),
         "Test Guest HTTPS"))
     guest.artwork_origin = f"http://{HOST}:{args.guest_artwork_port}/prd"
+    # Both emulators share one source address: the launcher relay tells them apart.
+    main.device_relay = guest.device_relay = True
     return main, guest, main_tcp, guest_tcp, artwork
 
 
@@ -155,7 +185,7 @@ def main():
     app.bootstrap.print = bootstrap_log
     app.sd.get_active_slot = select_test_slot
     sys.argv.extend(["--guest-host", HOST, "--guest-serial", GUEST_SERIAL,
-                     "--guest-prizm-cert", str(ROOT / "server" / "certs" / "prizm_lan.crt"),
+                     "--guest-prizm-cert", str(ROOT / "server" / "certs" / "prizm_guest.crt"),
                      "--main-https", "4446", "--guest-https", "4447", "--main-prizm", "17889",
                      "--guest-prizm", "17890", "--guest-artwork-port", "4481",
                      "--state", str(HERE / "lan-battle-client-state")])

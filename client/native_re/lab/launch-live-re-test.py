@@ -125,7 +125,7 @@ def main():
 
     def current_match_info(entry):
         session = json.loads(session_file.read_text())
-        result = subprocess.run([ADB, "-s", "emulator-5554", "shell",
+        result = subprocess.run([ADB, "-s", "127.0.0.1:16384", "shell",
                     f"cat {session['remote']}/content/match-state.json"],
                     capture_output=True, text=True, timeout=5)
         state = json.loads(result.stdout) if result.returncode == 0 else {}
@@ -143,7 +143,7 @@ def main():
         with result_lock:
             if cached_result is None or cached_result[0] != match_id:
                 session = json.loads(session_file.read_text())
-                result = subprocess.run([ADB, "-s", "emulator-5554", "exec-out", "cat",
+                result = subprocess.run([ADB, "-s", "127.0.0.1:16384", "exec-out", "cat",
                             f"{session['remote']}/content/match-result.msgpack"], capture_output=True, timeout=5)
                 try:
                     native = lobby.app.msgpack.unpackb(result.stdout, raw=False, strict_map_key=False)
@@ -171,7 +171,7 @@ def main():
                 return self.send_error(403, "Test result route unavailable")
             saves = lobby.app.sd.load_state()
             is_main = self.server.room_label == "Test Main HTTPS"
-            slot = (lobby.existing_active_slot(saves) if is_main else
+            slot = (lobby.main_test_slot(self.headers, saves) if is_main else
                     lobby.app.device_registry.bound_slot(lobby.GUEST_SERIAL, saves["slots"]))
             if slot is None:
                 return self.send_error(403, "Test save is unavailable")
@@ -208,7 +208,7 @@ def main():
 
     def restart_native():
         session = json.loads(session_file.read_text())
-        subprocess.run([ADB, "-s", "emulator-5554", "shell",
+        subprocess.run([ADB, "-s", "127.0.0.1:16384", "shell",
                         "touch", session["remote"] + "/content/allocation-hold"],
                        check=True, timeout=5)
         subprocess.run([sys.executable, str(HERE / "restart-live-re-dgs.py")],

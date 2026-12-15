@@ -113,7 +113,7 @@ def prepare(room_code, rule_id, match_id, fixed, roster, *, spectator_count=0, p
     spec = spec_from_file_location("fixture", HERE / "test-dgs-guest-loopback.py")
     fixture = module_from_spec(spec)
     spec.loader.exec_module(fixture)
-    fixture.DEVICE = "emulator-5554"
+    fixture.DEVICE = "127.0.0.1:16384"
     remote = session["remote"]
     if package in ("re.fest.dgs10", "re.fest.dgs11", "re.fest.dgs12"):
         # Write the requested participant count before Agones releases the round.

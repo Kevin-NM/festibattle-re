@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 spec = spec_from_file_location("fixture", HERE / "test-dgs-guest-loopback.py")
 fixture = module_from_spec(spec)
 spec.loader.exec_module(fixture)
-fixture.DEVICE = "emulator-5554"
+fixture.DEVICE = "127.0.0.1:16384"
 session = json.loads((HERE / "live-re-run/session.json").read_text())
 remote = session["remote"]
 package = session.get("server_package", "re.fest.dgss8")

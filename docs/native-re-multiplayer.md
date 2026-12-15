@@ -83,6 +83,11 @@
 
 這些準備步驟目前沒有腳本，也還沒寫成能從零重現的流程。腳本裡的 ADB 序號是 MuMu 的預設值，伺服器位址讀 `local_settings`（`guest_host`）。
 
+對戰憑證要對得上，否則開戰後兩邊都會顯示連線中斷：
+- 測試用客戶端的 `--dtls-ca`，要用簽發 DGS 葉憑證的那個 CA（私鑰在手上的那一個）。
+- DGS 葉憑證只簽 3 天。過期後用 `test-dgs-guest-loopback.py` 的 `provision_device_certificate` 重簽，沙箱裡已有的私鑰會沿用。
+- 實驗大廳兩個埠都開裝置轉接，存檔依登入 token 決定，所以可以直接用一般的 Guest RE（`re.fest.guest`）測試。
+
 ## 測試
 
 ```powershell

@@ -17,7 +17,7 @@ python client/guest_re/build.py <備份目錄> <新輸出目錄> --build-tools <
 | 參數 | 用這個 | 用途 |
 |---|---|---|
 | `--web-ca` | `server/certs/apica.crt` | 啟動器與遊戲內網頁信任伺服器的 HTTPS（伺服器憑證由這個 CA 簽） |
-| `--dtls-ca` | `server/certs/guest_dtls_ca.crt` | 對戰 DTLS 的信任錨（要和 DGS 憑證的簽發者一致） |
+| `--dtls-ca` | `server/certs/guest_dtls_ca.crt` | 對戰 DTLS 的信任錨（要和 DGS 憑證的簽發者一致；要開戰時，用你有私鑰、拿來簽 DGS 憑證的 CA） |
 | `--prizm-cert` | `server/certs/prizm_guest.crt` | 房間服務憑證指紋（`server/make_prizm_cert.py` 產生） |
 
 輸入目錄只放原版 `base.apk`、`split_config.arm64_v8a.apk`、`split_UnityDataAssetPack.apk` 三個檔（目錄裡的每個 `.apk` 都會被重新打包）。另加 `--npc-room-button`。`--web-ca` 給錯時，啟動器按「連線」會顯示無法連到伺服器（logcat：Trust anchor for certification path not found）。
