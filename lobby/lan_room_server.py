@@ -311,6 +311,10 @@ def listeners(stack, args):
         (args.guest_host, args.guest_https), GuestAPI, https, lobby,
         (guest_tcp, f"{args.guest_host}:{net.PRIZM_UDP_PORT}"), "Guest HTTPS"))
     guest.artwork_origin = None
+    # Every Guest on this PC (both MuMu instances, phones behind the same NAT)
+    # can share one address, so the launcher's relay key tells them apart for
+    # the background login of the NPC button.
+    guest.device_relay = True
     services = (main, guest, main_prizm, guest_prizm)
     if args.guest_artwork_port is not None:
         artwork = stack.enter_context(ArtworkHTTP((args.guest_host, args.guest_artwork_port), guest_peer))

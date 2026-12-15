@@ -62,7 +62,7 @@ start.bat、遊戲伺服器、儀表板和購買掛鉤都讀同一份設定（`s
 
 MuMu 上的 Main 用儀表板目前選擇的存檔。登入紀錄和引き継ぎコード存在 `server/accounts.json`（不進 Git）。
 
-連 seedbox 時，所有連線看起來都來自同一個位址。所以 Guest RE 啟動器會開一個本機轉接，在每條連線前送出這台裝置的隨機金鑰，伺服器靠它分辨手機（見 [docs/local-room-lobby.md](local-room-lobby.md)）。
+連 seedbox 時，所有連線看起來都來自同一個位址；PC 上的兩台 MuMu 也共用一個位址。所以 Guest RE 啟動器會開一個本機轉接，在每條連線前送出這台裝置的隨機金鑰，伺服器靠它分辨裝置，自訂房的 NPC 按鈕才找得到你的存檔（見 [docs/local-room-lobby.md](local-room-lobby.md)）。PC 主機和 seedbox 都會開啟轉接。
 
 ### 遊戲文字語言
 

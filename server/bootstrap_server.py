@@ -1889,6 +1889,8 @@ class H(BaseHTTPRequestHandler):
                     # Connections arrive without the phone's address: the
                     # launcher relays them with a device key (DEVICE_SAVES).
                     answer["deviceRelay"] = True
+                if ports:
+                    pass  # The port itself names the language.
                 elif local:
                     game_language.set_main_language(language)
                 else:

@@ -49,7 +49,88 @@ def tearDownModule():
     # pytest does not run unittest module cleanups.
     _JAPANESE.stop()
 
+class Relayed(HTTPSConnection):
+    """A connection that starts like the Guest launcher's relay: the device
+    key line, then TLS."""
+
+    def __init__(self, port, device, context):
+        super().__init__("127.0.0.1", port, timeout=10, context=context)
+        self.device = device
+
+    def connect(self):
+        raw = socket.create_connection(("127.0.0.1", self.port), timeout=10)
+        raw.sendall(b"FESTI-DEVICE " + self.device + b"\r\n")
+        self.sock = self._context.wrap_socket(raw, server_hostname="api.gvg.colopl.jp")
+
+
+def relayed_request(port, device, context, path, body=None, auth=None):
+    connection = Relayed(port, device, context)
+    try:
+        connection.request("GET" if body is None else "POST", path,
+                           None if body is None else msgpack.packb(body),
+                           {"Authorization": auth} if auth else {})
+        response = connection.getresponse()
+        return response.status, response.read(), response.getheader("Authorization")
+    finally:
+        connection.close()
+
+
 class SharedLanRoomTest(unittest.TestCase):
+    def test_guest_port_relays_devices(self):
+        """Both MuMu instances reach the PC Guest port from one address; the
+        relay key lets the NPC button's background login find each save."""
+        with ExitStack() as stack:
+            state = Path(stack.enter_context(TemporaryDirectory()))
+            stack.enter_context(patch.object(sd, "STATE_PATH", str(state / "slots.json")))
+            stack.enter_context(patch.object(gacha_lib, "STATE_PATH", str(state / "gacha_state.json")))
+            stack.enter_context(patch.object(device_registry, "REGISTRY_PATH", state / "devices.json"))
+            stack.enter_context(patch.object(net, "LAN_HOST", None))
+            stack.enter_context(patch.object(net, "LAN_PEERS", {}))
+            peer_language = stack.enter_context(patch("game_language.set_peer_language"))
+            main_language = stack.enter_context(patch("game_language.set_main_language"))
+            stack.enter_context(redirect_stdout(StringIO()))
+            first, second = sd.create_slot("First Guest"), sd.create_slot("Second Guest")
+            args = SimpleNamespace(
+                guest_host="127.0.0.1", guest_peer=None, guest_serial="guest-adb",
+                guest_prizm_cert=prizm_server.CERT, guest_prizm_key=prizm_server.KEY,
+                main_https=0, main_prizm=0, guest_https=0, guest_prizm=0,
+                guest_artwork_port=None,
+            )
+            _, guest, *_ = [stack.enter_context(serving(listener))
+                            for listener in lan_room_server.listeners(stack, args)]
+            context = ssl.create_default_context()
+            context.load_verify_locations(Path(prizm_server.CERT).parent / "apica.crt")
+            context.check_hostname = False
+
+            # The launcher's first request goes straight to the port.
+            connection = HTTPSConnection("127.0.0.1", guest, timeout=10, context=context)
+            try:
+                connection.request("GET", "/re/game-language?lang=zh-TW")
+                response = connection.getresponse()
+                answer = json.loads(response.read())
+            finally:
+                connection.close()
+            self.assertEqual(response.status, 200)
+            self.assertTrue(answer["deviceRelay"])
+            self.assertNotIn("port", answer)
+            # One port serves every language, so the address still keeps it.
+            peer_language.assert_called_once_with("127.0.0.1", "zh-TW")
+            main_language.assert_not_called()
+
+            accounts = lan_room_server.bootstrap.account_lib
+            tokens = []
+            for device, slot in ((b"a" * 64, first), (b"b" * 64, second)):
+                status, _, auth = relayed_request(guest, device, context, "/api/user/login",
+                                                  {"loginId": accounts.legacy_login_id(slot)})
+                self.assertEqual(status, 200)
+                status, _, background = relayed_request(guest, device, context,
+                                                        "/api/user/login", {})
+                self.assertEqual((status, background), (200, auth))
+                tokens.append(auth)
+            self.assertNotEqual(*tokens)
+            # Without the relay the background login has no save to find.
+            self.assertEqual(relayed_request(guest, b"c" * 64, context, "/api/user/login", {})[0], 400)
+
     def test_both_directions(self):
         with ExitStack() as stack:
             state = Path(stack.enter_context(TemporaryDirectory()))
